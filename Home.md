@@ -1,12 +1,18 @@
-# Empires of the Sea — Game Rules
+# Empires of the Sea — Design Wiki
 
-This wiki holds the **game design rules** for Empires of the Sea (colonization / Imperialism II–style).
+Seed design docs for Empires of the Sea (colonization / Imperialism II–style), adapted from Colonize This v3.
 
-## Seed status
+## How to read this wiki
 
-These pages are a **seed** adapted from the Colonize This v3 game-rules specs (`SPEC/game`). Core mechanics are preserved so this project can diverge deliberately. CT implementation, UI, AI, and program-spec links are demoted; revise pages in place as Empires of the Sea design solidifies.
+- **Game rules** — player-facing features and mechanics (what the game *is*).
+- **AI → Behavior** — how AI nations feel: personality, agendas, dialogue, intel dossier.
+- **AI → Architecture** — how full-AI decisions are structured: planners, phases, profiles, traces.
 
-## Index
+AI pages use explicit **Design intent** vs **Architecture / implementation** sections. Implementation notes are compressed; CT package/issue detail is mostly omitted.
+
+---
+
+# Game rules (features)
 
 ### World & setup
 
@@ -74,8 +80,38 @@ These pages are a **seed** adapted from the Colonize This v3 game-rules specs (`
 
 - [Victory](victory)
 
+---
+
+# AI
+
+## Behavior
+
+- [AI Personalities](ai-personalities)
+- [Hidden Agendas](hidden-agendas)
+- [AI Dossier](ai-dossier)
+- [Dialogue and Mood](dialogue-and-mood)
+- [Dialogue Management](dialogue-management)
+- [Dialogue Content and Yarn](dialogue-content-and-yarn)
+
+## Architecture
+
+- [AI Architecture](ai-architecture)
+- [AI Parameter Registry](ai-parameter-registry)
+- [AI Profile Overrides](ai-profile-overrides)
+- [Phase Planner Architecture](phase-planner-architecture)
+- [Phase Planner Dispatch](phase-planner-dispatch)
+- [Economy Planner](economy-planner)
+- [Treasury Planner](treasury-planner)
+- [Diplomacy Planner](diplomacy-planner)
+- [Growth Stage Planner](growth-stage-planner)
+- [Civilian Build Planner](civilian-build-planner)
+- [Civilian Work Planner](civilian-work-planner)
+- [Turn Trace Interpretation](turn-trace-interpretation)
+
+---
+
 ## Conventions
 
-- One topic per page; filenames stay kebab-case for stable links.
-- These wiki pages are the source of truth for **game rules**.
-- Implementation and UI docs, if added later, should live elsewhere—not mixed into these pages without intent.
+- Filenames stay kebab-case; link with markdown `[Title](page-slug)`.
+- Prefer editing **Design intent** for product decisions; keep **Architecture / implementation** for structure and determinism contracts.
+- Game rules remain the source of truth for player mechanics; AI pages must not silently redefine them.

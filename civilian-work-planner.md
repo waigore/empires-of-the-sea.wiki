@@ -1,0 +1,32 @@
+# Civilian Work Planner
+
+> **Seed AI specs for Empires of the Sea.**
+> Adapted from Colonize This v3 `SPEC/ai`. Mechanics and intent are preserved; CT package paths, issue numbers, and UI/program links are demoted or omitted.
+>
+> See [[Home]] for the index.
+
+## Design intent
+
+Picks **which work order** each idle civilian performs (explore, prospect, build improvement, road/port/fort, rail, spy missions, merchant tasks) from the legal candidate set.
+
+## Architecture / implementation
+
+**Per-unit paths:** each civilian type has its own scorer over `suggestWorkOrders` candidates.
+
+**Heuristics (seed):**
+
+- **Builders** — feedstock and growth-stage targets; avoid thrash via move reservation; relocate toward fabric feedstock when militarizing.
+- **Engineers / rail** — connectivity-aware roads/rails/ports; score by network value.
+- **Explorers** — unexplored / prospect gaps.
+- **Spies** — presence, counter-spy, court-report value under current spy rules.
+
+Connectivity-aware development biases targets that unlock capital connectivity ([capital and connectivity](capital-and-connectivity)). Tunable scoring parameters exist for GA/profiles.
+
+Orchestrator may force civilian work on when extraction feedstock emergencies are active (economy H8 wiring).
+
+## Related
+
+- [Civilian build planner](civilian-build-planner)
+- [Civilian units (game)](civilian-units)
+- [Growth stage planner](growth-stage-planner)
+- [Fog and exploration (game)](fog-and-exploration)

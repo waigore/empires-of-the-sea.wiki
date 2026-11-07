@@ -1,0 +1,37 @@
+# Dialogue Content and Yarn
+
+> **Seed AI specs for Empires of the Sea.**
+> Adapted from Colonize This v3 `SPEC/ai`. Mechanics and intent are preserved; CT package paths, issue numbers, and UI/program links are demoted or omitted.
+>
+> See [[Home]] for the index.
+
+## Design intent
+
+Dialogue **lines and choices** are authored content, separate from AI logic. Each dialogue point maps to a **content key** → named script node (Yarn/Jenny style) with lines, variables, and options that bind to **game outcomes**.
+
+Typical kinds → outcomes:
+
+| Kind | Player options | Outcome |
+|------|----------------|---------|
+| overture_target_response | Accept / Reject | Overture decision |
+| intervention_choice | Intervene / Do nothing / Protest | Intervention choice |
+| alliance_offer_response | Accept / Refuse | Alliance decision |
+| dialogue_flavour | Dismiss | None |
+| game_start_intro | Begin | None (UI gate only) |
+
+Variables (names, stage, province, era) personalize text. No asset paths in the dialogue model—keys and variables only.
+
+## Architecture / implementation
+
+**Node naming (seed convention):** `DialoguePoint/<kind>/<situation>` (e.g. `DialoguePoint/overture_target_response/embassy`). Intervention uses a small fixed node set (intro / situation / reaction_*).
+
+**Runtime:** Game layer sets Yarn variables, jumps to the node, maps option commands/tags (`Accept`, `Reject`, `Intervene`, …) to resume payloads.
+
+**Game start intro:** archaic “age of imperialism” challenge; single dismiss option before play.
+
+Content keys must be stable so authored scripts and localization stay aligned. Province variables use prefixed ids ([world-model identity](world-model-identity)).
+
+## Related
+
+- [Dialogue management](dialogue-management)
+- [Dialogue and mood](dialogue-and-mood)

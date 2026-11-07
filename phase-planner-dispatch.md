@@ -1,0 +1,27 @@
+# Phase Planner Dispatch
+
+> **Seed AI specs for Empires of the Sea.**
+> Adapted from Colonize This v3 `SPEC/ai`. Mechanics and intent are preserved; CT package paths, issue numbers, and UI/program links are demoted or omitted.
+>
+> See [[Home]] for the index.
+
+## Design intent
+
+Dispatch is the **routing table** from phase-plan slots to concrete planner invocations: what runs, with which arguments, and what is suppressed this turn.
+
+## Architecture / implementation
+
+**Dispatch matrix:** each phase-plan slot maps to zero or more planner calls (economy allocate, civilian work, diplomacy score, naval mission, conquest move, …).
+
+**Argument pairing:** planners receive only the context slices they need (player id, budgets, weight vector, colonial targets, seed).
+
+**Suppression matrix:** slots can force empty/default outcomes for domains (e.g. no speculative builds while lock-recovering). Default outcome constants keep merges total.
+
+**Adapters:** thin helpers translate planner results into order lists and trace records.
+
+Acceptance mindset: every slot either invokes a known planner with documented args or emits a documented default—no implicit fall-through.
+
+## Related
+
+- [Phase planner architecture](phase-planner-architecture)
+- [AI architecture](ai-architecture)
