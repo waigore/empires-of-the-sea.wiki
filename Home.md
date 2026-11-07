@@ -10,69 +10,69 @@ These pages are a **seed** adapted from the Colonize This v3 game-rules specs (`
 
 ### World & setup
 
-- [[game-setup|Game Setup]]
-- [[advanced-starts|Advanced Starts]]
-- [[world-model|World Model]]
-- [[world-model-identity|World Model Identity]]
-- [[map-topology|Map Topology]]
-- [[tile-map-and-generation|Tile Map and Generation]]
-- [[resource-terrain-region-rules|Resource, Terrain, and Region Rules]]
-- [[fog-and-exploration|Fog and Exploration]]
-- [[capital-choice-phase|Capital Choice Phase]]
-- [[capital-and-connectivity|Capital and Connectivity]]
-- [[naming|Naming and Historical Flavor]]
-- [[ruleset-config|Ruleset and Config]]
-- [[turn-time-mapping|Turn Time Mapping]]
+- [Game Setup](game-setup)
+- [Advanced Starts](advanced-starts)
+- [World Model](world-model)
+- [World Model Identity](world-model-identity)
+- [Map Topology](map-topology)
+- [Tile Map and Generation](tile-map-and-generation)
+- [Resource, Terrain, and Region Rules](resource-terrain-region-rules)
+- [Fog and Exploration](fog-and-exploration)
+- [Capital Choice Phase](capital-choice-phase)
+- [Capital and Connectivity](capital-and-connectivity)
+- [Naming and Historical Flavor](naming)
+- [Ruleset and Config](ruleset-config)
+- [Turn Time Mapping](turn-time-mapping)
 
 ### Factions & leaders
 
-- [[factions|Factions]]
-- [[leader-bonuses|Leader Bonuses]]
+- [Factions](factions)
+- [Leader Bonuses](leader-bonuses)
 
 ### Economy & development
 
-- [[workers-and-population|Workers and Population]]
-- [[civilian-units|Civilian Units]]
-- [[extraction-and-improvements|Extraction and Improvements]]
-- [[stockpiles-and-production|Stockpiles and Production]]
-- [[commodity-catalog|Commodity Catalog]]
-- [[production-recipes|Production Recipes]]
-- [[world-market|World Market]]
-- [[world-market-first-right-of-refusal|World Market — First Right of Refusal]]
+- [Workers and Population](workers-and-population)
+- [Civilian Units](civilian-units)
+- [Extraction and Improvements](extraction-and-improvements)
+- [Stockpiles and Production](stockpiles-and-production)
+- [Commodity Catalog](commodity-catalog)
+- [Production Recipes](production-recipes)
+- [World Market](world-market)
+- [World Market — First Right of Refusal](world-market-first-right-of-refusal)
 
 ### Military & combat
 
-- [[military-units|Military Units]]
-- [[military-armies|Military Armies]]
-- [[military-generals|Military Generals]]
-- [[combat|Combat]]
-- [[siege-mechanics|Siege Mechanics]]
-- [[quick-battle|Quick Battle]]
+- [Military Units](military-units)
+- [Military Armies](military-armies)
+- [Military Generals](military-generals)
+- [Combat](combat)
+- [Siege Mechanics](siege-mechanics)
+- [Quick Battle](quick-battle)
 
 ### Naval
 
-- [[ships-and-naval|Ships and Naval]]
+- [Ships and Naval](ships-and-naval)
 
 ### Diplomacy
 
-- [[diplomacy|Diplomacy]]
+- [Diplomacy](diplomacy)
 
 ### Technology
 
-- [[tech-tree|Tech Tree]]
-- [[tech-tree-gathering|Tech Tree — Gathering]]
-- [[tech-tree-labour-economy|Tech Tree — Labour and Economy]]
-- [[tech-tree-military|Tech Tree — Military]]
-- [[tech-tree-naval|Tech Tree — Naval]]
-- [[tech-tree-new-world|Tech Tree — New World]]
-- [[tech-tree-transport|Tech Tree — Transport]]
-- [[tech-tree-diplomacy-civilian|Tech Tree — Diplomacy and Civilian]]
-- [[tech-and-extraction-cap|Tech and Extraction Cap]]
-- [[research-state|Research State]]
+- [Tech Tree](tech-tree)
+- [Tech Tree — Gathering](tech-tree-gathering)
+- [Tech Tree — Labour and Economy](tech-tree-labour-economy)
+- [Tech Tree — Military](tech-tree-military)
+- [Tech Tree — Naval](tech-tree-naval)
+- [Tech Tree — New World](tech-tree-new-world)
+- [Tech Tree — Transport](tech-tree-transport)
+- [Tech Tree — Diplomacy and Civilian](tech-tree-diplomacy-civilian)
+- [Tech and Extraction Cap](tech-and-extraction-cap)
+- [Research State](research-state)
 
 ### Victory
 
-- [[victory|Victory]]
+- [Victory](victory)
 
 ## Conventions
 
