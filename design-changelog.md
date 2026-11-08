@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261108-06 — Intervention sampling and the human consent gate
+- **Change:** An embassy court is offered one intervention choice per war on a Minor/Tribe; the human's choice suspends the turn and can join, stand aside (losing the embassy) or protest (−10, or −5 against Propaganda), while AI courts sample the documented bands with a stable hash of the turn and the three faction ids.
+- **Impact:** [diplomacy](diplomacy) § Intervention; `scripts/rules/intervention.gd`, `diplomacy_rules.gd`, `diplomacy_state.gd`, `diplomacy_catalog.gd`, `scripts/save/save_codec.gd`, `scripts/map/map_play_diplomacy.gd`, `scripts/map/map_play_turn.gd`, `scripts/map/map_court_orders.gd`, `scripts/ui/diplomacy_panel.gd`.
+- **Record:** [DR-20261108-06](dr-20261108-06)
+
 ## DR-20261108-05 — Pace, calendar cap and the campaign-complete plate
 - **Change:** The pacing formula stays authoritative (turn 101 is 1700, turn 201 is 1800); a human campaign halts there without military victory as a distinct campaign-complete plate naming the strongest crown; there is no infinite mode at setup; the declared-winner score uses the public order-of-battle strength.
 - **Impact:** [turn-time-mapping](turn-time-mapping), [victory](victory), [game-setup](game-setup), [campaign-persistence](campaign-persistence); `scripts/rules/calendar_rules.gd`, `calendar_stop.gd`, `victory_rules.gd`, `scripts/map/map_play_turn.gd`, `scripts/save/save_codec.gd`, `scripts/ui/game_hud.gd`, `scripts/ui/victory_overlay.gd`.

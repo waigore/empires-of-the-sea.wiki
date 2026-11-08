@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261108-06](dr-20261108-06) | Intervention sampling and the human consent gate | Intervention | accepted |
 | [DR-20261108-05](dr-20261108-05) | Pace, calendar cap and the campaign-complete plate | Campaign end conditions | accepted |
 | [DR-20261108-04](dr-20261108-04) | Forts on the province and the auto-resolve siege | Sieges | accepted |
 | [DR-20261108-03](dr-20261108-03) | Decided campaigns and refused loads | Campaign persistence | accepted |
