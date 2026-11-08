@@ -40,6 +40,8 @@ Pre-game phases that configure, generate, and populate the game world before tur
 
 **Advanced start (optional):** When `GameSetupConfig.advancedStart` is not `none`, the setup pipeline runs `applyAdvancedStartBootstrap` after standard turn-0 state creation. Presets, tier tables, and tech lists: [advanced-starts](advanced-starts). UI: new-game-leader-selection-dialog _(CT UI spec; out of wiki scope)_.
 
+**Campaign length:** Every player-facing campaign is bounded — by military victory or by the **calendar cap** at the stop year 1800 (turn 201 under the default pacing; see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap). Game setup offers **no infinite mode**; the persisted `infiniteMode` flag is always `false` for a human campaign. Only a whole-game observer / CLI session may run past the cap. See [DR-20261108-05](dr-20261108-05).
+
 ## Configurable Values
 
 | Parameter | Default | Source |

@@ -19,10 +19,12 @@
 
 ## Calendar campaign end (no military victory)
 
-When the campaign reaches the **calendar cap** (`Game.calendarCampaignHalted == true`) per [turn-time-mapping](turn-time-mapping) § Campaign calendar cap, **`Game.victory` remains null**; the session is finished for turn-advance purposes but there is no military `VictoryState`. Calendar halt is **not** a victory type and does not set `Game.victory`. Campaigns with `Game.infiniteMode == true` skip the calendar halt and end only via military victory (or player exit).
+When the campaign reaches the **calendar cap** — the last full turn whose year is the stop year, turn **201** at year 1800 for the default pacing (see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap) — **`Game.calendarCampaignHalted` is true** and **`Game.victory` remains null**; the session is finished for turn-advance purposes but there is no military `VictoryState`. Calendar halt is **not** a victory type and does not set `Game.victory`. A player-facing campaign is therefore bounded: there is **no infinite mode** in game setup (see [DR-20261108-05](dr-20261108-05)); only a whole-game observer / CLI session may run past the cap.
 
-- **Declared winner (observers / summaries):** Among Great Powers in `Game.players`, the winner is the player id with the **strictly highest** `greatPowerPowerScore` (see [diplomacy](diplomacy) § Great Power power score). If two or more GPs tie for the highest score, or there are no eligible scorers, the declared winner is **no-one** (represented as a null/absent winner id in summary JSON).
-- **UI:** The app must not allow further full-turn resolution when `calendarCampaignHalted` is true (same blocking category as military victory for “Next turn”). The campaign-complete presentation is the calendar-halt variant of `OVL20001` in victory-overlay _(CT UI spec; out of wiki scope)_ (mounted when `calendarCampaignHalted && victory == null`; military overlay wins if `victory != null`).
+- **Declared winner (halted campaigns / summaries):** Among Great Powers in `Game.players`, the standing is the player id with the **strictly highest** `greatPowerPowerScore` (see [diplomacy](diplomacy) § Great Power power score). If two or more GPs tie for the highest score, or there are no eligible scorers, the declared winner is **no-one** (represented as a null/absent winner id in summary JSON).
+  - **Strength term:** `regimentStrength` is the GP's **public order-of-battle strength** — the same regiment aggregate the diplomacy dossier shows the human (FPN + FPM summed over the GP's land armies, *without* the general medal multiplier). This keeps the number readable by the human UI and never an AI-internal estimate.
+  - **Provinces:** `provinceCount` counts **every** province the GP owns in both regions, Old and New World.
+- **UI:** The app must not allow further orders or full-turn resolution when `calendarCampaignHalted` is true (same blocking category as military victory for "Next turn"). The campaign-complete presentation is the calendar variant of the same victory overlay (title "CAMPAIGN COMPLETE"), mounted when `calendarCampaignHalted && victory == null`; the military overlay wins if `victory != null`.
 
 ---
 
@@ -42,22 +44,24 @@ When the campaign reaches the **calendar cap** (`Game.calendarCampaignHalted == 
 - **Idempotence:** If `Game.victory` is already set, the check does not overwrite it (no re-evaluation).
 - **Tie-breaking:** When two or more GPs each have ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id.
 - **UI:** When `Game.victory != null`, the app shows the victory screen and does not allow further orders or turn advancement.
+- **Calendar halt:** when the calendar cap is reached without military victory (`calendarCampaignHalted && victory == null`), the app shows the campaign-complete variant and likewise allows no further orders or turn advancement; save, load and return to main menu stay available.
 
 ---
 
 ## Victory Screen (UI)
 
-Authoritative layout, triggers, states, navigation, and acceptance criteria: **victory-overlay _(CT UI spec; out of wiki scope)_**.
+One plate serves both endings; only the variant's words differ.
 
 - When `Game.victory != null`, the app shows the **victory overlay** (`VictoryOverlay` / `VictoryPanel` on `GameScreen`) in the military variant.
-- When `Game.calendarCampaignHalted` and `Game.victory == null`, the same overlay mounts in the **campaign-complete** variant (see victory-overlay _(CT UI spec; out of wiki scope)_).
-- **Content (military):** Winner’s display name, victory type label (e.g. “Military victory”), turn number. Option to **return to main menu** or **view final state** (continue viewing the map without further turns).
-- **Content (calendar):** Title “Campaign complete”; declared overall-strength winner or tie copy shared with `GAME70001`. Same Return / View Final State actions.
+- When `calendarCampaignHalted` and `victory == null`, the same overlay mounts in the **campaign-complete** variant.
+- **Content (military):** Winner’s display name, victory type label (e.g. “Military victory”), turn number. Option to return to main menu or view final state.
+- **Content (calendar):** Title "CAMPAIGN COMPLETE"; detail line "Year · Turn T"; standing line names the declared winner ("&lt;Name&gt; holds the age.") or, on a tie, "The age is divided — no crown is declared."; same tagline rule as the military plate ("The age belongs to your crown." when the human is declared).
+- **View final state** is the one path back to the map: it dismisses the plate, keeps the map pannable, and never reopens orders or turns. The in-game pause menu stays reachable (Save / Load / Main Menu), so a halted campaign can still be saved.
 - No further orders or turn advancement once victory is set or the calendar campaign is halted.
 
 ## Persistence
 
-A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
+A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. A halted (calendar-cap) campaign is saved and reloaded with the same turn, the halt flag and the full snapshot, and its campaign-complete plate re-mounts with the seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
 
 ---
 

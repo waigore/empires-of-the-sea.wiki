@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261108-05 — Pace, calendar cap and the campaign-complete plate
+- **Change:** The pacing formula stays authoritative (turn 101 is 1700, turn 201 is 1800); a human campaign halts there without military victory as a distinct campaign-complete plate naming the strongest crown; there is no infinite mode at setup; the declared-winner score uses the public order-of-battle strength.
+- **Impact:** [turn-time-mapping](turn-time-mapping), [victory](victory), [game-setup](game-setup), [campaign-persistence](campaign-persistence); `scripts/rules/calendar_rules.gd`, `calendar_stop.gd`, `victory_rules.gd`, `scripts/map/map_play_turn.gd`, `scripts/save/save_codec.gd`, `scripts/ui/game_hud.gd`, `scripts/ui/victory_overlay.gd`.
+- **Record:** [DR-20261108-05](dr-20261108-05)
+
 ## DR-20261108-04 — Forts on the province and the auto-resolve siege
 - **Change:** An Engineer's `build_fort` walls the whole province (one turn per level, 1/2/3); auto-resolve sieges soak attacking strength by wall HP, scale defender losses by 1 − damage reduction, and add `guns × (FPN + FPM)` of the defender's emplaced battery quality; a captured fort keeps its level.
 - **Impact:** [siege-mechanics](siege-mechanics) § Auto-resolve composite; [civilian-units](civilian-units) § Work Order Summary; `scripts/rules/fort_rules.gd`, `civilian_work.gd`, `army_modifiers.gd`, `army_combat.gd`, `scripts/world/province_state.gd`, `scripts/save/save_codec.gd`, `scripts/ui/province_panel.gd`.

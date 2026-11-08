@@ -24,8 +24,16 @@ Reference: GDD 01 Time Progression, Imperialism II 01-game-fundamentals.
 | 1700+ | 1 year per turn | 101+ |
 
 - **Start year:** 1500 (turn 1).
-- **Cutoff:** After turn 100, year 1700; thereafter 1 year per turn.
-- **Total game length:** Typically 150–200 turns (GDD 01).
+- **Cutoff:** The 100 two-year turns after 1500 end the pacing at turn 101, year 1700; thereafter 1 year per turn.
+- **Total game length:** Typically 150–200 turns (GDD 01); a `gdd01` campaign is exactly **201 turns** long.
+
+### Mapping (authoritative values)
+
+| Turn | 1 | 100 | 101 | 200 | 201 |
+|------|---|-----|-----|-----|-----|
+| Year | 1500 | 1698 | 1700 | 1799 | 1800 |
+
+Turns 1–101 advance 2 years each (`yearAtTurn(t) = 1500 + 2 × (t − 1)` for `t ≤ 101`), turns 102+ advance 1 year each (`yearAtTurn(t) = 1700 + (t − 101)`). Turn **101**, not 100, is the first turn that starts in 1700, because the final two-year turn lands exactly on the cutoff year; turn **201** is the first that starts in 1800. The formula is the source of truth for the campaign cap below; see [DR-20261108-05](dr-20261108-05).
 
 ---
 
@@ -66,17 +74,19 @@ Turns before cutoff = `(cutoffYear - startYear) / yearsPerTurnBeforeCutoff` (e.g
 
 ## Derivation
 
-Calendar year is derived from `WorldState.turnState.turnNumber` using the game's `turnTimeMapping`. Turn resolution also applies a **campaign calendar cap** so full turns do not continue past the last turn whose start year equals the normative stop year (default **1800** for `TurnTimeMapping.gdd01`); see § Campaign calendar cap below and turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § End-of-turn.
+Calendar year is derived from `WorldState.turnState.turnNumber` using the game's `turnTimeMapping`. Turn resolution also applies a **campaign calendar cap** so full turns do not continue past the last turn whose start year equals the normative stop year; see § Campaign calendar cap below and turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § End-of-turn.
 
 ---
 
 ## Campaign calendar cap
 
-- **Normative stop year (current product):** **1800** — the last full turn that may be resolved is the turn number `T` where `yearAtTurn(T) == 1800` under the game's `turnTimeMapping` (for default `gdd01`, **`T = 201`**). The engine sets `Game.calendarCampaignHalted` when that turn's end-of-turn processing completes without military victory; `Game.victory` stays null. Further `runTurnResolutionPipeline` calls are no-ops until save/load or a future session reset.
-- **Infinite mode bypass:** When `Game.infiniteMode == true` (chosen at new-game setup, persisted on `Game`), end-of-turn **does not** set `calendarCampaignHalted` at the cap turn; `turnNumber` advances and calendar years continue at post-1700 pacing (1 year per turn). Military victory still ends the campaign.
+- **Normative stop year (current product):** **1800** — the last full turn that may be resolved is the turn number `T` where `yearAtTurn(T) == 1800` under the game's `turnTimeMapping` (for default `gdd01`, **`T = 201`**). When that turn's end-of-turn processing completes without military victory the campaign is **halted**: `Game.calendarCampaignHalted = true`, `Game.victory` stays null, `turnNumber` stays at the cap turn, orders and further turns are refused, and the **campaign-complete plate** mounts per [victory](victory) § Victory Screen.
+- **Halt is not a victory:** `Game.calendarCampaignHalted` is a distinct flag; it never creates a `VictoryState` and never clears one already set.
+- **Bounded campaigns (no infinite mode):** every player-facing campaign ends by military victory or by the cap. Game setup offers no infinite mode and persistence writes `infiniteMode = false` for a human campaign (the key stays for format stability). Only a whole-game **observer / CLI session** may run past the cap until a military victory. See [DR-20261108-05](dr-20261108-05).
 - **Military victory first:** If `Game.victory` is set on or before this turn, military completion rules take precedence; the calendar cap does not clear victory.
+- **Persistence:** a halted campaign saves and reloads halted (turn, halt flag and declared standing), with its plate re-mounted and the end-turn seal shut; see [campaign-persistence](campaign-persistence).
 - **Custom mappings:** When no turn satisfies `yearAtTurn(T) == 1800` exactly (pacing gaps), the cap is **not applied** and campaigns may run until military victory or another future stop rule.
-- **Declared winner (no military victory):** Session summaries (e.g. observer CLI) use the Great Power with the **strictly highest** `greatPowerPowerScore` among `Game.players`; on a tie or empty result, declare **no-one**. See [victory](victory) § Calendar campaign end.
+- **Declared winner (halted campaigns and summaries):** the Great Power with the **strictly highest** `greatPowerPowerScore` among `Game.players`; on a tie or empty result, declare **no-one**. The score's strength term is the GP's public order-of-battle strength (see [victory](victory) § Calendar campaign end). The same rule names the campaign-complete plate's standing.
 
 ---
 
@@ -84,7 +94,7 @@ Calendar year is derived from `WorldState.turnState.turnNumber` using the game's
 
 - Given default `TurnTimeMapping.gdd01` and `Game.victory == null`  
   When the System evaluates `turnNumberForStartCalendarYear(1800)`  
-  Then the System returns turn **201** and `yearAtTurn(201) == 1800`.
+  Then the System returns turn **201**, `yearAtTurn(201) == 1800`, and `yearAtTurn(101) == 1700`.
 
 - Given default `TurnTimeMapping.gdd01`  
   When the System evaluates `turnNumberForStartCalendarYear(1699)`  
@@ -92,15 +102,15 @@ Calendar year is derived from `WorldState.turnState.turnNumber` using the game's
 
 - Given a game whose `WorldState.turnState.turnNumber` is **201**, `Game.victory == null`, and `turnTimeMapping` is null or `gdd01`  
   When the System runs the end-of-turn phase after all prior phases for that turn  
-  Then the System sets `Game.calendarCampaignHalted` to **true**, leaves `turnNumber` at **201**, sets phase to **Orders**, and leaves `Game.victory` null.
+  Then the System sets `Game.calendarCampaignHalted` to **true**, leaves `turnNumber` at **201**, sets phase to **Orders**, leaves `Game.victory` null, and mounts the campaign-complete plate.
 
 - Given `Game.calendarCampaignHalted == true`  
   When the System invokes full turn resolution again on that game  
   Then the System returns a completed result without advancing the turn number or mutating prior world state fields beyond idempotent news-digest bookkeeping.
 
-- Given `Game.infiniteMode == true`, default `TurnTimeMapping.gdd01`, and `Game.victory == null`  
-  When the System runs the end-of-turn phase at turn **201**  
-  Then the System leaves `Game.calendarCampaignHalted` **false**, advances `turnNumber` to **202**, and `yearAtTurn(202) == 1801`.
+- Given `Game.calendarCampaignHalted == true`, when the player saves the campaign and later loads that slot, then the loaded campaign resumes halted on the same turn with the campaign-complete plate mounted and the end-turn seal shut.
+
+- Given a human campaign (`infiniteMode == false`), when end-of-turn processing completes at turn **202**, then no such turn is ever resolved: the halt at turn 201 already shut the calendar.
 
 ---
 

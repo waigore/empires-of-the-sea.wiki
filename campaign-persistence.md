@@ -3,7 +3,7 @@
 > **Game rules — campaign persistence.**
 > Frame and cross-links are adapted for Empires of the Sea.
 >
-> See [[Home]] for the full index. Decisions: [DR-20261108-02](dr-20261108-02), [DR-20261108-03](dr-20261108-03).
+> See [[Home]] for the full index. Decisions: [DR-20261108-02](dr-20261108-02), [DR-20261108-03](dr-20261108-03), [DR-20261108-05](dr-20261108-05).
 
 ---
 
@@ -30,6 +30,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | Research slots, progress, funding | [research-state](research-state) | yes | absent → empty slots |
 | General cap and rosters | [military-generals](military-generals) | yes (cap; rosters when generals ship) | spawn-only reconciliation |
 | Decided campaign | [victory](victory) | yes | absent → campaign undecided, turns stay open |
+| Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap |
 | Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
 | Rival-court focus / build queues | [civilian-build-planner](civilian-build-planner), [treasury-planner](treasury-planner) | yes, when that domain ships | a missing queue is re-planned on the court's next turn |
 
@@ -38,7 +39,8 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 ## Load and resume
 
 - **Same state, no free actions:** loading restores the campaign exactly — the same turn, the same orders already issued this turn (moved fleets and armies stay moved), and the same bookkeeping. A load never grants an extra turn, an extra order, or clears a cooldown.
-- **Decided campaign loads decided:** if the save was made after the campaign was decided (military victory), the loaded campaign mounts the **victory overlay** (`OVL20001`, military variant per [victory](victory) § Victory Screen) immediately and the end-turn seal stays shut. "View final state" still lets the player pan the map.
+- **Decided campaign loads decided:** if the save was made after the campaign was decided (military victory), the loaded campaign mounts the **victory overlay** (military variant per [victory](victory) § Victory Screen) immediately and the end-turn seal stays shut. "View final state" still lets the player pan the map.
+- **Halted campaign loads halted:** if the save was made after the calendar cap halted the campaign without military victory, the loaded campaign resumes on the same turn with the **campaign-complete** plate mounted and the end-turn seal shut; the declared standing is recomputed from the restored world.
 - **Announced, never silent:** a load that succeeds shows the loaded turn (the standard turn toast/plate). A load that cannot be read (missing, corrupt, wrong version) is **refused with a visible notice** and the player stays where they were — the main menu shows the notice; the previous campaign is not replaced.
 - **One-way:** loading a slot **ends** the current campaign. Loading from the in-game pause menu replaces the running game; there is no undo.
 
