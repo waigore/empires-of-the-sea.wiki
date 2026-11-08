@@ -235,6 +235,28 @@ Interception tech/composition bonus is not applied as a separate path in current
 
 ---
 
+## Naval Combat Resolution (implemented resolver)
+
+Empires of the Sea resolves one engagement per defending faction whenever fleets of two or more factions end the Movement phase in the same sea zone. The resolver is deterministic — no RNG — so identical fleets always produce identical casualties.
+
+**Sides.** Every at-sea fleet a faction keeps in the contested zone joins its side; fleets in port never fight. A side that ended its move in the zone attacks; when several sides moved (or none did), the lowest faction id attacks. Other factions defend one at a time in ascending faction-id order, and the attacker stops once no hull is left.
+
+**Strength and durability.** Per hull, using the canonical stats table above:
+
+- `strength = FRP + 0.4 × RNG + 0.15 × ARM + 0.1 × MV`
+- `durability = HULL × (1 + ARM / 10)`
+
+Both aggregate over the side's hulls.
+
+**Outcome.** Let `share = attackerStrength / (attackerStrength + defenderStrength)`.
+
+- `share > 0.53` → attacker victory; `share < 0.47` → defender victory.
+- Otherwise the engagement is a stalemate: both sides keep every hull and nothing is lost.
+
+The beaten side loses **every hull** in the zone (sunk, captured or scattered). The victor spends a damage pool of `0.5 ×` the beaten side's strength on whole hulls, weakest (lowest durability) first: a hull sinks only when the remaining damage covers its own durability, and the victor always keeps at least one hull afloat. Left-over damage is discarded.
+
+**Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Missions, interception and retreat are not part of this resolver yet.
+
 ## Trade and Transport Interception
 
 Only **home fleet** ships (in port at the capital province) carry a faction's transport and trade cargo. During Extraction/Trade, hostile naval forces **at sea** can **raid** overseas deliveries:
