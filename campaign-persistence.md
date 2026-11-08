@@ -51,7 +51,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 
 - Given a campaign at turn T with an AI court on a war cooldown with the human, when the player saves to slot S and later loads slot S, then the campaign resumes at turn T, the same orders issued this turn stay issued, the war cooldown still runs on the same clock, and hidden agendas are unchanged.
 
-- Given a campaign that was decided by military victory, when the player saves it and loads that slot, then the loaded campaign shows the victory overlay, the winner and victory turn match the save, and the end-turn seal is shut.
+- Given a campaign that was decided by military victory, when the player uses "View final state", saves from the pause menu, and later loads that slot, then the loaded campaign shows the victory overlay, the winner and victory turn match the save, and the end-turn seal is shut.
 
 - Given a save written by a newer save-format version than the running build, when the player picks that slot in the load browser, then the game refuses the load with a visible notice and no existing campaign state is replaced.
 
