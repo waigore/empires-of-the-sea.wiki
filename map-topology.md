@@ -55,6 +55,8 @@ Province ids and sea zone ids used in game state (e.g. unit location, ownership,
 
 Armies move only from one province to an **adjacent** province (P<->P). Naval movement uses P<->S and optionally S<->S. Order validation uses the topology graph. Land movement adjacency and region-scoped validation are specified in movement _(CT program spec; out of wiki scope)_. See also turn-resolution _(CT program spec; out of wiki scope)_ and map-data _(CT program spec; out of wiki scope)_.
 
+**Warp crossing:** a fleet **at sea** in a warp zone may cross to its linked warp zone on the counterpart map as its **move for the turn**; the crossing is the only naval move between regions, and it can be made in either direction.
+
 ---
 
 ## Acceptance criteria
@@ -66,3 +68,4 @@ Armies move only from one province to an **adjacent** province (P<->P). Naval mo
 - **Continents:** Continents are the connected components of the land subgraph (provinces and P–P edges only) **within a region**. Inference and continent derivation: map-data _(CT program spec; out of wiki scope)_.
 - **Province and sea zone identity:** Province and sea zone ids in game state (unit location, ownership, order payloads) use prefixed form and region-scoped lookup per [world-model-identity](world-model-identity). Topology/map data may use local ids per region; resolution and game state use prefixed ids.
 - **Movement:** Armies move only between adjacent provinces (P–P). Naval movement uses P–S and S–S. Land movement adjacency and region-scoped validation are defined in movement _(CT program spec; out of wiki scope)_. Order validation uses the topology graph per turn-resolution _(CT program spec; out of wiki scope)_ and map-data _(CT program spec; out of wiki scope)_.
+- **Warp crossing:** Given a fleet **at sea** in a warp zone and that zone's linked warp zone on the counterpart map, when the fleet's move is resolved, then the System may move it into the linked zone (either direction) and that crossing spends the fleet's move for the turn; a fleet that already moved, or is in port, cannot cross.
