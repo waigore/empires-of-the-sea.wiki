@@ -1,0 +1,46 @@
+# Design Records
+
+Canonical store of **design clarifications** for Empires of the Sea. When Game rules or AI wiki text is unclear, contradictory, or underspecified, a record documents the chosen design before (or with) wiki + code updates.
+
+See also: [Design Changelog](design-changelog) (newest-first index).
+
+## ID scheme
+
+`DR-YYYYMMDD-NN`
+
+| Part | Meaning |
+|------|---------|
+| `YYYYMMDD` | UTC date the decision is recorded |
+| `NN` | Sequence that UTC day (`01`, `02`, …); next free after existing IDs that day |
+
+Examples: `DR-20261108-01`, `DR-20261108-02`, `DR-20261109-01`.
+
+- **Sort order:** IDs sort chronologically as plain text (date, then sequence).
+- **Wiki page:** one page per record, slug `dr-YYYYMMDD-NN` (lowercase), title `DR-YYYYMMDD-NN — Short title`.
+- **Index:** list records **newest-first** in the table below; always add a matching [Design Changelog](design-changelog) line.
+
+Do not reuse IDs. Do not renumber after publish.
+
+## Record template
+
+Each `dr-YYYYMMDD-NN` page must include:
+
+| Section | Content |
+|---------|---------|
+| **Status** | `accepted` (default after ship) / `superseded by DR-…` |
+| **Date** | UTC `YYYY-MM-DD` matching the ID |
+| **Theme** | One short theme (batch related gaps under one theme when practical) |
+| **Sources** | Wiki pages / sections that were unclear (and pages checked that did **not** already resolve it) |
+| **Ambiguity** | What was unclear, contradictory, or missing |
+| **Change** | The elucidated rule / AI behavior (precise; player- or AI-facing) |
+| **Reasoning** | Why this design; **P5 first**, then P1–P4 as applicable (`REQ-P5-*` / `RUB-P5-*`) |
+| **Impact** | Wiki pages edited; code/systems affected; player-visible effect |
+| **Supersedes** | Prior `DR-…` if any (else none) |
+
+## Index (newest first)
+
+| ID | Title | Theme | Status |
+|----|-------|-------|--------|
+| _(none yet)_ | | | |
+
+When adding a record: create `dr-YYYYMMDD-NN.md`, prepend a row here, prepend a [Design Changelog](design-changelog) entry, and update the clarified Game rules / AI pages.

@@ -7,6 +7,7 @@ Seed design docs for Empires of the Sea (colonization / Imperialism II–style),
 - **Game rules** — player-facing features and mechanics (what the game *is*).
 - **AI → Behavior** — how AI nations feel: personality, agendas, dialogue, intel dossier.
 - **AI → Architecture** — how full-AI decisions are structured: planners, phases, profiles, traces.
+- **Design decisions** — clarifications of unclear rules/AI; see [Design Records](design-records) and [Design Changelog](design-changelog).
 
 AI pages use explicit **Design intent** vs **Architecture / implementation** sections. Implementation notes are compressed; CT package/issue detail is mostly omitted.
 
@@ -107,6 +108,15 @@ AI pages use explicit **Design intent** vs **Architecture / implementation** sec
 - [Civilian Build Planner](civilian-build-planner)
 - [Civilian Work Planner](civilian-work-planner)
 - [Turn Trace Interpretation](turn-trace-interpretation)
+
+---
+
+# Design decisions
+
+Clarifications of ambiguous, contradictory, or underspecified Game rules / AI wiki text. Each decision has a chronological ID (`DR-YYYYMMDD-NN`).
+
+- [Design Records](design-records) — full records (change, reasoning, impact)
+- [Design Changelog](design-changelog) — newest-first index of IDs
 
 ---
 
