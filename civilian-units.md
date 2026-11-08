@@ -169,3 +169,21 @@ Multi-turn progress for all civilian work is tracked in the model and resolved d
 ## Implementation
 
 See [world-model](world-model) for Unit entity. Implementation scope: civilian types per this doc; military per [military-units](military-units).
+
+### Playable slice (Empires of the Sea code)
+
+Game milestones implement the starting three first; the tech- and diplomacy-gated
+types follow.
+
+| Area | Shipped | Notes |
+|------|---------|-------|
+| Roster | Explorer, Builder, Engineer | Spy/Merchant/Rail Builder catalogued, not buildable yet |
+| Training | Capital province, cash + paper | Starting types only |
+| Movement | One orthogonal land tile per turn | Explorer crosses any land; Builder/Engineer stay in own provinces |
+| Work | explore, prospect, build_improvement, build_road, build_port | Target = the unit's current tile; move first, then order |
+| Resolution | Build/Work pass at end of turn | Materials paid at assign, not refunded on cancel |
+| Presence | Civilian in a province keeps it fully visible | Prevents end-of-turn re-fog |
+
+Deferred: `upgrade_town` (no town tiles yet), `build_fort` (no siege model),
+road level 2 (Road Construction), relocation with the work order
+(`originTileKey`/`assignedTileKey`), and Spy/Merchant/Rail Builder work.
