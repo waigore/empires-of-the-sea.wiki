@@ -179,11 +179,17 @@ types follow.
 |------|---------|-------|
 | Roster | Explorer, Builder, Engineer | Spy/Merchant/Rail Builder catalogued, not buildable yet |
 | Training | Capital province, cash + paper | Starting types only |
-| Movement | One orthogonal land tile per turn | Explorer crosses any land; Builder/Engineer stay in own provinces |
-| Work | explore, prospect, build_improvement, build_road, build_port | Target = the unit's current tile; move first, then order |
-| Resolution | Build/Work pass at end of turn | Materials paid at assign, not refunded on cancel |
+| Movement | One orthogonal land tile per turn | Builder work orders may target another owned resource tile and relocate the unit; cancel returns it |
+| Work | explore, prospect, build_improvement, build_road, build_port | Target = the unit's tile, or any owned resource tile for a Builder; materials paid at assign, not refunded |
+| Resolution | Build/Work pass at end of turn | Improvement yields credit the stockpile after the pass |
+| Extraction | Connected improvements yield per level | Road/port/town connectivity; mineral prospecting required |
 | Presence | Civilian in a province keeps it fully visible | Prevents end-of-turn re-fog |
+| Estates ledger | Whole-realm improvement view | Yield, blockers, filters, Build / Cancel / Map actions |
 
 Deferred: `upgrade_town` (no town tiles yet), `build_fort` (no siege model),
-road level 2 (Road Construction), relocation with the work order
-(`originTileKey`/`assignedTileKey`), and Spy/Merchant/Rail Builder work.
+road level 2 (Road Construction), Spy/Merchant/Rail Builder work, transport
+path caps, and raw -> manufactured production.
+
+**Milestone bridge:** until the Production phase lands, a Lumber camp credits
+`lumber` and a Mine credits `castIron` directly instead of raw `timber`/`iron`;
+the raw -> manufactured recipe pass is a release-blocking follow-up.
