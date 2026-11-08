@@ -178,6 +178,17 @@ For **Minor/Tribe targets**, add:
   - low war desire raises `Offer Peace` preference (de-escalate / adjust down goals).
 - current product stores war goals as planner output (deterministic logs and action scoring), not as a separate persistent war-goal state object.
 
+#### Planner selection (DR-20261108-01)
+
+- Each AI Great Power emits **at most one** diplomatic order per turn: the highest-utility legal candidate, with `Declare War` ranked above `Offer Peace`.
+- `Declare War` is selected when the order is legal, the pair is off its war-declaration cooldown, the relation score is at or below the court's **relation ceiling**, and `warDesireScore >= 51`.
+- The relation ceiling is `50` by default, shifted by personality and hidden agenda: warmonger `70`, peacemaker `30`.
+- While at war, `warDesireScore < 50` makes `Offer Peace` the preferred action.
+- The AI never resolves a decision the human must make: peace and overture offers toward the human court wait for the court UI. Declarations may target the human.
+- War goals remain planner output; the planner emits `desiredTerritory` for trace and action scoring.
+
+See [DR-20261108-01](dr-20261108-01).
+
 ### Diplomatic Order Types
 
 - **Declare War** — target faction; valid if AT_PEACE.
