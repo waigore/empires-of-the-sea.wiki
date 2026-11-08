@@ -1,0 +1,72 @@
+# Campaign Persistence (Save and Load)
+
+> **Game rules — campaign persistence.**
+> Frame and cross-links are adapted for Empires of the Sea.
+>
+> See [[Home]] for the full index. Decisions: [DR-20261108-02](dr-20261108-02), [DR-20261108-03](dr-20261108-03).
+
+---
+
+## Overview
+
+A campaign is saved to and loaded from a **local slot** on the device. Saves are single-player, single-device, and use no server. Loading a slot resumes the campaign in the state it was saved in — including the parts other pages call "persisted" (hidden agendas, relation cooldowns, formal alliances, research slots, general caps, victory).
+
+All other mechanics pages remain the source of truth for *what* state means; this page is the source of truth for *what a save holds* and *how resume behaves*.
+
+## Snapshots
+
+- **Slot count:** 5 local slots per device. A slot may hold one campaign; saving into a used slot requires a second confirming press (overwrite guard, `REQ-P5-04`).
+- **Version:** Every save carries a format version. A save written by a newer format than the running build is **refused** (not partially loaded).
+- **Single file, whole campaign:** A save is one file holding the whole campaign: turn/calendar, the human Great Power, map recipe (seed and size), every province's owner and improvements, fog/exploration, economy (treasury, stockpile, workers, research), world market, diplomacy (relations, treaties, colonies, history), civilian units and work orders, fleets and hulls, armies and regiments, **AI court bookkeeping**, **leader assignments**, **last-turn feeding coverage**, and the **decided campaign (victory) state**.
+- **Deterministic rebuild:** The tile map is rebuilt from the saved seed and size, then the saved mutable state is laid on top. A load never reuses objects from the previous game.
+
+## Snapshot contract (state other pages mark persisted)
+
+| State | Owner page | In the save? | Missing / malformed on load |
+|-------|------------|--------------|-----------------------------|
+| Relation score, level, treaties, formal alliance, cooldowns | [diplomacy](diplomacy) | yes | defaults per that page's legacy rules |
+| Hidden agenda per AI court, per-pair war/overture cooldown clocks | [hidden-agendas](hidden-agendas), [diplomacy](diplomacy) § Cooldowns | yes | agenda absent → the court re-derives its default assignment from the run seed; cooldown absent → pair is **off** cooldown |
+| Leader assignment per Great Power | [leader-bonuses](leader-bonuses) | yes | absent → no leader key (neutral leader modifiers) |
+| Research slots, progress, funding | [research-state](research-state) | yes | absent → empty slots |
+| General cap and rosters | [military-generals](military-generals) | yes (cap; rosters when generals ship) | spawn-only reconciliation |
+| Decided campaign | [victory](victory) | yes | absent → campaign undecided, turns stay open |
+| Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
+| Rival-court focus / build queues | [civilian-build-planner](civilian-build-planner), [treasury-planner](treasury-planner) | yes, when that domain ships | a missing queue is re-planned on the court's next turn |
+
+**Rule:** a value that a rules engine or UI reads to order, select, or refuse an action this turn **must** be in the save. Purely derived values (income projections, ledgers, map visuals, fog overlays, AI traces of past turns) are recomputed, never trusted from disk.
+
+## Load and resume
+
+- **Same state, no free actions:** loading restores the campaign exactly — the same turn, the same orders already issued this turn (moved fleets and armies stay moved), and the same bookkeeping. A load never grants an extra turn, an extra order, or clears a cooldown.
+- **Decided campaign loads decided:** if the save was made after the campaign was decided (military victory), the loaded campaign mounts the **victory overlay** (`OVL20001`, military variant per [victory](victory) § Victory Screen) immediately and the end-turn seal stays shut. "View final state" still lets the player pan the map.
+- **Announced, never silent:** a load that succeeds shows the loaded turn (the standard turn toast/plate). A load that cannot be read (missing, corrupt, wrong version) is **refused with a visible notice** and the player stays where they were — the main menu shows the notice; the previous campaign is not replaced.
+- **One-way:** loading a slot **ends** the current campaign. Loading from the in-game pause menu replaces the running game; there is no undo.
+
+## Saving is a player action only
+
+- **No autosave and no save-on-quit.** The campaign is written **only** when the player presses Save in the pause menu and picks a slot. Closing the app, crashing, or exiting to the main menu without saving loses the unsaved turns — the player is the one who decides when the ledger closes.
+- **Acknowledge where the save landed:** after a successful save the pause menu names the slot it was written to.
+
+## Acceptance criteria
+
+- Given a campaign at turn T with an AI court on a war cooldown with the human, when the player saves to slot S and later loads slot S, then the campaign resumes at turn T, the same orders issued this turn stay issued, the war cooldown still runs on the same clock, and hidden agendas are unchanged.
+
+- Given a campaign that was decided by military victory, when the player saves it and loads that slot, then the loaded campaign shows the victory overlay, the winner and victory turn match the save, and the end-turn seal is shut.
+
+- Given a save written by a newer save-format version than the running build, when the player picks that slot in the load browser, then the game refuses the load with a visible notice and no existing campaign state is replaced.
+
+- Given a slot whose file is missing or unreadable, when the player picks it in the load browser, then the game refuses the load with a visible notice and nothing about the current game changes.
+
+- Given a load whose save predates a persisted field (legacy save), when the campaign resumes, then that field takes its documented default (cooldown off, no leader key, no agenda → re-derived) and no load error is shown.
+
+- Given a running campaign with unsaved turns, when the player closes the app or exits to the main menu without saving, then the slot on disk is unchanged; nothing is written automatically.
+
+- Given a save slot that already holds a campaign, when the player picks that slot in the save browser, then the game asks for a second press before overwriting it.
+
+## Interactions
+
+- Victory state: [victory](victory)
+- Rival-court bookkeeping: [hidden-agendas](hidden-agendas), [diplomacy](diplomacy)
+- Research persistence: [research-state](research-state)
+- Generals: [military-generals](military-generals)
+- Campaign calendar: [turn-time-mapping](turn-time-mapping)

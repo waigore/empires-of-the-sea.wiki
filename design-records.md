@@ -41,6 +41,8 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261108-03](dr-20261108-03) | Decided campaigns and refused loads | Campaign persistence | accepted |
+| [DR-20261108-02](dr-20261108-02) | Campaign persistence: snapshot contract | Campaign persistence | accepted |
 | [DR-20261108-01](dr-20261108-01) | AI diplomacy planner selection and human-court hand-off | AI diplomacy planner | accepted |
 
 When adding a record: create `dr-YYYYMMDD-NN.md`, prepend a row here, prepend a [Design Changelog](design-changelog) entry, and update the clarified Game rules / AI pages.

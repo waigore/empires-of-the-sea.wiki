@@ -55,6 +55,10 @@ Authoritative layout, triggers, states, navigation, and acceptance criteria: **v
 - **Content (calendar):** Title “Campaign complete”; declared overall-strength winner or tie copy shared with `GAME70001`. Same Return / View Final State actions.
 - No further orders or turn advancement once victory is set or the calendar campaign is halted.
 
+## Persistence
+
+A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
+
 ---
 
 ## Out of scope

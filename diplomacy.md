@@ -168,6 +168,7 @@ For **Minor/Tribe targets**, add:
 
 - **War declaration cooldown:** after AI initiates `Declare War` on target, AI must wait `4` turns before re-scoring that pair for a new war declaration.
 - **Improve-relations cooldown:** after AI overture accept/reject outcome for target, AI must wait `2` turns before attempting another overture-driven improve-relations action for that same pair.
+- **Persistence:** both cooldown clocks and each AI court's fixed [hidden agenda](hidden-agendas) are part of the save snapshot, so a reload neither resets nor skips them ([campaign-persistence](campaign-persistence) § Snapshot contract; [DR-20261108-02](dr-20261108-02)).
 
 #### War goals and in-war reassessment
 
