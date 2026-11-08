@@ -36,6 +36,15 @@ In **auto-resolved combat**, the wall absorbs a fixed amount of damage (HP soak)
 
 **Mechanism:** Attacker strength is first reduced by the wall HP value. Damage exceeding the wall HP is applied to the defender casualty ratio. Exact values are configurable in the ruleset (CT program specs/combat-resolution.md, `combat_config.dart`).
 
+### Auto-resolve composite (Empires of the Sea)
+
+Auto-resolve reads **both** wall protections, each against a different quantity, and adds the defender's emplaced battery as aggregate strength:
+
+- Attacking side strength is reduced by the wall HP above (floored at zero); the reduced strength picks the ratio band.
+- The defender's casualty share of that band is multiplied by `1 − damage reduction` (0.75 / 0.55 / 0.40), so walls also spare the garrison.
+- Defender side strength gains `fortGunCount × (FPN + FPM)` of its emplaced gun type: Royal Artillery by default, Heavy Artillery with **Heavy Emplaced Artillery**, Siege Guns with **Emplaced Siege Guns** ([tech-tree-military](tech-tree-military)).
+- The fort belongs to the **province** (`fortLevel` in the world model), not to a tile; a captured province keeps its walls. Build target, duration and tech gates: [civilian-units](civilian-units) § Work Order Summary and [DR-20261108-04](dr-20261108-04).
+
 ### Damage Reduction (Tactical Combat)
 
 In tactical/quick battle, damage to defenders on or behind the wall is reduced by percentage:

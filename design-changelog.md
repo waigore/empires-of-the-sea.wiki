@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261108-04 — Forts on the province and the auto-resolve siege
+- **Change:** An Engineer's `build_fort` walls the whole province (one turn per level, 1/2/3); auto-resolve sieges soak attacking strength by wall HP, scale defender losses by 1 − damage reduction, and add `guns × (FPN + FPM)` of the defender's emplaced battery quality; a captured fort keeps its level.
+- **Impact:** [siege-mechanics](siege-mechanics) § Auto-resolve composite; [civilian-units](civilian-units) § Work Order Summary; `scripts/rules/fort_rules.gd`, `civilian_work.gd`, `army_modifiers.gd`, `army_combat.gd`, `scripts/world/province_state.gd`, `scripts/save/save_codec.gd`, `scripts/ui/province_panel.gd`.
+- **Record:** [DR-20261108-04](dr-20261108-04)
+
 ## DR-20261108-03 — Decided campaigns and refused loads
 - **Change:** A save made after military victory reloads decided (overlay mounted, turns shut); unreadable or newer-format loads are refused with a visible notice and never replace the current campaign.
 - **Impact:** [campaign-persistence](campaign-persistence) § Load and resume; [victory](victory); `scripts/save/**`, `scripts/rules/victory_state.gd`, `scripts/map/map_play_setup.gd`.

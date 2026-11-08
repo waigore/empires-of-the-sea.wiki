@@ -41,7 +41,7 @@ Canonical list of WorkOrder targets per civilian type. Order engine and suggesti
 | upgrade_town | Builder | Per ruleset | Config | Town tile; town development level |
 | build_road | Engineer | 1 lumber + 1 cast iron (level 1); Road Construction for level 2 | Config | 0→1→2; tech for 2 |
 | build_port | Engineer | 5 lumber + 5 cast iron | Config | Coastal/river; transport 4 |
-| build_fort | Engineer | Per siege-mechanics | Config (1+ turn per level) | Town tile; fort level 1–3 |
+| build_fort | Engineer | Per siege-mechanics | 1 turn per level (1/2/3) | Owned land tile; fort level 1–3 for the whole province |
 | build_rail | Rail Builder | 2 lumber + 2 steel | Config | Road 1–2→4; rail tech vs terrain |
 | counter_spy | Spy | — | Ongoing | Target = **owned province**; one spy on `counter_spy` anywhere grants empire-wide +5% kill bonus and 10%/turn defection chance against enemy spies in all owned provinces (Refs #3834) |
 | purchase_land | Merchant | 15 × resource base price (treasury); validate ≥ cost at assign; **debit at completion**; embassy in Minor/Tribe | 1 turn (`currentWork`) | Tile in Minor/Tribe with resource; not at war; mineral → must be prospected; `purchasedTilesByTileKey` updated at completion |
@@ -186,6 +186,7 @@ types follow.
 | Presence | Civilian in a province keeps it fully visible | Prevents end-of-turn re-fog |
 | Estates ledger | Whole-realm improvement view | Yield, blockers, filters, Build / Cancel / Map actions |
 
-Deferred: `upgrade_town` (no town tiles yet), `build_fort` (no siege model),
-road level 2 (Road Construction), Spy/Merchant/Rail Builder work, the gathering
-tech tree (default extraction cap 1), and transport path caps.
+Deferred: `upgrade_town` (no town tiles yet), road level 2 (Road
+Construction), Spy/Merchant/Rail Builder work, the gathering tech tree (default
+extraction cap 1), and transport path caps. `build_fort` ships province-scoped
+(see [DR-20261108-04](dr-20261108-04)).
