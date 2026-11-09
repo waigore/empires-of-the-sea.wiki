@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-13 — A beachhead is one squadron's landing site
+- **Change:** A sea-going squadron marks a hostile coastal province bordering its sea zone (spending its move/mission); the marker opens on the following turn, the squadron's carried army may land there and consumes it, and an unused marker expires at the end of that turn.
+- **Impact:** [ships-and-naval](ships-and-naval) § Missions and Movement, § Naval transport, § Naval Combat; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `naval_movement.gd`, `scripts/map/map_play_beachhead.gd`, `map_play_fleets.gd`, `map_play_turn.gd`, `ship_layer.gd`, `scripts/ui/fleet_mission_section.gd`, `fleet_panel.gd`, `hud_panels.gd`, `tests/test_naval_movement.gd`.
+- **Record:** [DR-20261109-13](dr-20261109-13)
+
 ## DR-20261109-12 — The home squadron follows the court
 - **Change:** A reassigned seat re-moors the crown's in-port home squadron with the court (merging into a squadron already there); an inland seat instead leaves it to sort out of the lost port, and the crown has no home fleet until it seats on a coast.
 - **Impact:** [ships-and-naval](ships-and-naval) § Ports that change hands, § Home Fleet; [capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment; `scripts/rules/naval_port_loss.gd`, `scripts/map/fleet_port_settlement.gd`, `scripts/map/ship_layer.gd`, `scripts/map/map_play_armies.gd`, `tests/test_naval_port_loss.gd`, `test_fleet_orders.gd`.

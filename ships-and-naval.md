@@ -31,7 +31,7 @@ Each fleet can either **move** or perform **one mission** per turn, never both:
 - **Beachhead:** Fleet **at sea** establishes a landing site on a hostile coastal province, enabling overseas invasion on the following turn; the fleet is exposed to interception while on beachhead duty. A beachhead is **valid for exactly one full turn after it is created**: during the next turn's Movement and Combat phases, land units of the same faction may invade that province from eligible adjacent tiles or sea zones; after the associated invasion is resolved (or if no invasion occurs that turn), the beachhead marker for that province expires.
 - **Defend (no mission):** Fleet **at sea** stays in place and avoids actively seeking combat; it can still be attacked or drawn into combat if enemy fleets patrol/blockade the same zone.
 
-Mission choice is per fleet and stored with the fleet state. **Naval combat occurs only in sea zones**; fleets in port do not participate in combat until they leave port. Details of interception and retreat are specified below and in naval-movement-resolution _(CT program spec; out of wiki scope)_.
+Mission choice is per fleet and stored with the fleet state. **Naval combat occurs only in sea zones**; fleets in port do not participate in combat until they leave port. Details of interception and retreat are specified below and in naval-movement-resolution _(CT program spec; out of wiki scope)_. **Current product ([DR-20261109-13](dr-20261109-13)):** `Move` and `Beachhead` ship; `Patrol`, `Blockade` and `Defend` remain deferred.
 
 ---
 
@@ -201,7 +201,7 @@ Land armies reach another shore aboard a squadron ([DR-20261109-08](dr-20261109-
 - **Afloat:** an embarked army has no province — it does not defend or attack land, draws no battle, leaves the map, and still eats food. Its id is stored on the squadron and survives saves.
 - **Landing:** the squadron lands the army on an **owned** coastal province bordering its sea zone (at sea) or on its port province (in port). Landing spends the army's march but not the squadron's move. The army may land the same turn it boarded and sailed.
 - **Passages:** troops cross a warp passage with their squadron and follow it into the destination region.
-- **Hostile shores:** landing on a province the crown does not own requires the **Beachhead** mission and stays deferred in the current product.
+- **Hostile shores:** landing on a province the crown does not own requires the **Beachhead** mission. **Current product ([DR-20261109-13](dr-20261109-13)):** a sea-going squadron marks a hostile coastal province that borders its sea zone; marking spends its move/mission, the marker opens on the following turn, and the squadron's carried army may land there, consuming the marker. The marker is lost if the squadron sails, docks or is sunk, and expires at the end of the ready turn if unused.
 - **Losses:** a squadron sunk in naval combat takes its embarked army with it. A squadron cannot break up a hull if that leaves fewer hulls than carried regiments.
 
 ---
@@ -290,7 +290,7 @@ Both aggregate over the side's hulls.
 
 The beaten side loses **every hull** in the zone (sunk, captured or scattered). The victor spends a damage pool of `0.5 ×` the beaten side's strength on whole hulls, weakest (lowest durability) first: a hull sinks only when the remaining damage covers its own durability, and the victor always keeps at least one hull afloat. Left-over damage is discarded.
 
-**Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Missions, interception and retreat are not part of this resolver yet.
+**Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Patrol/Blockade interception and retreat are not part of this resolver yet; the Beachhead marker is carried by `FleetState` but does not change combat strength.
 
 ## Trade and Transport Interception
 
