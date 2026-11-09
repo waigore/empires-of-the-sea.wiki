@@ -54,6 +54,16 @@ Each Great Power has exactly one **Home Army**, analogous to the **Home Fleet**:
 
 ---
 
+## Dismissing regiments and the docket
+
+A court may **shed** force instead of feeding it forever (see [DR-20261109-01](dr-20261109-01)).
+
+- **Paying the muster:** every regiment launched takes **one peasant** from the pool (headcount, not idle labour) besides its treasury and materials ([military-units](military-units) § Paying the muster; reservation ledger in [workers-and-population](workers-and-population) § Peasant reservation).
+- **Dismiss (Orders phase):** the owner may dismiss **one regiment** from any of its armies, or **every regiment** of the selected army, in one batched order. Each dismissed regiment returns **exactly one peasant**; **no** treasury, material, or tech is refunded. Own colours only; refused once the campaign is decided or halted.
+- **Retired standards:** an emptied **field army** retires at once (removed from state, marker gone). The **Home Army** keeps its standard when emptied (never deleted, see above).
+- **Confirmation once:** a dismiss order is destructive, so the panel **asks once** — first tap arms and relabels the button, second tap orders; an unarmed or expired arm does nothing. Muster, detach, and combine stay one tap.
+- **Docket (public standing):** per faction the game publishes **regiments**, **ships**, **land strength** (Σ FPN + FPM, medal multiplier excluded) and **ship strength** (Σ FRP over hulls). These are the order-of-battle numbers the declared-winner scorer and feeding coverage use; the player's own court is listed first, and no party reads a hidden estimate.
+
 ## Acceptance criteria
 
 - Given a Great Power at game setup with a capital province, when the System initializes land forces, then the System ensures exactly one Home Army exists for that player, stationed at the capital province, and every land military regiment (if any) belongs to exactly one army.

@@ -99,7 +99,7 @@ Workers on food or luxury strike may still be **recruited** or **trained** if th
 
 ### Military and naval construction
 
-Regiments and ships continue to consume **1 peasant** per build (headcount, not idle labour) as specified in [military-units](military-units) and [ships-and-naval](ships-and-naval). These peasant consumes count toward the reservation ledger above.
+Regiments and ships continue to consume **1 peasant** per build (headcount, not idle labour) as specified in [military-units](military-units) and [ships-and-naval](ships-and-naval). These peasant consumes count toward the reservation ledger above. The reverse holds too: a dismissed regiment or a hull sent to the breaker's yard returns **one peasant** each, with no material or treasury refund ([military-armies](military-armies) § Dismissing regiments, [DR-20261109-01](dr-20261109-01)).
 
 ---
 

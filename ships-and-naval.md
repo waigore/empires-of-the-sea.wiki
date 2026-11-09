@@ -72,6 +72,15 @@ Every `ship_type_id` that appears in any `shipUnlockIds` entry in the global tec
 
 **UI display labels:** Player-facing ship type names for lists use `shipTypeDisplayName` in `game data package/lib/src/ship_type_display_name.dart`, aligned with this roster. New ship types must appear in `NavalStatsCatalog.byId` and that map (tests enforce coverage).
 
+### Ship muster and the breaker's yard
+
+See [DR-20261109-01](dr-20261109-01).
+
+- **Launching a hull:** each ship takes **one peasant** from the pool at launch besides its build cost row above ([workers-and-population](workers-and-population) § Peasant reservation).
+- **Breaker's yard (Orders phase):** the owner may break up **one hull** of a fleet, in port or at sea. The hull is removed and **one peasant** returns to the pool; no materials or treasury are refunded. An emptied squadron retires (its marker leaves the map). Own colours only; refused once the campaign is decided or halted.
+- **Confirmation once:** breaking up a hull **asks once** — first tap arms and relabels, second tap scraps; an expired arm does nothing ([military-armies](military-armies) § Dismissing regiments).
+- **Public ship strength:** the ship term of the court docket is Σ FRP over the faction's hulls, the same public number shown beside land strength.
+
 ### Ship food upkeep (canonical)
 
 **Source of truth:** Per turn, each ship consumes **2 food units** (grain/meat, same stockpile abstraction as land military upkeep). Values are stored on `ShipEconomyEntry.foodUpkeep` in game data package (currently **2** for every row). Consumption phase order and invalid-id behavior: [workers-and-population](workers-and-population) § Consumption and Production.

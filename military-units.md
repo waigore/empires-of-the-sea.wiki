@@ -80,6 +80,11 @@ Bowmen, Knights, Lancers: no upgrade path; obsolete in later eras.
 
 Each regiment type has training costs defined in program-level config (`game data package/lib/src/regiment_economy.dart`). Costs include commodities consumed from stockpile and food upkeep per turn.
 
+### Paying the muster
+
+- **One peasant per regiment:** each landed regiment takes **one peasant** from the worker pool at muster (the headcount reservation of [workers-and-population](workers-and-population) § Peasant reservation), in addition to its treasury and materials. No free peasant → `Insufficient workers` and nothing is spent.
+- **Returned heads:** a dismissed or disbanded regiment sends that peasant back to the fields. No material, treasury, or tech refund either way ([military-armies](military-armies) § Dismissing regiments, [DR-20261109-01](dr-20261109-01)).
+
 ### Cavalry Input Requirements
 
 Cavalry regiments require **horses** as input in addition to other commodities:

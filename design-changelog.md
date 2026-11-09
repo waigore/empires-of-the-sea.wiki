@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261109-01 — Shedding armies and squadrons: muster, dismissal, breaker's yard
+- **Change:** Every regiment or ship takes one peasant at muster and returns it when dismissed or broken up (no refund); dismiss-one/dismiss-all and the breaker's yard are batched Orders-phase orders confirmed once, and the court docket publishes each faction's public regiments, ships, land strength and ship strength.
+- **Impact:** [military-armies](military-armies), [military-units](military-units), [ships-and-naval](ships-and-naval), [workers-and-population](workers-and-population); `scripts/rules/army_muster.gd`, `fleet_yard.gd`, `force_standing.gd`, `scripts/map/map_play_force.gd`, `scripts/ui/confirm_button.gd`, army and fleet dossiers.
+- **Record:** [DR-20261109-01](dr-20261109-01)
+
 ## DR-20261108-06 — Intervention sampling and the human consent gate
 - **Change:** An embassy court is offered one intervention choice per war on a Minor/Tribe; the human's choice suspends the turn and can join, stand aside (losing the embassy) or protest (−10, or −5 against Propaganda), while AI courts sample the documented bands with a stable hash of the turn and the three faction ids.
 - **Impact:** [diplomacy](diplomacy) § Intervention; `scripts/rules/intervention.gd`, `diplomacy_rules.gd`, `diplomacy_state.gd`, `diplomacy_catalog.gd`, `scripts/save/save_codec.gd`, `scripts/map/map_play_diplomacy.gd`, `scripts/map/map_play_turn.gd`, `scripts/map/map_court_orders.gd`, `scripts/ui/diplomacy_panel.gd`.

@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-01](dr-20261109-01) | Shedding armies and squadrons: muster, dismissal, breaker's yard | Muster and dismissal | accepted |
 | [DR-20261108-06](dr-20261108-06) | Intervention sampling and the human consent gate | Intervention | accepted |
 | [DR-20261108-05](dr-20261108-05) | Pace, calendar cap and the campaign-complete plate | Campaign end conditions | accepted |
 | [DR-20261108-04](dr-20261108-04) | Forts on the province and the auto-resolve siege | Sieges | accepted |
