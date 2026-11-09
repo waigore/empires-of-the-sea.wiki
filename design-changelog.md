@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261109-02 — A captured capital: the court moves, or the crown falls
+- **Change:** A captured capital re-seats its crown at the first seaboard owned province (else inland) of the original region, nearest tile to the province centre, Great Power town development 4; a crown with nothing left in that region falls, its provinces in every region passing to the conqueror and its force and dealings leaving play.
+- **Impact:** [capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment; `scripts/rules/capital_loss.gd`, `scripts/map/map_play_armies.gd`, `army_layer.gd`, `ship_layer.gd`, `tests/test_capital_loss.gd`.
+- **Record:** [DR-20261109-02](dr-20261109-02)
+
 ## DR-20261109-01 — Shedding armies and squadrons: muster, dismissal, breaker's yard
 - **Change:** Every regiment or ship takes one peasant at muster and returns it when dismissed or broken up (no refund); dismiss-one/dismiss-all and the breaker's yard are batched Orders-phase orders confirmed once, and the court docket publishes each faction's public regiments, ships, land strength and ship strength.
 - **Impact:** [military-armies](military-armies), [military-units](military-units), [ships-and-naval](ships-and-naval), [workers-and-population](workers-and-population); `scripts/rules/army_muster.gd`, `fleet_yard.gd`, `force_standing.gd`, `scripts/map/map_play_force.gd`, `scripts/ui/confirm_button.gd`, army and fleet dossiers.

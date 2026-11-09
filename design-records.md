@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-02](dr-20261109-02) | A captured capital: the court moves, or the crown falls | Capital loss and reassignment | accepted |
 | [DR-20261109-01](dr-20261109-01) | Shedding armies and squadrons: muster, dismissal, breaker's yard | Muster and dismissal | accepted |
 | [DR-20261108-06](dr-20261108-06) | Intervention sampling and the human consent gate | Intervention | accepted |
 | [DR-20261108-05](dr-20261108-05) | Pace, calendar cap and the campaign-complete plate | Campaign end conditions | accepted |
