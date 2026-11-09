@@ -121,6 +121,15 @@ Clarifications of ambiguous, contradictory, or underspecified Game rules / AI wi
 
 ---
 
+# Playtesting
+
+Agent free-playtest notes (not Game rules SoT).
+
+- [Playtest Learnings](playtest-learnings) — ≤300-word durable summary (read first)
+- [Playtest Diary](playtest-diary) — compact session log
+
+---
+
 ## Conventions
 
 - Filenames stay kebab-case; link with markdown `[Title](page-slug)`.
