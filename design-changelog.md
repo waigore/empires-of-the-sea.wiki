@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-18 — Town development and production depth
+- **Change:** Every province stores a town tile; Builders raise town development 1→4 with `national_bureaucracy` (interim improvement-table cost). Extraction now caps by path-transport bottleneck, scrub-forest timber terrain cap and the published town rule, and town levels 2/4 add the manufacturing bonus from town-connected raw.
+- **Impact:** [extraction-and-improvements](extraction-and-improvements), [capital-and-connectivity](capital-and-connectivity); `scripts/rules/land_connectivity.gd`, `terrain_caps.gd`, `town_industry.gd`, `civilian_work.gd`, `extraction.gd`, `scripts/map/map_generator.gd`, `tests/test_economy_rules.gd`, `test_civilian_field_rules.gd`, `test_map_generator.gd`.
+- **Record:** [DR-20261109-18](dr-20261109-18)
+
 ## DR-20261109-17 — Colonists sail, colonies ship: overseas civilians and cargo
 - **Change:** Civilians board a squadron in port (one per hull, never with troops), cross passages, and land at the port province or a coastal tile beside the zone (Explorers/Merchants anywhere, others on crown land); a landing reveals the tile and its orthogonal neighbours and a sunk squadron drowns its passengers. The home squadron may sortie, giving up its holds until it moors again. Colonial yield ships on those holds before trade, richest commodity first; undelivered tonnage stays abroad and the ledger names the reservation.
 - **Impact:** [civilian-units](civilian-units) § Overseas deployment, [ships-and-naval](ships-and-naval) § Home Fleet, § Naval transport, [extraction-and-improvements](extraction-and-improvements) § Flow to Stockpile, [world-market](world-market) § Cargo; `scripts/rules/{civilian_voyage,fleet_sortie,economy_overseas}.gd`, `civilian_state.gd`, `fleet_state.gd`, `naval_transport.gd`, `visibility.gd`, `trade_cargo.gd`, `scripts/map/{civilian_voyage_map,map_play_civilian_voyage}.gd`, fleet/civilian layers, `scripts/economy/economy_controller.gd`, `scripts/ui/{fleet_crew_section,fleet_panel,hud_panels,ledger_text}.gd`, new and extended tests, `docs/civilians.md`, `docs/fleets.md`, `tools/e2e_smoke.gd`.

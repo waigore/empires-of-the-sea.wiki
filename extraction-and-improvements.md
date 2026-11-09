@@ -121,7 +121,7 @@ When `Province.townDevelopmentLevel` is **2** or **4**, connected raw extraction
 - **Recipe eligibility:** every recipe input commodity must be a **`rawMaterial`** per [commodity-catalog](commodity-catalog); tech gating matches Production phase (`ProductionRecipesCatalog.isRecipeAvailableForPlayer`).
 - **Input:** this turn’s **actually extracted** raw quantities from **town-connected** tiles that also pass capital extraction rules. Overseas raw counts only when **cargo-delivered**; undelivered overseas raw does not feed bonus input.
 - **Formula (per recipe, per province):** `bonusOutput = floor(limitingInputQty / 4) × multiplier`, where limiting input is `min` across recipe inputs of delivered town-connected raw in that province.
-- **Destination:** Great Powers → central stockpile; Minors/Tribes → system-authored world-market offers (parallel to raw auto-offers). Bonus manufactured output **does not consume cargo holds**.
+- **Destination:** Great Powers → central stockpile; Minors/Tribes → system-authored world-market offers (parallel to raw auto-offers). Bonus manufactured output **does not consume cargo holds**. *Current product: only the Great Power destination ships; Minor/Tribe offers are deferred ([DR-20261109-18](dr-20261109-18)).*
 
 **Town-tile connectivity** (distinct from capital connectivity): tile `T` in province `P` is town-connected iff `T` is in `P` and either (a) **4-adjacent** to `P.townTileKey` (capital tile aliases town in capital provinces), or (b) reachable via a path of tiles in `P` with transport level ≥ 1. Capital connectivity remains prerequisite for any extraction.
 
@@ -212,6 +212,10 @@ A Builder may build an improvement on a tile only if: (a) the tile has a **resou
 | 2 | 4 lumber + 4 cast iron | 2 resources/turn |
 | 3 | 8 lumber + 8 cast iron | 3 resources/turn |
 | 4 | 16 lumber + 16 cast iron | 4 resources/turn |
+
+**Town upgrades** (`upgrade_town`) use the same material table and target-level
+turn count as an **interim** ruleset choice until a town cost row is published
+([DR-20261109-18](dr-20261109-18)).
 
 **H8 feedstock bootstrap (level 1 only).** When the feedstock-extraction gate is active for a player (`feedstockExtractionResourceIdsForPlayer` non-empty; see economy-planner _(CT AI spec; out of wiki scope)_ § H8-extraction) and the Builder targets an **unimproved** tile whose resource id is in that gate set, the level-0 `build_improvement` cost may omit material inputs under two waivers:
 
