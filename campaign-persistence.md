@@ -33,6 +33,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | Human Great Power defeat | [victory](victory) § Great Power defeat | yes | absent → human not defeated, turns stay open unless victory/halt |
 | Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap |
 | Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
+| Capital province, seat tile and its seaboard ports | [capital-choice-phase](capital-choice-phase) | yes (per province) | absent → the regenerated auto-choice seat and its harbour stand |
 | Rival-court focus / build queues | [civilian-build-planner](civilian-build-planner), [treasury-planner](treasury-planner) | yes, when that domain ships | a missing queue is re-planned on the court's next turn |
 
 **Rule:** a value that a rules engine or UI reads to order, select, or refuse an action this turn **must** be in the save. Purely derived values (income projections, ledgers, map visuals, fog overlays, AI traces of past turns) are recomputed, never trusted from disk.

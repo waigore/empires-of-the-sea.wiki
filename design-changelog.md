@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-01 — The capital chart: the player seats the court
+- **Change:** A new game opens on a capital chart of the generated Old World; the human crown confirms or overrides its auto-chosen seat before turn 1 (owned sea-bound province + any of its land tiles, select-then-convert, ports/roads per § Capital Setup, town level 4, old seat keeps its town at 1). The world generated for the chart is the world the campaign plays, and the seat tile and seaboard ports join the save.
+- **Impact:** [capital-choice-phase](capital-choice-phase) § Player choice, [game-setup](game-setup) § Capital-Choice Phase, [capital-and-connectivity](capital-and-connectivity) § Capital province town development, [campaign-persistence](campaign-persistence) § Snapshot contract; `scripts/rules/capital_choice.gd`, new `capital_ports.gd`, `scripts/save/save_world.gd`, `scripts/ui/capital_choice_screen.gd`, `scenes/capital_choice.tscn`, `scripts/map/capital_seat_marker.gd`, `scenes/main.gd`, `tests/test_capital_choice.gd`, `test_capital_seat_screen.gd`, `test_menu_flow.gd`, `test_save_world.gd`, `tools/e2e_smoke.gd`, `docs/capital-choice.md`.
+- **Record:** [DR-20261110-01](dr-20261110-01)
+
 ## DR-20261109-23 — The court chronicle: outcomes, not numbers
 - **Change:** The court panel shows the selected pair's diplomatic history under its orders — newest first, stamped `Year Y (Turn N)`, undiscovered parties masked as "Unknown faction", resolutions only (prompts and bookkeeping stay in the raw log) and never a relation number. The stored log is unbounded, a war that clears an overture records it, standing aside records the aggressor, and a colony whose suzerain leaves play records its release.
 - **Impact:** [diplomacy](diplomacy) § Diplomatic History (§ The court chronicle); `scripts/rules/diplomacy_history.gd`, `diplomacy_state.gd`, `diplomacy_rules.gd`, `intervention.gd`, `scripts/ui/diplomacy_panel.gd`, `diplomacy_history_panel.gd`, `tests/test_diplomacy_history.gd`, `tests/test_diplomacy_panel.gd`, `tests/impact_map.toml`, `docs/diplomacy.md`.

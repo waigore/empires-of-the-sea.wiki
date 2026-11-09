@@ -20,7 +20,7 @@ The **capital** is a designated home province plus a **specific tile** within th
 
 ## Capital province town development (Great Powers)
 
-For each **Great Power**, the province that is that player’s **capital province** must have **`townDevelopmentLevel = 4`** whenever that player has an active capital **tile**: at **game init** (after the capital-choice phase sets `capitalProvinceId` and the capital tile), and after every **capital reassignment** (§ Capital loss and reassignment), The System sets **`townDevelopmentLevel = 4`** on the **new** capital province.
+For each **Great Power**, the province that is that player’s **capital province** must have **`townDevelopmentLevel = 4`** whenever that player has an active capital **tile**: at **game init** (after the capital-choice phase sets `capitalProvinceId` and the capital tile — auto-chosen or chosen by the player, [capital-choice-phase](capital-choice-phase) § Player choice), and after every **capital reassignment** (§ Capital loss and reassignment), The System sets **`townDevelopmentLevel = 4`** on the **new** capital province.
 
 **Town development** caps **extraction yield** only; it **does not** determine whether a tile is **connected** (see § Connectivity (Game Rule)). See [extraction-and-improvements](extraction-and-improvements) § Extraction formula and town development cap.
 

@@ -19,7 +19,39 @@ The capital-choice phase runs **before the game starts** as a distinct setup pha
 - The chosen province must be **sea-bound** (topology has at least one P–S edge).
 - The player selects a **province** and a **tile** within that province.
 - Port/road auto-build per [capital-and-connectivity](capital-and-connectivity) § Capital Setup.
-- Phase 2 stub: **auto-choice during setup** (no UI); a future UI lets GPs confirm or override.
+- **Auto-choice during setup**, then the player confirms or overrides it on the
+  capital chart (§ Player choice). Minor Nations and Tribes stay on auto-choice.
+
+---
+
+## Player choice
+
+A Great Power's court is seated on a **capital chart** shown after game setup and
+before turn 1 ([DR-20261110-01](dr-20261110-01)):
+
+- **Preselected default:** the chart opens on the auto-chosen seat (province and
+  tile from § Auto-Choice Algorithm), so confirming without touching the chart
+  keeps the documented setup default.
+- **Province:** any province the crown **owns** in the Old World that is
+  **sea-bound** (at least one P–S edge). A foreign province or an inland one is
+  refused with a visible reason; the seat does not move.
+- **Tile:** any **land tile of that province**. The auto-choice Class A/B/C
+  preference does not constrain a hand-picked tile — the player may seat the
+  court inland within a sea-bound province.
+- **Apply:** the chosen tile is converted to **plains** and its resource and
+  extraction are cleared (the same select-then-convert rule as auto-choice);
+  ports and harbour roads are laid out per [capital-and-connectivity](capital-and-connectivity)
+  § Capital Setup; the province town moves to the seat and Great Power
+  `townDevelopmentLevel` becomes **4**.
+- **The old seat:** loses its capital flag, capital tile, ports and roads, and
+  keeps its **town at level 1** ([capital-and-connectivity](capital-and-connectivity)
+  § Town per province). Its terrain conversion is not reverted.
+- **One seat:** a crown has exactly one capital province at any time.
+- **Persisted:** the seat tile and the province's harbours are part of the save
+  ([campaign-persistence](campaign-persistence)); a reload resumes the seat the
+  player chose, not the regenerated auto-choice one.
+- **Minors and Tribes** never take part; their capitals stay as assigned at setup.
+
 
 ---
 
@@ -88,6 +120,26 @@ When UI is deferred, capitals are set automatically during game setup. Runs once
 - Given an inland Minor/Tribe capital  
   When capital-choice completes for that faction  
   Then The System creates no ports or sea connections for that capital
+
+- Given a Great Power whose capital chart is open  
+  When the chart is first shown  
+  Then the auto-chosen province and tile are preselected and confirming seats the court there
+
+- Given a Great Power player taps one of its own sea-bound provinces and one of that province's land tiles  
+  When the player confirms  
+  Then that province and tile become the capital, the tile becomes plains with its resource and extraction cleared, ports and roads are laid out per § Capital Setup, and `townDevelopmentLevel` is 4
+
+- Given a Great Power player taps a foreign province, an inland province of its own, open sea, or a tile outside the selected province  
+  When the tap resolves  
+  Then the seat does not move, the refusal is stated to the player, and the model is unchanged
+
+- Given a Great Power moves its court to another owned province  
+  When the new seat is applied  
+  Then the old capital province loses its capital flag, capital tile, ports and roads, and its town development is 1
+
+- Given a campaign saved after the player seated its court by hand  
+  When the save is loaded  
+  Then the capital province, capital tile and its harbours are restored exactly
 
 ## Interactions
 

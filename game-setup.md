@@ -36,7 +36,7 @@ Pre-game phases that configure, generate, and populate the game world before tur
 
 **Faction & Initial State:** Create faction records (GPs, Minor Nations, Tribes). Set province ownership. Run capital auto-choice for each faction (see [capital-choice-phase](capital-choice-phase)). Apply province and capital naming from ruleset (see [naming](naming)). Create initial WorldState and Game. Province and capital ids use the prefixed format and lookup rules in [world-model-identity](world-model-identity).
 
-**Capital-Choice Phase:** Runs **during** setup (after province assignment): each GP's capital is **auto-chosen** (sea-bound province + tile) per [capital-choice-phase](capital-choice-phase). **current product:** There is **no** in-game UI for Great Powers to confirm or override capital after auto-choice; that UI is deferred. Minor Nations and Tribes do not participate; their capitals are assigned at setup.
+**Capital-Choice Phase:** Runs **during** setup (after province assignment): each GP's capital is **auto-chosen** (sea-bound province + tile) per [capital-choice-phase](capital-choice-phase), and the human crown then **confirms or overrides** it on the capital chart before turn 1 ([DR-20261110-01](dr-20261110-01), § Player choice there). Minor Nations and Tribes do not participate; their capitals are assigned at setup.
 
 **Advanced start (optional):** When `GameSetupConfig.advancedStart` is not `none`, the setup pipeline runs `applyAdvancedStartBootstrap` after standard turn-0 state creation. Presets, tier tables, and tech lists: [advanced-starts](advanced-starts). UI: new-game-leader-selection-dialog _(CT UI spec; out of wiki scope)_.
 
@@ -78,7 +78,7 @@ Pre-game phases that configure, generate, and populate the game world before tur
 
 - Given setup reaches the Capital-Choice Phase for Great Powers  
   When the System assigns each Great Power capital  
-  Then the System performs **auto-choice only** per [capital-choice-phase](capital-choice-phase) and does **not** present an current product UI for the player to confirm or override that capital (deferred to a future UI).
+  Then the System performs **auto-choice** per [capital-choice-phase](capital-choice-phase) and, for the human crown, presents the **capital chart** to confirm or override that seat before turn 1 ([DR-20261110-01](dr-20261110-01))
 
 - Given Old World and New World province counts and continent count are loaded and the tile-map generation and topology specs in [tile-map-and-generation](tile-map-and-generation) and [map-topology](map-topology) are implemented  
   When the System runs the World Generation phase  
