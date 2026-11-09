@@ -25,6 +25,13 @@ Interpret failures by checking: illegal candidates discarded, budget clamps, sup
 
 Observer/full-AI exports should be mergeable per turn for offline analysis. Prefer one turn’s merged trace as the unit of explanation.
 
+**Observer export.** The full-AI observer merges the diplomacy, land, naval and
+economy traces once per resolved turn into one record per crown, alongside the
+snapshot fields that explain the standing (provinces and victory progress,
+power, forces, ledger, wars). The headless tool writes one JSON line per turn
+plus a final standing, so a run replays offline turn by turn
+([DR-20261109-21](dr-20261109-21)).
+
 ## Related
 
 - [AI architecture](ai-architecture)

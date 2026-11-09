@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-21 — The full-AI observer: drive loop, campaign bound and metrics
+- **Change:** An empty human slot set runs every Great Power on the shipped planners through the same order pipeline, keeping the standard new-game start; no consent decision queues, battles auto-resolve, a fallen AI crown is removed like a rival, and an observer campaign is endless by default with military victory still ending it. One merged trace per resolved turn feeds a live dashboard and a headless JSONL/summary export; per-crown metrics cover provinces and victory progress, power and rank, forces, ledger, wars and last-turn orders.
+- **Impact:** [AI architecture](ai-architecture) § Full-AI observer, [turn-trace-interpretation](turn-trace-interpretation) § Observer export, [game-setup](game-setup) § Human/AI slot assignment; `PlaySession.observer_mode`, `scripts/ai/ai_turn_log.gd`, `scripts/map/map_play_observer.gd`, `scripts/ui/ai_observer_panel.gd`, map play adapters, `tools/ai_vs_ai.gd`, `tests/test_ai_observer.gd`.
+- **Record:** [DR-20261109-21](dr-20261109-21)
+
 ## DR-20261109-20 — Rivals fill their research slots
 - **Change:** After each rival economy resolves, every empty `ResearchState` slot is filled from `researchable()`; score combines the personality domain weight on the tech category, the court's store shortfall on capped commodities, and a war bonus on military/naval branches, with era then id as tie-breaks; `research.funding_index` picks the funding preset. Dead caps are skipped and discovery techs wait for a reveal.
 - **Impact:** [ai-architecture](ai-architecture), [economy-planner](economy-planner), [ai-parameter-registry](ai-parameter-registry); `scripts/ai/ai_research_planner.gd`, `ai_parameter_registry.gd`, `scripts/map/map_play_economy_ai.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`, `docs/technology.md`.

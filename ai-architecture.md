@@ -35,6 +35,17 @@ Research planner picks tech slots using personality research weights and economy
 
 **Minor and Tribe defence (Empires of the Sea).** Minor Nations and Tribes submit no orders and never attack ([factions](factions)). At peace they hold. When a hostile army stands on one of their provinces they detach a relief column from the Home Army — one regiment keeps the seat — and march it onto an invaded province through `ArmyMovement`. The seat is relieved first, then the lowest province id; only one column exists at a time, and the column only enters land the faction owns. See [DR-20261109-15](dr-20261109-15).
 
+**Full-AI observer (Empires of the Sea).** An empty human slot set is a
+whole-game observer ([game-setup](game-setup) § Human/AI slot assignment): every
+Great Power — the former human slot included — runs the shipped planners through
+the same order pipeline, with the standard new-game start and no human-only
+rules. No consent decision queues, land battles auto-resolve, a fallen AI crown
+is removed like any rival, and the campaign is endless by default (the allowed
+exception to the calendar cap). One merged trace per resolved turn drives a live
+dashboard and a headless JSON export; the per-crown metrics contract (provinces
+and victory progress, power and rank, forces, ledger, wars and last-turn orders)
+is fixed by [DR-20261109-21](dr-20261109-21).
+
 ## Related
 
 - [AI personalities](ai-personalities)
