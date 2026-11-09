@@ -5,6 +5,11 @@
 - **Impact:** [ships-and-naval](ships-and-naval) § Naval transport (armies), [military-armies](military-armies) § Movement and attacks; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `army_state.gd`, `scripts/map/army_transport.gd`, `army_layer.gd`, `ship_layer.gd`, `scripts/map/map_play_*.gd`, army/fleet panels, `tests/test_naval_movement.gd`.
 - **Record:** [DR-20261109-08](dr-20261109-08)
 
+## DR-20261109-07 — Rival peace offers to the human court
+- **Change:** At war with the human court and below the base war desire, a rival AI court queues a white peace instead of signing one; accepting ends the war for that same turn with no border changes, refusing changes nothing, and either answer starts a 3-turn peace-offer cooldown.
+- **Impact:** [diplomacy](diplomacy) § Court proposals; `scripts/rules/diplomacy_rules.gd`, `diplomacy_proposals.gd`, `scripts/ai/**`, `scripts/map/map_play_turn.gd`, `scripts/ui/court_prompts.gd`, `scripts/save/save_codec.gd`.
+- **Record:** [DR-20261109-07](dr-20261109-07)
+
 ## DR-20261109-06 — AI court proposals: overtures and alliances the human answers
 - **Change:** A rival AI court may queue one Non-Aggression Pact (next cost-free overture) or Allied-band formal-alliance proposal for the human court; the turn suspends until Accept or Refuse, the proposing rival pays, and the 2-turn improve-relations cooldown starts at the answer.
 - **Impact:** [diplomacy](diplomacy) § GP AI policy; `scripts/rules/diplomacy_proposals.gd`, `diplomacy_rules.gd`, `diplomacy_state.gd`, `scripts/ai/**`, `scripts/ui/court_prompts.gd`, `diplomacy_panel.gd`, `scripts/map/**`, `scripts/save/save_codec.gd`.

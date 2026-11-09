@@ -42,6 +42,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
 | [DR-20261109-08](dr-20261109-08) | Naval transport: armies sail with the squadron | Naval transport of land armies | accepted |
+| [DR-20261109-07](dr-20261109-07) | Rival peace offers to the human court | AI peace proposals | accepted |
 | [DR-20261109-06](dr-20261109-06) | AI court proposals: overtures and alliances the human answers | AI court proposals | accepted |
 | [DR-20261109-05](dr-20261109-05) | Great Power defeat: terminal fall ends that crown | Great Power defeat | accepted |
 | [DR-20261109-04](dr-20261109-04) | Voyages into the New World: landfall, exploration, and what never crosses | New World visibility | accepted |
