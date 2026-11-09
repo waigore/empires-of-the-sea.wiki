@@ -31,7 +31,7 @@ Each fleet can either **move** or perform **one mission** per turn, never both:
 - **Beachhead:** Fleet **at sea** establishes a landing site on a hostile coastal province, enabling overseas invasion on the following turn; the fleet is exposed to interception while on beachhead duty. A beachhead is **valid for exactly one full turn after it is created**: during the next turn's Movement and Combat phases, land units of the same faction may invade that province from eligible adjacent tiles or sea zones; after the associated invasion is resolved (or if no invasion occurs that turn), the beachhead marker for that province expires.
 - **Defend (no mission):** Fleet **at sea** stays in place and avoids actively seeking combat; it can still be attacked or drawn into combat if enemy fleets patrol/blockade the same zone.
 
-Mission choice is per fleet and stored with the fleet state. **Naval combat occurs only in sea zones**; fleets in port do not participate in combat until they leave port. Details of interception and retreat are specified below and in naval-movement-resolution _(CT program spec; out of wiki scope)_. **Current product ([DR-20261109-13](dr-20261109-13)):** `Move` and `Beachhead` ship; `Patrol`, `Blockade` and `Defend` remain deferred.
+Mission choice is per fleet and stored with the fleet state. **Naval combat occurs only in sea zones**; fleets in port do not participate in combat until they leave port. Details of interception and retreat are specified below and in naval-movement-resolution _(CT program spec; out of wiki scope)_. **Current product ([DR-20261109-13](dr-20261109-13), [DR-20261109-16](dr-20261109-16)):** `Move`, `Patrol`, `Blockade`, `Beachhead` and `Defend` ship; interception, retreat and cargo raids use the formulas below.
 
 ---
 
@@ -290,7 +290,7 @@ Both aggregate over the side's hulls.
 
 The beaten side loses **every hull** in the zone (sunk, captured or scattered). The victor spends a damage pool of `0.5 ×` the beaten side's strength on whole hulls, weakest (lowest durability) first: a hull sinks only when the remaining damage covers its own durability, and the victor always keeps at least one hull afloat. Left-over damage is discarded.
 
-**Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Patrol/Blockade interception and retreat are not part of this resolver yet; the Beachhead marker is carried by `FleetState` but does not change combat strength.
+**Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Interception sets the attacker when a patrol or blockade wins its roll; a beaten side with safe adjacent water may retreat instead of losing every hull. The Beachhead marker is carried by `FleetState` but does not change combat strength.
 
 ## Trade and Transport Interception
 
@@ -326,6 +326,8 @@ raidEfficiency = 0.3 to 0.7 depending on relative strength
 current product contract: trade/transport interception uses hardcoded constants in logic for these terms (including civilian penalty and raid-efficiency bounds), not ruleset-config values.
 
 **Privateering bonus:** When an intercepting enemy fleet's owner has `privateering_companies` unlocked ([tech-tree-naval](tech-tree-naval)), that fleet's `interceptRating` contribution to `base` is multiplied by `kPrivateeringTradeRaidBonus = 1.25` (and movement interception by `kPrivateeringInterceptBonus = 1.25`) before the documented clamps. The bonus applies only to owners holding the tech and never when it is locked. Normative constants and ACs: naval-movement-resolution _(CT program spec; out of wiki scope)_.
+
+**Current product ([DR-20261109-16](dr-20261109-16)).** Hostile **Patrol** or **Blockade** squadrons in a sea zone bordering the victim's coast raid that turn's world-market imports. Chance is `base × blockadeBonus × (1 − escortFactor)` with `blockadeBonus = 1.25` and `escortFactor = min(0.5, escortHull / cargoHull × 0.3)`; cargo loss uses a `0.3…0.7` efficiency by relative strength. Losses leave the stockpile before the ledger closes. Civilian/home-fleet hull losses and the privateering bonus stay deferred.
 
 ---
 

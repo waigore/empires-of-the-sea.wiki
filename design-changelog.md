@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-16 — Stations, interception, retreat and cargo raids
+- **Change:** Sea-going squadrons take Patrol, Blockade or Defend as a station (spending the move); patrol/blockade interception uses the documented chance and a deterministic roll to set the attacker; a beaten side with safe adjacent water may retreat; hostile stations in home waters raid this turn's imports, with escorts reducing the chance.
+- **Impact:** [ships-and-naval](ships-and-naval) § Missions and Movement, § Naval Combat Resolution, § Trade and Transport Interception; `scripts/rules/{fleet_missions,naval_interception,naval_retreat,naval_raid}.gd`, `scripts/map/{map_play_fleet_missions,map_play_raids}.gd`, `scripts/ui/fleet_mission_section.gd`, `tests/test_{fleet_missions,naval_interception,naval_retreat,naval_raid}.gd`, `docs/naval-missions.md`.
+- **Record:** [DR-20261109-16](dr-20261109-16)
+
 ## DR-20261109-15 — Minor and Tribe home defence
 - **Change:** At war, when a hostile army stands on a Minor Nation's or Tribe's province, it detaches a relief column from the Home Army (one regiment keeps the seat) and marches it onto an invaded province through `ArmyMovement`; the capital is relieved first, only one column exists at a time, and the column only enters land the faction owns.
 - **Impact:** [AI architecture](ai-architecture); `scripts/ai/ai_defense_planner.gd`, `scripts/map/map_play_army_ai.gd`, `tests/test_ai_defense.gd`, `docs/ai.md`.

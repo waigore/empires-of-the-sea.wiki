@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-16](dr-20261109-16) | Stations, interception, retreat and cargo raids | Naval missions | accepted |
 | [DR-20261109-15](dr-20261109-15) | Minor and Tribe home defence | Reactive land defence for Minor Nations and Tribes | accepted |
 | [DR-20261109-14](dr-20261109-14) | Rival economies and civilian work | AI economy and civilian planners | accepted |
 | [DR-20261109-13](dr-20261109-13) | A beachhead is one squadron's landing site | Amphibious invasion | accepted |
