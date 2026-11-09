@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-10 — Quick Battle plate: attacking, siege, and the defending branch
+
+- **Rules:** [Quick Battle](quick-battle), [Siege Mechanics](siege-mechanics), [Combat](combat)
+- **Method:** `forge_playtest` still cannot drive this map ("Nothing happens"), so a headless drive: `tests/playtest_quick_battle.gd` (new), seed 1500, war on England, then the real `MapPlayArmies.resolve_battles` and the actual HUD plate for three battles — an attacking field battle, a siege (fort 2, two guns), and a defended province (fort 1, player plan Aggressive). Plate geometry also measured at 914×411, 800×360 and 1180×820.
+- **Found:** (1) despatches hid the fighting: a volley that killed two regiments read "Spain — Volley fire" with no number, and the only figure that ever printed was the acting side's own cost shown as casualties — "Spain — Assault · 1 lost" while that assault cost England three; (2) on the defending side the stance line read the *attacker's* plan, so a player who set Aggressive was told "Plan: Balanced"; (3) "1 guns". The plate fits every phone size tested; no layout work needed.
+- **Fixed:** [PR #162](https://github.com/waigore/empires-of-the-sea/pull/162) — despatches report the losses inflicted and the actor's own cost separately, the stance line leads with the player's own plan and names the enemy's script, battery counts pluralise. Presentation only: same seed and seats gave identical outcomes and casualties (1/4, 3/3, 6/4) before and after. Regressions in `tests/test_quick_battle_overlay.gd`, `tests/test_quick_battle_rules.gd` and `tests/test_battle_rules.gd`.
+- **Harness:** `tests/playtest_quick_battle.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-10 — New World exploration: landfall, chart, prospect, fog pass
 
 - **Rules:** [Fog and Exploration](fog-and-exploration), [Civilian Units](civilian-units), [Ships and Naval](ships-and-naval)
