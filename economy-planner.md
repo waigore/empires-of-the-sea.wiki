@@ -25,6 +25,16 @@ AI economy decisions cover **worker allocation** (what to produce), **cargo capa
 
 Edge cases: zero workers, locked world-market, missing tech gates—all must yield deterministic no-ops or legal fallbacks.
 
+### Playable slice
+
+Each Great Power holds a `PlayerEconomy` ledger and runs the four phases every
+turn on the shared market. `AiEconomyPlanner` scores available recipes by
+`max(economy.reserve_target − stock[output], 0) × economy.recipe_weight` (build
+inputs add one weight), allocates whole runs greedily under labour and inputs,
+and trains the highest affordable worker tier up to `economy.worker_target`;
+see [DR-20261109-14](dr-20261109-14). Trade, research and cargo planners remain
+deferred.
+
 ## Related
 
 - [Growth stage planner](growth-stage-planner)

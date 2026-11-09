@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-14 — Rival economies and civilian work
+- **Change:** Each Great Power keeps a starting `PlayerEconomy` and runs Extraction → Riches → Consumption → Production each turn; production scores by stock deficit and allocates whole runs under labour/inputs, recruitment trains the highest affordable tier, and one `CivilianWork`-validated order per idle rival civilian covers improvements, roads, ports, forts, prospecting and rail, with training capped.
+- **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner), [AI architecture](ai-architecture); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `ai_state.gd`, `scripts/map/map_play_economy_ai.gd`, `scripts/rules/economy_turn.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`.
+- **Record:** [DR-20261109-14](dr-20261109-14)
+
 ## DR-20261109-13 — A beachhead is one squadron's landing site
 - **Change:** A sea-going squadron marks a hostile coastal province bordering its sea zone (spending its move/mission); the marker opens on the following turn, the squadron's carried army may land there and consumes it, and an unused marker expires at the end of that turn.
 - **Impact:** [ships-and-naval](ships-and-naval) § Missions and Movement, § Naval transport, § Naval Combat; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `naval_movement.gd`, `scripts/map/map_play_beachhead.gd`, `map_play_fleets.gd`, `map_play_turn.gd`, `ship_layer.gd`, `scripts/ui/fleet_mission_section.gd`, `fleet_panel.gd`, `hud_panels.gd`, `tests/test_naval_movement.gd`.

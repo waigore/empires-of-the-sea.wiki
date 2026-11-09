@@ -40,3 +40,4 @@ Research planner picks tech slots using personality research weights and economy
 - [Phase planner architecture](phase-planner-architecture)
 - [Phase planner dispatch](phase-planner-dispatch)
 - [Economy planner](economy-planner)
+- [Civilian work planner](civilian-work-planner)

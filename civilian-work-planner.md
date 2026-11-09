@@ -24,6 +24,16 @@ Connectivity-aware development biases targets that unlock capital connectivity (
 
 Orchestrator may force civilian work on when extraction feedstock emergencies are active (economy H8 wiring).
 
+### Playable slice
+
+`AiCivilianPlanner` issues one `CivilianWork`-validated order per idle rival
+civilian: Builders improve the resource furthest below
+`civilian.need_target`, Engineers build resource roads, a province port or (at
+war) a capital fort, Explorers prospect and walk toward minerals, and Rail
+Builders upgrade roads. Each rival musters one Explorer, Builder and Engineer
+at its capital and trains up to `civilian.max_civilians`; explore, merchant and
+spy orders remain deferred. See [DR-20261109-14](dr-20261109-14).
+
 ## Related
 
 - [Civilian build planner](civilian-build-planner)
