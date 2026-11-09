@@ -61,6 +61,8 @@ The canonical `CT/`logic`` helper `treasuryAvailableForBidsByPlayer` exposes the
 
 Trade shipping consumes a GP's cargo holds. The buyer ships purchased commodities; the seller does not consume cargo. Per-turn trade cargo capacity equals `max(0, totalHomeFleetCargoHolds − overseasExtractionActualTonnage)`: overseas extraction reserves and ships first, and only the **actual** tonnage shipped by extraction is subtracted (any reserved-but-unused extraction capacity becomes available for trade) per auto-transport _(CT program spec; out of wiki scope)_ § Sea Transport (Overseas Only). Trade shipping is not subject to naval interception.
 
+**Current product (Empires of the Sea).** Imports spend one hold per unit bought in the turn; **sales spend none**. Holds come from merchant hulls in the crown's home squadron ([ships-and-naval](ships-and-naval) § Cargo holds and capacity; [DR-20261109-03](dr-20261109-03)); unused holds do not carry over, and there is no overseas-extraction reservation yet. The ledger's MARKET tab publishes holds and free space, locks Buy at zero free holds, and the rules gate refuses `No cargo holds` before any treasury or stock check.
+
 ## Favored Trading Partner (FTP)
 
 FTP is a bilateral diplomatic agreement separate from alliances, Non-Aggression Pacts, and overtures ([diplomacy](diplomacy) § Diplomatic Order Types). An FTP requires:

@@ -174,7 +174,9 @@ The **home fleet** is a special fleet for each Great Power:
 - Each cargo hold carries exactly **1 unit** of any commodity per turn.
 - Cargo capacity is used **only** for:
   - (1) transport of cross‑region resources (e.g. New World → Old World), and
-  - (2) trade/export shipments on the open market.
+  - (2) trade/export shipments on the open market. See [world-market](world-market) § Cargo for which side ships a deal.
+
+**Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), and docking a sea-going squadron there still parks it directly — the hull-by-hull merge is deferred ([DR-20261109-03](dr-20261109-03)). Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. The opening muster moors the player's third squadron (one Fluyte, 4 holds) at the seat. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
 
 Transport and trade use this capacity in priority order (cross‑region extraction first, then trade) per auto-transport _(CT program spec; out of wiki scope)_.
 

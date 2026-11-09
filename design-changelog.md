@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261109-03 — Merchant cargo: the home fleet pays the freight
+- **Change:** World-market imports spend one hold per unit bought from the merchant hulls of the crown's home squadron in port at its seat (0 holds with no home fleet, no carry-over, sales free); the opening muster moors a Fluyte there, and the ledger names holds and locks Buy when full.
+- **Impact:** [ships-and-naval](ships-and-naval) § Cargo holds and capacity, § Home Fleet; [world-market](world-market) § Cargo; `scripts/rules/trade_cargo.gd`, `world_market.gd`, `scripts/map/fleet_muster.gd`, `ship_layer.gd`, `economy_controller.gd`, `economy_panel.gd`, `tests/test_trade_cargo.gd`.
+- **Record:** [DR-20261109-03](dr-20261109-03)
+
 ## DR-20261109-02 — A captured capital: the court moves, or the crown falls
 - **Change:** A captured capital re-seats its crown at the first seaboard owned province (else inland) of the original region, nearest tile to the province centre, Great Power town development 4; a crown with nothing left in that region falls, its provinces in every region passing to the conqueror and its force and dealings leaving play.
 - **Impact:** [capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment; `scripts/rules/capital_loss.gd`, `scripts/map/map_play_armies.gd`, `army_layer.gd`, `ship_layer.gd`, `tests/test_capital_loss.gd`.
