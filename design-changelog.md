@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261109-04 — Voyages into the New World: landfall, exploration, and what never crosses
+- **Change:** New World land stays `unknown` until `explore`, ownership, or landfall (one tile plus its neighbours) reveals it; `prospect` reveals nothing, a Spy never surveys unknown terrain, and discovery techs stay regional.
+- **Impact:** [fog-and-exploration](fog-and-exploration) § New World arrival and what never crosses, § Visibility Levels, § Prospecting, § Explorer vs Spy; [civilian-units](civilian-units) § Spy; `scripts/rules/visibility.gd`, `civilian_movement.gd`, `map_play_turn.gd`, `tests/test_visibility.gd`.
+- **Record:** [DR-20261109-04](dr-20261109-04)
+
 ## DR-20261109-03 — Merchant cargo: the home fleet pays the freight
 - **Change:** World-market imports spend one hold per unit bought from the merchant hulls of the crown's home squadron in port at its seat (0 holds with no home fleet, no carry-over, sales free); the opening muster moors a Fluyte there, and the ledger names holds and locks Buy when full.
 - **Impact:** [ships-and-naval](ships-and-naval) § Cargo holds and capacity, § Home Fleet; [world-market](world-market) § Cargo; `scripts/rules/trade_cargo.gd`, `world_market.gd`, `scripts/map/fleet_muster.gd`, `ship_layer.gd`, `economy_controller.gd`, `economy_panel.gd`, `tests/test_trade_cargo.gd`.

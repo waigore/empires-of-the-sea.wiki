@@ -12,6 +12,8 @@ Per-player tile visibility governing what each Great Power knows about the map. 
 
 **Program alignment:** `explore` assignment visibility (partial reveal on **land** tiles) and deferred completion for `prospect` / `purchase_land` primary effects are specified in orders _(CT program spec; out of wiki scope)_ and fog-and-exploration-resolution _(CT program spec; out of wiki scope)_.
 
+Arrival on a New World shore, what `prospect` reveals and what a Spy may never survey are clarified in [DR-20261109-04](dr-20261109-04) § New World arrival and what never crosses.
+
 ---
 
 ## Rules
@@ -20,7 +22,7 @@ Per-player tile visibility governing what each Great Power knows about the map. 
 
 Three levels per player per tile (`unknown` < `fogged` < `fullyVisible`). Visibility state is keyed by player and by province (prefixed province id) or tile (tile key); see [world-model-identity](world-model-identity).
 
-- **Unknown:** No knowledge; exploration/prospecting impossible. New World land and sea start here for all GPs until a positive reveal rule applies. No rule may promote `unknown` to `fogged` or higher without such a reveal (including end-of-turn fog decay).
+- **Unknown:** No knowledge; exploration/prospecting impossible. New World land and sea start here for all GPs until a positive reveal rule applies. No rule may promote `unknown` to `fogged` or higher without such a reveal (including end-of-turn fog decay). The positive reveals are: `explore` completion, taking ownership of a tile, a Spy or Explorer present in a province the owner already knows at `fogged` or better, and ship entry into a sea zone (water plus strict coastal ring); see § New World arrival.
 - **Fogged:** Terrain, non-prospect resources, and last-known improvements visible for other-faction provinces when no Explorer/Spy grants higher intel. Old World other-faction land and sea start here (before coastal sea passes). End-of-turn decay may downgrade **only** stored `fullyVisible` → `fogged` for applicable other-faction tiles; `unknown` and `fogged` are never decay targets.
 - **Fully Visible:** Everything known except unprospected minerals. Own provinces are always fully visible. Successful fleet entry into a sea zone sets **coastal ring** land tiles (orthogonal to that zone’s water) and **water** in that zone to `fullyVisible`; **inland** land in the same province stays `unknown` until exploration (or another explicit rule) completes.
 
@@ -31,6 +33,18 @@ Own provinces are always fully visible and never decay. Fogged applies only to o
 ### Province ownership intel
 
 Province ownership shown in UI (Political sections, labels, ownership metadata) is always authoritative from `Province.ownerId` for every player and is not obfuscated by fog states.
+
+### New World arrival and what never crosses
+
+[DR-20261109-04](dr-20261109-04). New World land starts `unknown` and stays so until one of the positive reveals in Visibility Levels fires; that list is exhaustive.
+
+- **Landfall is a beach, not a country.** Ship entry into a New World sea zone reveals that zone's water and its strict orthogonal coastal ring (`fullyVisible`) — the standard ship reveal. Unloading a civilian onto a New World land tile, or taking ownership of one (foundation, conquest, purchase), raises that **tile and its orthogonally adjacent tiles** to `fullyVisible`. The province interior stays `unknown` until `explore` completes there. A landing never reveals a whole province.
+- **Ownership is sight.** Any tile a Great Power owns (home province, purchased deed, colony) is always fully visible to it and never decays. Ownership never reveals a neighbour.
+- **Prospect is a deed, not a look.** `prospect` adds the tile to the prospected set when the work completes and changes **no** visibility. It may only target a tile already known at `fogged` or better (§ Order Visibility Requirements).
+- **Explorer is the only survey.** Only `explore` (region-scaled formula, max 3 turns) turns a New World province fully visible.
+- **Spies read, they do not survey.** Spy presence reveal applies only to tiles the owner already knows at `fogged` or better; a Spy never raises `unknown` and never reveals an unprospected mineral to its owner. It stays invisible to other players ([civilian-units](civilian-units) § Spy).
+- **Knowledge stays regional.** Arrival reveals, exploration, prospecting and decay are per region and per player. Discovery techs are earned only by the region that plants the commodity; a New World commodity never unlocks an Old World discovery prerequisite.
+- **The coastal sea-zone pass paints water only.** A sea zone with a P–S edge to an owned province is `fullyVisible` water; the owned land it touches is visible through the ownership rule, and no neighbouring land is revealed by the pass.
 
 ### Coastal sea zone visibility
 
@@ -63,7 +77,7 @@ For explore target selection, a province is **partially revealed** for a player 
 
 ### Prospecting (Tile-Level)
 
-Explorer with work order target `prospect` prospects the target tile. **One** `currentWork` turn; the tile is added to the player's prospected set when that work **completes** in the Build/Work phase (not merely when the order is accepted). Per-player; minerals must be prospected before extraction.
+Explorer with work order target `prospect` prospects the target tile. **One** `currentWork` turn; the tile is added to the player's prospected set when that work **completes** in the Build/Work phase (not merely when the order is accepted). Per-player; minerals must be prospected before extraction. Prospecting changes **no** visibility ([DR-20261109-04](dr-20261109-04)); only `explore` reveals.
 
 ### Prospect-Required Resources
 
@@ -86,7 +100,7 @@ Own provinces never decay (they remain fully visible regardless of Explorer/Spy 
 
 **Explorer** reveals terrain, resources, and improvements but not armies/navies.
 
-**Spy** reveals everything including garrison and naval strength. When a Spy belonging to player A is safely located in a province owned by another faction, that province's tiles are treated as fully visible for player A while the Spy remains there, without changing the underlying stored visibility for other systems.
+**Spy** reveals everything including garrison and naval strength, but only across terrain player A already knows. When a Spy belonging to player A is safely located in a province owned by another faction, that province's tiles already at `fogged` or better are treated as fully visible for player A while the Spy remains there, without changing the underlying stored visibility for other systems. A Spy never promotes `unknown` and never reveals an unprospected mineral to its owner ([DR-20261109-04](dr-20261109-04)).
 
 ### Order Visibility Requirements
 
@@ -191,6 +205,14 @@ Per [world-model-identity](world-model-identity):
 - Given a Great Power no longer owns any province adjacent to sea zone S (e.g. lost the only coastal province next to S)  
   When the system has run the End-of-turn phase including the coastal sea zone visibility step  
   Then coastal sea zone visibility does not force S's tiles to fully visible for that player; their visibility remains whatever they were from other sources (e.g. ship reveal, or they may become fogged/unrevealed over time per other rules).
+
+- Given a Great Power fleet enters a New World sea zone whose shore is `unknown` for that player  
+  When Movement resolves and a civilian is unloaded onto a land tile of that shore  
+  Then that tile and its orthogonally adjacent tiles are `fullyVisible` for that player, every other tile of the province stays `unknown`, and no other player's visibility changes.
+
+- Given an Explorer owned by player A completes `prospect` on a tile that is `fogged` for player A  
+  When the Build/Work phase resolves  
+  Then the tile joins player A's prospected set, its visibility for player A is unchanged, and no other tile changes visibility for any player.
 
 - Given a fresh game where a Great Power player owns only Old World provinces and has no units in the New World, and every New World **land** tile for that player is `unknown` after setup  
   When the system completes `runEndOfTurnPhase` advancing from turn 0 to turn 1  
