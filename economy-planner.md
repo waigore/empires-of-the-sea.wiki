@@ -32,8 +32,9 @@ turn on the shared market. `AiEconomyPlanner` scores available recipes by
 `max(economy.reserve_target − stock[output], 0) × economy.recipe_weight` (build
 inputs add one weight), allocates whole runs greedily under labour and inputs,
 and trains the highest affordable worker tier up to `economy.worker_target`;
-see [DR-20261109-14](dr-20261109-14). Trade, research and cargo planners remain
-deferred.
+see [DR-20261109-14](dr-20261109-14) and, for the score arithmetic and
+tie-breaks, [DR-20261109-19](dr-20261109-19). Trade, research and cargo planners
+remain deferred.
 
 ## Related
 

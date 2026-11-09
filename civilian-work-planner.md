@@ -32,7 +32,8 @@ civilian: Builders improve the resource furthest below
 war) a capital fort, Explorers prospect and walk toward minerals, and Rail
 Builders upgrade roads. Each rival musters one Explorer, Builder and Engineer
 at its capital and trains up to `civilian.max_civilians`; explore, merchant and
-spy orders remain deferred. See [DR-20261109-14](dr-20261109-14).
+spy orders remain deferred. See [DR-20261109-14](dr-20261109-14); scoring, ties
+and the walk to the work tile: [DR-20261109-19](dr-20261109-19).
 
 ## Related
 

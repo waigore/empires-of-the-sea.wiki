@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-19 — Rival planner scores: weights, ties and the walk to work
+- **Change:** Fixes the arithmetic behind DR-20261109-14: production deficits are multiplied by the recipe weight (build inputs add one more weight), Builder estates weight the shortfall and add 10 on unimproved tiles, Engineer/rail scores stack the documented bonuses, candidates tie-break by score → action → tile, and a rival civilian walks one legal tile per turn to its work tile instead of teleporting.
+- **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `ai_civilian_path.gd`, `tests/test_ai_economy.gd`.
+- **Record:** [DR-20261109-19](dr-20261109-19)
+
 ## DR-20261109-18 — Town development and production depth
 - **Change:** Every province stores a town tile; Builders raise town development 1→4 with `national_bureaucracy` (interim improvement-table cost). Extraction now caps by path-transport bottleneck, scrub-forest timber terrain cap and the published town rule, and town levels 2/4 add the manufacturing bonus from town-connected raw.
 - **Impact:** [extraction-and-improvements](extraction-and-improvements), [capital-and-connectivity](capital-and-connectivity); `scripts/rules/land_connectivity.gd`, `terrain_caps.gd`, `town_industry.gd`, `civilian_work.gd`, `extraction.gd`, `scripts/map/map_generator.gd`, `tests/test_economy_rules.gd`, `test_civilian_field_rules.gd`, `test_map_generator.gd`.
