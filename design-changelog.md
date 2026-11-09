@@ -2,7 +2,7 @@
 
 ## DR-20261109-20 — Rivals fill their research slots
 - **Change:** After each rival economy resolves, every empty `ResearchState` slot is filled from `researchable()`; score combines the personality domain weight on the tech category, the court's store shortfall on capped commodities, and a war bonus on military/naval branches, with era then id as tie-breaks; `research.funding_index` picks the funding preset. Dead caps are skipped and discovery techs wait for a reveal.
-- **Impact:** [ai-architecture](ai-architecture), [economy-planner](economy-planner), [ai-parameter-registry](ai-parameter-registry); `scripts/ai/ai_research_planner.gd`, `ai_parameter_registry.gd`, `scripts/map/map_play_economy_ai.gd`, `tests/test_ai_research.gd`, `docs/ai.md`, `docs/technology.md`.
+- **Impact:** [ai-architecture](ai-architecture), [economy-planner](economy-planner), [ai-parameter-registry](ai-parameter-registry); `scripts/ai/ai_research_planner.gd`, `ai_parameter_registry.gd`, `scripts/map/map_play_economy_ai.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`, `docs/technology.md`.
 - **Record:** [DR-20261109-20](dr-20261109-20)
 
 ## DR-20261109-19 — Rival planner scores and ties
