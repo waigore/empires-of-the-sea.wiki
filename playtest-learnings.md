@@ -5,23 +5,23 @@ Durable summary for the **free-playtest-agent** (≤ 300 words). Read every run;
 ## Lessons
 
 - Prefer hard-to-reach mid/late-game and rare branches over title-screen smoke.
-- Reuse harnesses before inventing new ones; ship small reusable setups.
-- Prefer GameForge `forge_playtest`; fall back to `tools/run.sh` / headless when the bot cannot drive the area.
-- Treat crashes, stuck states, dead input, UX blockers, and clear balance/novelty/perf harms as in-scope for the chosen area.
-- Missing features → implement-feature; wiki ambiguity → elucidate-design; narrow rules-only hunts → hunt-defects.
-- **Phone budget is ~411 points tall, not 720.** `PlatformDisplay` sets the content scale from the device density, so a 20:9 phone held landscape has about as much vertical room as a desktop page's header. Any page taller than that must compact itself, not rely on scrolling.
-- **A ScrollContainer never sees a drag that starts on one of its buttons.** Menu pages whose actions live at the bottom of a scroll are effectively unreachable by thumb. Pin the action row outside the scroll, or lay the list out to fit.
-- **Android back is delivered to every node in the tree.** A page that swaps itself out synchronously in `NOTIFICATION_WM_GO_BACK_REQUEST` hands the same event to the page it just built; defer the swap one idle frame.
-- Test menu geometry in a `SubViewport` at the device's point size (`tests/test_mobile_layout.gd`); cheap, and catches device-only fits.
+- GameForge `forge_playtest` cannot drive this turn-based map: its Godot bot reports "Nothing happens" and injects `addons/gameforge/` plus `playtests/` into the repo — delete both before committing.
+- **Per-turn passes belong to rules state, not the view.** `visibility_by_region` is the truth; `play.visibility` is only what the fog texture repaints. A pass that reads the shown region lets knowledge leak by switching maps.
+- Give rules gates an inert default (`visibility = null`) so fixtures and AI call sites keep working, then plumb the real model from the `MapPlay*` helper.
+- Hover-only hints are invisible on touch: a tap that opens nothing needs a toast.
+- Phone budget ~411 points tall; pages must compact, not scroll. A ScrollContainer never sees a drag that starts on a button — pin action rows.
+- Android back reaches every node; defer page swaps one idle frame.
 
 ## Harness inventory
 
-- Menu/setup/load/pause phone geometry → `tests/test_mobile_layout.gd` (`_menu_page`, PHONE 914×411, SMALL 800×360).
+- New World loop (board → Passage → landfall → consulate → survey → prospect) → `tools/playtest_new_world.gd`, one printed line per step.
+- Menu/setup/load/pause phone geometry → `tests/test_mobile_layout.gd`.
+- Shared small world for MapScreen suites → `tests/map_fixture.gd` (`attach_screen`, snapshot/restore).
+- Civilian rules map with two adjacent provinces → `tests/civilian_fixture.gd`.
 
 ## Coverage gaps / next targets
 
+- Consulate/overture cost for tribal exploration against the early treasury
 - Late-phase combat and boarding paths
 - Mid-game economy / treasury edge cases
-- Fog, exploration, and connectivity gates
-- Diplomacy and rare diplomatic branches
-- Save/load round-trips into advanced states; tablet portrait menu surfaces
+- Save/load round-trips into advanced states; tablet portrait menus

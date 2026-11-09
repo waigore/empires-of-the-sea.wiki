@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-10 — New World exploration: landfall, chart, prospect, fog pass
+
+- **Rules:** [Fog and Exploration](fog-and-exploration), [Civilian Units](civilian-units), [Ships and Naval](ships-and-naval)
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` reported "Nothing happens" — the bot cannot drive a turn-based map. Fell back to a headless drive, `tools/playtest_new_world.gd`: board the Explorer at Madrid → Passage → landfall at Tenochtitlan → Trade Consulate with the Aztec → 2-turn survey → march → prospect. Regressions added in `tests/test_map_screen.gd` and `tests/test_civilian_field_rules.gd`.
+- **Found:** (1) the end-of-turn fog pass ran only for the region on screen, so a rival coast charted in the New World never decayed while the Old World was displayed and distant New World water never refogged — knowledge leaked, then stayed leaked; (2) a civilian could be ordered into a province the crown had never charted, though the rules want a fogged-or-better destination province; (3) tapping uncharted land silently cleared the selection — the "Uncharted land" hint was hover-only, so touch players saw a dead map.
+- **Fixed:** [PR #149](https://github.com/waigore/empires-of-the-sea/pull/149) — one fog pass per region driven by `visibility_by_region` with per-region fleet and civilian rosters (only the shown map repaints), destination-province gate on civilian marches, tap toast for uncharted land.
+- **Harness:** `tools/playtest_new_world.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-09 — phone-landscape menu surfaces (Android APK)
 
 - **Rules:** [game setup](game-setup), [turn-time-mapping](turn-time-mapping) (unchanged — UI only)
