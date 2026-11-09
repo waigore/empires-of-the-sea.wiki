@@ -1,5 +1,15 @@
 # Design Changelog
 
+## DR-20261109-12 — The home squadron follows the court
+- **Change:** A reassigned seat re-moors the crown's in-port home squadron with the court (merging into a squadron already there); an inland seat instead leaves it to sort out of the lost port, and the crown has no home fleet until it seats on a coast.
+- **Impact:** [ships-and-naval](ships-and-naval) § Ports that change hands, § Home Fleet; [capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment; `scripts/rules/naval_port_loss.gd`, `scripts/map/fleet_port_settlement.gd`, `scripts/map/ship_layer.gd`, `scripts/map/map_play_armies.gd`, `tests/test_naval_port_loss.gd`, `test_fleet_orders.gd`.
+- **Record:** [DR-20261109-12](dr-20261109-12)
+
+## DR-20261109-11 — A captured port: the squadron sorts out, never taken in harbour
+- **Change:** A squadron caught in port when its province changes hands sorts out to the lowest-id bordering sea zone with every hull and its move spent (fighting in the same phase's naval combat), is scuttled only when no sea zone exists, and never transfers to the conqueror.
+- **Impact:** [ships-and-naval](ships-and-naval) § Ports that change hands (new), § Acceptance Criteria; `scripts/rules/naval_port_loss.gd`, `scripts/map/fleet_port_settlement.gd`, `scripts/map/ship_layer.gd`, `scripts/map/ship_markers.gd`, `scripts/map/map_play_armies.gd`, `tests/test_naval_port_loss.gd`, `test_fleet_orders.gd`, `tests/impact_map.toml`.
+- **Record:** [DR-20261109-11](dr-20261109-11)
+
 ## DR-20261109-08 — Naval transport: armies sail with the squadron
 - **Change:** A field army may board a squadron in port (one regiment per hull), sail, cross passages, and land on an owned coastal province bordering its sea zone; boarding/landing spend the army's march, a sunk squadron drowns its troops, and hostile landings still need a Beachhead.
 - **Impact:** [ships-and-naval](ships-and-naval) § Naval transport (armies), [military-armies](military-armies) § Movement and attacks; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `army_state.gd`, `scripts/map/army_transport.gd`, `army_layer.gd`, `ship_layer.gd`, `scripts/map/map_play_*.gd`, army/fleet panels, `tests/test_naval_movement.gd`.

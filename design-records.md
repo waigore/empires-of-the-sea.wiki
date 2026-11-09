@@ -41,6 +41,8 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-12](dr-20261109-12) | The home squadron follows the court | Squadrons in a port that changes hands | accepted |
+| [DR-20261109-11](dr-20261109-11) | A captured port: the squadron sorts out, never taken in harbour | Squadrons in a port that changes hands | accepted |
 | [DR-20261109-08](dr-20261109-08) | Naval transport: armies sail with the squadron | Naval transport of land armies | accepted |
 | [DR-20261109-07](dr-20261109-07) | Rival peace offers to the human court | AI peace proposals | accepted |
 | [DR-20261109-06](dr-20261109-06) | AI court proposals: overtures and alliances the human answers | AI court proposals | accepted |

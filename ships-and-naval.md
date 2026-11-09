@@ -144,7 +144,7 @@ The **home fleet** is a special fleet for each Great Power:
 
 ### Membership and state
 
-- **Only the Home Fleet** may be **in port at the capital province**. Sea‑going fleets **never** remain docked at the capital; any naval **move** that **docks at the capital** resolves by **merging** that fleet’s ships into the Home Fleet and **removing** the sea‑going fleet (same merge semantics as combine: instance ids preserved, no duplicates).
+- **Only the Home Fleet** may be **in port at the capital province**. Sea‑going fleets **never** remain docked at the capital; any naval **move** that **docks at the capital** resolves by **merging** that fleet’s ships into the Home Fleet and **removing** the sea‑going fleet (same merge semantics as combine: instance ids preserved, no duplicates). When the court moves after a capital loss, the home squadron follows the court and every other squadron in a captured port sorts out (§ Ports that change hands; [DR-20261109-11](dr-20261109-11), [DR-20261109-12](dr-20261109-12)).
 - A ship is either **part of the home fleet** (in port at capital) or **part of a sea‑going fleet** (at sea or in port at **non‑capital** owned provinces); membership is mutually exclusive.
 - Ships **enter** the home fleet when:
   - They are built as naval units via `BuildUnitOrder` (default spawn into the home fleet in port at the capital), or
@@ -179,6 +179,16 @@ The **home fleet** is a special fleet for each Great Power:
 **Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), and docking a sea-going squadron there still parks it directly — the hull-by-hull merge is deferred ([DR-20261109-03](dr-20261109-03)). Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. The opening muster moors the player's third squadron (one Fluyte, 4 holds) at the seat. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
 
 Transport and trade use this capacity in priority order (cross‑region extraction first, then trade) per auto-transport _(CT program spec; out of wiki scope)_.
+
+---
+
+## Ports that change hands
+
+A port falls with the province it serves. Two rules keep the in-port model true after the ink changes ([DR-20261109-11](dr-20261109-11), [DR-20261109-12](dr-20261109-12)):
+
+- **A squadron caught in a captured port sorts out.** At the close of the Combat phase, every squadron **in port** at a province its owner no longer holds moves to the **lowest-id sea zone bordering that province**, keeps every hull, and spends its move. It is now a sea-going squadron at sea and fights under the normal naval rules if that zone is contested in the same phase. The entry reveals the zone for its owner like any move. The conqueror never takes hulls in harbour; a port capture is not a naval victory. A squadron with no sea zone to sort into (a data defect for a port) is **scuttled** instead. Empty yard slips are dropped silently.
+- **The home squadron follows the court.** When a crown's seat is reassigned ([capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment), its in-port home squadron **re-moors at the new seat** in the same pass, keeping every hull and instance id. This is administrative, not a naval move: it cannot be intercepted and reveals no fog. If the new seat is **inland**, the home squadron sorts out of the lost port under the rule above and the crown has **no home fleet** — 0 cargo holds and a closed yard — until it seats on a coast. A squadron already moored at the new seat absorbs the home squadron (instance ids preserved, one squadron remains).
+- **Reported, never silent.** Each sortie and re-mooring is announced with the crown, the lost port and the destination sea zone or seat.
 
 ---
 
@@ -356,6 +366,14 @@ current product contract: trade/transport interception uses hardcoded constants 
 - Given a fleet is **in port at the player's capital province** (and is not the home fleet) and the player issues a `join_home_fleet` order for that fleet  
   When the System resolves the order during the Movement phase  
   Then the System merges that fleet's ships into the home fleet and removes the sea-going fleet. If the fleet is not in port at the capital province, the order has no effect (or is rejected).
+
+- Given a province changes owner during the Combat phase and a squadron of the previous owner is in port there  
+  When the Combat phase closes  
+  Then the System moves the squadron to the lowest-id sea zone bordering that province with every hull and its move spent, reveals that zone for its owner, and resolves the turn's naval combat with it at sea; if no sea zone borders the province the squadron is scuttled, and an empty yard slip is removed without a report.
+
+- Given a crown's seat is reassigned during the Combat phase  
+  When capital loss resolution closes  
+  Then the System re-moors the crown's in-port home squadron at the new seat with every hull and instance id, merging it into a squadron already moored there, unless the new seat is inland, in which case the home squadron sorts out of the lost port and the crown has no home fleet until it seats on a coast.
 
 - Given a Great Power’s home fleet (in port at the capital) carries overseas cargo during Extraction/Trade and hostile fleets **at sea** at war with that Great Power are patrolling or blockading relevant sea zones  
   When the System resolves overseas transport and trade for that turn  
