@@ -2,7 +2,7 @@
 
 ## DR-20261109-08 — Naval transport: armies sail with the squadron
 - **Change:** A field army may board a squadron in port (one regiment per hull), sail, cross passages, and land on an owned coastal province bordering its sea zone; boarding/landing spend the army's march, a sunk squadron drowns its troops, and hostile landings still need a Beachhead.
-- **Impact:** [ships-and-naval](ships-and-naval) § Naval transport (armies), [military-armies](military-armies) § Movement and attacks; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `army_state.gd`, `scripts/map/army_transport.gd`, `army_layer.gd`, `ship_layer.gd`, `scripts/map/map_play_*.gd`, army/fleet panels, `tests/test_naval_transport.gd`.
+- **Impact:** [ships-and-naval](ships-and-naval) § Naval transport (armies), [military-armies](military-armies) § Movement and attacks; `scripts/rules/naval_transport.gd`, `fleet_state.gd`, `army_state.gd`, `scripts/map/army_transport.gd`, `army_layer.gd`, `ship_layer.gd`, `scripts/map/map_play_*.gd`, army/fleet panels, `tests/test_naval_movement.gd`.
 - **Record:** [DR-20261109-08](dr-20261109-08)
 
 ## DR-20261109-06 — AI court proposals: overtures and alliances the human answers
