@@ -14,7 +14,7 @@ Format per entry:
 ---
 
 ## DR-20261109-04 — Voyages into the New World: landfall, exploration, and what never crosses
-- **Change:** New World land stays `unknown` until `explore`, ownership, or landfall (one tile plus its neighbours) reveals it; `prospect` reveals nothing, a Spy never surveys unknown terrain, and discovery techs stay regional.
+- **Change:** New World land stays `unknown` until `explore`, a landing (one tile plus its neighbours), a ship's coastal ring, or ownership reveals it; Explorer/Spy presence only holds already-charted tiles, `prospect` reveals nothing, and discovery techs stay regional.
 - **Impact:** [fog-and-exploration](fog-and-exploration) § New World arrival and what never crosses, § Visibility Levels, § Prospecting, § Explorer vs Spy; [civilian-units](civilian-units) § Spy; `scripts/rules/visibility.gd`, `civilian_movement.gd`, `map_play_turn.gd`, `tests/test_visibility.gd`.
 - **Record:** [DR-20261109-04](dr-20261109-04)
 
