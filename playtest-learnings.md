@@ -14,7 +14,7 @@ Durable summary for the **free-playtest-agent** (≤ 300 words). Read every run;
 
 ## Harness inventory
 
-- New World loop (board → Passage → landfall → consulate → survey → prospect) → `tools/playtest_new_world.gd`, one printed line per step.
+- New World loop (board → Passage → landfall → consulate → survey → prospect) → `tests/playtest_new_world.gd`, one printed line per step.
 - Menu/setup/load/pause phone geometry → `tests/test_mobile_layout.gd`.
 - Shared small world for MapScreen suites → `tests/map_fixture.gd` (`attach_screen`, snapshot/restore).
 - Civilian rules map with two adjacent provinces → `tests/civilian_fixture.gd`.
