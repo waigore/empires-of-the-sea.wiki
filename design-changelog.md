@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-15 — Minor and Tribe home defence
+- **Change:** At war, when a hostile army stands on a Minor Nation's or Tribe's province, it detaches a relief column from the Home Army (one regiment keeps the seat) and marches it onto an invaded province through `ArmyMovement`; the capital is relieved first, only one column exists at a time, and the column only enters land the faction owns.
+- **Impact:** [AI architecture](ai-architecture); `scripts/ai/ai_defense_planner.gd`, `scripts/map/map_play_army_ai.gd`, `tests/test_ai_defense.gd`, `docs/ai.md`.
+- **Record:** [DR-20261109-15](dr-20261109-15)
+
 ## DR-20261109-14 — Rival economies and civilian work
 - **Change:** Each Great Power keeps a starting `PlayerEconomy` and runs Extraction → Riches → Consumption → Production each turn; production scores by stock deficit and allocates whole runs under labour/inputs, recruitment trains the highest affordable tier, and one `CivilianWork`-validated order per idle rival civilian covers improvements, roads, ports, forts, prospecting and rail, with training capped.
 - **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner), [AI architecture](ai-architecture); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `ai_state.gd`, `scripts/map/map_play_economy_ai.gd`, `scripts/rules/economy_turn.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`.

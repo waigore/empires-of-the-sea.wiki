@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-15](dr-20261109-15) | Minor and Tribe home defence | Reactive land defence for Minor Nations and Tribes | accepted |
 | [DR-20261109-14](dr-20261109-14) | Rival economies and civilian work | AI economy and civilian planners | accepted |
 | [DR-20261109-13](dr-20261109-13) | A beachhead is one squadron's landing site | Amphibious invasion | accepted |
 | [DR-20261109-12](dr-20261109-12) | The home squadron follows the court | Squadrons in a port that changes hands | accepted |

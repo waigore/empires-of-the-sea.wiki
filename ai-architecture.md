@@ -33,6 +33,8 @@ Research planner picks tech slots using personality research weights and economy
 
 **Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat. A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength), and while at peace: that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog, and earns a sighting report only in a sea zone the human already charts. Patrol, Blockade, Beachhead, interception and returning to port remain unimplemented.
 
+**Minor and Tribe defence (Empires of the Sea).** Minor Nations and Tribes submit no orders and never attack ([factions](factions)). At peace they hold. When a hostile army stands on one of their provinces they detach a relief column from the Home Army — one regiment keeps the seat — and march it onto an invaded province through `ArmyMovement`. The seat is relieved first, then the lowest province id; only one column exists at a time, and the column only enters land the faction owns. See [DR-20261109-15](dr-20261109-15).
+
 ## Related
 
 - [AI personalities](ai-personalities)
