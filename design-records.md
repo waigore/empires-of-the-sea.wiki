@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-03](dr-20261110-03) | The spy's quiet trade: presence and stolen research | Spy presence reveal and research share | accepted |
 | [DR-20261110-02](dr-20261110-02) | Rivals take the war across the water | AI amphibious campaigns | accepted |
 | [DR-20261110-01](dr-20261110-01) | The capital chart: the player seats the court | Capital-choice phase | accepted |
 | [DR-20261109-23](dr-20261109-23) | The court chronicle: outcomes, not numbers | Diplomatic history in the court panel | accepted |

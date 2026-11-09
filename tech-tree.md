@@ -84,7 +84,7 @@ Techs grant **effects** when researched (no separate "apply" step):
 | 3           | 3000 | 10 |
 | 4 (highest) | 3600 | 12 |
 
-These costs target one completed tech per active slot roughly every 6–12 turns at the **Medium** funding preset, rather than instant completion. Funding presets (gold/RP rates below) are unchanged; only the catalog `cost` values follow this formula. The **Industrial Funding of Research** bonus (+20% RP, floored, for military/naval techs) is applied on top of the funding RP per allocation and is unchanged. In-progress research saved under older cost values is **not** migrated.
+These costs target one completed tech per active slot roughly every 6–12 turns at the **Medium** funding preset, rather than instant completion. Funding presets (gold/RP rates below) are unchanged; only the catalog `cost` values follow this formula. The **Industrial Funding of Research** bonus (+20% RP, floored, for military/naval techs) is applied on top of the funding RP per allocation and is unchanged. **Spy share (current product, [DR-20261110-03](dr-20261110-03)):** a Spy posted on a rival Great Power's land adds +15% for each tech that court already knows, once per shadowed court and only at funding Low or better; spy and Industrial Funding percentages **add**, then one floor applies — `rp + floor(rp × percent / 100)` — so 300 RP with one shadowed court and Industrial Funding yields 405. In-progress research saved under older cost values is **not** migrated.
 
 **Funding presets:**
 

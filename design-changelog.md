@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-03 — The spy's quiet trade: presence and stolen research
+- **Change:** A Spy may cross any border without a declaration, holds the charted tiles of the province it shadows (never `unknown`), and each rival Great Power it sits in adds +15% RP to a Low-or-better slot studying a tech that court already knows — once per court, summed across courts, added to Industrial Funding's +20% before a single floor (`rp + floor(rp × percent / 100)`). The host is the tile owner, so a purchased deed counts. `counter_spy` and court reports stay deferred.
+- **Impact:** [civilian-units](civilian-units) § Spy, § Playable slice, [tech-tree](tech-tree) § Research Model; `scripts/rules/spy_networks.gd`, `civilian_movement.gd`, `research_turn.gd`, `economy_turn.gd`, `civilian_catalog.gd`, `scripts/economy/economy_controller.gd`, `scripts/map/map_play_espionage.gd`, `map_play_turn.gd`, research/civilian panels, tests, `docs/civilians.md`, `docs/technology.md`.
+- **Record:** [DR-20261110-03](dr-20261110-03)
+
 ## DR-20261110-02 — Rivals take the war across the water
 - **Change:** With no war on its own border and a lawful far shore (a declared enemy's, or a Tribe's — no declaration needed), a Great Power detaches what its hulls can carry (one regiment keeps the seat), docks, boards, crosses a Passage and marks a Beachhead on the best coast it can beat by `military.attack_margin_pct` over walls, then lands the next turn; with no stormable coast it puts the army ashore on its own nearest colony. One step a turn, all through `NavalTransport`, `NavalMovement`, `FleetSortie` and `WarpTravel`; `DiplomacyRules.invadable` is the shared lawful-coast query.
 - **Impact:** [ai-architecture](ai-architecture) § Naval policy, [factions](factions) § Tribe; `scripts/ai/ai_invasion_planner.gd`, new `ai_sea_route.gd`, `scripts/map/map_play_invasion_ai.gd`, `map_play_turn.gd`, `ai_turn_log.gd`, `scripts/rules/diplomacy_rules.gd`, `map_play_armies.gd`, `map_play_beachhead.gd`, `tests/test_ai_invasion.gd`, `docs/ai.md`.
