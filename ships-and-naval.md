@@ -293,7 +293,7 @@ Both aggregate over the side's hulls.
 - `share > 0.53` → attacker victory; `share < 0.47` → defender victory.
 - Otherwise the engagement is a stalemate: both sides keep every hull and nothing is lost.
 
-The beaten side loses **every hull** in the zone (sunk, captured or scattered). The victor spends a damage pool of `0.5 ×` the beaten side's strength on whole hulls, weakest (lowest durability) first: a hull sinks only when the remaining damage covers its own durability, and the victor always keeps at least one hull afloat. Left-over damage is discarded.
+The beaten side loses **every hull** in the zone (sunk, captured or scattered), unless its retreat roll succeeds (see § Naval Retreat Formula). The victor spends a damage pool of `0.5 ×` the beaten side's strength on whole hulls, weakest (lowest durability) first: a hull sinks only when the remaining damage covers its own durability, and the victor always keeps at least one hull afloat. Left-over damage is discarded.
 
 **Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Interception sets the attacker when a patrol or blockade wins its roll; a beaten side with safe adjacent water may retreat instead of losing every hull. The Beachhead marker is carried by `FleetState` but does not change combat strength.
 
