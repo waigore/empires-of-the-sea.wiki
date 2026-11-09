@@ -224,6 +224,30 @@ Diplomacy phase runs before Movement. Declarations and peace take effect for the
 
 The following Given–When–Then criteria are testable conditions for diplomacy behaviour. Implementation: diplomacy-resolution _(CT program spec; out of wiki scope)_; phase ordering: turn-resolution-phases _(CT program spec; out of wiki scope)_.
 
+- Given an AI Great Power at peace with the human court has improve-relations desire `>= 50` and its next overture stage is cost-free  \
+  When the diplomacy phase selects its one order and no proposal already waits  \
+  Then the system queues one overture proposal and suspends the phase until the human answers; no second rival proposal is queued that turn.
+
+- Given a queued overture proposal from an AI Great Power and the human court  \
+  When the human accepts it  \
+  Then the system advances the overture chain in both directions using the shared rules, records `overtureEstablished`, deducts nothing from the human treasury (the proposing rival pays), and starts the pair's 2-turn improve-relations cooldown.
+
+- Given a queued rival proposal of any kind and the human court  \
+  When the human refuses it  \
+  Then the system changes no relation score, records `proposalRefused`, and starts that pair's 2-turn improve-relations cooldown.
+
+- Given a queued alliance proposal from an AI Great Power, relations at `76` or better, and no formal alliance  \
+  When the human accepts it  \
+  Then the system runs the shared `form_alliance` rules, setting the formal alliance flag and clamping the relation into the Allied band.
+
+- Given a legal `Declare War`, or an `Offer Peace` while at war, and an otherwise eligible proposal  \
+  When the AI court selects its one order  \
+  Then `Declare War` outranks every peaceful order and `Offer Peace` outranks the proposal; proposals compete only with each other at peace, alliance winning a utility tie.
+
+- Given a waiting rival proposal  \
+  When the campaign is saved and loaded  \
+  Then the proposal still waits for the human court's answer.
+
 - Given a new game has started with at least two Great Powers  
   When the system initializes diplomatic relations at turn index 0  
   Then the system sets each unordered Great Power pair to relation state `AT_PEACE`, relation score `50`, relation level `Neutral`, and records `sinceTurn = 0` and `lastInteractionTurn = 0`.
