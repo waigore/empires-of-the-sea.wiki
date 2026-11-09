@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-05](dr-20261109-05) | Great Power defeat: terminal fall ends that crown | Great Power defeat | accepted |
 | [DR-20261109-04](dr-20261109-04) | Voyages into the New World: landfall, exploration, and what never crosses | New World visibility | accepted |
 | [DR-20261109-03](dr-20261109-03) | Merchant cargo: the home fleet pays the freight | Merchant cargo and world-market imports | accepted |
 | [DR-20261109-02](dr-20261109-02) | A captured capital: the court moves, or the crown falls | Capital loss and reassignment | accepted |

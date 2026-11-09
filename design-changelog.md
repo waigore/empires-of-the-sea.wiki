@@ -13,6 +13,11 @@ Format per entry:
 
 ---
 
+## DR-20261109-05 — Great Power defeat: terminal fall ends that crown
+- **Change:** A Great Power is defeated on terminal fall only (capital lost and no reassignment seat left); human fall ends the session with a defeat plate, AI fall removes that crown and play continues; military victory and calendar end stay.
+- **Impact:** [victory](victory), [capital-and-connectivity](capital-and-connectivity) § Great Power fall, [campaign-persistence](campaign-persistence); code deferred (wiki-only).
+- **Record:** [DR-20261109-05](dr-20261109-05)
+
 ## DR-20261109-04 — Voyages into the New World: landfall, exploration, and what never crosses
 - **Change:** New World land stays `unknown` until `explore`, a landing (one tile plus its neighbours), a ship's coastal ring, or ownership reveals it; Explorer/Spy presence only holds already-charted tiles, `prospect` reveals nothing, and discovery techs stay regional.
 - **Impact:** [fog-and-exploration](fog-and-exploration) § New World arrival and what never crosses, § Visibility Levels, § Prospecting, § Explorer vs Spy; [civilian-units](civilian-units) § Spy; `scripts/rules/visibility.gd`, `civilian_movement.gd`, `map_play_turn.gd`, `tests/test_visibility.gd`.

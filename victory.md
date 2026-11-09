@@ -8,12 +8,30 @@
 
 ---
 
-## Current scope: Military Victory Only
+## Current scope: military victory, Great Power defeat, calendar end
+
+Three campaign endings coexist ([DR-20261109-05](dr-20261109-05), [DR-20261108-05](dr-20261108-05)):
+
+1. **Military victory** — a Great Power holds enough of the Old World.
+2. **Great Power defeat** — a Great Power suffers terminal capital fall.
+3. **Calendar campaign end** — the age reaches its stop year without a military victory.
+
+### Military victory
 
 - **Condition:** A Great Power controls **31 or more Old World provinces**. Control means the province’s owner is that Great Power (i.e. the province’s `ownerId` equals the GP’s player id).
 - **Province identity:** Ownership and counting of provinces for the victory check use the same province identity and lookup rules as the rest of the game: prefixed province id (`regionId|localId`) and region-scoped lookup. See [world-model-identity](world-model-identity). The **Old World** region identity (e.g. `oldWorld`) is defined in [world-model](world-model) (§ Regions).
 - **Eligibility:** Only Great Powers are eligible. Minor Nations and Tribes do not win.
 - **Tie-breaking:** If two or more GPs each control ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id (deterministic).
+
+### Great Power defeat (terminal fall)
+
+- **Condition:** A Great Power is **defeated** exactly when it suffers **terminal fall**: its capital province is lost and it has **no owned province left in its original region**, so the court cannot reassign ([capital-and-connectivity](capital-and-connectivity) § Capital loss and reassignment; [DR-20261109-02](dr-20261109-02)). Losing the capital while another owned province remains in that region only moves the court — that is **not** defeat.
+- **Who:** Great Powers only (human or AI). Minor Nation and Tribe terminal fall is map cleanup only; it is not a player-defeat ending.
+- **Fall effects:** Same as terminal fall — every remaining province in every region passes to the conqueror of the lost seat; armies and squadrons leave play; diplomacy for that crown is dropped; the crown leaves active play.
+- **Human Great Power defeated:** the session ends for orders and turn advance. The app mounts the **defeat** variant of the campaign-end plate. Defeat does **not** by itself grant military victory to the conqueror.
+- **AI Great Power defeated:** that crown is removed; the campaign **continues** for remaining Great Powers toward military victory or calendar end.
+- **State:** Human defeat is recorded on the campaign (distinct from `Game.victory` military win and from calendar halt). When set, the game is finished for that human session the same way a military victory finishes it for turn-advance purposes.
+- **Timing:** Defeat is recognized when terminal fall resolves (close of Combat / capital-loss pass), before the next Extraction phase — the same moment the fall effects apply.
 
 ---
 
@@ -24,7 +42,7 @@ When the campaign reaches the **calendar cap** — the last full turn whose year
 - **Declared winner (halted campaigns / summaries):** Among Great Powers in `Game.players`, the standing is the player id with the **strictly highest** `greatPowerPowerScore` (see [diplomacy](diplomacy) § Great Power power score). If two or more GPs tie for the highest score, or there are no eligible scorers, the declared winner is **no-one** (represented as a null/absent winner id in summary JSON).
   - **Strength term:** `regimentStrength` is the GP's **public order-of-battle strength** — the same regiment aggregate the diplomacy dossier shows the human (FPN + FPM summed over the GP's land armies, *without* the general medal multiplier). This keeps the number readable by the human UI and never an AI-internal estimate.
   - **Provinces:** `provinceCount` counts **every** province the GP owns in both regions, Old and New World.
-- **UI:** The app must not allow further orders or full-turn resolution when `calendarCampaignHalted` is true (same blocking category as military victory for "Next turn"). The campaign-complete presentation is the calendar variant of the same victory overlay (title "CAMPAIGN COMPLETE"), mounted when `calendarCampaignHalted && victory == null`; the military overlay wins if `victory != null`.
+- **UI:** The app must not allow further orders or full-turn resolution when `calendarCampaignHalted` is true (same blocking category as military victory for "Next turn"). The campaign-complete presentation is the calendar variant of the same victory overlay (title "CAMPAIGN COMPLETE"), mounted when `calendarCampaignHalted && victory == null` and the human is not defeated; the military overlay wins if `victory != null`; the defeat overlay wins if the human Great Power is defeated.
 
 ---
 
@@ -33,6 +51,7 @@ When the campaign reaches the **calendar cap** — the last full turn whose year
 - **When:** At the **end of each turn**, after all phases (Orders through Build/Work) have run, during the **End-of-turn** phase.
 - **Logic:** Count Old World provinces by owner; if any GP has count ≥ 31, set the game’s victory state (winner player id, victory type military, turn number). If victory is already set, leave it unchanged (no re-check).
 - **State:** `Game.victory` holds `VictoryState` (winnerPlayerId, type, turnNumber). When non-null, the game is finished.
+- **Defeat interaction:** If the human Great Power already fell this turn, the session is already finished by defeat; do not open a military-victory plate for another crown on that same seal. AI falls never set `Game.victory` by themselves.
 - **Implementation:** See turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § End-of-turn (step (1)).
 
 ---
@@ -45,26 +64,29 @@ When the campaign reaches the **calendar cap** — the last full turn whose year
 - **Tie-breaking:** When two or more GPs each have ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id.
 - **UI:** When `Game.victory != null`, the app shows the victory screen and does not allow further orders or turn advancement.
 - **Calendar halt:** when the calendar cap is reached without military victory (`calendarCampaignHalted && victory == null`), the app shows the campaign-complete variant and likewise allows no further orders or turn advancement; save, load and return to main menu stay available.
+- **Great Power defeat:** terminal fall of a Great Power (empty original region after capital loss) defeats that crown; human defeat mounts the defeat plate and seals turns; AI defeat removes that crown and leaves the campaign running; Minor/Tribe fall is not defeat ([DR-20261109-05](dr-20261109-05)).
 
 ---
 
 ## Victory Screen (UI)
 
-One plate serves both endings; only the variant's words differ.
+One plate family serves military victory, human defeat, and calendar end; only the variant's words differ.
 
 - When `Game.victory != null`, the app shows the **victory overlay** (`VictoryOverlay` / `VictoryPanel` on `GameScreen`) in the military variant.
-- When `calendarCampaignHalted` and `victory == null`, the same overlay mounts in the **campaign-complete** variant.
+- When the **human Great Power is defeated**, the same overlay mounts in the **defeat** variant (human session finished; conqueror is named in the detail/tagline, but is not awarded military victory by this plate alone).
+- When `calendarCampaignHalted` and `victory == null` and the human is not defeated, the same overlay mounts in the **campaign-complete** variant.
 - **Content (military):** Winner’s display name, victory type label (e.g. “Military victory”), turn number. Option to return to main menu or view final state.
-- **Content (calendar):** Title "CAMPAIGN COMPLETE"; detail line "Year · Turn T"; standing line names the declared winner ("&lt;Name&gt; holds the age.") or, on a tie, "The age is divided — no crown is declared."; same tagline rule as the military plate ("The age belongs to your crown." when the human is declared).
-- **View final state** is the one path back to the map: it dismisses the plate, keeps the map pannable, and never reopens orders or turns. The in-game pause menu stays reachable (Save / Load / Main Menu), so a halted campaign can still be saved.
-- No further orders or turn advancement once victory is set or the calendar campaign is halted.
+- **Content (defeat):** Title naming defeat (e.g. "DEFEAT"); standing line names the fallen human crown and the conqueror of the lost seat; tagline makes clear the age ended for that court. Same continue path as other variants.
+- **Content (calendar):** Title "CAMPAIGN COMPLETE"; detail line "Year · Turn T"; standing line names the declared winner ("<Name> holds the age.") or, on a tie, "The age is divided — no crown is declared."; same tagline rule as the military plate ("The age belongs to your crown." when the human is declared).
+- **View final state** is the one path back to the map: it dismisses the plate, keeps the map pannable, and never reopens orders or turns. The in-game pause menu stays reachable (Save / Load / Main Menu), so a halted or defeated campaign can still be saved.
+- No further orders or turn advancement once victory is set, the human is defeated, or the calendar campaign is halted.
 
 ## Persistence
 
-A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. A halted (calendar-cap) campaign is saved and reloaded with the same turn, the halt flag and the full snapshot, and its campaign-complete plate re-mounts with the seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
+A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. A save made after **human Great Power defeat** restores the defeated campaign; loading re-mounts the defeat plate and keeps the end-turn seal shut. A halted (calendar-cap) campaign is saved and reloaded with the same turn, the halt flag and the full snapshot, and its campaign-complete plate re-mounts with the seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
 
 ---
 
 ## Out of scope
 
-Alternative victory types (Economic, Scientific, Peaceful, Score) are not implemented. They may be added in a later phase per GDD.
+Alternative victory types (Economic, Scientific, Peaceful, Score) are not implemented. They may be added in a later phase per GDD. Great Power defeat by terminal fall **is** in scope ([DR-20261109-05](dr-20261109-05)); treating Minor/Tribe fall or mere capital reassignment as player defeat is not.

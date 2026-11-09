@@ -166,22 +166,18 @@ If a **capital-bearing faction** (Great Power, Minor Nation, or Tribe) no longer
 **Fatal error:** If reassignment must run for a chosen province but `townTileKey` is null, empty, or not parseable to a `CapitalTile` for that province id, The System **throws** a dedicated fatal error, emits **`logic:`** logs at **error** level with **full error and stack trace** for diagnostics, and the host treats this as **end of game** (turn resolution does not complete). The same logging and propagation apply to any other unexpected failure during reassignment, and apply equally to Great Power, Minor Nation, and Tribe reassignment paths.
 
 If the faction has **no** owned provinces in the original region, The System sets `capitalProvinceId` and `capitalTile` to `null` for that faction and performs no throws from the missing-town rule above.
-**Current product (DR-20261109-02).** The tile model stores no per-province `townTileKey`; a reassigned seat takes the province tile nearest the province centre (ties by row then column). Seats are recorded by the capital flag and compared against a snapshot taken before Combat, then resolved at the close of the same Combat phase. A reassigned Great Power seat is set to town development **4**; Minor Nations and Tribes keep their new seat's level. The captured province's capital flag and seat tile are cleared. A crown left with **no** owned province in its original region falls outright — its provinces in every region pass to the conqueror of the lost seat, its remaining regiments and squadrons leave play, and its diplomacy records are dropped; the port-provinces test above is read as satisfied vacuously because port connectivity is measured to a capital that no longer exists.
+**Current product (DR-20261109-02).** The tile model stores no per-province `townTileKey`; a reassigned seat takes the province tile nearest the province centre (ties by row then column). Seats are recorded by the capital flag and compared against a snapshot taken before Combat, then resolved at the close of the same Combat phase. A reassigned Great Power seat is set to town development **4**; Minor Nations and Tribes keep their new seat's level. The captured province's capital flag and seat tile are cleared. A crown left with **no** owned province in its original region falls outright — its provinces in every region pass to the conqueror of the lost seat, its remaining regiments and squadrons leave play, and its diplomacy records are dropped; the port-provinces test above is read as satisfied vacuously because port connectivity is measured to a capital that no longer exists. For a **Great Power**, that terminal fall is also **defeat** ([victory](victory) § Great Power defeat; [DR-20261109-05](dr-20261109-05)).
  For Minor Nations and Tribes, that empty-region condition is also the trigger for **terminal fall** (see § Minor Nation and Tribe terminal fall).
 
 ### Great Power fall (loss of capital and ports)
 
-For **Great Powers only**, the capital loss rules have an additional terminal case:
-
-- If, after combat resolution and capital reassignment, a Great Power:
-  - no longer owns its original capital province, **and**
-  - has **no remaining port provinces** that can serve as a valid capital (i.e. no owned province with a port tile connected per § Port connection to capital),
-- then that Great Power **forfeits** (falls) during turn resolution.
+For **Great Powers only**, terminal fall is the empty-region case already stated under **Current product (DR-20261109-02)** above: after combat and capital-loss resolution, the Great Power no longer owns its capital province **and** has **no owned province left in its original region**, so reassignment cannot seat a new court. The older “no remaining port provinces” wording is superseded by that product note and by [DR-20261109-02](dr-20261109-02).
 
 When a Great Power falls:
 
 - All provinces previously owned by that Great Power (in all regions) are transferred to the faction that currently owns its last capital province (the conqueror of the original capital in this sequence).
 - The fallen Great Power is removed from active play (no further turns, orders, or capital), and its remaining fleets and units are disbanded (removed from world state) unless a future ruleset explicitly describes an alternative transfer behaviour.
+- **Defeat** ([victory](victory) § Great Power defeat; [DR-20261109-05](dr-20261109-05)): that fall **defeats** the Great Power. If the fallen crown is the **human** Great Power, the campaign session ends and the defeat plate mounts. If the fallen crown is an **AI** Great Power, the crown is removed and the campaign **continues** for remaining Great Powers. Defeat does not by itself grant military victory to the conqueror.
 
 This Great Power fall check runs **after** combat and capital reassignment, and **before** the next Extraction phase so that connectivity and extraction for remaining factions are computed with the updated ownership and player list.
 
