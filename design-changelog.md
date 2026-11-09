@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-22 — Rival colonisation, town roads, parity and market trade
+- **Change:** Rivals now send an idle Explorer (or Builder for overseas land) by squadron through a Passage and land on the far coast; Engineers connect every province town to the capital network on the shortest owned path; Minor land regiments upgrade in place to the strongest Great Power's era after movement; and each court sells above its reserve plus production inputs and bids short build inputs on free holds, with per-crown cargo accounting.
+- **Impact:** [ai-architecture](ai-architecture); `scripts/ai/ai_colonisation_planner.gd`, `ai_town_roads.gd`, `ai_market_planner.gd`, `scripts/rules/military_parity.gd`, `scripts/map/map_play_colonisation_ai.gd`, `map_play_economy_ai.gd`, `map_play_turn.gd`, `world_market.gd`, `trade_cargo.gd`, `tests/test_ai_colonisation.gd`, `test_ai_town_roads.gd`, `test_ai_market.gd`, `test_military_parity.gd`, `docs/ai.md`.
+- **Record:** [DR-20261109-22](dr-20261109-22)
+
 ## DR-20261109-21 — The full-AI observer: drive loop, campaign bound and metrics
 - **Change:** An empty human slot set runs every Great Power on the shipped planners through the same order pipeline, keeping the standard new-game start; no consent decision queues, battles auto-resolve, a fallen AI crown is removed like a rival, and an observer campaign is endless by default with military victory still ending it. One merged trace per resolved turn feeds a live dashboard and a headless JSONL/summary export; per-crown metrics cover provinces and victory progress, power and rank, forces, ledger, wars and last-turn orders.
 - **Impact:** [AI architecture](ai-architecture) § Full-AI observer, [turn-trace-interpretation](turn-trace-interpretation) § Observer export, [game-setup](game-setup) § Human/AI slot assignment; `PlaySession.observer_mode`, `scripts/ai/ai_turn_log.gd`, `scripts/map/map_play_observer.gd`, `scripts/ui/ai_observer_panel.gd`, map play adapters, `tools/ai_vs_ai.gd`, `tests/test_ai_observer.gd`.

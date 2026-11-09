@@ -46,6 +46,35 @@ dashboard and a headless JSON export; the per-crown metrics contract (provinces
 and victory progress, power and rank, forces, ledger, wars and last-turn orders)
 is fixed by [DR-20261109-21](dr-20261109-21).
 
+**Colonisation voyages (Empires of the Sea).** A rival with no civilian in the
+other region docks at a colonist's port, takes an idle Explorer aboard — or a
+Builder when it already owns overseas land — sails one zone per turn, crosses at
+a Passage and lands on the first legal coast. Explorers may land anywhere;
+Builders need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own
+every gate, and the ordinary civilian planner prospects or improves once the
+colonist is ashore. See [DR-20261109-22](dr-20261109-22).
+
+**Town-per-province roads (Empires of the Sea).** Every province town must reach
+the capital network before its Town rule connects the estates beside it. An idle
+Engineer ranks the first unroaded tile on the shortest owned-land path from each
+unconnected town to that network; the candidate is validated by `CivilianWork`
+like any player order. Town roads outrank incidental works but not a court's own
+fort when invaded. See [DR-20261109-22](dr-20261109-22).
+
+**Minor regiment parity (Empires of the Sea).** After movement and before combat,
+the strongest Great Power's buildable land-regiment era becomes every Minor
+Nation's effective level. Minor land regiments upgrade in place to the best
+same-category type at or below that era; nothing downgrades, and Tribes stay at
+level 1 ([factions](factions) § Minor military parity). See
+[DR-20261109-22](dr-20261109-22).
+
+**World-market participation (Empires of the Sea).** A rival sells tradeable
+stock above its reserve and this turn's production inputs — at most three types,
+ten units each — then bids short build inputs with the cargo holds the colonies
+left. Imports are capped per crown (three bid types, six with Trade Fairs, five
+units each) and the court keeps a £500 floor. Sells spend no holds; every order
+clears through `WorldMarket`. See [DR-20261109-22](dr-20261109-22).
+
 ## Related
 
 - [AI personalities](ai-personalities)

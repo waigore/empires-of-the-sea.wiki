@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261109-22](dr-20261109-22) | Rival colonisation, town roads, parity and market trade | Deferred AI behaviours | accepted |
 | [DR-20261109-21](dr-20261109-21) | The full-AI observer: drive loop, campaign bound and metrics | Full-AI observer | accepted |
 | [DR-20261109-20](dr-20261109-20) | Rivals fill their research slots | AI research selection and funding | accepted |
 | [DR-20261109-19](dr-20261109-19) | Rival planner scores and ties | AI economy and civilian planner arithmetic | accepted |

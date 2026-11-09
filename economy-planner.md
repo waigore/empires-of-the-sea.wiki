@@ -34,8 +34,9 @@ inputs add one weight), allocates whole runs greedily under labour and inputs,
 and trains the highest affordable worker tier up to `economy.worker_target`;
 see [DR-20261109-14](dr-20261109-14) and, for the score arithmetic and
 tie-breaks, [DR-20261109-19](dr-20261109-19). The research planner fills rival
-slots each turn ([DR-20261109-20](dr-20261109-20)); trade and cargo planners
-remain deferred.
+slots each turn ([DR-20261109-20](dr-20261109-20)); the market planner sells
+above the reserve and bids short build inputs
+([DR-20261109-22](dr-20261109-22)). Cargo route planning remains deferred.
 
 ## Related
 

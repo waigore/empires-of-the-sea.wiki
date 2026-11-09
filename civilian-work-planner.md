@@ -28,9 +28,12 @@ Orchestrator may force civilian work on when extraction feedstock emergencies ar
 
 `AiCivilianPlanner` issues one `CivilianWork`-validated order per idle rival
 civilian: Builders improve the resource furthest below
-`civilian.need_target`, Engineers build resource roads, a province port or (at
-war) a capital fort, Explorers prospect and walk toward minerals, and Rail
-Builders upgrade roads. Each rival musters one Explorer, Builder and Engineer
+`civilian.need_target`, Engineers first link each province town to the capital
+network and then build resource roads, a province port or (at war) a capital
+fort, Explorers prospect and walk toward minerals, and Rail Builders upgrade
+roads. Rivals also send an idle Explorer or Builder by squadron to the other
+region ([DR-20261109-22](dr-20261109-22)). Each rival musters one Explorer,
+Builder and Engineer
 at its capital and trains up to `civilian.max_civilians`; explore, merchant and
 spy orders remain deferred. See [DR-20261109-14](dr-20261109-14); scoring and
 ties: [DR-20261109-19](dr-20261109-19).
