@@ -41,7 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
-| [DR-20261109-19](dr-20261109-19) | Rival planner scores: weights, ties and the walk to work | AI economy and civilian planner arithmetic | accepted |
+| [DR-20261109-19](dr-20261109-19) | Rival planner scores and ties | AI economy and civilian planner arithmetic | accepted |
 | [DR-20261109-18](dr-20261109-18) | Town development and production depth | Town development, transport caps, town manufacturing | accepted |
 | [DR-20261109-17](dr-20261109-17) | Colonists sail, colonies ship: overseas civilians and cargo | New World colonisation | accepted |
 | [DR-20261109-16](dr-20261109-16) | Stations, interception, retreat and cargo raids | Naval missions | accepted |

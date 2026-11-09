@@ -1,8 +1,8 @@
 # Design Changelog
 
-## DR-20261109-19 — Rival planner scores: weights, ties and the walk to work
-- **Change:** Fixes the arithmetic behind DR-20261109-14: production deficits are multiplied by the recipe weight (build inputs add one more weight), Builder estates weight the shortfall and add 10 on unimproved tiles, Engineer/rail scores stack the documented bonuses, candidates tie-break by score → action → tile, and a rival civilian walks one legal tile per turn to its work tile instead of teleporting.
-- **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `ai_civilian_path.gd`, `tests/test_ai_economy.gd`.
+## DR-20261109-19 — Rival planner scores and ties
+- **Change:** Fixes the arithmetic behind DR-20261109-14: production deficits are multiplied by the recipe weight (build inputs add one more weight), Builder estates add `improvement_weight` plus shortfall × 10 and 10 more on unimproved tiles, Engineer and rail scores stack the documented bonuses, and candidates tie-break by score → row-major tile → action name. Work may still target a tile the unit is not on (civilian-units § Work Types); only an idle Explorer walks toward an unprospected mineral.
+- **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `tests/test_ai_rules.gd`.
 - **Record:** [DR-20261109-19](dr-20261109-19)
 
 ## DR-20261109-18 — Town development and production depth
