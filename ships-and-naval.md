@@ -270,7 +270,7 @@ interceptChance = clamp(missionFactor × ratio, 0.05, 0.85)
 
 current product contract: these interception factors are hardcoded in logic (`patrol=0.5`, `blockade=0.9`, clamp `0.05..0.85`) and are not loaded from ruleset configuration.
 
-Interception tech/composition bonus is not applied as a separate path in current product; this is deferred.
+Interception tech bonus: **Privateering Companies** multiplies the intercepting fleet's `Σ interceptRating` by `1.25` before the clamp (see § Trade and Transport Interception); no other interception tech/composition bonus is applied in current product.
 
 
 ---
@@ -332,7 +332,7 @@ current product contract: trade/transport interception uses hardcoded constants 
 
 **Privateering bonus:** When an intercepting enemy fleet's owner has `privateering_companies` unlocked ([tech-tree-naval](tech-tree-naval)), that fleet's `interceptRating` contribution to `base` is multiplied by `kPrivateeringTradeRaidBonus = 1.25` (and movement interception by `kPrivateeringInterceptBonus = 1.25`) before the documented clamps. The bonus applies only to owners holding the tech and never when it is locked. Normative constants and ACs: naval-movement-resolution _(CT program spec; out of wiki scope)_.
 
-**Current product ([DR-20261109-16](dr-20261109-16)).** Hostile **Patrol** or **Blockade** squadrons in a sea zone bordering the victim's coast raid that turn's world-market imports. Chance is `base × blockadeBonus × (1 − escortFactor)` with `blockadeBonus = 1.25` and `escortFactor = min(0.5, escortHull / cargoHull × 0.3)`; cargo loss uses a `0.3…0.7` efficiency by relative strength. Losses leave the stockpile before the ledger closes. Civilian/home-fleet hull losses and the privateering bonus stay deferred.
+**Current product ([DR-20261109-16](dr-20261109-16)).** Hostile **Patrol** or **Blockade** squadrons in a sea zone bordering the victim's coast raid that turn's world-market imports. Chance is `base × blockadeBonus × (1 − escortFactor)` with `blockadeBonus = 1.25` and `escortFactor = min(0.5, escortHull / cargoHull × 0.3)`; cargo loss uses a `0.3…0.7` efficiency by relative strength. The privateering bonus applies to `base` through the interceptor's `Σ interceptRating`. Losses leave the stockpile before the ledger closes. Civilian/home-fleet hull losses stay deferred.
 
 ---
 
