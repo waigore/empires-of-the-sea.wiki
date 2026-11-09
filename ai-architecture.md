@@ -31,7 +31,20 @@ Design principles:
 
 Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
-**Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat. A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength), and while at peace: that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog, and earns a sighting report only in a sea zone the human already charts. Patrol, Blockade, Beachhead, interception and returning to port remain unimplemented.
+**Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat. A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength), and while at peace: that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog, and earns a sighting report only in a sea zone the human already charts. Returning to port remains unimplemented.
+
+**Overseas invasions (Empires of the Sea).** With no hostile province on its own
+border, a court with a lawful far shore — a declared enemy's coast, or a Tribe's,
+which needs no declaration — detaches as many of the Home Army's weakest
+regiments as an idle squadron can carry (one keeps the seat), docks the squadron
+at the army's harbour, boards it, sails to the Passage, crosses, and marks a
+**Beachhead** on the best coast the army can storm
+(`military.attack_margin_pct` over the walls and defenders, then province score,
+then lowest id). The landing fights the following turn; with no stormable coast
+the troops go ashore on the court's own nearest colony. One legal step a turn
+through `NavalTransport`, `NavalMovement`, `FleetSortie` and `WarpTravel`, and a
+squadron carrying troops is left to this planner rather than the pursuit
+policy. See [DR-20261110-02](dr-20261110-02).
 
 **Minor and Tribe defence (Empires of the Sea).** Minor Nations and Tribes submit no orders and never attack ([factions](factions)). At peace they hold. When a hostile army stands on one of their provinces they detach a relief column from the Home Army — one regiment keeps the seat — and march it onto an invaded province through `ArmyMovement`. The seat is relieved first, then the lowest province id; only one column exists at a time, and the column only enters land the faction owns. See [DR-20261109-15](dr-20261109-15).
 
