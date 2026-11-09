@@ -159,6 +159,7 @@ The **home fleet** is a special fleet for each Great Power:
   - Naval move orders targeting the home fleet do not change its location.
   - Mission orders cannot set the home fleet's mission to `patrol`, `blockade`, `beachhead`, or `defend`; its mission is effectively `none`.
 - Only **sea‑going fleets** (non‑home fleets) participate in missions (`Move`, `Patrol`, `Blockade`, `Beachhead`, `Defend`); ships must leave the home fleet before they can be used for these missions.
+- **Sortie ([DR-20261109-17](dr-20261109-17)).** The home fleet in port at the crown's seat may **put to sea** into a sea zone bordering that port. The sortie spends its move and turns the squadron into an ordinary sea-going fleet; while it is away the crown has **0 home cargo holds** (the harbour slip can still launch a new hull) until a squadron moors at the seat again. This is the single-squadron expression of "ships leave the home fleet when they receive a naval move order".
 
 ### Cargo holds and capacity
 
@@ -203,6 +204,10 @@ Land armies reach another shore aboard a squadron ([DR-20261109-08](dr-20261109-
 - **Passages:** troops cross a warp passage with their squadron and follow it into the destination region.
 - **Hostile shores:** landing on a province the crown does not own requires the **Beachhead** mission. **Current product ([DR-20261109-13](dr-20261109-13)):** a sea-going squadron marks a hostile coastal province that borders its sea zone; marking spends its move/mission, the marker opens on the following turn, and the squadron's carried army may land there, consuming the marker. The marker is lost if the squadron sails, docks or is sunk, and expires at the end of the ready turn if unused.
 - **Losses:** a squadron sunk in naval combat takes its embarked army with it. A squadron cannot break up a hull if that leaves fewer hulls than carried regiments.
+
+### Civilian passengers
+
+Civilians reach another shore as **passengers**, never as regiments ([DR-20261109-17](dr-20261109-17)): **one hull carries one civilian**, and a squadron carrying an army carries none. Boarding takes a civilian in the province where the squadron is **in port**; it spends the civilian's move and the squadron keeps its own. A squadron lands a civilian at its **port province** or — at sea — on a **coastal land tile bordering its sea zone**; Explorers and Merchants may land on any coast, while Builder, Engineer, Rail Builder and Spy need **crown land** (a purchased deed counts). A landing reveals the tile and its orthogonal neighbours ([fog-and-exploration](fog-and-exploration) § New World arrival) and never the province. Passengers cross a passage with their squadron and drown with a sunk one; a squadron cannot break up a hull while that would leave fewer hulls than passengers.
 
 ---
 

@@ -64,6 +64,14 @@ Spy does not have explore/prospect; Spy's garrison reveal is handled by visibili
 
 ---
 
+### Overseas deployment
+
+[DR-20261109-17](dr-20261109-17). A civilian reaches the New World aboard a crown squadron; no settler unit exists.
+
+- **Boarding.** A civilian standing in a province where its owner keeps a squadron **in port** may board it. One hull carries one civilian; a squadron carrying an army carries none. Boarding spends the civilian's move and takes it off the map; the squadron keeps its own move.
+- **Landing.** A squadron carrying colonists may put one ashore at its **port province**, or — at sea — on a **coastal land tile** bordering its sea zone. Explorers and Merchants may land on any coast; Builder, Engineer, Rail Builder and Spy need **crown land** (a purchased deed counts). A landing reveals the tile and its orthogonal neighbours ([DR-20261109-04](dr-20261109-04)) and never the province. A civilian may land the same turn it boarded and sailed.
+- **Passages and losses.** Colonists cross a warp passage with their squadron. A squadron sunk in naval combat takes its passengers with it, and a squadron cannot break up a hull while that would leave fewer hulls than passengers (regiments or colonists).
+
 ### Per-player tile exclusivity (Builder, Engineer, Merchant)
 
 - **Rule:** For a given **player** and **tile** (`targetTileKey`), at most **one** of that player's **Builder**, **Engineer**, or **Merchant** units may have **active or newly assigned** work targeting that tile in a turn. This applies to:
@@ -149,6 +157,18 @@ Multi-turn progress for all civilian work is tracked in the model and resolved d
 - Given a player controls at least one Builder, Engineer, or Merchant unit and any of those units already has active multi-turn `currentWork` whose `tileKey` is `T`  
   When the player submits a new `WorkOrder` for any of their Builder, Engineer, or Merchant units with `targetTileKey = T` in the same turn  
   Then the system rejects the new work order during validation with a reason that clearly indicates the tile already has development or purchase work for that player, and the new order is not added to that player's `workOrdersByPlayerId`.
+
+- Given a civilian stands in a province where its owner keeps a squadron in port, the squadron carries no army, and it has a hull free for one more civilian  
+  When the player boards that civilian  
+  Then the system marks it embarked on that squadron, removes it from the land (spending its move), and the squadron may sail afterwards.
+
+- Given a squadron carrying colonists is at sea in a zone bordering a coastal land tile  
+  When the player lands a colonist there  
+  Then the system places the civilian on that tile, reveals the tile and its orthogonal neighbours to the owner, and the other type rules (crown land for Builder/Engineer/Rail Builder/Spy) still decide whether the tile is legal.
+
+- Given a squadron is sunk in naval combat while it carries colonists  
+  When the system applies the battle's losses  
+  Then every carried civilian is removed from the game with the squadron.
 
 - Given a player submits multiple `WorkOrder`s in the same turn for their Builder, Engineer, or Merchant units where two or more of those work orders have `targetTileKey` equal to the same tile `T`  
   When the system validates that player's work orders in submission order  

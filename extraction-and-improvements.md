@@ -152,6 +152,12 @@ Tech only **allows** building — it does not upgrade existing tiles. Ports and 
 
 Connected tiles' effective yields are summed by commodity. **Same-region:** added to owning player's stockpile. **Overseas:** sea transport step (cargo limit + priority). No per-province storage. See [stockpiles-and-production](stockpiles-and-production).
 
+**Overseas delivery ([DR-20261109-17](dr-20261109-17)).** A Great Power's overseas region yields through that region's **port/road network** — no capital tile seeds connectivity abroad, so an unconnected overseas estate produces nothing to ship. The home fleet's cargo holds are shared with trade and **extraction claims them first**: each hold carries one ton of any commodity, and when the holds are short the **richest commodity per hold** ships first (commodities sort by base price descending, ties by id ascending). Delivered tonnage enters the central stockpile during Extraction. Undelivered tonnage is **not carried and not stored** — there is no per-province storage — and the turn summary reports what was left abroad. Home-region yield never needs a hold.
+
+- Given a Great Power owns a connected overseas estate yielding `Q` tons and its home fleet has `H` free cargo holds this turn after its own imports and the overseas reservation  
+  When the Extraction phase resolves  
+  Then `min(Q, H)` tons of that commodity are delivered to the stockpile, richest commodity first, and the remainder is reported as left abroad.
+
 ### Capital tile grain bonus (Great Powers)
 
 Each **Great Power** player with a non-null **`capitalTile`** receives a fixed quantity of **`grain`** added to **land** (same-region) extraction totals **every Extraction phase**. The default amount is **5** per turn (`capitalTileGrainBonusPerTurn` in program-level `StartingResourcesConfig`, copied onto `Game` at setup for saves). This bonus is **not** tied to terrain resources on the capital tile (capital tiles remain non-extractable per § Extraction Formula) and applies **unconditionally** — it does **not** require connectivity, blockade state, or overseas paths. Minor Nations and Tribes do not use this rule (they are not `Game.players`). Scenarios may set the bonus to **0** via starting-resources config.
