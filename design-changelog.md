@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-20 — Rivals fill their research slots
+- **Change:** After each rival economy resolves, every empty `ResearchState` slot is filled from `researchable()`; score combines the personality domain weight on the tech category, the court's store shortfall on capped commodities, and a war bonus on military/naval branches, with era then id as tie-breaks; `research.funding_index` picks the funding preset. Dead caps are skipped and discovery techs wait for a reveal.
+- **Impact:** [ai-architecture](ai-architecture), [economy-planner](economy-planner), [ai-parameter-registry](ai-parameter-registry); `scripts/ai/ai_research_planner.gd`, `ai_parameter_registry.gd`, `scripts/map/map_play_economy_ai.gd`, `tests/test_ai_research.gd`, `docs/ai.md`, `docs/technology.md`.
+- **Record:** [DR-20261109-20](dr-20261109-20)
+
 ## DR-20261109-19 — Rival planner scores and ties
 - **Change:** Fixes the arithmetic behind DR-20261109-14: production deficits are multiplied by the recipe weight (build inputs add one more weight), Builder estates add `improvement_weight` plus shortfall × 10 and 10 more on unimproved tiles, Engineer and rail scores stack the documented bonuses, and candidates tie-break by score → row-major tile → action name. Work may still target a tile the unit is not on (civilian-units § Work Types); only an idle Explorer walks toward an unprospected mineral.
 - **Impact:** [economy planner](economy-planner), [civilian work planner](civilian-work-planner); `scripts/ai/ai_economy_planner.gd`, `ai_civilian_planner.gd`, `tests/test_ai_rules.gd`.
