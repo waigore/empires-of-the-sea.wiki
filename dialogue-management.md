@@ -29,6 +29,21 @@ Resume contracts are part of turn-resolution control flow (CT seed: pending-inte
 
 Intro is a client-side gate: no resume API, dismiss-only, before orders/end-turn are available.
 
+## Playable slice (Empires of the Sea code)
+
+| Kind | Shipped | Notes |
+|------|---------|-------|
+| overture_target_response | Yes (rival proposal prompt) | Accept / Refuse suspend the turn |
+| intervention_choice | Yes | Intervene / Stand aside / Protest |
+| alliance_offer_response | Yes (rival proposal prompt) | Accept / Refuse |
+| call to arms | Yes | Join / Refuse breaks the alliance |
+| dialogue_flavour | Yes | The envoy strip under the court panel's herald line |
+| game_start_intro | Deferred | No gate before play yet |
+
+Presentation is the court panel and the proposal banner, never a separate modal
+stack; the same state and phase always yield the same point set
+([DR-20261110-04](dr-20261110-04)).
+
 ## Related
 
 - [Dialogue content](dialogue-content-and-yarn)

@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-04 — The court speaks: voiced outcomes and envoy moods
+- **Change:** Rival courts speak their acts in authored period lines under stable `DialoguePoint/<category>/<situation>` keys, filled only with masked `{speaker}`/`{other}` names and picked by a stable hash of (turn, speaker, viewer, point). War, peace, alliances, overtures, calls to arms, intervention, proposals and first contact are voiced; bookkeeping is not, and a quiet court keeps a standing word by relation band. A waiting proposal's face follows the documented mood machine, with the stall read off the queued turn and offer quality as the relation surplus over the offer's own requirement.
+- **Impact:** [dialogue-and-mood](dialogue-and-mood), [dialogue-management](dialogue-management), [dialogue-content-and-yarn](dialogue-content-and-yarn) § Playable slice; `scripts/rules/dialogue_catalog.gd`, `dialogue_mood.gd`, `dialogue_events.gd`, `diplomacy_proposals.gd`, `scripts/ui/diplomacy_panel.gd`, `court_prompts.gd`, `tests/test_dialogue_rules.gd`, `docs/dialogue.md`.
+- **Record:** [DR-20261110-04](dr-20261110-04)
+
 ## DR-20261110-03 — The spy's quiet trade: presence and stolen research
 - **Change:** A Spy may cross any border without a declaration, holds the charted tiles of the province it shadows (never `unknown`), and each rival Great Power it sits in adds +15% RP to a Low-or-better slot studying a tech that court already knows — once per court, summed across courts, added to Industrial Funding's +20% before a single floor (`rp + floor(rp × percent / 100)`). The host is the tile owner, so a purchased deed counts. `counter_spy` and court reports stay deferred.
 - **Impact:** [civilian-units](civilian-units) § Spy, § Playable slice, [tech-tree](tech-tree) § Research Model; `scripts/rules/spy_networks.gd`, `civilian_movement.gd`, `research_turn.gd`, `economy_turn.gd`, `civilian_catalog.gd`, `scripts/economy/economy_controller.gd`, `scripts/map/map_play_espionage.gd`, `map_play_turn.gd`, research/civilian panels, tests, `docs/civilians.md`, `docs/technology.md`.

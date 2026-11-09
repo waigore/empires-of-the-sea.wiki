@@ -29,6 +29,21 @@ Selection is **deterministic** given game state + dialogue seed.
 
 **Reactive gate example:** `attack_on_ally` requires a **formal alliance** treaty—not merely a high informal relation band.
 
+## Playable slice (Empires of the Sea code)
+
+| Area | Shipped | Notes |
+|------|---------|-------|
+| Categories | diplomatic, reactive, negotiation | `event` (battles, era) and `agenda` beats deferred |
+| Portrait moods | all eight | Face only; no portrait art yet |
+| Mood machine | Negotiation (rival proposals) | Stall = turns since queued; quality = relation surplus over the offer's own requirement; seed breaks ties ([DR-20261110-04](dr-20261110-04)) |
+| Determinism | Stable hash of (turn, speaker, viewer, point) | Same words and face after a save; no RNG |
+| Speaker | The other court in the pair | The reader never speaks |
+| Presentation | Court panel `THEIR ENVOY · <MOOD>`; proposal banner | Non-blocking, one line per refresh |
+
+Content lives in `scripts/rules/dialogue_catalog.gd`, the machine in
+`dialogue_mood.gd`, the binding in `dialogue_events.gd`; Yarn runtime and
+localization stay deferred.
+
 ## Related
 
 - [Dialogue management](dialogue-management)

@@ -31,6 +31,16 @@ Variables (names, stage, province, era) personalize text. No asset paths in the 
 
 Content keys must be stable so authored scripts and localization stay aligned. Province variables use prefixed ids ([world-model identity](world-model-identity)).
 
+## Playable slice (Empires of the Sea code)
+
+| Area | Shipped | Notes |
+|------|---------|-------|
+| Content keys | `DialoguePoint/<category>/<situation>` | Stable; 26 points across diplomatic / negotiation / reactive ([DR-20261110-04](dr-20261110-04)) |
+| Authorship | GDScript catalogue, 2–3 variants per point | Yarn scripts and localization deferred; keys stay stable for them |
+| Variables | `{speaker}`, `{other}` | Names arrive already masked; no asset paths, no ids |
+| Options | Accept / Reject / Intervene / Protest / Stand aside / Join / Refuse | Bound to the shipped consent prompts, not Yarn commands |
+| Intro | Deferred | No `game_start_intro` gate yet |
+
 ## Related
 
 - [Dialogue management](dialogue-management)
