@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-23 — The court chronicle: outcomes, not numbers
+- **Change:** The court panel shows the selected pair's diplomatic history under its orders — newest first, stamped `Year Y (Turn N)`, undiscovered parties masked as "Unknown faction", resolutions only (prompts and bookkeeping stay in the raw log) and never a relation number. The stored log is unbounded, a war that clears an overture records it, standing aside records the aggressor, and a colony whose suzerain leaves play records its release.
+- **Impact:** [diplomacy](diplomacy) § Diplomatic History (§ The court chronicle); `scripts/rules/diplomacy_history.gd`, `diplomacy_state.gd`, `diplomacy_rules.gd`, `intervention.gd`, `scripts/ui/diplomacy_panel.gd`, `diplomacy_history_panel.gd`, `tests/test_diplomacy_history.gd`, `tests/test_diplomacy_panel.gd`, `tests/impact_map.toml`, `docs/diplomacy.md`.
+- **Record:** [DR-20261109-23](dr-20261109-23)
+
 ## DR-20261109-22 — Rival colonisation, town roads, parity and market trade
 - **Change:** Rivals now send an idle Explorer (or Builder for overseas land) by squadron through a Passage and land on the far coast; Engineers connect every province town to the capital network on the shortest owned path; Minor land regiments upgrade in place to the strongest Great Power's era after movement; and each court sells above its reserve plus production inputs and bids short build inputs on free holds, with per-crown cargo accounting.
 - **Impact:** [ai-architecture](ai-architecture); `scripts/ai/ai_colonisation_planner.gd`, `ai_town_roads.gd`, `ai_market_planner.gd`, `scripts/rules/military_parity.gd`, `scripts/map/map_play_colonisation_ai.gd`, `map_play_economy_ai.gd`, `map_play_turn.gd`, `world_market.gd`, `trade_cargo.gd`, `tests/test_ai_colonisation.gd`, `test_ai_town_roads.gd`, `test_ai_market.gd`, `test_military_parity.gd`, `docs/ai.md`.

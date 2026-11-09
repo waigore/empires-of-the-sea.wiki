@@ -623,3 +623,24 @@ The game maintains a **diplomatic history log** for each Great Power, consisting
 - **Retention:**
   - Diplomatic history is **unbounded** within a campaign: there is no cap on the number of events persisted in a save.
   - Old saves created before this feature may have an empty or partial history; the game shows **whatever history exists** in the saved Game state without backfilling from current relations.
+
+### The court chronicle (current product)
+
+The court panel renders this log for the selected faction pair, under the order
+list ([DR-20261109-23](dr-20261109-23)):
+
+- **What is shown.** Only resolutions: declarations of war and peace, alliances
+  formed or broken, overtures cleared by war, calls to arms accepted or refused,
+  intervention outcomes, accepted and refused proposals, overtures established
+  or refused, Join Empire, colony formed or released, subsidies set or
+  cancelled, Grant Aid, and first contact. Prompts still awaiting an answer (an
+  offered call to arms, a queued rival proposal) and score bookkeeping stay in
+  the raw log and are not narrated.
+- **Stamp and order.** Newest first, turn then resolution order, each line
+  stamped `Year Y (Turn N)` from the campaign calendar.
+- **Sealed score.** A line names the act and its parties and never prints a
+  relation number, matching the ladder-only relation display.
+- **Masking.** An undiscovered party reads `Unknown faction`; the viewing crown
+  always reads its own name.
+- **Retention.** The log is unbounded and saved with the campaign; old saves
+  load with the history they hold and are never backfilled.
