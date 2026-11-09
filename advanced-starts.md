@@ -17,9 +17,9 @@ Two fixed **advanced start** presets let players begin a campaign at turn **50**
 locked-profile gate below is a CT setup detail, not a rule. On a new campaign
 the bootstrap sets the turn, treasury, workforce, fixed tech list, civilian and
 regiment totals, cargo hulls and court overtures; reveals the human court's New
-World chart; shares up to six contiguous Tribe provinces per Great Power (a
-Tribe keeps at least one province and its capital; on a crowded New World the
-land is split evenly and some crowns hold fewer); and raises prospecting,
+World chart; grows up to six contiguous Tribe provinces per Great Power in
+rotation (a Tribe keeps at least one province and its capital; on a crowded New
+World some crowns hold fewer); and raises prospecting,
 level-1 estates with roads, and the Minor Nation deeds of the tier. Rival fog
 exploration stays deferred, so only the human's fog is painted.
 
