@@ -191,6 +191,15 @@ For **Minor/Tribe targets**, add:
 
 See [DR-20261108-01](dr-20261108-01).
 
+#### Court proposals (DR-20261109-06)
+
+- A rival AI proposal is **queued**, never applied: the diplomacy phase suspends and the court answers Accept or Refuse. One rival proposal may wait at a time; no other rival court queues one that turn.
+- Proposals go to the **human court** only. An overture proposal is the next chain stage, but rivals offer only **cost-free** stages while their treasuries are untracked (the GP auto-embassy makes **Non-Aggression Pact** the live offer).
+- An overture proposal is eligible at improve-relations desire `>= 50` (`diplomacy.improve_min_desire`), off the 2-turn improve-relations cooldown. An **alliance** proposal needs relation `>= 76`, no formal alliance, and uses the agenda's `alliance_bias`; the higher utility wins, alliance preferred on a tie.
+- `Declare War` outranks everything; `Offer Peace` outranks proposals while at war. Accepting runs the shared alliance/overture rules; the **proposing rival pays** and the human treasury is untouched. Refusal changes no relation score. The 2-turn cooldown starts when the human answers.
+
+See [DR-20261109-06](dr-20261109-06).
+
 ### Diplomatic Order Types
 
 - **Declare War** — target faction; valid if AT_PEACE.

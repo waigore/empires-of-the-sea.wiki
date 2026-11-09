@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261109-06 — AI court proposals: overtures and alliances the human answers
+- **Change:** A rival AI court may queue one Non-Aggression Pact (next cost-free overture) or Allied-band formal-alliance proposal for the human court; the turn suspends until Accept or Refuse, the proposing rival pays, and the 2-turn improve-relations cooldown starts at the answer.
+- **Impact:** [diplomacy](diplomacy) § GP AI policy; `scripts/rules/diplomacy_proposals.gd`, `diplomacy_rules.gd`, `diplomacy_state.gd`, `scripts/ai/**`, `scripts/ui/court_prompts.gd`, `diplomacy_panel.gd`, `scripts/map/**`, `scripts/save/save_codec.gd`.
+- **Record:** [DR-20261109-06](dr-20261109-06)
+
 Newest-first log of design clarifications. Each line references a [Design Record](design-records) ID.
 
 Format per entry:
