@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-06](dr-20261110-06) | The chart opens mid-age: advanced starts in this product | Advanced start presets | accepted |
 | [DR-20261110-04](dr-20261110-04) | The court speaks: voiced outcomes and envoy moods | Court dialogue and moods | accepted |
 | [DR-20261110-03](dr-20261110-03) | The spy's quiet trade: presence and stolen research | Spy presence reveal and research share | accepted |
 | [DR-20261110-02](dr-20261110-02) | Rivals take the war across the water | AI amphibious campaigns | accepted |

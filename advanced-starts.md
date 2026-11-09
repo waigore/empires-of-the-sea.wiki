@@ -10,11 +10,24 @@
 
 Two fixed **advanced start** presets let players begin a campaign at turn **50** (calendar ~1598) or turn **100** (~1698) with Great Powers already progressed in tech, economy, and (at higher tier) New World presence. Default start remains turn **0**. Authoritative tier tables and tech lists live here; setup wiring is in game-setup-pipeline _(CT program spec; out of wiki scope)_.
 
+## Current product (Empires of the Sea)
+
+[DR-20261110-06](dr-20261110-06). The two presets are chosen in game setup
+("Opening": turn 0, 50 or 100) and apply to **any** generated world — the CT
+locked-profile gate below is a CT setup detail, not a rule. On a new campaign
+the bootstrap sets the turn, treasury, workforce, fixed tech list, civilian and
+regiment totals, cargo hulls and court overtures; reveals the human court's New
+World chart; shares up to six contiguous Tribe provinces per Great Power (a
+Tribe keeps at least one province and its capital; on a crowded New World the
+land is split evenly and some crowns hold fewer); and raises prospecting,
+level-1 estates with roads, and the Minor Nation deeds of the tier. Rival fog
+exploration stays deferred, so only the human's fog is painted.
+
 ## Config
 
 - **`GameSetupConfig.advancedStart`:** `AdvancedStartType` enum — `none` (default), `turns50`, `turns100`. Chosen in DLG10001; immutable after game creation.
 - **`Game.advancedStartType`:** Persisted copy; **null** for turn-0 games and legacy saves.
-- **Profile gate:** Advanced start applies only when `GameSetupConfig.isLockedFullInitProfile` is true (6 GPs, 6 minors, 4 continents, 10 tribes, 60 OW / 30 NW provinces). Non-locked configs log a warning and leave the turn-0 game unchanged.
+- **Profile gate:** Advanced start applies only when `GameSetupConfig.isLockedFullInitProfile` is true (6 GPs, 6 minors, 4 continents, 10 tribes, 60 OW / 30 NW provinces). Non-locked configs log a warning and leave the turn-0 game unchanged. **Current product (Empires of the Sea):** no locked profile exists; a preset applies to any generated world ([DR-20261110-06](dr-20261110-06)).
 
 ## Tier tables
 
