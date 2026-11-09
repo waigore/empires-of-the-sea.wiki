@@ -43,6 +43,7 @@ Each Great Power has exactly one **Home Army**, analogous to the **Home Fleet**:
 ## Movement and attacks
 
 - **Land movement orders** reference **army id**, not regiment id. Validation uses the army’s **current** province and the same destination rules as today (movement _(CT program spec; out of wiki scope)_): owned-destination anywhere; hostile/neutral adjacent P–P within region.
+- **Naval transport:** a field army may instead board a squadron in port and land on an owned coast bordering its sea zone, per [ships-and-naval](ships-and-naval) § Naval transport (armies) and [DR-20261109-08](dr-20261109-08). The Home Army never boards.
 - **War and attacks:** Moving an army into a province the player does not own remains an act of war per existing diplomacy/combat rules; **general** commitment and caps are expressed in terms of **armies** and **pre-combat assignment** ([military-generals](military-generals)).
 
 ---

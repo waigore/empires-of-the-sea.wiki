@@ -182,6 +182,20 @@ Transport and trade use this capacity in priority order (cross‑region extracti
 
 ---
 
+## Naval transport (armies)
+
+Land armies reach another shore aboard a squadron ([DR-20261109-08](dr-20261109-08)). This is separate from merchant cargo holds: **each hull carries one regiment**, regardless of type.
+
+- **Boarding:** a field army in a province where its owner keeps a **squadron in port** may embark instead of marching. The Home Army never boards. One army per squadron; the army's size may not exceed the squadron's hull count.
+- **Move economy:** boarding spends the army's march for the turn; the squadron keeps its move and may sail afterwards. A squadron that already sailed cannot take troops aboard.
+- **Afloat:** an embarked army has no province — it does not defend or attack land, draws no battle, leaves the map, and still eats food. Its id is stored on the squadron and survives saves.
+- **Landing:** the squadron lands the army on an **owned** coastal province bordering its sea zone (at sea) or on its port province (in port). Landing spends the army's march but not the squadron's move. The army may land the same turn it boarded and sailed.
+- **Passages:** troops cross a warp passage with their squadron and follow it into the destination region.
+- **Hostile shores:** landing on a province the crown does not own requires the **Beachhead** mission and stays deferred in the current product.
+- **Losses:** a squadron sunk in naval combat takes its embarked army with it. A squadron cannot break up a hull if that leaves fewer hulls than carried regiments.
+
+---
+
 ## Naval Combat
 
 Naval battles are **strategic resolutions** between opposing fleets **in the same sea zone**. **Naval combat can only take place in sea zones**; fleets in port do not fight until they leave port.
