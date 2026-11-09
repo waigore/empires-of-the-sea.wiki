@@ -30,6 +30,10 @@ Modifiers touch war declaration thresholds and target bonuses, peace acceptance,
 
 CT seed: tech-thief “steal tech” spy evidence was retired with that work order; envy mirrors research and extraction builds within a short window.
 
+## Playable slice
+
+Suspicion is computed from the court chronicle ([DR-20261110-05](dr-20261110-05)): war declarations (heavier against a smaller court), wars on former allies and broken alliances, refused calls to arms, interventions, white peace, alliances, answered offers, aid and Join Empire each add points to one or more agendas. The dossier shows the bands, the best guess and the evidence; `tech_thief` has no path while its spy evidence stays retired. The dossier never reads `agendaSeed`.
+
 ## Related
 
 - [AI personalities](ai-personalities)

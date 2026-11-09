@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-05 — The dossier reads acts, not intentions
+- **Change:** The court dossier reads the append-only chronicle on demand: only the subject's own observable acts count, each weighted toward one or more hidden agendas (war 2, +1 against a smaller court; war on a former ally 4; alliance broken 3/1; call to arms refused 2; intervention 2; peace 2; alliance, accepted offer and aid 1; Join Empire 1), with the dossier's own bands and confidence, a best guess at 3+, the newest 50 kept, and `tech_thief` left Unknown while spy evidence stays retired. Strength is the public province count, so the reading implies no private order of battle.
+- **Impact:** [ai-dossier](ai-dossier) § Playable slice, [hidden-agendas](hidden-agendas) § Playable slice; `scripts/rules/intel_dossier.gd`, `scripts/ui/court_dossier.gd`, `scripts/ui/diplomacy_panel.gd`, `tests/test_intel_dossier.gd`, `tests/test_diplomacy_panel.gd`, `docs/intel-dossier.md`, `docs/diplomacy.md`, `docs/ai.md`.
+- **Record:** [DR-20261110-05](dr-20261110-05)
+
 ## DR-20261110-04 — The court speaks: voiced outcomes and envoy moods
 - **Change:** Rival courts speak their acts in authored period lines under stable `DialoguePoint/<category>/<situation>` keys, filled only with masked `{speaker}`/`{other}` names and picked by a stable hash of (turn, speaker, viewer, point). War, peace, alliances, overtures, calls to arms, intervention, proposals and first contact are voiced; bookkeeping is not, and a quiet court keeps a standing word by relation band. A waiting proposal's face follows the documented mood machine, with the stall read off the queued turn and offer quality as the relation surplus over the offer's own requirement.
 - **Impact:** [dialogue-and-mood](dialogue-and-mood), [dialogue-management](dialogue-management), [dialogue-content-and-yarn](dialogue-content-and-yarn) § Playable slice; `scripts/rules/dialogue_catalog.gd`, `dialogue_mood.gd`, `dialogue_events.gd`, `diplomacy_proposals.gd`, `scripts/ui/diplomacy_panel.gd`, `court_prompts.gd`, `tests/test_dialogue_rules.gd`, `docs/dialogue.md`.

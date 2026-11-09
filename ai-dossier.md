@@ -27,6 +27,10 @@ Logical sections:
 - Confidence % from suspicion bands (CT seed): 0–2 → 0%; 3–5 → 25%; 6–8 → 60%; 9–10 → 85%; 11+ → 100%.
 - No internal AI intent fields in evidence text.
 
+## Playable slice
+
+The court panel carries a dossier under the chronicle ([DR-20261110-05](dr-20261110-05)): a best-guess line with band and confidence, a row per agenda that has reached Possible, the three newest observations, and behaviour counts (provinces, wars, alliances, calls refused). Evidence is read on demand from the court chronicle, so a save carries no extra field; only the subject's own acts count, the newest 50 are kept, and names are masked against the viewer's contacts. The true agenda is never read: `Confirmed` still does not name it. Deferred: spy and espionage evidence, build/objective notes, and a full dossier screen with a per-agenda timeline.
+
 ## Related
 
 - [Hidden agendas](hidden-agendas)
