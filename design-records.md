@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-13](dr-20261110-13) | The raid takes cargo, never a hull | Trade and transport raids, both directions | accepted |
 | [DR-20261110-12](dr-20261110-12) | The difficulty layer: rival stores and the rival's edge in the field | Ruleset difficulty layer | accepted |
 | [DR-20261110-11](dr-20261110-11) | Siege lanes in Quick Battle: the wall, the sortie and the gun | Siege wall lanes and gun loss | accepted |
 | [DR-20261110-10](dr-20261110-10) | Trade words on the world price: pacts, boycotts, subsidy steps | Trade diplomacy against the shop-counter market | accepted |
