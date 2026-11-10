@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-10 — Trade words on the world price: pacts, boycotts, subsidy steps
+- **Change:** Favoured trading pacts (GP–GP, embassy, AI accepts at 65+) publish crown-wide terms of 95% imports / 105% exports for both crowns; a colonial boycott cancels the target's subsidies to the issuer's colony Tribes and worsens the target's terms 10%; a subsidy's 5–20% step lands on the commodities the subsidised court's provinces produce (imports p% dearer, exports p% cheaper). War severs subsidies both ways, the pact and boycotts either way. The court renders a TRADE TERMS block with plain-language effects and per-order hints; the ledger prints the rate above adjusted prices.
+- **Impact:** [diplomacy](diplomacy) § Diplomatic Order Types, § GP–Tribe (Boycott); [world-market](world-market) § Favored Trading Partner, § Subsidy price adjustment (Current product); `scripts/rules/diplomacy_trade.gd` (new), `diplomacy_catalog.gd`, `diplomacy_state.gd`, `diplomacy_rules.gd`, `diplomacy_orders.gd`, `diplomacy_history.gd`, `world_market.gd`, `scripts/save/save_court.gd`, `scripts/map/map_play_diplomacy.gd`, `scripts/ui/{court_trade,diplomacy_panel,ledger_market}.gd`, `tests/test_diplomacy_trade.gd`, `docs/{diplomacy,economy}.md`.
+- **Record:** [DR-20261110-10](dr-20261110-10)
+
 ## DR-20261110-09 — Deeds yet to run and spices in the crown's hand
 - **Change:** A tile bought from a Minor or Tribe pays its owner the bootstrap level-1 yield straight into the treasury at market price each extraction (no row, no hold, no prospecting gate on the first extraction) and a named turn-summary line; `spices` is an advanced good at a fixed 50 that trades on the world market and also clears with the riches, so it is never dead stock.
 - **Impact:** [world-market](world-market) § Tradeable commodities, § Touch points with purchased tiles, § Minor and tribe auto-sell, acceptance rows; [commodity-catalog](commodity-catalog) § Riches and treasury; `scripts/rules/deed_income.gd` (new), `commodity_catalog.gd`, `economy_controller.gd`, `tests/test_economy_rules.gd`, `docs/economy.md`.

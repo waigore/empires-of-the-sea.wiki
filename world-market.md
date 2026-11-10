@@ -75,6 +75,8 @@ FTP is a bilateral diplomatic agreement separate from alliances, Non-Aggression 
 
 FTP affects matching only as a tiebreaker within the same integer priority tier (see world-market-resolution _(CT program spec; out of wiki scope)_ § Matching). FTP never elevates a pair across priority tiers and never overrides first right of refusal.
 
+**Current product ([DR-20261110-10](dr-20261110-10)).** This product has no matching engine, so a pact cannot reorder a tier. It is signed by order (embassy, peace, the AI court accepts at relation ≥ 65, free, one per pair per turn) and publishes **crown-wide price terms** instead: both crowns buy at **95%** and sell at **105%** of the published price, which never moves. War ends the pact (and its terms) for both sides. The terms are saved with the diplomacy snapshot and recomputed on load.
+
 ### Sell-priority relation tiebreaker (Minor/Tribe sellers, #3753 R7.3)
 
 When a **Minor Nation or Tribe** sells goods and several Great Powers are legal buyers at the same integer priority tier (after first right of refusal has selected its owning-GP fills), the tiebreaker among those buyers is the buyer's hidden **relation score with the selling Minor/Tribe**: the buyer with the higher relation score is served first. This tiebreaker applies **only** to buyers that hold a **Consulate (or higher) overture** with the seller — consulate-less buyers fall back to the default ordering and are served only after every consulate-holding buyer. Relation-score ties (decimal, one place per [diplomacy](diplomacy) § Relation Model) break deterministically by ascending faction id. The tiebreaker applies only to **Minor/Tribe sellers**; **Great-Power sellers keep the existing ordering**. It never crosses integer priority tiers and never overrides first right of refusal. The sell-priority tiebreaker (relation among buyers), favoured trading partner (the highest-relation GP per minor/tribe), first right of refusal (tile-ownership bid priority), and overseas profit-share are independent concepts.
@@ -87,6 +89,8 @@ A percentage **subsidy** from a Great Power to a Minor Nation or Tribe ([diploma
 - **Surcharge — `m` sells to `g` (R3.4b).** When the subsidised Minor/Tribe `m` is the **seller** and the subsidising GP `g` is the **buyer**, the per-unit price `g` pays is **increased by `p%`**: the GP buyer's treasury debit for that deal becomes `quantity × pricePerUnit × (1 + p/100)` (rounded). The surcharge leaves the Great-Power pool through the existing Minor/Tribe treasury sink.
 
 The adjustment applies **only** to deals between the subsidising GP and the Minor/Tribe it subsidises, and is **independent** of the overseas profit-share (R8), which is always computed on the unadjusted `pricePerUnit`. A subsidy that is cancelled before phase 13 (war, embassy loss, or explicit cancel — [diplomacy](diplomacy) § Diplomatic Order Types) produces no adjustment that turn.
+
+**Current product ([DR-20261110-10](dr-20261110-10)).** With no per-deal settlement and no shop-counter counterparty yet (DR-20261110-08), the subsidy's step lands on the commodities the subsidised court's **provinces produce**: the payer's imports of those goods cost **p% more** and its exports of them earn **p% less**, rounded per unit; every other commodity keeps the published price. There is still no treasury charge. The rates stack with a pact's crown-wide terms inside rails of 70–150% (buy) and 50–130% (sell), and the ledger names them.
 
 ## First right of refusal
 
