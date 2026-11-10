@@ -90,7 +90,7 @@ A percentage **subsidy** from a Great Power to a Minor Nation or Tribe ([diploma
 
 The adjustment applies **only** to deals between the subsidising GP and the Minor/Tribe it subsidises, and is **independent** of the overseas profit-share (R8), which is always computed on the unadjusted `pricePerUnit`. A subsidy that is cancelled before phase 13 (war, embassy loss, or explicit cancel — [diplomacy](diplomacy) § Diplomatic Order Types) produces no adjustment that turn.
 
-**Current product ([DR-20261110-10](dr-20261110-10)).** With no per-deal settlement and no shop-counter counterparty yet (DR-20261110-08), the subsidy's step lands on the commodities the subsidised court's **provinces produce**: the payer's imports of those goods cost **p% more** and its exports of them earn **p% less**, rounded per unit; every other commodity keeps the published price. There is still no treasury charge. The rates stack with a pact's crown-wide terms inside rails of 70–150% (buy) and 50–130% (sell), and the ledger names them.
+**Current product ([DR-20261110-10](dr-20261110-10)).** With no per-deal settlement, the subsidy's step lands on the commodities the subsidised court's **provinces produce**: the payer's imports of those goods cost **p% more** (including a direct ask from that court, DR-20261110-08) and its exports of them earn **p% less**, rounded per unit; every other commodity keeps the published price. There is still no treasury charge. The rates stack with a pact's crown-wide terms inside rails of 70–150% (buy) and 50–130% (sell), and the ledger names them.
 
 ## First right of refusal
 
