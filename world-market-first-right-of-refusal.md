@@ -169,15 +169,13 @@ For each filled deal whose seller is a Minor/Tribe:
   (the D2 path is never double-credited), and calls
   [computeFirstRightProfit]. Deterministic, no logger / RNG / `Game`
   access (15-second budget safe).
-- **D4 caller (phase handler)** lands with #2990 B3. The call site builds
-  `PurchasedTileIndex.fromGame(game)`, runs `DealMatcher.matchDeals` with that
-  index, then `computeFirstRightCredits` on the matcher output. Per #3753 R8 it
-  supplies an embassy-relations callback that enumerates, for each selling
-  Minor/Tribe source faction, the GPs holding an Embassy with it and their
-  relation scores. It credits each owning GP's treasury by the aggregated
-  tile-owner full share **and** each embassy-holding non-owner GP its kickback;
-  the remainder of the buyer's payment is the minor/tribe sink per
-  `these game rules/world-market.md` Requirement 9.
+- **D4 caller — live ([DR-20261110-29](dr-20261110-29)).** The turn-end
+  clearing builds the purchased-tile index from each region's tile deeds, runs
+  the FRR pre-pass in the matcher, then credits the owning court's full share
+  and every other embassy-holding court's kickback. The remainder of the
+  buyer's payment is the Minor/Tribe sink. A conquest removes the tile from
+  the index, so no further share is paid. See `scripts/rules/market_clearing.gd`
+  and `scripts/rules/first_right.gd`.
 
 ---
 

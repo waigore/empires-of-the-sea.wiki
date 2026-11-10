@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-29 — The auction opens: orders, first refusal and profit shares
+- **Change:** one global order book clears once at the turn's close; bids and offers carry integer priority, Minor/Tribe estates publish per-tile auto-offers, first right of refusal fills the owning court first, the tile owner earns the full relation-linear share and other embassy courts earn a 10% kickback, subsidies adjust the settled deal, unfilled Great-Power orders carry forward, and prices move from filled bids and submitted offers.
+- **Impact:** [world-market](world-market) § Trade orders, § Price discovery, § Favored Trading Partner, § Subsidy, § First right of refusal, § Minor and tribe auto-sell; `scripts/rules/market_*.gd`, `scripts/rules/first_right.gd`, `scripts/rules/minor_market.gd`, `scripts/map/map_play_market.gd`, ledger and AI market paths; `tests/test_market_engine.gd`.
+- **Record:** [DR-20261110-29](dr-20261110-29)
+
 ## DR-20261110-28 — Watching is not seeing: what a watched court's page may print
 - **Change:** The Gazette's masking sentence is resolved into three tiers. A watched court's diplomatic acts stay public news; its land and sea battles (and the provinces taken or lost with them) print only when the crown's own chart holds the province or sea zone at `fogged` or better, and never with casualty numbers; a rival court's finished technologies never print, staying the spy's court report and the dossier's tech-thief evidence. The crown's own news keeps every number, and a turn whose items are all withheld still archives an empty sheet.
 - **Impact:** [the-gazette](the-gazette) § Courts of interest, § What the crown can know (new), § Item catalog, § PlayerView and masking, § Current product; [civilian-units](civilian-units) § Spy — court reports; `scripts/rules/{gazette,gazette_copy}.gd`, `scripts/map/map_play_gazette.gd`, `tests/test_gazette.gd`.

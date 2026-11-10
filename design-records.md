@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-29](dr-20261110-29) | The auction opens: orders, first refusal and profit shares | World-market matching engine | accepted |
 | [DR-20261110-28](dr-20261110-28) | Watching is not seeing: what a watched court's page may print | Gazette knowledge tiers: public, charted and shadowed news | accepted |
 | [DR-20261110-27](dr-20261110-27) | Three gates, broken ground and a sally before the wall | Siege depth: gates and breach, sortie, lane terrain, town-tile forts | accepted |
 | [DR-20261110-26](dr-20261110-26) | A rival routes its cargo home | Cargo transport: merchant routes home and one hull launched | accepted |
