@@ -101,6 +101,14 @@ left. Imports are capped per crown (three bid types, six with Trade Fairs, five
 units each) and the court keeps a £500 floor. Sells spend no holds; every order
 clears through `WorldMarket`. See [DR-20261109-22](dr-20261109-22).
 
+**Cargo routes (Empires of the Sea).** A rival's holds live in merchant hulls in
+port at its seat, so each turn it walks up to two idle merchant squadrons home
+— docking when the harbour borders their zone, otherwise one `AiSeaRoute` step
+— and, when colonial tonnage plus a four-hold trade allowance still outrun the
+projected berths, lays down one merchant hull through `FleetYard` while keeping
+£1,500 in the purse. Warships, moved fleets and squadrons carrying armies or
+colonists keep their course. See [DR-20261110-26](dr-20261110-26).
+
 ## Related
 
 - [AI personalities](ai-personalities)

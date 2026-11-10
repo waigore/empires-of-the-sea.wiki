@@ -36,7 +36,14 @@ see [DR-20261109-14](dr-20261109-14) and, for the score arithmetic and
 tie-breaks, [DR-20261109-19](dr-20261109-19). The research planner fills rival
 slots each turn ([DR-20261109-20](dr-20261109-20)); the market planner sells
 above the reserve and bids short build inputs
-([DR-20261109-22](dr-20261109-22)). Cargo route planning remains deferred.
+([DR-20261109-22](dr-20261109-22)). Cargo transport is now planned
+too: `AiCargoPlanner` sizes the need as tonnage shipped plus tonnage left ashore
+plus a trade allowance (`cargo.trade_holds`), walks idle merchant squadrons one
+legal move toward the seat (docking when its harbour borders their zone), and
+lays down at most one merchant hull when the projected berths still fall
+`cargo.min_launch_shortfall` short, keeping `cargo.min_treasury` in the purse;
+`MapPlayCargoAi` applies it through `NavalMovement` and `FleetYard`
+([DR-20261110-26](dr-20261110-26)).
 
 ## Related
 
