@@ -21,7 +21,9 @@ World chart; grows up to six contiguous Tribe provinces per Great Power in
 rotation (a Tribe keeps at least one province and its capital; on a crowded New
 World some crowns hold fewer); and raises prospecting,
 level-1 estates with roads, and the Minor Nation deeds of the tier. Rival fog
-exploration stays deferred, so only the human's fog is painted.
+exploration is live (DR-20261110-21): the inherited New World chart is the
+human court's alone — every rival still starts from the standard baseline and
+must sail and survey for itself.
 
 ## Config
 

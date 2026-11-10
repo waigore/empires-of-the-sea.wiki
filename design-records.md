@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-21](dr-20261110-21) | A rival sees only what it charts | Rival fog: every court explores its own chart | accepted |
 | [DR-20261110-20](dr-20261110-20) | A deed is a stake a crown defends | Intervention: purchased land as investment protection | accepted |
 | [DR-20261110-19](dr-20261110-19) | Regiments take wounds and win chevrons | Land combat depth: per-regiment health and experience | accepted |
 | [DR-20261110-18](dr-20261110-18) | A colonial town manufactures from the tons that land | Overseas town manufacturing and the AI's town valuation | accepted |

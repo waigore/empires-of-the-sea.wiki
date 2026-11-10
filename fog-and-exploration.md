@@ -26,6 +26,14 @@ Three levels per player per tile (`unknown` < `fogged` < `fullyVisible`). Visibi
 - **Fogged:** Terrain, non-prospect resources, and last-known improvements visible for other-faction provinces when no Explorer/Spy grants higher intel. Old World other-faction land and sea start here (before coastal sea passes). End-of-turn decay may downgrade **only** stored `fullyVisible` → `fogged` for applicable other-faction tiles; `unknown` and `fogged` are never decay targets.
 - **Fully Visible:** Everything known except unprospected minerals. Own provinces are always fully visible. Successful fleet entry into a sea zone sets **coastal ring** land tiles (orthogonal to that zone’s water) and **water** in that zone to `fullyVisible`; **inland** land in the same province stays `unknown` until exploration (or another explicit rule) completes.
 
+**Current product (DR-20261110-21).** Every Great Power holds a grid, not only
+the human court: rivals start from the same setup reveals, chart water when a
+squadron enters a zone, chart a beach on a landing and a province on `explore`
+completion, and decay foreign knowledge at end of turn — each for its own court
+alone. `CourtCharts` owns the rivals' grids and aliases the player's, so the map,
+the order suggestions and every AI planner read one engine, and a planner may
+act only on what its court has charted. Difficulty never widens a grid.
+
 ### Own vs Other Provinces
 
 Own provinces are always fully visible and never decay. Fogged applies only to other factions' provinces.
@@ -90,6 +98,11 @@ Tiles with a **known** non-prospect (terrain-known) resource are not mineral-eli
 Mineral-eligible terrain: swamp, hills, mountain, desert (for diamonds). See [resource-terrain-region-rules](resource-terrain-region-rules).
 
 ### Fog Decay
+
+**Current product (DR-20261110-21).** The pass runs once per court per region,
+not only for the player: a rival's foreign ground and distant water fog while
+its own provinces, coastal water, a fleet at sea and a crew ashore hold what its
+court knows.
 
 - **Explorer / end-of-turn pass:** When no Explorer or Spy of the viewer remains in an other-faction province and no Spy decay timer applies for that province, **only** tiles currently stored as `fullyVisible` are set to `fogged`. Tiles that are `unknown` or `fogged` are unchanged (no `unknown` → `fogged` from this rule).
 - **Spy timer expiry:** When the Spy fog-decay timer for (player, province) reaches 0, apply the same rule as Explorer decay: **only** `fullyVisible` → `fogged`; `unknown` and `fogged` unchanged. When a Spy leaves an other-faction province, a timer (Spy fog decay turns, default 5; see Configurable Values) starts for (player, province). Spy timers are **per-player, per-province counters** (playerId, fullProvinceId) and **MUST NEVER be started for, or cause visibility changes in, the Spy owner's own provinces.

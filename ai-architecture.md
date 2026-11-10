@@ -17,6 +17,17 @@ Design principles:
 - Personality + hidden agenda bias goals and scores; they do not bypass legality.
 - Separated concerns: **strategic goals** → **domain planners** → **orders**.
 
+**Current product: court charts (DR-20261110-21).** Every planner reads only its
+own court's chart. An overseas voyage lands on a charted coast and sails charted
+water, taking one blind step into an uncharted adjacent zone when no charted
+route exists; an invasion needs a charted hostile or Tribe coast; a sortie or
+blockade never targets an uncharted zone or coast; an idle Explorer first
+surveys a known-but-not-fully-charted province, then prospects, then marches
+toward the nearest unexplored chart. `ResearchState.revealed` comes from the
+court's own chart and prospected set, so a discovery tech is earned by
+exploring. Difficulty never widens a chart, and garrisons and hull counts remain
+the published reading.
+
 ## Architecture / implementation
 
 **Hybrid stack (conceptual):**
