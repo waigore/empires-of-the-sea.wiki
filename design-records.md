@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-23](dr-20261110-23) | The navy sails only charted water | Rival naval policy: sight, sorties and blockade stations | accepted |
 | [DR-20261110-22](dr-20261110-22) | Guns answer guns on the auto-resolve path | Auto-resolved sieges: emplaced gun loss and the fort downgrade | accepted |
 | [DR-20261110-21](dr-20261110-21) | A rival sees only what it charts | Rival fog: every court explores its own chart | accepted |
 | [DR-20261110-20](dr-20261110-20) | A deed is a stake a crown defends | Intervention: purchased land as investment protection | accepted |
