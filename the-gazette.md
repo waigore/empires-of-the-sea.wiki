@@ -40,7 +40,8 @@ order:
 3. **Courts of interest** — an event whose parties include at least one
    **watched** court and none of the human crown, drawn from the same kind of
    acts those courts do (diplomacy, land and sea battles, provinces taken or
-   lost, technologies finished).
+   lost), **at the tier of knowledge the crown holds** (§ What the crown can
+   know).
 
 Display order on the plate and in the history screen: **World**, then **Our
 court**, then **Courts of interest**. Within a class, resolution order for that
@@ -58,6 +59,28 @@ turn. **No hard cap** — every qualifying item is printed.
   remains; additions stick after peace.
 - **Persistence:** the watchlist is saved with the campaign
   ([campaign-persistence](campaign-persistence)).
+
+## What the crown can know ([DR-20261110-28](dr-20261110-28))
+
+Watching a court does not confer sight. Every item prints at the tier of
+knowledge the human crown holds at turn close:
+
+| Tier | Items | Gate |
+|------|-------|------|
+| **Public** | A court's diplomatic acts | Both parties nameable by the crown; no chart, no spy |
+| **Charted** | A watched court's land and sea battles, and the provinces it took or lost | The crown's own chart holds that province or sea zone at `fogged` or better |
+| **Shadowed** | A rival court's finished technologies | Never on the sheet — a spy's court report and the court dossier ([DR-20261110-25](dr-20261110-25)) |
+
+- **No numbers for another court.** A watched court's battle line names the
+  place, the winner and the beaten side (and the holder of the water after a
+  withdrawal) but never prints its losses in regiments or hulls. The crown's own
+  battles, captures and losses always print their numbers.
+- **Withheld means absent.** A battle in uncharted water, or a study no spy
+  witnessed, adds no line; a turn with nothing left to print is archived as an
+  empty sheet.
+- **Charting and shadowing are the paths.** `explore` and a squadron's voyage
+  chart a place ([fog-and-exploration](fog-and-exploration)); a Spy in a rival's
+  land earns that court's reports ([civilian-units](civilian-units) § Spy).
 
 ## Item catalog (v1 — full, not deferred)
 
@@ -88,9 +111,10 @@ deferred**.
 ### Courts of interest
 
 For each watched court that is not the human crown: that court's own diplomatic
-acts, land and sea battles it fought, provinces it took or lost, and
-technologies it finished — the same observable kinds a spy despatch may name,
-selected because the court is watched, not because a Spy stands on its land.
+acts (public), the land and sea battles it fought and the provinces it took or
+lost (charted, no casualty numbers), at the tiers above. A watched court's
+finished technologies are **not** on the sheet; they are a spy's finding
+([DR-20261110-28](dr-20261110-28)).
 
 ## Prose
 
@@ -103,11 +127,12 @@ public map names; they never invent rules outcomes.
 
 - Undiscovered parties read **Unknown faction**, matching the court chronicle
   ([diplomacy](diplomacy) § Diplomatic History).
-- Fog-hidden military detail never becomes World news: a battle or capture
-  appears only when the viewing crown is entitled to know it (party, public
-  ownership change, or a watched court's observable act under the same masking
-  rules as court reports).
+- Fog-hidden military detail never becomes news: a battle or capture appears
+  only when the viewing crown is a party, owns the place, or holds it on its own
+  chart at `fogged` or better. A watched court's casualty counts never appear.
 - Relation scores, hidden agendas, and private stockpiles never appear.
+- Tiers and their gates: § What the crown can know
+  ([DR-20261110-28](dr-20261110-28)).
 
 ## History screen
 
@@ -131,7 +156,10 @@ next turn's open.
 
 ## Current product
 
-Defined by [DR-20261110-14](dr-20261110-14). Implementation follows this page in
-full: soft overlay from turn 2, three classes, seed + editable watchlist,
-uncapped sheets in World → Our court → Courts of interest order, thick imperial
-templates for the whole catalog, and a persisted history screen.
+Defined by [DR-20261110-14](dr-20261110-14), with its masking sentence resolved
+by [DR-20261110-28](dr-20261110-28). Implementation follows this page in full:
+soft overlay from turn 2, three classes, seed + editable watchlist, uncapped
+sheets in World → Our court → Courts of interest order, thick imperial templates,
+a persisted history screen, and the three knowledge tiers — the crown's own news
+with numbers, a watched court's battles only where its own chart reaches and
+without casualty counts, and no rival study without a spy.
