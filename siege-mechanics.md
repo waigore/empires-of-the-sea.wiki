@@ -43,6 +43,7 @@ Auto-resolve reads **both** wall protections, each against a different quantity,
 - Attacking side strength is reduced by the wall HP above (floored at zero); the reduced strength picks the ratio band.
 - The defender's casualty share of that band is multiplied by `1 − damage reduction` (0.75 / 0.55 / 0.40), so walls also spare the garrison.
 - Defender side strength gains `fortGunCount × (FPN + FPM)` of its emplaced gun type: Royal Artillery by default, Heavy Artillery with **Heavy Emplaced Artillery**, Siege Guns with **Emplaced Siege Guns** ([tech-tree-military](tech-tree-military)).
+- The besieging train answers the battery: each emplaced piece is worth its type's `(FPN + FPM)`, and one piece is silenced per gun's weight of the deploying side's field artillery (whole pieces only). Only the pieces still standing add their strength, and the last gun drops the fort one level even when the attack is repelled — the same rule Quick Battle applies to its virtual pieces ([DR-20261110-22](dr-20261110-22)).
 - The fort belongs to the **province** (`fortLevel` in the world model), not to a tile; a captured province keeps its walls. Build target, duration and tech gates: [civilian-units](civilian-units) § Work Order Summary and [DR-20261108-04](dr-20261108-04).
 
 ### Damage Reduction (Tactical Combat)
@@ -88,7 +89,7 @@ Every fort includes **emplaced artillery**; there is no separate build queue for
 
 **Fort downgrade:** If **all** emplaced virtual guns for that province battle are destroyed before Quick Battle ends, the fort is **reduced by one level** (`fortLevel := max(0, fortLevel - 1)`) when applying the Quick Battle result to world state, **even if the attackers lose** (defender holds or mutual exhaustion). This is the authoritative interpretation of “all emplaced guns destroyed” for the Quick Battle path.
 
-**Auto-resolve path:** Until emplaced pieces are modeled there too, auto-resolve may continue to use the **aggregate** emplaced bonus (`fortGunCount` × strength) and **does not** apply the virtual-gun fort downgrade rule. A future spec change may define an aggregate proxy for downgrade or align auto-resolve with the same entity model.
+**Auto-resolve path:** Auto-resolve keeps the emplaced pieces as one aggregate battery and uses an **artillery-train proxy** for gun loss ([DR-20261110-22](dr-20261110-22)). The besieging side's deployed field artillery (`FPN + FPM × chevrons × health`, same deployment slice as the exchange) answers the battery: one emplaced piece is silenced per gun's weight of that train, where a piece weighs its emplaced type's `(FPN + FPM)` — Royal Artillery 11, Heavy Artillery 15, Siege Guns 19. Only whole pieces fall (no wounded battery survives the turn). The defender's emplaced strength is scaled by the guns still standing, so a silenced piece stops answering in the same exchange, and when every piece is silenced the fort drops one level (`fortLevel := max(0, fortLevel - 1)`) even if the attack is repelled. A province taken unopposed is not a siege and keeps its guns.
 
 ---
 
@@ -119,7 +120,7 @@ Forts have three gates. Friendly units can sortie or retreat through gates. Enem
 
 - Given defenders are in a province with a fort level of 1, 2, or 3 and incoming attack triggers **auto-resolved** siege combat  
   When the System computes effective strengths  
-  Then the System applies wall HP soak and damage reduction per the Wall Protection / auto-resolve tables in this document. The System does **not** yet apply the “all emplaced guns destroyed → fort downgrade” rule on the auto-resolve path unless a later spec defines an aggregate proxy.
+  Then the System applies wall HP soak and damage reduction per the Wall Protection / auto-resolve tables in this document, silences one emplaced piece per gun's weight of the besieging deployed artillery (whole pieces only), scales the defender's emplaced bonus by the guns still standing, and sets `fortLevel` to `max(0, fortLevel - 1)` when every emplaced piece was silenced, even if the attack is repelled ([DR-20261110-22](dr-20261110-22)).
 
 - Given a fort with level 1, 2, or 3 is present and the player (or pipeline) resolves combat via **Quick Battle**  
   When the System builds Quick Battle input for that siege  
