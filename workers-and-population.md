@@ -58,6 +58,7 @@ Source of truth for worker pool changes outside of military / naval builds and c
 - Immediately decrements the chosen trained tier by **1** and increments **peasants** by **1**. Strict per-tier demotion to peasant (journeyman → peasant, apprentice → peasant, master → peasant). Disband does not skip tiers in any other way.
 - **Not queued in Build / work;** applies on player action during the **Orders** phase.
 - **No refund** of prior train / recruit costs (treasury, paper, fabric).
+- **UI (Empires of the Sea):** the ledger's `WORKERS` tab lists every tier with `RECRUIT`, and a trained tier whose pool holds at least one worker also offers `DISBAND`. The control is inert (with the reason in its tooltip) when the tier is empty, the peasant row never offers it, and the toast names the demotion with no refund.
 
 ### Phase placement
 
