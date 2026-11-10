@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-18](dr-20261110-18) | A colonial town manufactures from the tons that land | Overseas town manufacturing and the AI's town valuation | accepted |
 | [DR-20261110-17](dr-20261110-17) | Re-equipping in place: the researched tech is the whole price | Late military tech effects: in-place upgrades and the attack treasury | accepted |
 | [DR-20261110-16](dr-20261110-16) | A court that cares protests, and the declarer's own pen | Intervention: the AI's third answer | accepted |
 | [DR-20261110-14](dr-20261110-14) | The Gazette: imperial news at the turn's open | Turn-start Gazette, watchlist, and news archive | accepted |

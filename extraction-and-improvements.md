@@ -121,7 +121,8 @@ When `Province.townDevelopmentLevel` is **2** or **4**, connected raw extraction
 - **Recipe eligibility:** every recipe input commodity must be a **`rawMaterial`** per [commodity-catalog](commodity-catalog); tech gating matches Production phase (`ProductionRecipesCatalog.isRecipeAvailableForPlayer`).
 - **Input:** this turn’s **actually extracted** raw quantities from **town-connected** tiles that also pass capital extraction rules. Overseas raw counts only when **cargo-delivered**; undelivered overseas raw does not feed bonus input.
 - **Formula (per recipe, per province):** `bonusOutput = floor(limitingInputQty / 4) × multiplier`, where limiting input is `min` across recipe inputs of delivered town-connected raw in that province.
-- **Destination:** Great Powers → central stockpile; Minors/Tribes → system-authored world-market offers (parallel to raw auto-offers). Bonus manufactured output **does not consume cargo holds**. *Current product: only the Great Power destination ships; Minor/Tribe offers are deferred ([DR-20261109-18](dr-20261109-18)).*
+- **Overseas input.** A colony's town bonus is computed **after the crossing**, on cargo-delivered tons only: each delivered commodity is attributed to the provinces that grew it — multiplier descending (level 4, then level 2, then none), then tons descending, then region id, then province id ascending — and each province's delivered town-connected raw feeds the formula above ([DR-20261110-18](dr-20261110-18)).
+- **Destination:** Great Powers → central stockpile; Minors/Tribes → system-authored world-market offers (parallel to raw auto-offers). Bonus manufactured output **does not consume cargo holds**. *Current product: the Great Power destination ships at home and overseas; Minor/Tribe offers are deferred ([DR-20261109-18](dr-20261109-18)).*
 
 **Town-tile connectivity** (distinct from capital connectivity): tile `T` in province `P` is town-connected iff `T` is in `P` and either (a) **4-adjacent** to `P.townTileKey` (capital tile aliases town in capital provinces), or (b) reachable via a path of tiles in `P` with transport level ≥ 1. Capital connectivity remains prerequisite for any extraction.
 
@@ -132,6 +133,8 @@ When `Province.townDevelopmentLevel` is **2** or **4**, connected raw extraction
 - Given town development level **3**, when the Extraction phase runs, then the System credits **zero** town manufacturing bonus for that province.
 - Given a tile is capital-connected but **not** town-connected, when Extraction runs, then raw may reach the stockpile but **does not** count toward town bonus input.
 - Given a Minor province at level **2** qualifies for **+1 cigars**, when Extraction and World Market phases run, then the System emits a **system-authored offer** for cigars under that minor’s faction id.
+- Given an overseas province at level **4** whose 8 town-connected timber are all delivered, when Extraction runs, then the System credits the timber **and** `+4 lumber` **and** `+4 paper` while spending **no extra hold**.
+- Given the same province and holds that land only **3 timber**, when Extraction runs, then the System credits **no** town manufacturing bonus and the rest stays abroad.
 
 ### Mineral Prospecting Gate
 
