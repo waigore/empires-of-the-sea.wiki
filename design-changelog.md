@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-16 — A court that cares protests, and the declarer's own pen
+- **Change:** An AI court that loses the intervention trial now **protests** while its relation with the victim sits in an intervention band (26+): it keeps its embassy, stays at peace and applies the protest penalty to the declarer; below 26 it still stands aside and loses the embassy. The penalty reads the **declarer's** own unlocked tech, so Propaganda costs 5 for AI and human declarations alike; AI declarations hand their ledger's unlocks to the rules and surface their intervention lines as turn news. A protest counts as one point of peacemaker evidence in the court dossier, phrased "Protested X's war on Y."
+- **Impact:** [diplomacy](diplomacy) § GP–Minor Rules § Intervention; `scripts/rules/{intervention,diplomacy_rules,diplomacy_orders,intel_dossier}.gd`, `scripts/ai/ai_turn.gd`, `tests/{test_intervention,test_intel_dossier,test_diplomacy_screen}.gd`, `docs/{diplomacy,intel-dossier}.md`.
+- **Record:** [DR-20261110-16](dr-20261110-16)
+
 ## DR-20261110-15 — The rival works the whole court menu
 - **Change:** A rival court now scores every order the court panel offers — overtures, alliance and break, trade pact and revoke, boycott and revoke, subsidy and cancel, grant aid — against each target and emits the highest-utility legal one, still one per court per turn with war above peace above the peaceful menu. Friendly acts are worth the improve-relations desire less what they spend; retaliation is worth how far the standing fell. Offers to a fellow AI court are answered by the published test during the same phase; alliance, overture and a favoured trading pact offered to the human queue for the court's answer, while aid, subsidies, boycotts and breaks apply at once in the rival's voice.
 - **Impact:** [diplomacy](diplomacy) § GP AI policy (Peaceful offers, Court proposals); record + indexes. `scripts/ai/ai_diplomacy_offers.gd` (new), `ai_diplomacy_planner.gd`, `ai_turn.gd`, `ai_turn_log.gd`, `scripts/rules/diplomacy_proposals.gd`, `tests/test_ai_diplomacy_offers.gd` (new), `docs/{ai,diplomacy}.md`.
