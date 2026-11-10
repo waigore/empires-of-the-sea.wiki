@@ -41,6 +41,8 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-34](dr-20261110-34) | Three scripts and a deterministic enemy | Quick Battle: plan action tables and the opposing script | accepted |
+| [DR-20261110-33](dr-20261110-33) | The crown's plan is the only hand | Quick Battle: stance ownership, scope and persistence | accepted |
 | [DR-20261110-32](dr-20261110-32) | A Minor town's manufactures go to market | Minor/Tribe town manufacturing offers | accepted |
 | [DR-20261110-31](dr-20261110-31) | A rival's merchant walks to the deed and signs it | Rival civilian policy: Merchant land purchase | accepted |
 | [DR-20261110-30](dr-20261110-30) | A peaceful navy comes home to its harbour | Rival naval policy: returning to port at peace | accepted |

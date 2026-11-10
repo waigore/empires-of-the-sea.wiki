@@ -1,5 +1,15 @@
 # Design Changelog
 
+## DR-20261110-34 — Three scripts and a deterministic enemy
+- **Change:** Quick Battle gives each side 3 CP a round, spent by walking its plan's ordered action list (aggressive / balanced / defensive, siege and field scripts published); the side the human does not command chooses deterministically — scenario plan, then crown plan, then a firearmless siege garrison sallies, then any army at cavalry share ≥ 0.3 is aggressive, else defender defensive / attacker balanced — and the automatic sally never overrules the crown's own plan.
+- **Impact:** [quick-battle](quick-battle) § Turn structure and actions (3 CP, § The plan scripts, § The opposing script), § Acceptance Criteria; [siege-mechanics](siege-mechanics) § Gates and Sortie; `scripts/rules/quick_battle_actions.gd`, `scripts/rules/quick_battle.gd`, `tests/test_quick_battle_rules.gd`.
+- **Record:** [DR-20261110-34](dr-20261110-34)
+
+## DR-20261110-33 — The crown's plan is the only hand
+- **Change:** a crown holds one Quick Battle battle plan as a standing order — per crown, not per army — that commands every battle the human is party to that turn (attacking or defending), is cycled crown-wide from any own army's dossier with a toast and a plate line, and is saved with the campaign (a legacy save without it loads as balanced).
+- **Impact:** [quick-battle](quick-battle) § Turn structure and actions (§ The crown's plan), § Acceptance Criteria; [campaign-persistence](campaign-persistence) § Snapshot contract; `scripts/session/play_session.gd`, `scripts/rules/quick_battle_actions.gd`, `scripts/save/save_codec.gd`, `scripts/map/map_play_armies.gd`, `scripts/ui/army_panel.gd`, `tests/{test_quick_battle_rules,test_save_codec}.gd`.
+- **Record:** [DR-20261110-33](dr-20261110-33)
+
 ## DR-20261110-32 — A Minor town's manufactures go to market
 - **Change:** a Minor or Tribe province whose town is at level 2 or 4 publishes its town manufactures as priority-1 auto-offers under the seller's name, sourced at the province town; the bonus reads non-Great-Power extraction (minerals stay in the ground), spends no raw, labour or cargo, so the estates are still offered in full; the town tile can never be bought, so first right of refusal and the relation share never attach to town output. No play path develops a Minor or Tribe town yet, so a normal campaign is unchanged.
 - **Impact:** [extraction-and-improvements](extraction-and-improvements) § Town manufacturing bonus; [world-market](world-market) § Minor and tribe auto-sell, acceptance criteria; `scripts/rules/minor_market.gd`, `tests/test_economy_rules.gd`.

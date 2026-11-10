@@ -96,8 +96,8 @@ Quick Battle proceeds in at most 3 rounds. In each round:
 1. Determine first-acting side using combat initiative score:
    `initiative = cavalryShare * W_cav + generalMedals * W_medal`.
    Tie-break is deterministic by `factionId` lexical order.
-2. First side receives 2-3 CP and spends actions.
-3. Second side receives 2-3 CP and spends actions.
+2. First side receives **3 CP** and spends them by its plan script.
+3. Second side receives **3 CP** and spends them by its plan script.
 4. Resolve combat effects in initiative order, then update casualties and cohesion.
 
 Core actions (exact numeric modifiers in technical spec):
@@ -109,7 +109,62 @@ Core actions (exact numeric modifiers in technical spec):
 - **Fall Back / Refuse Flank (2 CP):** Pull a front-line group back to `RESERVE` (and optionally replace it) to avoid destruction, or deliberately weaken a flank to reinforce `CENTER` or the opposite flank. This trades space and cohesion for preservation of forces.
 - **Assault / Charge (2 CP):** Launch a high-risk, high-reward attack in one lane, especially suited for cavalry or high-MVR infantry. Very strong against disrupted or badly positioned enemies; much weaker into `WOODS`, `TOWN`, or uphill `HILL`.
 
-Players use CP to choose when to defend, when to trade space, when to concentrate fire, and when to attempt decisive assaults. Skilled use of terrain and timing allows weaker forces to inflict favorable losses or occasionally win against stronger opponents.
+Players do not spend CP round by round. The player's tactical input is the
+crown's **battle plan**; the resolver walks the plan's ordered action list and
+spends each side's CP on it (see § The crown's plan and § The plan scripts). The
+choice of plan — defend, trade space, concentrate fire or risk an assault — is
+therefore made before the battle opens and holds for every battle that turn.
+Skilled use of terrain, troops and timing still lets weaker forces inflict
+favorable losses or occasionally win against stronger opponents.
+
+### The crown's plan
+
+Each crown holds exactly **one battle plan** as a standing order
+([DR-20261110-33](dr-20261110-33)):
+
+| Plan | Attacker script | Defender script (siege) | Defender script (field) |
+|------|-----------------|-------------------------|--------------------------|
+| `aggressive` | Maneuver, Assault | Entrench, Sortie | Entrench, Volley fire, Volley fire |
+| `balanced` (default) | Volley fire, Entrench, Volley fire | Volley fire, Entrench | Volley fire, Entrench |
+| `defensive` | Fall back, Volley fire | Fall back, Volley fire | Fall back, Volley fire |
+
+- **Scope:** the plan is **per crown**, never per army, province or battle. It
+  commands **every Quick Battle the human is a party to this turn** — the
+  crown's attacking side and its defending side — and is never read for a rival
+  court. It changes no auto-resolve, observer or third-party battle.
+- **Choosing:** cycle it from **any own army's dossier** (Balanced → Aggressive →
+  Defensive). The button reads "Crown battle plan: <plan>", the toast repeats it,
+  and each plate prints "Your plan: <plan> · enemy: <plan>". It costs no order,
+  no CP and no treasury, and may be changed any time during Orders.
+- **Unknown values** are `balanced`. A scripted scenario may name a plan for
+  either side (battle simulator, scripted defence, tests); that plan outranks the
+  crown's plan for that battle only, and a live campaign never sets one.
+- **Saved:** the plan is part of the campaign snapshot
+  ([campaign-persistence](campaign-persistence)); a save without the field loads
+  as `balanced`.
+
+### The plan scripts
+
+Every side receives **3 CP each round** and spends them by walking its plan's
+ordered list from the top ([DR-20261110-34](dr-20261110-34)). It resolves each
+action whose CP cost (below) it can still afford and **stops** at the first it
+cannot; unspent CP never carries. Initiative decides which side walks its list
+first. A sortie with no wall (a field battle) is ordinary volley fire.
+
+### The opposing script
+
+The side the human does not command chooses its plan deterministically, in this
+order ([DR-20261110-34](dr-20261110-34)):
+
+1. an explicit scenario plan for that side (simulator, scripted defence, tests);
+2. the crown's own plan, when the human commands that side;
+3. a siege garrison whose wall line has **no firearm** (`return_fire_share = 0`)
+   takes `aggressive` — it sallies, because it cannot shoot over the wall;
+4. a side with **any army at cavalry share ≥ 0.3** takes `aggressive`;
+5. otherwise a defender is `defensive` and an attacker is `balanced`.
+
+The automatic sally never overrules the crown: step 3 applies only to a side the
+human does not command.
 
 ## Outcome and integration
 
@@ -169,4 +224,16 @@ The game then applies casualties and province ownership changes using the same w
 - Given a siege Quick Battle completes and every virtual emplaced gun was destroyed during the battle  
   When the combat pipeline applies the Quick Battle result to world state  
   Then the System sets the province `fortLevel` to `max(0, previousFortLevel - 1)` regardless of `provinceFlips` or mutual exhaustion, and applies regiment casualties and ownership per existing rules.
+
+- Given the human crown's battle plan is `defensive` and a rival attacks a province the crown defends  
+  When the Quick Battle resolver builds the defending side's script  
+  Then the defending side walks the `defensive` script (`Fall back`, `Volley fire`) even when its wall line has no firearm, and the attacking rival's plan is chosen by § The opposing script.
+
+- Given a side has `balanced` as its plan and 3 CP in a round  
+  When the resolver walks its action list  
+  Then the side resolves `Volley fire`, `Entrench` and `Volley fire` in that order, none of it carries to the next round, and a card it cannot afford stops the walk.
+
+- Given a crown sets `aggressive` and then saves the campaign  
+  When the player loads that slot  
+  Then the crown resumes with `aggressive`; a save written without the plan field loads as `balanced`.
 

@@ -33,6 +33,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | Human Great Power defeat | [victory](victory) § Great Power defeat | yes | absent → human not defeated, turns stay open unless victory/halt |
 | Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap |
 | Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
+| Crown battle plan (Quick Battle stance) | [quick-battle](quick-battle) § The crown's plan | yes | absent → `balanced` ([DR-20261110-33](dr-20261110-33)) |
 | Capital province, seat tile and its seaboard ports | [capital-choice-phase](capital-choice-phase) | yes (per province) | absent → the regenerated auto-choice seat and its harbour stand |
 | Gazette sheets (per turn) and watchlist | [the-gazette](the-gazette) | yes | absent → empty archive; watchlist re-seeds from Embassy/NAP/alliance/war |
 | Rival-court focus / build queues | [civilian-build-planner](civilian-build-planner), [treasury-planner](treasury-planner) | yes, when that domain ships | a missing queue is re-planned on the court's next turn |
@@ -56,6 +57,8 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 ## Acceptance criteria
 
 - Given a campaign at turn T with an AI court on a war cooldown with the human, when the player saves to slot S and later loads slot S, then the campaign resumes at turn T, the same orders issued this turn stay issued, the war cooldown still runs on the same clock, and hidden agendas are unchanged.
+
+- Given a campaign where the player set the crown's battle plan to `aggressive`, when the player saves to slot S and later loads slot S, then the loaded crown still fights with `aggressive` and no plate or dossier renames it.
 
 - Given a campaign that was decided by military victory, when the player uses "View final state", saves from the pause menu, and later loads that slot, then the loaded campaign shows the victory overlay, the winner and victory turn match the save, and the end-turn seal is shut.
 - Given a campaign that ended by human Great Power terminal fall, when the player saves after the defeat plate and later loads that slot, then the loaded campaign shows the defeat plate and the end-turn seal is shut.

@@ -110,7 +110,7 @@ There is no separate “unfortified siege” mode: the presence or absence of a 
 
 Forts have three gates. Friendly units can sortie or retreat through gates. Enemy units cannot use gates; walls must be breached to enter.
 
-**Quick Battle (lane-based) interpretation:** Defender **map regiments** use the lane model above (wall damage reduction, artillery-only fire to behind-wall, the Sortie order, three gates and their breach). **Emplaced** pieces are the **virtual gun entities** above, not duplicate field-artillery regiments. Gates are a wall state, not placed figures; a breach lets the besiegers into the behind lane in the share of gates lost (DR-20261110-27).
+**Quick Battle (lane-based) interpretation:** Defender **map regiments** use the lane model above (wall damage reduction, artillery-only fire to behind-wall, the Sortie order, three gates and their breach). **Emplaced** pieces are the **virtual gun entities** above, not duplicate field-artillery regiments. Gates are a wall state, not placed figures; a breach lets the besiegers into the behind lane in the share of gates lost (DR-20261110-27). The **Sortie** is an action in the defending side's plan script, not a separate player order: an `aggressive` defender entrenches then sorties, and a garrison with no firearm on the wall sallies automatically — unless the human commands that side and chose another plan ([quick-battle](quick-battle) § The plan scripts, § The opposing script; [DR-20261110-34](dr-20261110-34)).
 
 ---
 
