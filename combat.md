@@ -24,7 +24,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 
 **Strength:** Per-regiment FPN + FPM (from [military-units](military-units)). Medals (0–4) multiply by 1.0–1.4. DEF durability = DEF / 9. Damaged units: firepower ∝ remaining / starting health. Side strength = `Σ (FPN_eff + FPM_eff) × medalMult`, adjusted by modifiers. **Current auto-resolve:** Strength aggregation uses (FPN + FPM) × medalMult only; DEF/9 and damaged-unit health scaling are deferred (no unit health field; casualty selection uses strength-weighted choice).
 
-**Modifiers:** Terrain (province type), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales attacker/defender; deferred in auto-resolve until difficulty is wired from game config), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses), including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
+**Modifiers:** Terrain (province type), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses), including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
 
 **Resolution:** Compare total attacker vs defender strength after modifiers. Deterministic output: winner + casualties per side.
 
@@ -115,7 +115,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 | Feeding modifiers | 1.0 / 0.75 / 0.5 | Coverage ≥ 1.0 / 0.5–1.0 / < 0.5; implemented via morale multiplier and **adopted as the intended rule** (no open question). |
 | Terrain modifiers | Per terrain type | In ruleset config |
 | Fort modifiers | Per fort level 0–3 | In ruleset config |
-| Difficulty modifiers | Per difficulty level | In ruleset config |
+| Difficulty modifiers | 0.85 / 1.0 / 1.15 / 1.30 on the rival side | [ruleset-config](ruleset-config) § Difficulty (current product) |
 
 ### Auto-resolve ratio bands and loss fractions
 

@@ -18,10 +18,29 @@ Parameters are grouped into: **units** (movement, strength, caps, costs), **map*
 
 ### Layers
 - **Base:** Default balance; single source for all parameters.
-- **Difficulty:** Introductory | Normal | Hard | Impossible. Overrides AI resource modifiers, combat difficulty bonuses, advisor/tutorial toggles.
+- **Difficulty:** Introductory | Normal | Hard | Impossible. Overrides AI resource modifiers and combat difficulty bonuses (current product: see § Difficulty; advisor/tutorial toggles belong to a program with an advisor system and are not modelled here).
 - **Scenario:** Optional (e.g. tutorial, Search for El Dorado). Overrides starting setup, victory condition, map/objectives, unit caps, scenario-specific modifiers.
 
 **Order:** Base → Difficulty → Scenario. Later layers override earlier for specified keys only.
+
+### Difficulty (current product)
+
+The current product resolves **Base → Difficulty** only (no scenario layer, no JSON merge). The level is chosen in new-game setup, fixed at creation like the rest of the ruleset, and stored with the campaign; a campaign saved without a level reads as `normal`.
+
+| Level | Rival opening stores | Rival land strength vs the human crown |
+|-------|----------------------|----------------------------------------|
+| `introductory` | 60 % | 85 % |
+| `normal` | 100 % (published row) | 100 % (published maths) |
+| `hard` | 140 % | 115 % |
+| `impossible` | 180 % | 130 % |
+
+- **Normal is the published game.** It overrides nothing, so § Starting stockpiles stays symmetric and every combat table reads as published. It is the default and the fallback for an unknown or missing id.
+- **Opening stores.** A rival Great Power's ledger is founded from the published starting row and scaled once — treasury and every stockpile commodity, rounded to the nearest unit, floored at zero. Peasants, techs and production assignments are not scaled. The human crown's ledger is never scaled, so it holds the published row at every level.
+- **Land strength.** A rival side's strength is multiplied by the level's percentage when it meets the human crown, folded into the side multiplier after medals, feeding and leader and before terrain and fort terms. Auto-resolve, Quick Battle and the battle report read the same value.
+- **AI courts play each other on the published maths.** Every rival shares one multiplier and the human is excluded, so a rival-versus-rival ratio is unchanged; a campaign with no human court (the full-AI observer) therefore also stays on the published rows.
+- **Outside this layer.** Naval battle strength, per-turn AI income and advisor/tutorial toggles are not difficulty modifiers in this product.
+
+**Conflicts resolved:** § Starting stockpile symmetry applies when no difficulty layer overrides it (i.e. at `normal`); at the other levels the rival courts deliberately diverge from the human crown. The layer changes *starting resources* and *combat strength only*; it never changes an AI's decision algorithm ([ai-architecture](ai-architecture), [ai-personalities](ai-personalities)). Decision record: [DR-20261110-12](dr-20261110-12).
 
 ### Overridable Parameter Contract
 This spec defines the exact keys each layer may override, per category. Do not add overridable keys without updating this contract.
@@ -106,3 +125,9 @@ Turn-time mapping parameters are part of the resolved ruleset but documented in 
 - **Starting stockpile paper override:** Given a scenario or difficulty layer overrides the starting stockpile quantity for `paper` with a non-negative integer value `P_override`, and a new game is started using that ruleset, when the System completes game setup step 7f, then for every Great Power player the central stockpile contains `paper = P_override` and not the base value 2.
 
 - **Province naming at setup:** Given a game in the setup phase, when the System names provinces owned by each faction, then it uses the resolved naming section from the ruleset. Provinces acquired during play retain their existing display name.
+
+- **Difficulty opening stores:** Given a new game is started on difficulty `hard` with the default current product ruleset, when the System completes game setup step 7f for a rival Great Power, then that court's treasury and every stockpile commodity equal 140 % of the published starting row (rounded to the nearest unit, floored at zero), and the human crown's ledger still equals the published row exactly. At difficulty `introductory` the rival row is 60 %, at `impossible` 180 %.
+
+- **Difficulty land strength:** Given difficulty `hard` and a rival Great Power army meeting the human crown's army in a land battle, when the side strengths are compared for the ratio band, then the rival side's strength is multiplied by 1.15 (0.85 at `introductory`, 1.30 at `impossible`) and the human side is not multiplied; when two rival Great Powers meet, neither side is scaled.
+
+- **Difficulty is fixed at creation:** Given a campaign started on difficulty `impossible`, when the game is saved and loaded, then the loaded campaign still plays on `impossible` and rival ledgers return with their scaled opening stores rather than being re-scaled or reset to the published row.
