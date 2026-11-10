@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-11 — Developing a province: multi-turn estates and the road to the crown
+
+- **Rules:** [Extraction and improvements](extraction-and-improvements) § Extraction formula and town development cap, [Capital and connectivity](capital-and-connectivity) § Connectivity, [Civilian units](civilian-units) § Work Order Summary
+- **Method:** `forge_playtest` cannot drive this turn-based map, so a headless drive: `tests/playtest_province_dev.gd` (new; seed 1500, Spain). Two modes. The default opens the **turn-100 advanced start** and raises a farm 1 → 2 over two Build/Work passes through `ImprovementOrders`, prospects and raises a mine, upgrades a town, and asserts each estate yields into the stockpile. `--start=turn0` opens the ordinary campaign to measure the opening gap and try to link an outlying estate.
+- **Found:** (1) the province dossier's Roads row read `ProvinceState.road_paths`, which only setup writes, so a province the crown had just linked still read "—"; (2) the dossier had no town development row although it carries the Upgrade Town order, so a finished upgrade changed an invisible number; (3) an unlinked estate only said "no road to the crown yet", with no sense of how much road was left (turn 0: nine estates unlinked, gaps 1–6). Working as written: a level-2 build counts 2 → 1 → complete and lands in the same turn's Extraction; a road appears on its tile after one turn and only then flips the estate to producing; a town upgrade completes over its own turns; minerals need an Explorer's prospect first. **Balance observation:** with setup town roads the nearest unlinked estate is one road tile from the network, but the Engineer must walk ~10 tiles from the capital, and in this seed a rival takes Salamanca around turn 13 before the road is finished — the human's first province link is an early-war gamble unless the province is defended.
+- **Fixed:** [PR #221](https://github.com/waigore/empires-of-the-sea/pull/221) — the dossier shows the town level and the live crown link (road/port tiles, linked or how many road tiles away) and repaints when a work completes; each unlinked estate row reports its distance to the crown network.
+- **Harness:** `tests/playtest_province_dev.gd` (new; documented in `docs/testing.md`).
+
 ## 2026-11-10 — Defending an AI turn: two crowns, one province, the court's news
 
 - **Rules:** [Combat](combat) § Multi-Attacker Chain, § Outcomes, § Garrison recovery; [Quick Battle](quick-battle) § Turn structure and actions
