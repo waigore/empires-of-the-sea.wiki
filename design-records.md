@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-27](dr-20261110-27) | Three gates, broken ground and a sally before the wall | Siege depth: gates and breach, sortie, lane terrain, town-tile forts | accepted |
 | [DR-20261110-26](dr-20261110-26) | A rival routes its cargo home | Cargo transport: merchant routes home and one hull launched | accepted |
 | [DR-20261110-25](dr-20261110-25) | The spy writes what only the spy can see | Court dossier depth: spy evidence, build notes, full sheet | accepted |
 | [DR-20261110-24](dr-20261110-24) | The line's stats decide the field | Quick Battle tactical-stat aggregation (FPN/FPM) | accepted |

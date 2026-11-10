@@ -67,10 +67,12 @@ In tactical/quick battle, damage to defenders on or behind the wall is reduced b
 Quick Battle resolves regiment counts, not placed figures, so the two positions above are derived from the defending side ([DR-20261110-11](dr-20261110-11)):
 
 - **Lanes:** infantry (`is_infantry`) man the wall; cavalry and artillery wait behind it. The split is read when the battle opens and reported with the battle record.
+- **Ground:** the province's dominant land sets one contested lane's terrain — hills/mountains → `hill`, hardwood/scrub forest → `woods`, swamp → `marsh`, and `town` where a fort rings open ground (DR-20261110-27). Volleys and assaults are weaker into broken ground; an entrenchment is surer there. The province-level defender multiplier still applies on top (see [quick-battle](quick-battle) § Terrain).
 - **Reaching the wall:** only regiments with RNG ≥ 2 (firearms, bows, artillery) can strike it. A besieger with RNG 1 regiments only is turned aside entirely — no casualties, no gun loss — and must bring firearms or guns.
 - **The wall's reduction:** one blow is scaled by `1 − damage reduction` (0.75 / 0.55 / 0.40) before wall-lane casualties are drawn. This mirrors the auto-resolve casualty scaling; the battery is not sheltered.
 - **Behind the wall:** the share of a blow that crosses the parapet is `round(blow × artillery / besieging regiments)`, drawn from the behind lane only. Without artillery, the behind lane takes nothing. Both lanes share one deployment limit: one blow bleeds at most the deployed slice, the wall drawing first.
-- **Sortie:** the defender's **Assault** action while garrisoned is the sortie. Every defending regiment may strike that round (the ranged-share rule below is suspended), but the garrison is exposed for the rest of the round, so wall-scaled reduction does not protect it. A garrison that holds the wall strikes only with its RNG ≥ 2 regiments: ranged share of its own count, and none for a pike garrison.
+- **Sortie:** the defender's own **Sortie** order (2 CP), not an Assault on the wall it stands on. Every defending regiment may strike that round (the ranged-share rule is suspended), but the garrison is exposed for the rest of the round, so wall-scaled reduction does not protect it. A garrison that holds the wall strikes only with its RNG ≥ 2 regiments: ranged share of its own count, and none for a pike garrison. A defending script may hold or sally; a garrison with no firearm behind a wall sallies on its own.
+- **Gates:** a fort has three. Each gate opens once `ceil(wall HP / 3)` casualties have been drawn from the wall lane (4 / 7 / 10 at levels 1 / 2 / 3); gates open monotonically. While no gate is down the wall protects as published. Once one is down, the wall's damage reduction no longer applies and the share of a blow that reaches the behind lane is `max(artillery share, gates broken / 3)`. A melee-only besieger can neither damage the wall nor enter through a gate.
 - **Battery:** while any virtual gun stands, a besieger that can reach the wall spends its blow on the battery before the lanes — the guns take the blow up to their remaining HP, and only what is left of it reaches the wall or behind it. Every gun lost by battle's end applies the fort downgrade below.
 
 ---
@@ -108,7 +110,7 @@ There is no separate “unfortified siege” mode: the presence or absence of a 
 
 Forts have three gates. Friendly units can sortie or retreat through gates. Enemy units cannot use gates; walls must be breached to enter.
 
-**Quick Battle (lane-based) interpretation:** Defender **map regiments** still use the simplified lane model (wall damage reduction, etc.). **Emplaced** pieces are the **virtual gun entities** above, not duplicate field-artillery regiments. Explicit “units on the wall” vs “behind the wall” for **map** units, artillery-only fire to behind-wall, and gate/sortie actions remain deferred until the lane/position model supports them; virtual emplaced guns are exempt from that deferral because they are first-class Quick Battle targets.
+**Quick Battle (lane-based) interpretation:** Defender **map regiments** use the lane model above (wall damage reduction, artillery-only fire to behind-wall, the Sortie order, three gates and their breach). **Emplaced** pieces are the **virtual gun entities** above, not duplicate field-artillery regiments. Gates are a wall state, not placed figures; a breach lets the besiegers into the behind lane in the share of gates lost (DR-20261110-27).
 
 ---
 
@@ -125,6 +127,10 @@ Forts have three gates. Friendly units can sortie or retreat through gates. Enem
 - Given a fort with level 1, 2, or 3 is present and the player (or pipeline) resolves combat via **Quick Battle**  
   When the System builds Quick Battle input for that siege  
   Then the System spawns exactly 1, 2, or 3 **virtual** emplaced gun entities respectively, assigns per-gun HP and attack/defense from ruleset and defender tech per this document, applies +1 RNG vs comparable heavy artillery of the same era, places them behind the fort per [quick-battle](quick-battle), excludes them from the deployment limit, allows Quick Battle actions to damage and destroy them, and when applying the Quick Battle result, sets `fortLevel` to `max(0, fortLevel - 1)` if every emplaced virtual gun was destroyed during that battle, even if the battle outcome is defender hold or mutual exhaustion.
+
+- Given a siege Quick Battle reaches three gates and a province whose dominant ground is hills, forest, swamp or open plains
+  When the System builds the battle
+  Then it reads one lane terrain (`hill`, `woods`, `marsh`, or `town` when a fort rings open ground), scales volleys and assaults into that ground, lets only a defending entrenchment take the ground's bonus, opens one gate per `ceil(wall HP / 3)` wall casualties, and after a breach drops the wall's damage reduction and lets attackers into the behind lane by the share of gates lost.
 
 - Given a siege Quick Battle includes defender field artillery regiments (normal military units) and virtual emplaced guns  
   When any Quick Battle action resolves fire or assault  

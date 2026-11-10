@@ -16,7 +16,8 @@ Current implementation scope (owner-confirmed decisions):
 - Maximum 3 rounds.
 - 2-3 Command Points (CP) per side each round.
 - Initiative ordering uses the combat initiative formula.
-- Terrain is OPEN-only for this phase.
+- Terrain is one contested lane, mapped from the province's ground
+  (HILL/WOODS/TOWN/MARSH); full multi-lane terrain is deferred.
 - Effective strength aggregates each deployed regiment's `FPN + FPM`,
   chevrons and health (DR-20261110-24).
 - Regiment health and chevrons are tracked and shown on the plate
@@ -35,10 +36,24 @@ Future expansion may enable `LEFT/RIGHT/RESERVE` and richer line management.
 
 ## Terrain
 
-Current phase uses OPEN-only lane terrain (`QuickBattleLaneTerrain.open`) for both sides.
+The battle is fought over one lane whose terrain is read when it opens
+(DR-20261110-27). There are no placed figures yet, so both sides share it.
 
-- Province terrain still exists in battle context and may influence shared province-level combat modifiers.
-- Province-to-lane terrain mapping (HILL/WOODS/TOWN/SWAMP) is deferred.
+| Province ground | Lane terrain |
+|-----------------|--------------|
+| Hills or mountains | `hill` (hillside) |
+| Hardwood or scrub forest | `woods` |
+| Swamp | `marsh` |
+| Plains/desert with `fortLevel ≥ 1` | `town` (the fort rings its town) |
+| Plains/desert, no fort | `open` |
+
+- **Volley / assault** into that ground: `hill` 0.90 / 0.75, `woods` 0.75 / 0.60,
+  `town` 0.70 / 0.55, `marsh` 0.90 / 0.70; `open` is 1.0. The defender shoots out
+  into the approaches, so its own fire is not weakened by its cover.
+- **Entrenchment** guard is multiplied by 1.2 (`hill`), 1.3 (`woods`), 1.4
+  (`town`) or 0.8 (`marsh`), and the defending side alone takes the bonus.
+- The province-level terrain defender multiplier in [combat](combat) still
+  applies on top of these lane effects.
 
 ## Emplaced fort artillery (virtual units)
 
@@ -47,7 +62,7 @@ When the battle is a **siege** (`fortLevel ≥ 1` per [siege-mechanics](siege-me
 - **Count:** Matches fort level (1 / 2 / 3 guns). **Stats:** Each has **HP** and **attack** and **defense** strength derived from ruleset tables and the defender’s emplaced-quality tech (Royal → Heavy → Siege) per [tech-tree-military](tech-tree-military); **+1 RNG** vs same-era heavy artillery baseline applies when resolving their fire. **Assignment:** The System auto-places them **behind the fort** in a single deterministic slot (e.g. defender `CENTER` + `SUPPORT`, or a documented “battery” attachment to that lane — exact placement is fixed in CT program specs so seeds replay identically).
 - **Targeting:** Quick Battle actions that deal damage to defender combatants **may** allocate damage to these virtual guns per the technical spec (which actions hit the battery first vs front-line regiments is defined in quick-battle-resolution _(CT program spec; out of wiki scope)_).
 - **Field artillery:** Attacker and defender **regiment** artillery remain normal units in battalion groups. Virtual emplaced guns **do not** duplicate them.
-- **Wall lanes:** The current product derives the defender's wall/behind split, the artillery share that reaches behind the parapet, and the sortie (the defender's Assault while garrisoned) from regiment categories — see [siege-mechanics](siege-mechanics) § Quick Battle lanes and [DR-20261110-11](dr-20261110-11).
+- **Wall lanes:** The current product derives the defender's wall/behind split, the artillery share that reaches behind the parapet, the defender's **Sortie** order and the three **gates** (with their breach) from regiment categories and fort level — see [siege-mechanics](siege-mechanics) § Quick Battle lanes and [DR-20261110-11](dr-20261110-11), [DR-20261110-27](dr-20261110-27).
 
 **Integration:** When Quick Battle ends, if **every** virtual emplaced gun was destroyed, the combat pipeline **must** decrement province `fortLevel` by 1 (floor at 0) when applying results, regardless of whether the province flips. The Quick Battle resolver **must not** add a parallel lump-sum emplaced strength term for those same guns (no double-counting).
 
@@ -90,6 +105,7 @@ Core actions (exact numeric modifiers in technical spec):
 - **Volley Fire (1 CP):** Front-line units (and eligible artillery/support) in a chosen lane fire at the opposing front-line group. Terrain and cohesion adjust hit chances and losses.
 - **Defend / Entrench (1 CP):** Set a lane to a defensive stance for the round, improving defense (especially in `HILL`, `WOODS`, `TOWN`) at the cost of maneuverability.
 - **Maneuver (1 CP):** Rotate `FRONT`/`SUPPORT` within a lane, or move a group between `RESERVE` and a lane. Maneuvering through bad terrain or while under heavy pressure can cost cohesion.
+- **Sortie (2 CP, defender only, siege):** Leave the wall through a gate to strike the besiegers with every regiment. The garrison is exposed for the round, so the wall no longer reduces the enemy's blows. A defending script may hold or sally.
 - **Fall Back / Refuse Flank (2 CP):** Pull a front-line group back to `RESERVE` (and optionally replace it) to avoid destruction, or deliberately weaken a flank to reinforce `CENTER` or the opposite flank. This trades space and cohesion for preservation of forces.
 - **Assault / Charge (2 CP):** Launch a high-risk, high-reward attack in one lane, especially suited for cavalry or high-MVR infantry. Very strong against disrupted or badly positioned enemies; much weaker into `WOODS`, `TOWN`, or uphill `HILL`.
 
@@ -118,9 +134,9 @@ The game then applies casualties and province ownership changes using the same w
   When the System builds Quick Battle input  
   Then the System places all attacker units in `CENTER/FRONT`, all defender units in `CENTER/FRONT`, and sets each created group cohesion to integer `3`.
 
-- Given Quick Battle input built by the current phase input builder  
-  When the System sets lane terrain for attacker and defender deployments  
-  Then the System sets `center_front` to enum `open` for both sides and does not assign `hill`, `woods`, `town`, or `swamp`.
+- Given Quick Battle input built in a province whose dominant ground is hills, forest, swamp, or open plains (with or without a fort)
+  When the System sets the contested lane's terrain
+  Then it reads `hill`, `woods`, `marsh` or `town`/`open` respectively, once when the battle opens, and both sides fight over that one lane; it does not place LEFT/RIGHT/RESERVE groups.
 
 - Given a Quick Battle round with attacker cavalry share `A`, defender cavalry share `D`, attacker general medals `GA`, defender general medals `GD`, and config weights `W_cav`, `W_medal`  
   When the System determines acting order  
