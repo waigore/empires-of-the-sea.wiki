@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Scale game turns to a historical calendar so players experience the colonial era (1500–1850) as a recognizable timeline. Used for Turn Summary, HUD, and future Gazette/narrative content.
+Scale game turns to a historical calendar so players experience the colonial era (1500–1850) as a recognizable timeline. Used for Turn Summary, HUD, and the [Gazette](the-gazette) (calendar stamps on each sheet).
 
 ---
 
@@ -67,7 +67,7 @@ Turns before cutoff = `(cutoffYear - startYear) / yearsPerTurnBeforeCutoff` (e.g
 ## Consumers
 
 - **UI:** Turn Summary, HUD (e.g. "Turn 47 (1702)").
-- **Gazette/narrative:** Event text keyed by year (future).
+- **Gazette:** [The Gazette](the-gazette) stamps each sheet `Year Y (Turn N)` from this mapping ([DR-20261110-14](dr-20261110-14)).
 - **Era display:** Tech tree and theming by year/era.
 
 ---

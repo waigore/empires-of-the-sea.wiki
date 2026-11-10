@@ -648,3 +648,5 @@ list ([DR-20261109-23](dr-20261109-23)):
   always reads its own name.
 - **Retention.** The log is unbounded and saved with the campaign; old saves
   load with the history they hold and are never backfilled.
+- **Not the Gazette.** Pair chronicle lines stay here. Turn-start imperial news
+  and its archive live on [the Gazette](the-gazette) ([DR-20261110-14](dr-20261110-14)).

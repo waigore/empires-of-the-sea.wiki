@@ -1,0 +1,137 @@
+# The Gazette
+
+> **Game rules — the turn-start Gazette and its archive.**
+> See [[Home]] for the full index. Decision: [DR-20261110-14](dr-20261110-14).
+
+## Purpose
+
+The **Gazette** is the human crown's news sheet. It collects **news of interest**
+from the last resolved turn and presents each item in **thick imperial /
+colonial prose**. It is the campaign's public voice for what matters to the
+player — not a second chronicle, spy despatch, or toast channel.
+
+Calendar stamps use [turn-time-mapping](turn-time-mapping) (`Year Y (Turn N)`).
+
+## When it appears
+
+- **First open:** at the **start of turn 2** and every later turn. Turn 1 never
+  opens a Gazette (nothing has resolved yet).
+- **Source turn:** the Gazette shown at the start of turn *T* narrates the
+  resolved events of turn *T − 1*.
+- **Empty sheet:** if that prior turn produced no qualifying items, the soft
+  overlay is **skipped**; the history screen still records an empty entry for
+  that turn so the archive has no gaps.
+- **Soft overlay:** the Gazette auto-opens as a **non-blocking** plate — one
+  dismiss clears it; the map and orders stay usable underneath
+  (`REQ-P5-06`). Phone and desktop share the same path (`REQ-P5-07`).
+
+## Classes
+
+Every item belongs to exactly one class. Classification is exclusive, in this
+order:
+
+1. **Our court (player events)** — the human Great Power is a party to the
+   event (war, peace, battle, capture, raid, tech finished, treasury shock, and
+   the rest of the player catalog below).
+2. **World** — a public epoch-scale fact that does **not** already qualify as
+   Our court (GP–GP war or peace between others, a Minor absorbed or a Tribe
+   colonized, a Great Power's terminal fall, first contact with a people when
+   that contact is public knowledge).
+3. **Courts of interest** — an event whose parties include at least one
+   **watched** court and none of the human crown, drawn from the same kind of
+   acts those courts do (diplomacy, land and sea battles, provinces taken or
+   lost, technologies finished).
+
+Display order on the plate and in the history screen: **World**, then **Our
+court**, then **Courts of interest**. Within a class, resolution order for that
+turn. **No hard cap** — every qualifying item is printed.
+
+## Courts of interest (watchlist)
+
+- **Seed (initial):** every faction the human crown holds an **Embassy**,
+  **NAP**, **formal alliance**, or **war** with is on the watchlist when the
+  campaign begins (and is re-seeded onto the list when such a bond is first
+  formed, if the player has not already removed that court).
+- **Player edit:** the human may **add** or **remove** any discovered faction
+  (Great Power, Minor, or Tribe) on a watchlist editor reachable from the
+  Gazette and from the history screen. Removals stick even if Embassy/war
+  remains; additions stick after peace.
+- **Persistence:** the watchlist is saved with the campaign
+  ([campaign-persistence](campaign-persistence)).
+
+## Item catalog (v1 — full, not deferred)
+
+Structured events only; prose is a template over the structured payload. New
+kinds may be added later by amending this page; **nothing listed here is
+deferred**.
+
+### World
+
+- GP–GP declaration of war or peace (human not a party)
+- Minor Nation absorbed (Join Empire) or Tribe colonized
+- Great Power terminal fall
+- First contact with a people, when that contact is public to the viewing crown
+
+### Our court
+
+- The crown's wars, peaces, alliances formed or broken, overtures, calls to
+  arms, interventions, aid, subsidies, boycotts, and favoured pacts
+- Land and sea battles the crown fought (including sieges and Quick Battle
+  outcomes the rules already report)
+- Provinces the crown took or lost
+- Technologies the crown finished
+- Treasury shocks the turn summary already names (deed income, large grants,
+  and comparable named ledger events)
+- Raids the crown suffered or took as prize ([ships-and-naval](ships-and-naval)
+  § Trade and Transport Interception)
+
+### Courts of interest
+
+For each watched court that is not the human crown: that court's own diplomatic
+acts, land and sea battles it fought, provinces it took or lost, and
+technologies it finished — the same observable kinds a spy despatch may name,
+selected because the court is watched, not because a Spy stands on its land.
+
+## Prose
+
+Every printed line uses a **thick imperial voice** (period gazette rhetoric —
+majesty, the glove cast, prizes taken — not a dry ledger restatement). One
+register for all three classes. Templates fill only PlayerView-safe names and
+public map names; they never invent rules outcomes.
+
+## PlayerView and masking
+
+- Undiscovered parties read **Unknown faction**, matching the court chronicle
+  ([diplomacy](diplomacy) § Diplomatic History).
+- Fog-hidden military detail never becomes World news: a battle or capture
+  appears only when the viewing crown is entitled to know it (party, public
+  ownership change, or a watched court's observable act under the same masking
+  rules as court reports).
+- Relation scores, hidden agendas, and private stockpiles never appear.
+
+## History screen
+
+- The Gazette and **every prior turn's sheet** are readable in a **history
+  screen** (newest first, same class order and prose).
+- The history is **unbounded** within a campaign and **saved** with it.
+- Opening history never blocks the map; it is the same soft surface as the
+  turn-start plate, opened on demand.
+
+## Not the Gazette
+
+| Channel | Role |
+|---------|------|
+| Court chronicle | Pair-scoped diplomatic history in the court panel |
+| Spy court reports | Last-turn despatch under a shadowed crown's chronicle |
+| HUD toasts | Ephemeral acknowledgements during play |
+
+The Gazette **selects and narrates**; it does not replace those channels. An
+event may appear as a toast when it resolves and again as Gazette prose at the
+next turn's open.
+
+## Current product
+
+Defined by [DR-20261110-14](dr-20261110-14). Implementation follows this page in
+full: soft overlay from turn 2, three classes, seed + editable watchlist,
+uncapped sheets in World → Our court → Courts of interest order, thick imperial
+templates for the whole catalog, and a persisted history screen.

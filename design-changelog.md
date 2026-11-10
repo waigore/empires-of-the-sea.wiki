@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-14 — The Gazette: imperial news at the turn's open
+- **Change:** From turn 2 the human crown opens a soft Gazette of the prior turn in thick imperial prose: exclusive World / Our court / Courts of interest classes (display World→player→interest, no cap), a seed watchlist (Embassy/NAP/alliance/war) the player may edit, the full v1 event catalog with no deferrals, and an unbounded saved history screen beside chronicle, spy despatch and toasts.
+- **Impact:** [the-gazette](the-gazette) (new); [Home](Home); [turn-time-mapping](turn-time-mapping); [diplomacy](diplomacy); [civilian-units](civilian-units); [campaign-persistence](campaign-persistence); record + indexes. Code not yet.
+- **Record:** [DR-20261110-14](dr-20261110-14)
+
 ## DR-20261110-13 — The raid takes cargo, never a hull
 - **Change:** A raid pinches cargo and nothing else: no merchant, escort, civilian or warship hull is sunk, captured or damaged by a raid on either side, so the published `shipLossChance`/`civilianPenalty` stay unbuilt and hulls are lost only in naval combat. Cargo at risk is the victim's own bids, never the pooled order book. The crown's own Patrol/Blockade squadrons now raid rival trade by the same formulas when at war, and the seized tonnage lands in the crown's stockpile as prize (no hold needed, never booked as the crown's own import). Each direction rolls on its own deterministic salt; every despatch names the cargo and ends "no hull lost", the worked zone rings on the chart, and the fleet dossier prices a standing blockade's chance and expected prize before the order.
 - **Impact:** [ships-and-naval](ships-and-naval) § Trade and Transport Interception; `scripts/rules/{naval_raid,world_market,fleet_missions}.gd`, `scripts/map/{map_play_raids,map_play_fleet_missions,battle_report,map_overlay,map_screen}.gd`, `scripts/session/play_session.gd`, `scripts/audio/{audio_events,map_soundtrack}.gd`, `tests/{test_naval_raid,test_battle_rules}.gd`, `docs/{naval-missions,fleets}.md`.

@@ -30,6 +30,7 @@ AI pages use explicit **Design intent** vs **Architecture / implementation** sec
 - [Naming and Historical Flavor](naming)
 - [Ruleset and Config](ruleset-config)
 - [Turn Time Mapping](turn-time-mapping)
+- [The Gazette](the-gazette)
 - [Campaign Persistence (Save and Load)](campaign-persistence)
 
 ### Factions & leaders

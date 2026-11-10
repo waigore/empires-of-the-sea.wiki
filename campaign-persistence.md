@@ -17,7 +17,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 
 - **Slot count:** 5 local slots per device. A slot may hold one campaign; saving into a used slot requires a second confirming press (overwrite guard, `REQ-P5-04`).
 - **Version:** Every save carries a format version. A save written by a newer format than the running build is **refused** (not partially loaded).
-- **Single file, whole campaign:** A save is one file holding the whole campaign: turn/calendar, the human Great Power, map recipe (seed and size), every province's owner and improvements, fog/exploration, economy (treasury, stockpile, workers, research), world market, diplomacy (relations, treaties, colonies, history), civilian units and work orders, fleets and hulls, armies and regiments, **AI court bookkeeping**, **leader assignments**, **last-turn feeding coverage**, and the **decided campaign (victory) state**.
+- **Single file, whole campaign:** A save is one file holding the whole campaign: turn/calendar, the human Great Power, map recipe (seed and size), every province's owner and improvements, fog/exploration, economy (treasury, stockpile, workers, research), world market, diplomacy (relations, treaties, colonies, history), the human Gazette archive and watchlist ([the-gazette](the-gazette)), civilian units and work orders, fleets and hulls, armies and regiments, **AI court bookkeeping**, **leader assignments**, **last-turn feeding coverage**, and the **decided campaign (victory) state**.
 - **Deterministic rebuild:** The tile map is rebuilt from the saved seed and size, then the saved mutable state is laid on top. A load never reuses objects from the previous game.
 
 ## Snapshot contract (state other pages mark persisted)
@@ -34,6 +34,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap |
 | Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
 | Capital province, seat tile and its seaboard ports | [capital-choice-phase](capital-choice-phase) | yes (per province) | absent → the regenerated auto-choice seat and its harbour stand |
+| Gazette sheets (per turn) and watchlist | [the-gazette](the-gazette) | yes | absent → empty archive; watchlist re-seeds from Embassy/NAP/alliance/war |
 | Rival-court focus / build queues | [civilian-build-planner](civilian-build-planner), [treasury-planner](treasury-planner) | yes, when that domain ships | a missing queue is re-planned on the court's next turn |
 
 **Rule:** a value that a rules engine or UI reads to order, select, or refuse an action this turn **must** be in the save. Purely derived values (income projections, ledgers, map visuals, fog overlays, AI traces of past turns) are recomputed, never trusted from disk.
