@@ -22,7 +22,14 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 
 **Multi-Attacker Chain:** Sort attackers by initiative descending, using the deterministic battle-context RNG tie-break for exact initiative ties. Resolve sequentially: defender vs highest-initiative attacker; winner (no heal) vs next attacker; repeat until no attackers remain or defender eliminated.
 
-**Strength:** Per-regiment FPN + FPM (from [military-units](military-units)). Medals (0–4) multiply by 1.0–1.4. DEF durability = DEF / 9. Damaged units: firepower ∝ remaining / starting health. Side strength = `Σ (FPN_eff + FPM_eff) × medalMult`, adjusted by modifiers. **Current auto-resolve:** Strength aggregation uses (FPN + FPM) × medalMult only; DEF/9 and damaged-unit health scaling are deferred (no unit health field; casualty selection uses strength-weighted choice).
+**Strength:** Per-regiment FPN + FPM (from [military-units](military-units)). Regiment chevrons (0–4) multiply by 1.0–1.4, and a regiment's firepower is scaled by its remaining health (`hp / max`). Health pool = `60 + 10 × DEF`; DEF durability = `DEF / 9`, applied as `9 / (9 + DEF)` to the health damage a blow deals. Side strength = `Σ (FPN_eff + FPM_eff) × chevronMult × healthFraction`, adjusted by modifiers.
+
+**Regiment condition (DR-20261110-19):** Every regiment instance carries `health` (0..max, max = `60 + 10 × DEF`) and `chevrons` (0–4, see § Strength). A regiment whose health reaches 0 is destroyed and leaves the roster. A wound pass never destroys a regiment on its own (wounds floor at one point); deaths come from the casualty list, so the ratio bands keep their published counts.
+
+- **Wounds in Quick Battle:** an action that breaks `N` regiments spends `N × 60` health over the target's deployed survivors, softened by each survivor's DEF; assaults and sorties maul their own side the same way. The round log records every hit (`id`, type, damage, hp, max, chevrons).
+- **Wounds in auto-resolve:** after casualties, every survivor loses `0.5 ×` its side's loss fraction of its pool, so the side that lost more carries more wounds into the next engagement of the chain.
+- **Chevrons won:** each surviving regiment on the winning side gains exactly one chevron (cap 4) when the engagement ends; a wiped side and a stalemate gain nothing. Chevrons never decrease, are saved with the army, and multiply firepower by 1.0/1.1/1.2/1.3/1.4.
+- **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full.
 
 **Modifiers:** Terrain (province type), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses), including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
 
@@ -66,9 +73,37 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
   When the system finalizes that engagement result  
   Then the system increments that winning general’s medals by exactly 1 and caps the stored value at 4, and persists the updated medals into game state for subsequent engagements and turns.
 
-- Given a defender and one or more attackers with regiment-level stats (FPN, FPM, medals, DEF) and combat modifiers (terrain, fort, difficulty, leaders, feeding coverage) defined in the active ruleset  
+- Given a defender and one or more attackers with regiment-level stats (FPN, FPM, chevrons, health, DEF) and combat modifiers (terrain, fort, difficulty, leaders, feeding coverage) defined in the active ruleset  
   When the system computes side strength for auto-resolve combat in that province  
-  Then the system aggregates each side’s strength as the sum over that side’s regiments of `(FPN + FPM) × medalMultiplier`, applies the configured combat modifiers to the aggregated totals, and uses these modified totals as the only inputs to decide the winner and casualty distribution for the current auto-resolve implementation (deferring DEF/9 and damaged-unit health scaling until unit health is introduced into the model).
+  Then the system aggregates each side’s strength as the sum over that side’s deployed regiments of `(FPN + FPM) × chevronMultiplier × (hp / max)`, applies the configured combat modifiers to the aggregated totals, and uses these modified totals to decide the winner and casualty distribution.
+
+- Given a regiment instance with health `hp` in `1..max` and a blow that deals `D` health damage to it  
+  When the wound is applied  
+  Then the system reduces `hp` by `D × 9 / (9 + DEF)` rounded up, floors the result at 1, and never removes the regiment from its army; only a casualty-list result destroys a regiment.
+
+- Given a Quick Battle action breaks `N` regiments of the target side  
+  When the action resolves  
+  Then the system spends `N × 60` health across the target’s deployed survivors (each share softened by that survivor’s DEF), records a hit for each survivor whose health fell (`id`, type, damage, hp, max, chevrons), and the round log’s `mauled` count equals the number of hits.
+
+- Given a resolved auto-resolve exchange in which a side lost `L` of `D` deployed regiments  
+  When casualties have been applied  
+  Then every surviving regiment of that side loses `0.5 × (L / D)` of its health pool, floored at 1.
+
+- Given an engagement ends with a winning side that still has at least one regiment  
+  When the system finalises the engagement  
+  Then each surviving regiment of the winning side gains exactly one chevron, capped at 4, and the report names how many regiments rose.
+
+- Given a regiment has 3 chevrons and wins another engagement  
+  When the award is applied  
+  Then it holds 4 chevrons, its firepower multiplier is 1.4, and a further win leaves it at 4.
+
+- Given a regiment is mauled to `hp < max` at the start of a turn  
+  When the turn begins  
+  Then it recovers `ceil(0.25 × max)` health, never exceeding `max`, and a full-strength regiment is unchanged.
+
+- Given an army carries mauled regiments and chevrons into a save round-trip  
+  When the campaign is restored  
+  Then every regiment instance keeps its stored health and chevrons.
 
 - Given a combat where the aggregated attacker strength after modifiers is strictly greater than the aggregated defender strength  
   When the system completes combat resolution for that province  
@@ -110,6 +145,11 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 | W_medal | 10.0 | Initiative medal weight; tuned so each general medal gives a noticeable but smaller boost than full cavalry share. Matches `initiativeGeneralMedalWeight` in `combat_config.dart`. |
 | Medal multipliers | 1.0 / 1.1 / 1.2 / 1.3 / 1.4 | Per medal level 0–4 |
 | DEF divisor | 9 | Durability scaling |
+| Regiment health pool | `60 + 10 × DEF` | Per regiment type; 80 (gun crew) to 120 (guards) |
+| Chevron step / cap | +10% firepower each / 4 | Regiment experience (DR-20261110-19) |
+| Quick Battle health per slot | 60 | Health a broken regiment costs its surviving side |
+| Auto-resolve wear | 50% | Share of a side's loss fraction applied to each survivor |
+| Turn rest | 25% of max (ceil) | Health recovered at the start of each turn |
 | Recovery % | 20% (ceil) | Mutual-annihilation garrison count (min 1, max initial defender count in that exchange) |
 | Garrison recovery type | Most-advanced infantry at era `E` | Per § Garrison recovery type; `garrisonRecoveryRegimentTypeForEra` in `combat_config.dart` |
 | Feeding modifiers | 1.0 / 0.75 / 0.5 | Coverage ≥ 1.0 / 0.5–1.0 / < 0.5; implemented via morale multiplier and **adopted as the intended rule** (no open question). |
@@ -143,4 +183,4 @@ Casualty counts are derived by applying these loss fractions to the number of de
 ## Open Questions
 
 1. FPN + FPM blending — **Owner decision:** For the current auto-resolve implementation we use simple `FPN + FPM` aggregation per regiment (with medal multiplier and global modifiers) as described above. If we later introduce explicit ranged/melee phases, this blending rule MAY be revisited and moved into the ruleset as a configurable weighting between phases.
-2. Auto-resolve formula future evolution — **Owner decision:** The ratio bands and loss fractions documented above are the single source of truth for the current implementation. Future changes (for example, modelling DEF/9 durability and damaged-unit health scaling explicitly) MUST update this section and corresponding tests but do not block the current implementation.
+2. Auto-resolve formula future evolution — **Resolved by DR-20261110-19:** unit health now exists, so DEF/9 durability and damaged-unit health scaling are implemented as printed (see § Strength and § Regiment condition). The ratio bands and loss fractions remain the single source of truth for survivor counts.

@@ -18,6 +18,8 @@ Current implementation scope (owner-confirmed decisions):
 - Initiative ordering uses the combat initiative formula.
 - Terrain is OPEN-only for this phase.
 - Effective strength is intentionally count-based for this phase.
+- Regiment health and chevrons are tracked and shown on the plate
+  (DR-20261110-19); the count-based aggregation below is unchanged.
 - Multi-lane tactical deployment and full collapse model are deferred.
 
 ## Battlefield layout
@@ -59,6 +61,14 @@ Current phase formula:
 - Side effective strength = sum of group effective strengths, then action modifiers and province-level combat modifiers are applied.
 
 This count-based formula is intentional for now. Tactical-stat-based QB (`FPN/FPM` aggregation) is deferred.
+
+**Regiment condition on the plate (DR-20261110-19):** every action that breaks
+regiments also spends health over the target's deployed survivors, so the plate
+shows a `−N` damage number, a health chip per regiment (green to red), a
+chevron for each experience badge, and a "mauled" count in the round despatch.
+The aftermath names the worst-hit survivors and the chevrons the winning
+survivors won. These are read from the battle record; the plate never recomputes
+a result.
 
 
 ## Turn structure and actions
