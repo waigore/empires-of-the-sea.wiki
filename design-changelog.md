@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-30 — A peaceful navy comes home to its harbour
+- **Change:** a rival court at peace brings every unengaged sea-going squadron home instead of holding open water: it docks when its own home harbour borders its zone, else enters the next charted zone on the sea path; home is the seat while the seat is its own and has a harbour, else the lowest-id own harbour; stations, beachheads and embarked armies or civilians keep their post; a squadron reaching the seat merges into the home squadron by hull instance so its holds count at home; every homeward order is a named trace entry. War-time hunt/hold is unchanged.
+- **Impact:** [ai-architecture](ai-architecture) § Naval policy; `scripts/ai/ai_naval_planner.gd`, `scripts/map/map_play_fleet_ai.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`.
+- **Record:** [DR-20261110-30](dr-20261110-30)
+
 ## DR-20261110-29 — The auction opens: orders, first refusal and profit shares
 - **Change:** one global order book clears once at the turn's close; bids and offers carry integer priority, Minor/Tribe estates publish per-tile auto-offers, first right of refusal fills the owning court first, the tile owner earns the full relation-linear share and other embassy courts earn a 10% kickback, subsidies adjust the settled deal, unfilled Great-Power orders carry forward, and prices move from filled bids and submitted offers.
 - **Impact:** [world-market](world-market) § Trade orders, § Price discovery, § Favored Trading Partner, § Subsidy, § First right of refusal, § Minor and tribe auto-sell; `scripts/rules/market_*.gd`, `scripts/rules/first_right.gd`, `scripts/rules/minor_market.gd`, `scripts/map/map_play_market.gd`, ledger and AI market paths; `tests/test_market_engine.gd`.
