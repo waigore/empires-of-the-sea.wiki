@@ -31,7 +31,8 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | General cap and rosters | [military-generals](military-generals) | yes (cap; rosters when generals ship) | spawn-only reconciliation |
 | Decided campaign | [victory](victory) | yes | absent → campaign undecided, turns stay open |
 | Human Great Power defeat | [victory](victory) § Great Power defeat | yes | absent → human not defeated, turns stay open unless victory/halt |
-| Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap |
+| Campaign length (Historical / Endless) | [game-setup](game-setup) § Campaign length, [victory](victory) § Endless campaign | yes (`infiniteMode`) | absent → Historical ([DR-20261111-02](dr-20261111-02)) |
+| Calendar halt (cap reached, no military victory) | [turn-time-mapping](turn-time-mapping) § Campaign calendar cap | yes (turn + halt flag) | absent → campaign not halted, turns stay open until the cap (Historical only) |
 | Feeding coverage (last resolved turn) | [combat](combat) | yes | absent → recomputed on the next turn resolution |
 | Crown battle plan (Quick Battle stance) | [quick-battle](quick-battle) § The crown's plan | yes | absent → `balanced` ([DR-20261110-33](dr-20261110-33)) |
 | Capital province, seat tile and its seaboard ports | [capital-choice-phase](capital-choice-phase) | yes (per province) | absent → the regenerated auto-choice seat and its harbour stand |
@@ -46,6 +47,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 - **Decided campaign loads decided:** if the save was made after the campaign was decided (military victory), the loaded campaign mounts the **victory overlay** (military variant per [victory](victory) § Victory Screen) immediately and the end-turn seal stays shut. "View final state" still lets the player pan the map.
 - **Defeated campaign loads defeated:** if the save was made after the **human** Great Power suffered terminal fall, the loaded campaign mounts the **defeat** plate (per [victory](victory) § Great Power defeat) and the end-turn seal stays shut ([DR-20261109-05](dr-20261109-05)).
 - **Halted campaign loads halted:** if the save was made after the calendar cap halted the campaign without military victory, the loaded campaign resumes on the same turn with the **campaign-complete** plate mounted and the end-turn seal shut; the declared standing is recomputed from the restored world.
+- **Length never changes on load:** a loaded save reopens with the campaign length it was written with ([DR-20261111-02](dr-20261111-02)). An **Endless** campaign never acquires a calendar at turn 201+, and a **Historical** one keeps its cap; a save without the `infiniteMode` key loads Historical.
 - **Announced, never silent:** a load that succeeds shows the loaded turn (the standard turn toast/plate). A load that cannot be read (missing, corrupt, wrong version) is **refused with a visible notice** and the player stays where they were — the main menu shows the notice; the previous campaign is not replaced.
 - **One-way:** loading a slot **ends** the current campaign. Loading from the in-game pause menu replaces the running game; there is no undo.
 

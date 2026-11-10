@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-02](dr-20261111-02) | The crown chooses how the age ends | Campaign length: Historical calendar versus an open age | accepted |
 | [DR-20261111-01](dr-20261111-01) | The court answers the field | Dialogue: `event` beats on battle results | accepted |
 | [DR-20261110-35](dr-20261110-35) | The crown's charge opens the age | Dialogue: the `game_start_intro` gate before the first turn | accepted |
 | [DR-20261110-34](dr-20261110-34) | Three scripts and a deterministic enemy | Quick Battle: plan action tables and the opposing script | accepted |

@@ -66,8 +66,9 @@ whole-game observer ([game-setup](game-setup) § Human/AI slot assignment): ever
 Great Power — the former human slot included — runs the shipped planners through
 the same order pipeline, with the standard new-game start and no human-only
 rules. No consent decision queues, land battles auto-resolve, a fallen AI crown
-is removed like any rival, and the campaign is endless by default (the allowed
-exception to the calendar cap). One merged trace per resolved turn drives a live
+is removed like any rival, and the campaign is **Endless** by default (the
+observer's `--historical` flag opts into the calendar cap;
+[DR-20261111-02](dr-20261111-02)). One merged trace per resolved turn drives a live
 dashboard and a headless JSON export; the per-crown metrics contract (provinces
 and victory progress, power and rank, forces, ledger, wars and last-turn orders)
 is fixed by [DR-20261109-21](dr-20261109-21).

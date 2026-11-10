@@ -14,7 +14,7 @@ Three campaign endings coexist ([DR-20261109-05](dr-20261109-05), [DR-20261108-0
 
 1. **Military victory** — a Great Power holds enough of the Old World.
 2. **Great Power defeat** — a Great Power suffers terminal capital fall.
-3. **Calendar campaign end** — the age reaches its stop year without a military victory.
+3. **Calendar campaign end** — in a **Historical** campaign, the age reaches its stop year without a military victory. An **Endless** campaign has this ending removed ([DR-20261111-02](dr-20261111-02)).
 
 ### Military victory
 
@@ -37,12 +37,25 @@ Three campaign endings coexist ([DR-20261109-05](dr-20261109-05), [DR-20261108-0
 
 ## Calendar campaign end (no military victory)
 
-When the campaign reaches the **calendar cap** — the last full turn whose year is the stop year, turn **201** at year 1800 for the default pacing (see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap) — **`Game.calendarCampaignHalted` is true** and **`Game.victory` remains null**; the session is finished for turn-advance purposes but there is no military `VictoryState`. Calendar halt is **not** a victory type and does not set `Game.victory`. A player-facing campaign is therefore bounded: there is **no infinite mode** in game setup (see [DR-20261108-05](dr-20261108-05)); only a whole-game observer / CLI session may run past the cap.
+When a **Historical** campaign reaches the **calendar cap** — the last full turn whose year is the stop year, turn **201** at year 1800 for the default pacing (see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap) — **`Game.calendarCampaignHalted` is true** and **`Game.victory` remains null**; the session is finished for turn-advance purposes but there is no military `VictoryState`. Calendar halt is **not** a victory type and does not set `Game.victory`.
 
+- **Campaign length ([DR-20261111-02](dr-20261111-02)):** the crown chooses once at setup whether the calendar closes the age. **Historical** (default) halts at the cap and mounts the campaign-complete plate; **Endless** never halts — there is no complete plate and no declared winner, while the military victory check still runs every end of turn and human defeat still ends the session (see § Endless campaign below).
 - **Declared winner (halted campaigns / summaries):** Among Great Powers in `Game.players`, the standing is the player id with the **strictly highest** `greatPowerPowerScore` (see [diplomacy](diplomacy) § Great Power power score). If two or more GPs tie for the highest score, or there are no eligible scorers, the declared winner is **no-one** (represented as a null/absent winner id in summary JSON).
   - **Strength term:** `regimentStrength` is the GP's **public order-of-battle strength** — the same regiment aggregate the diplomacy dossier shows the human (FPN + FPM summed over the GP's land armies, *without* the general medal multiplier). This keeps the number readable by the human UI and never an AI-internal estimate.
   - **Provinces:** `provinceCount` counts **every** province the GP owns in both regions, Old and New World.
 - **UI:** The app must not allow further orders or full-turn resolution when `calendarCampaignHalted` is true (same blocking category as military victory for "Next turn"). The campaign-complete presentation is the calendar variant of the same victory overlay (title "CAMPAIGN COMPLETE"), mounted when `calendarCampaignHalted && victory == null` and the human is not defeated; the military overlay wins if `victory != null`; the defeat overlay wins if the human Great Power is defeated.
+
+---
+
+## Endless campaign (no calendar cap)
+
+The crown may choose the **Endless** length at setup ([DR-20261111-02](dr-20261111-02)). An Endless campaign:
+
+- **Never halts:** `Game.calendarCampaignHalted` never becomes true, the campaign-complete plate never mounts, and no declared winner is computed at a cap.
+- **Still ends on the military victory check:** the end-of-turn check runs every turn exactly as in § Victory Check, so a crown reaching 31 Old World provinces wins and mounts the military plate on any turn, including turn 201 and later.
+- **Still ends on human defeat:** terminal fall of the human Great Power mounts the defeat plate and seals turns (§ Great Power defeat), regardless of length.
+- **Keeps counting:** the calendar continues past the stop year (turn 202 is 1801); the year display and turn number stay authoritative.
+- **Is persisted:** the choice is stored as `infiniteMode` and never changes on load; a save without the key is Historical ([campaign-persistence](campaign-persistence)).
 
 ---
 
@@ -63,7 +76,7 @@ When the campaign reaches the **calendar cap** — the last full turn whose year
 - **Idempotence:** If `Game.victory` is already set, the check does not overwrite it (no re-evaluation).
 - **Tie-breaking:** When two or more GPs each have ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id.
 - **UI:** When `Game.victory != null`, the app shows the victory screen and does not allow further orders or turn advancement.
-- **Calendar halt:** when the calendar cap is reached without military victory (`calendarCampaignHalted && victory == null`), the app shows the campaign-complete variant and likewise allows no further orders or turn advancement; save, load and return to main menu stay available.
+- **Calendar halt:** in a **Historical** campaign, when the calendar cap is reached without military victory (`calendarCampaignHalted && victory == null`), the app shows the campaign-complete variant and likewise allows no further orders or turn advancement; save, load and return to main menu stay available. An **Endless** campaign never halts and never shows this variant.
 - **Great Power defeat:** terminal fall of a Great Power (empty original region after capital loss) defeats that crown; human defeat mounts the defeat plate and seals turns; AI defeat removes that crown and leaves the campaign running; Minor/Tribe fall is not defeat ([DR-20261109-05](dr-20261109-05)).
 
 ---
@@ -74,7 +87,7 @@ One plate family serves military victory, human defeat, and calendar end; only t
 
 - When `Game.victory != null`, the app shows the **victory overlay** (`VictoryOverlay` / `VictoryPanel` on `GameScreen`) in the military variant.
 - When the **human Great Power is defeated**, the same overlay mounts in the **defeat** variant (human session finished; conqueror is named in the detail/tagline, but is not awarded military victory by this plate alone).
-- When `calendarCampaignHalted` and `victory == null` and the human is not defeated, the same overlay mounts in the **campaign-complete** variant.
+- When `calendarCampaignHalted` and `victory == null` and the human is not defeated, the same overlay mounts in the **campaign-complete** variant (Historical only).
 - **Content (military):** Winner’s display name, victory type label (e.g. “Military victory”), turn number. Option to return to main menu or view final state.
 - **Content (defeat):** Title naming defeat (e.g. "DEFEAT"); standing line names the fallen human crown and the conqueror of the lost seat; tagline makes clear the age ended for that court. Same continue path as other variants.
 - **Content (calendar):** Title "CAMPAIGN COMPLETE"; detail line "Year · Turn T"; standing line names the declared winner ("<Name> holds the age.") or, on a tie, "The age is divided — no crown is declared."; same tagline rule as the military plate ("The age belongs to your crown." when the human is declared).
@@ -83,10 +96,10 @@ One plate family serves military victory, human defeat, and calendar end; only t
 
 ## Persistence
 
-A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. A save made after **human Great Power defeat** restores the defeated campaign; loading re-mounts the defeat plate and keeps the end-turn seal shut. A halted (calendar-cap) campaign is saved and reloaded with the same turn, the halt flag and the full snapshot, and its campaign-complete plate re-mounts with the seal shut. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
+A save made after victory restores the decided campaign; loading that slot re-mounts the military victory overlay and keeps the end-turn seal shut. A save made after **human Great Power defeat** restores the defeated campaign; loading re-mounts the defeat plate and keeps the end-turn seal shut. A halted (calendar-cap) campaign is saved and reloaded with the same turn, the halt flag and the full snapshot, and its campaign-complete plate re-mounts with the seal shut. An **Endless** campaign is saved and reloaded with its length and never acquires a calendar: it re-mounts only a victory or defeat plate. Snapshot membership and load-time behavior: [campaign-persistence](campaign-persistence) § Snapshot contract.
 
 ---
 
 ## Out of scope
 
-Alternative victory types (Economic, Scientific, Peaceful, Score) are not implemented. They may be added in a later phase per GDD. Great Power defeat by terminal fall **is** in scope ([DR-20261109-05](dr-20261109-05)); treating Minor/Tribe fall or mere capital reassignment as player defeat is not.
+Alternative victory types (Economic, Scientific, Peaceful, Score) are not implemented. They may be added in a later phase per GDD. Great Power defeat by terminal fall **is** in scope ([DR-20261109-05](dr-20261109-05)); the two campaign lengths (Historical / Endless) **are** in scope ([DR-20261111-02](dr-20261111-02)); treating Minor/Tribe fall or mere capital reassignment as player defeat is not.

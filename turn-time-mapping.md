@@ -82,10 +82,13 @@ Calendar year is derived from `WorldState.turnState.turnNumber` using the game's
 
 - **Normative stop year (current product):** **1800** — the last full turn that may be resolved is the turn number `T` where `yearAtTurn(T) == 1800` under the game's `turnTimeMapping` (for default `gdd01`, **`T = 201`**). When that turn's end-of-turn processing completes without military victory the campaign is **halted**: `Game.calendarCampaignHalted = true`, `Game.victory` stays null, `turnNumber` stays at the cap turn, orders and further turns are refused, and the **campaign-complete plate** mounts per [victory](victory) § Victory Screen.
 - **Halt is not a victory:** `Game.calendarCampaignHalted` is a distinct flag; it never creates a `VictoryState` and never clears one already set.
-- **Bounded campaigns (no infinite mode):** every player-facing campaign ends by military victory or by the cap. Game setup offers no infinite mode and persistence writes `infiniteMode = false` for a human campaign (the key stays for format stability). Only a whole-game **observer / CLI session** may run past the cap until a military victory. See [DR-20261108-05](dr-20261108-05).
-- **Military victory first:** If `Game.victory` is set on or before this turn, military completion rules take precedence; the calendar cap does not clear victory.
-- **Persistence:** a halted campaign saves and reloads halted (turn, halt flag and declared standing), with its plate re-mounted and the end-turn seal shut; see [campaign-persistence](campaign-persistence).
-- **Custom mappings:** When no turn satisfies `yearAtTurn(T) == 1800` exactly (pacing gaps), the cap is **not applied** and campaigns may run until military victory or another future stop rule.
+- **The crown chooses the campaign's length ([DR-20261111-02](dr-20261111-02)):** setup offers exactly two lengths, fixed at creation.
+  - **Historical** (default) closes the calendar at the cap above: the halted campaign mounts the campaign-complete plate and declares the strongest crown.
+  - **Endless** leaves the calendar open at every turn: there is **no** halt, **no** campaign-complete plate and **no** declared winner. The military victory check still runs each end of turn, human defeat still ends the session, and the calendar keeps counting (turn 202 is year 1801).
+- **Military victory first:** If `Game.victory` is set on or before this turn, military completion rules take precedence; the calendar cap does not clear victory, and a decided campaign needs no calendar in either length.
+- **Persistence:** the length is stored as `infiniteMode` (Historical = `false`, Endless = `true`; a legacy save without the key is Historical) and never changes on load. A halted campaign reloads halted with its plate re-mounted and the end-turn seal shut, and an Endless campaign reloads without a calendar; see [campaign-persistence](campaign-persistence).
+- **Observer / CLI sessions are Endless by default**; the observer's `--historical` flag opts a whole-game session into the cap ([ai-architecture](ai-architecture)).
+- **Custom mappings:** this product ships only the `gdd01` mapping, so a Historical campaign always has its cap at turn 201. A future mapping with pacing gaps must publish its own stop rule before it ships.
 - **Declared winner (halted campaigns and summaries):** the Great Power with the **strictly highest** `greatPowerPowerScore` among `Game.players`; on a tie or empty result, declare **no-one**. The score's strength term is the GP's public order-of-battle strength (see [victory](victory) § Calendar campaign end). The same rule names the campaign-complete plate's standing.
 
 ---
@@ -110,7 +113,15 @@ Calendar year is derived from `WorldState.turnState.turnNumber` using the game's
 
 - Given `Game.calendarCampaignHalted == true`, when the player saves the campaign and later loads that slot, then the loaded campaign resumes halted on the same turn with the campaign-complete plate mounted and the end-turn seal shut.
 
-- Given a human campaign (`infiniteMode == false`), when end-of-turn processing completes at turn **202**, then no such turn is ever resolved: the halt at turn 201 already shut the calendar.
+- Given a human Historical campaign (`infiniteMode == false`), when end-of-turn processing completes at turn **202**, then no such turn is ever resolved: the halt at turn 201 already shut the calendar.
+
+- Given a human Endless campaign (`infiniteMode == true`) whose turn is **201**, `Game.victory == null` and no defeat  
+  When the System runs the end-of-turn phase after all prior phases for that turn  
+  Then the System leaves `Game.calendarCampaignHalted` **false**, advances `turnNumber` to **202**, reports year **1801**, mounts **no** campaign-complete plate, and keeps orders and end-turn available.
+
+- Given a save whose campaign state carries `infiniteMode == true`  
+  When the System loads that slot  
+  Then the loaded campaign is Endless on the same turn (the cap cannot halt it), and a save made from a Human campaign with no `infiniteMode` key loads Historical.
 
 ---
 

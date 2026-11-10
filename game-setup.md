@@ -40,7 +40,7 @@ Pre-game phases that configure, generate, and populate the game world before tur
 
 **Advanced start (optional):** When `GameSetupConfig.advancedStart` is not `none`, the setup pipeline runs `applyAdvancedStartBootstrap` after standard turn-0 state creation. Presets, tier tables, and tech lists: [advanced-starts](advanced-starts). UI: new-game-leader-selection-dialog _(CT UI spec; out of wiki scope)_.
 
-**Campaign length:** Every player-facing campaign is bounded — by military victory or by the **calendar cap** at the stop year 1800 (turn 201 under the default pacing; see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap). Game setup offers **no infinite mode**; the persisted `infiniteMode` flag is always `false` for a human campaign. Only a whole-game observer / CLI session may run past the cap. See [DR-20261108-05](dr-20261108-05).
+**Campaign length:** the crown chooses once at setup ([DR-20261111-02](dr-20261111-02)): **Historical** (default) closes the age at the **calendar cap** (turn 201, year 1800 under the default pacing; see [turn-time-mapping](turn-time-mapping) § Campaign calendar cap), while **Endless** has no calendar cap and ends only by military victory (or human defeat). The choice is fixed at creation, stored as `infiniteMode` (`false` Historical / `true` Endless) and saved with the campaign. The choice names each length's ending in its own label ("closes in 1800" / "military victory only") and the ready summary repeats the chosen length before SET SAIL; an observer / CLI session is Endless by default. See [victory](victory) § Endless campaign.
 
 ## Configurable Values
 
@@ -49,6 +49,7 @@ Pre-game phases that configure, generate, and populate the game world before tur
 | Great Power count | 6 | current product: `GameSetupConfig` / CLI; future: ruleset merge |
 | Continent count | 3–4 | current product: `GameSetupConfig` / CLI; future: ruleset merge |
 | Minor Nation count | 3 | current product: `GameSetupConfig` / CLI; future: ruleset merge |
+| Campaign length | Historical (cap 1800) | current product: setup choice; stored as `infiniteMode` ([DR-20261111-02](dr-20261111-02)) |
 | Tribe count | ~10 | current product: `GameSetupConfig` / CLI; future: ruleset merge |
 | Min provinces per Minor Nation | 3 | current product: `GameSetupConfig`; future: ruleset merge |
 | Old World province count | ~60 | current product: `GameSetupConfig` / CLI; future: ruleset merge |
@@ -75,6 +76,10 @@ Pre-game phases that configure, generate, and populate the game world before tur
 - Given a future implementation supplies Base → Difficulty → Scenario merge per [ruleset-config](ruleset-config)  
   When the System runs the Config phase of game setup  
   Then the System populates `GameSetupConfig` (or equivalent) from that merge and applies the same validation rules as in the current product case above.
+
+- Given the human crown selects a campaign length at setup  
+  When the System creates the campaign  
+  Then the config records `infiniteMode` (`false` Historical / `true` Endless), the choice named that length's ending and the ready summary repeated it, the choice is never offered again in-game, and the choice survives save and load unchanged.
 
 - Given setup reaches the Capital-Choice Phase for Great Powers  
   When the System assigns each Great Power capital  
