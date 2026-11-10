@@ -543,7 +543,7 @@ The following Given–When–Then criteria are testable conditions for diplomacy
 
 - Given the user views the diplomacy panel and the list includes at least one other Great Power  
   When the panel displays each Great Power row  
-  Then the system derives that GP’s strength from the Great Power power score formula (province count, regiment strength, ship count with default weights) and presents it as a **relative power line** comparing the GP to the human player. The presentation (signed percentage, tier word, red/green semantic, placement) is defined by diplomacy-panel _(CT UI spec; out of wiki scope)_ § Relative power line: a GP stronger than the human player is shown in **red**, a GP at or below the human player in **green**. The underlying power score formula here remains authoritative; the tier buckets are a display-only refinement and do not feed war-desire logic.
+  Then the system derives that GP’s strength from the Great Power power score formula (province count, regiment strength, ship count with default weights) and presents it as a **relative power line** comparing the GP to the human player. The presentation (signed percentage, tier word, red/green semantic, placement) is defined by diplomacy-panel _(CT UI spec; out of wiki scope)_ § Relative power line: a GP stronger than the human player is shown in **red**, a GP at or below the human player in **green**. The underlying power score formula here remains authoritative; the tier buckets are a display-only refinement and do not feed war-desire logic. **current product:** the line ships on the court panel's Great Power rows with the bands in § Great Power power score ([DR-20261111-03](dr-20261111-03)).
 
 ## Configurable Values
 
@@ -598,6 +598,8 @@ An **absolute power score** is computed for each Great Power for display on the 
 - **Default weights:** W_province = 10, W_regiment = 1, W_ship = 5. So one province = 10, one point of army strength = 1, one ship = 5.
 - **Display:** The diplomacy panel shows this score for each GP. If the GP’s score is **higher** than the human player’s score, the value is shown in **red**; otherwise in **green**.
 - **Calendar campaign end:** When summarizing a finished campaign without military victory, the same formula ranks GPs for a **declared winner**; ties yield **no-one** per [victory](victory) § Calendar campaign end.
+
+**Current product ([DR-20261111-03](dr-20261111-03)).** The court panel draws the relative line under every **Great Power** row: a band word and the rival's signed share of the crown's own score — `OVERWHELMING` at ≥ 1.5×, `STRONGER` at ≥ 1.15×, `EVEN` above 0.87×, `WEAKER` above 0.65×, else `FRAIL` — with the share `round((ratio − 1) × 100)`, signed `+`/`−` and `0%` when even. A rival above the crown reads red, a rival the crown matches or exceeds reads green. The selected court's page names both absolute scores and the band (`Power 1,240 · yours 1,050 · Stronger`), so the comparison never depends on hover. `regimentStrength` and `shipCount` are the **public order of battle** — FPN + FPM over every land army with no general's medals, and every hull, in both regions — the same terms the calendar's declared winner reads. Minor Nations and Tribes carry no score and no line, and a session that supplies no orders shows no line rather than a zero.
 
 ### Where defined (current product)
 
