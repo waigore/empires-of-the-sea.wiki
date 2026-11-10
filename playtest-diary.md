@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-11 — Rival espionage: the spies the AI sends, and the price of catching one
+
+- **Rules:** [Civilian units](civilian-units) § Spy (3)(4), [Diplomacy](diplomacy) § Spy-death penalty, § Diplomatic History
+- **Method:** `forge_playtest` cannot drive this turn-based map, so a headless drive: `tests/playtest_ai_spycraft.gd` (new; seed 1500, Spain, turn-100 advanced start) plays real turns through `MapPlayTurn` — six with no screen (rival spies walk onto crown land unasked: 1 by turn 104, 2 by 106, 3 by 107), then raises the crown's `counter_spy` screen and keeps three rival agents ashore while the real dice resolve 40 turns, reading the dossier, every toast, the relation score and the court chronicle after each.
+- **Found:** (1) the catch read "Counter-espionage caught a England spy in Ribe" — the article was hard-coded, and the defection line had the same fault; (2) a killed spy costs the pair 8 relations (measured 50 → 42) but nothing named it: the toast said only that a spy was caught and the court's chronicle kept no entry, so a standing shifted for no stated reason — the same for the crown's own spy lost abroad; (3) the screen's dossier said only "covers every province this crown holds", though the order spends a spy that could shadow a rival for +15% RP and the 5%/10% odds decide whether that trade pays. Working as written: the AI sends spies onto crown land unasked, a rival spy is invisible to the crown, the screen is empire-wide and survives every turn, a defector joins the roster with a dossier of its own, and a rival's spy on crown land earns that court +15% on the crown's own studies (United Provinces: 45 of its 52 boosted studies). **Balance note:** with three agents ashore the screen heard 12 events in 40 turns, 11 of them defections — at the wiki's 10% roll a screen is a spy factory; left as written.
+- **Fixed:** [PR #250](https://github.com/waigore/empires-of-the-sea/pull/250) — the notice names the court by possessive and the price ("−8 with England"), a kill is written into the chronicle as "England's agent was taken in Ribe", the dossier names the screen's odds; regressions in `tests/test_espionage.gd` and `tests/test_diplomacy_history.gd`.
+- **Harness:** `tests/playtest_ai_spycraft.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-11 — Allied defence: the call to arms, the join, the battle the court did not start
 
 - **Rules:** [Diplomacy](diplomacy) § Alliances § Mutual defence, § Breaking an alliance; [Quick Battle](quick-battle) § Turn structure
