@@ -2,7 +2,7 @@
 
 ## DR-20261110-22 — Guns answer guns on the auto-resolve path
 - **Change:** Auto-resolve now loses emplaced guns. The besieging side's deployed field artillery silences one emplaced piece per gun's weight of the train (a piece weighing its emplaced type's `FPN + FPM`: Royal 11, Heavy 15, Siege 19), whole pieces only. The defender's aggregate emplaced bonus is scaled by the guns still standing, and when every piece is silenced the fort drops one level even if the attack is repelled — the Quick Battle downgrade rule on the aggregate path. The land toast names the guns lost and the level lost, marked by a silenced-battery medallion; an unopposed capture keeps its guns.
-- **Impact:** [siege-mechanics](siege-mechanics) § Wall Protection § Auto-resolve composite, § Emplaced Artillery § Auto-resolve path, § Acceptance Criteria; `scripts/rules/auto_siege.gd` (new), `scripts/rules/army_combat.gd`, `scripts/map/{battle_report,map_play_armies}.gd`, `scripts/ui/game_hud.gd`, `assets/art/icons/silenced_gun.png`, `tests/{test_fort_rules,test_battle_rules}.gd`, `tests/impact_map.toml`, `tools/art/shell-icons.md`, `docs/forts.md`.
+- **Impact:** [siege-mechanics](siege-mechanics) § Wall Protection § Auto-resolve composite, § Emplaced Artillery § Auto-resolve path, § Acceptance Criteria; `scripts/rules/auto_siege.gd` (new), `scripts/rules/army_combat.gd`, `scripts/map/{battle_report,map_play_armies}.gd`, `scripts/ui/game_hud.gd`, `assets/art/icons/silenced_gun.png`, `tests/{test_fort_rules,test_battle_rules,test_hud_toast}.gd`, `tests/impact_map.toml`, `tools/art/shell-icons.md`, `docs/forts.md`.
 - **Record:** [DR-20261110-22](dr-20261110-22)
 
 ## DR-20261110-21 — A rival sees only what it charts
