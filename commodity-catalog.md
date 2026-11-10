@@ -33,7 +33,9 @@ Ids are stable strings or enum values (e.g. `grain`, `castIron`). Implementation
 
 ## Riches and treasury
 
-Riches (gold, silver, gems, diamonds, spices) convert to treasury each turn in a dedicated phase after extraction. Per-unit base price: spices fixed at 50 (Imperialism II); other riches have base price inversely related to scarcity (spawn weight). Spawn weights and base prices are defined in ruleset config; riches-to-treasury phase applies them.
+Riches (gold, silver, gems, diamonds) convert to treasury each turn in a dedicated phase after extraction. Per-unit base price: other riches have base price inversely related to scarcity (spawn weight). Spawn weights and base prices are defined in ruleset config; riches-to-treasury phase applies them.
+
+**Spices is an advanced good ([DR-20261110-09](dr-20261110-09)).** `spices` sits in the **Advanced** category, not the riches set: it prices at a fixed **50** and also clears with the riches in the treasury phase, but it **trades** on the world market like any other good ([world-market](world-market) § Tradeable commodities). A crown that grows spices may sell it, and its stockpile never falls into a wallet nothing can reach.
 
 ---
 
@@ -99,6 +101,9 @@ By **permanent game design**, each player’s **central stockpile** is **unbound
   When the System queries `defaultMarketPriceForCommodityId(commodityId)` for any manufactured commodity id in `{ 'lumber', 'fabric', 'castIron', 'refinedSugar', 'cigars', 'furHats', 'steel', 'paper', 'bronze' }`  
   Then the System returns the matching integer base price from the table under § Manufactured base prices (`lumber=60`, `fabric=80`, `castIron=160`, `refinedSugar=70`, `cigars=80`, `furHats=110`, `steel=170`, `paper=60`, `bronze=145`), and these prices remain constant between turns until in-game price discovery first updates them on `WorldMarketState.prices`
 
-- Given the same ruleset and the System queries `defaultMarketPriceForCommodityId(commodityId)` for any id that is neither a raw-resource id (i.e. an entry on the `Resource` enum) nor a manufactured-commodity id enumerated under § Manufactured base prices (for example `'gold'`, `'spices'`, or `'not_a_commodity'`)  
+- Given the same ruleset and the System queries `defaultMarketPriceForCommodityId(commodityId)` for any id that is neither a raw-resource id (i.e. an entry on the `Resource` enum) nor a manufactured-commodity id enumerated under § Manufactured base prices (for example `'gold'` or `'not_a_commodity'`)  
   When the call evaluates the catalog  
-  Then the System returns `null` (no catalog-published default price) and does not raise — riches and `spices` are intentionally excluded from the trade-side catalog default because they convert to treasury in a dedicated phase rather than clearing on the world market
+  Then the System returns `null` (no catalog-published default price) and does not raise — riches are intentionally excluded from the trade-side catalog default because they convert to treasury in a dedicated phase rather than clearing on the world market
+- Given the System queries the base price of `'spices'` ([DR-20261110-09](dr-20261110-09))  
+  When the call evaluates the catalog  
+  Then the System returns the fixed **50** and `spices` is admitted as a tradeable advanced commodity (not a rich)

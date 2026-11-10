@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-09 — Deeds yet to run and spices in the crown's hand
+- **Change:** A tile bought from a Minor or Tribe pays its owner the bootstrap level-1 yield straight into the treasury at market price each extraction (no row, no hold, no prospecting gate on the first extraction) and a named turn-summary line; `spices` is an advanced good at a fixed 50 that trades on the world market and also clears with the riches, so it is never dead stock.
+- **Impact:** [world-market](world-market) § Tradeable commodities, § Touch points with purchased tiles, § Minor and tribe auto-sell, acceptance rows; [commodity-catalog](commodity-catalog) § Riches and treasury; `scripts/rules/deed_income.gd` (new), `commodity_catalog.gd`, `economy_controller.gd`, `tests/test_economy_rules.gd`, `docs/economy.md`.
+- **Record:** [DR-20261110-09](dr-20261110-09)
+
 ## DR-20261110-08 — The courts sell direct: Minor and Tribe market offers
 - **Change:** Every Minor Nation and Tribe publishes its unspent harvest each turn as one ledger row per tradeable commodity (bootstrap level-1 yield, no riches, no capital grain), only in regions where the crown holds land, at 25% under the world price; a direct purchase spends the buyer's cargo holds and treasury, fills stock, is booked as the turn's import for price discovery and naval interception, and pays the seller's purse into the treasury sink. Unsold rows expire with the turn and the book is saved with the campaign; the auction's priority tiers, first right of refusal, subsidy steps, relation tiebreaks and AI bids stay deferred.
 - **Impact:** [world-market](world-market) § Minor and tribe auto-sell; `scripts/rules/minor_market.gd`, `world_market.gd`, `scripts/economy/economy_controller.gd`, `scripts/ui/{ledger_market,economy_panel,hud_panels,ledger_text}.gd`, `tests/test_economy_rules.gd`, `tests/test_economy_screen.gd`, `docs/economy.md`.
