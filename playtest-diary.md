@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-11 — Allied defence: the call to arms, the join, the battle the court did not start
+
+- **Rules:** [Diplomacy](diplomacy) § Alliances § Mutual defence, § Breaking an alliance; [Quick Battle](quick-battle) § Turn structure
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` reports "Nothing happens" (the bot cannot end a turn), so a headless drive: `tests/playtest_allied_defence.gd` (new) signs a formal alliance at court (seed 1500, Spain with England), takes real turns until a rival declares on the ally (turn 3, France), reads the court's banner, joins, and fights the battle the court did not start; then two declarations in one turn (Portugal, United Provinces) answered one at a time — join, then refuse.
+- **Found:** (1) the court stops the calendar on a call to arms but named no price: "join the war against the aggressor, or refuse and break the treaty" — the refusal silently cost England 72 → 22 and Sweden 50 → 40, and the Gazette afterwards said "the court knows the price", a price the player was never shown (the intervention banner already names its stakes). Working as written: the call fires only for a treaty frozen at the close of the preceding turn, the court opens on it, closing the sheet does not dismiss the decision (end turn brings it back), two calls wait one at a time, joining turns the political wash red, and the plate reads the player's own plan for a battle the court did not start.
+- **Fixed:** [PR #230](https://github.com/waigore/empires-of-the-sea/pull/230) — `CallToArms.offer_text` names both answers' price and the court banner reads it; regressions in `tests/test_call_to_arms.gd`, `tests/test_diplomacy_panel.gd`, `tests/test_mobile_layout.gd` (banner fits 914×411 and 800×360).
+- **Harness:** `tests/playtest_allied_defence.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-11 — Developing a province: multi-turn estates and the road to the crown
 
 - **Rules:** [Extraction and improvements](extraction-and-improvements) § Extraction formula and town development cap, [Capital and connectivity](capital-and-connectivity) § Connectivity, [Civilian units](civilian-units) § Work Order Summary
