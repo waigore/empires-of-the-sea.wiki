@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-10 — Espionage: despatch, presence, the share and the court's despatch
+
+- **Rules:** [Civilian units](civilian-units) § Spy, [Fog and exploration](fog-and-exploration) § Explorer vs Spy, [Diplomacy](diplomacy) § Diplomatic History, [Advanced starts](advanced-starts)
+- **Method:** `forge_playtest` still cannot drive this map, so a headless drive: `tests/playtest_espionage.gd` (new) opens the **turn-100 advanced start** (seed 1500, Spain), prints the dossier at home, despatchs a spy onto England's land, ends a real turn through `MapPlayTurn` (answering the intervention it raises), then measures presence, the research share, the kept despatch, the counter-espionage screen over 20 resolutions, and a spy on Genoa's (Minor Nation) land.
+- **Found:** (1) the dossier advertised a "Counter-espionage screen" for an idle spy on its own land — no order, no screen; (2) a spy shadowing **Genoa** was promised "+15% RP", though only rival Great Powers share research; (3) the share the ledger toasted ("1 study quickened by the spy network") was invisible: `EconomyController.resolve_turn` wiped `research_boost` before the research panel repainted, so the slot's "+15%" marker never appeared — RP 0 → 345 with nothing on the slot to say why; (4) the advanced-start briefing greeted a turn-100 court with "The Indies await — Turn 1, 1500". Working as written: stealth passage, presence reveal (Londres 1 → 2) and its immediate revert on leaving (2 → 1), the despatch toast plus the panel's "COURT REPORTS · Year 1698 (Turn 100)", the share itself (300 → 345 RP), and the screen (a defection on the 2nd resolution).
+- **Fixed:** [PR #180](https://github.com/waigore/empires-of-the-sea/pull/180) — the dossier names only what the standing buys, the share stays on the controller so the quickened slot shows its "+15%", and the briefing reads the campaign's own turn/year. Regressions in `tests/test_espionage.gd` and `tests/test_map_screen.gd`.
+- **Harness:** `tests/playtest_espionage.gd` (new; opt-in, documented in `docs/testing.md`; `tests/playtest_launch.gd` now takes an advanced-start preset).
+
 ## 2026-11-10 — Quick Battle plate: attacking, siege, and the defending branch
 
 - **Rules:** [Quick Battle](quick-battle), [Siege Mechanics](siege-mechanics), [Combat](combat)

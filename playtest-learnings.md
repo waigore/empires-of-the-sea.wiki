@@ -1,30 +1,33 @@
 # Playtest Learnings
 
-Durable summary (≤ 300 words), rewritten each run; diary holds history.
+Durable summary, rewritten each run; diary holds history.
 
 ## Lessons
 
-- Prefer hard-to-reach and rare branches over title-screen smoke. This pass: the Quick Battle plate with the *player defending*.
-- GameForge `forge_playtest` cannot drive this turn-based map: its Godot bot reports "Nothing happens" and injects `addons/gameforge/` plus `playtests/` — delete both.
-- **Per-turn passes belong to rules state, not the view.** `visibility_by_region` is the truth; `play.visibility` is only what the fog texture repaints.
-- **An action's loss fields name the side that lost, not the side that acted:** `defender_lost` is what an attacker inflicted, `attacker_lost` the actor's own cost. Presentation that picks by actor prints enemy casualties as yours.
-- **A Quick Battle report's `plan` is the attacker's**; when the player defends, their stance is `defender_plan`. "Your plan" UI must choose by `player_faction`.
-- Give rules gates an inert default, then plumb the real model from the `MapPlay*` helper.
+- Prefer hard-to-reach branches; this pass: espionage at turn 100.
+- GameForge `forge_playtest` cannot drive this turn-based map; it injects `addons/gameforge/` and `playtests/` — delete them.
+- **Per-turn passes belong to rules state, not the view:** `visibility_by_region` is truth; `play.visibility` only repaints fog.
+- **Loss fields name the side that lost:** `defender_lost` is damage inflicted, `attacker_lost` the actor's cost.
+- **A Quick Battle report's `plan` is the attacker's**; a defending player's stance is `defender_plan`.
+- **A share spent is not a share shown.** A clear-on-use field (`research_boost`) must survive the repaint that displays it, or the ledger names work the panel cannot show.
+- A dossier may promise only what the standing buys: no screen without the order, no minor-court share.
+- A drive ending a real turn must answer the consent decisions it raises, or the calendar never moves.
+- Advanced starts give every court one tech list; a spy share needs a seeded rival ledger.
 - Hover hints are invisible on touch: a tap that opens nothing needs a toast.
-- Phone budget ~411 points tall; pages compact, never scroll. A ScrollContainer never sees a drag starting on a button — pin action rows.
-- Android back reaches every node; defer page swaps one idle frame.
+- Phone budget ~411 points; pages compact, never scroll. A ScrollContainer never sees a drag starting on a button — pin action rows.
+- Android back reaches every node: defer page swaps one idle frame.
 
 ## Harness inventory
 
-- New World loop → `tests/playtest_new_world.gd`, one line per step.
-- Quick Battle (attacking field battle, siege with battery, player defending) → `tests/playtest_quick_battle.gd`, prints every despatch line the plate shows.
-- Menu/setup/load/pause phone geometry → `tests/test_mobile_layout.gd`.
-- Shared small world → `tests/map_fixture.gd` (snapshot/restore).
-- Civilian rules map → `tests/civilian_fixture.gd`.
+- `tests/playtest_new_world.gd` — New World loop
+- `tests/playtest_quick_battle.gd` — attack, siege, defend
+- `tests/playtest_combat_chain.gd` — land combat chain
+- `tests/playtest_espionage.gd` — turn-100 spy: despatch, presence, share, reports, screen
+- `tests/test_mobile_layout.gd` — phone geometry; `map_fixture.gd`, `civilian_fixture.gd` — worlds
 
 ## Coverage gaps / next targets
 
-- Player-defends battles over a full AI turn (capital loss, retreat)
-- Multi-attacker chain and garrison recovery in Quick Battle
-- Mid-game economy / treasury edge cases
-- Save/load round-trips into advanced states; tablet portrait menus
+- Mid-game economy / treasury edges; save/load into advanced states
+- Player-defends over a full AI turn; multi-attacker recovery
+- AI spycraft against the human: toasts, defection ownership
+- Tablet portrait menus
