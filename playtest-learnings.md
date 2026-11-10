@@ -13,7 +13,7 @@
 - **Name the price of every consequence:** a call to arms carries both costs; a spy taken costs 8 relations.
 - **Name the odds at the order:** 5%/10% for a screen that spends a spy worth +15% RP.
 - **Name courts by possessive;** "a England spy" was hard-coded.
-- A dossier promises only what the standing buys.
+- A dossier promises what the standing buys.
 - Advanced starts give a tech list per court; a spy share needs a rival ledger.
 - Hover hints are invisible on touch: a tap needs a toast.
 - Phone budget ~411 points; pin action rows — scrolls miss drags.
