@@ -17,9 +17,10 @@ Current implementation scope (owner-confirmed decisions):
 - 2-3 Command Points (CP) per side each round.
 - Initiative ordering uses the combat initiative formula.
 - Terrain is OPEN-only for this phase.
-- Effective strength is intentionally count-based for this phase.
+- Effective strength aggregates each deployed regiment's `FPN + FPM`,
+  chevrons and health (DR-20261110-24).
 - Regiment health and chevrons are tracked and shown on the plate
-  (DR-20261110-19); the count-based aggregation below is unchanged.
+  (DR-20261110-19).
 - Multi-lane tactical deployment and full collapse model are deferred.
 
 ## Battlefield layout
@@ -56,11 +57,13 @@ Each group has cohesion on a 0-3 integer scale. Current implementation uses cohe
 
 Current phase formula:
 
-- Group effective strength = `unitCount * (cohesion / 3) * laneModifier`.
+- Group effective strength = `Σ ((FPN + FPM) × chevronMultiplier × healthFraction)` over the deployed regiments, `× (cohesion / 3) × laneModifier`.
 - Lane modifier is OPEN baseline for current phase behavior.
 - Side effective strength = sum of group effective strengths, then action modifiers and province-level combat modifiers are applied.
+- An action's published casualty share is spent as tactical weight: `casualties = ceil(share × Σ attackWeight / meanEnemyWeight)`. A stronger line breaks more of the enemy, a tougher enemy line loses fewer regiments to the same blow, and chevrons or wounds change both terms.
+- Emplaced fort guns add their own emplaced type's weight (`FPN + FPM`), scaled by the share of their HP still standing. The Quick Battle path never adds the aggregate emplaced bonus on top (no double-counting).
 
-This count-based formula is intentional for now. Tactical-stat-based QB (`FPN/FPM` aggregation) is deferred.
+Tactical-stat aggregation replaced the count-based formula in DR-20261110-24; reserves behind the deployment limit never count.
 
 **Regiment condition on the plate (DR-20261110-19):** every action that breaks
 regiments also spends health over the target's deployed survivors, so the plate
@@ -123,9 +126,13 @@ The game then applies casualties and province ownership changes using the same w
   When the System determines acting order  
   Then the System computes `attackerInitiative = A * W_cav + GA * W_medal` and `defenderInitiative = D * W_cav + GD * W_medal`, and the side with the higher score acts first; if scores are equal, the lower lexical `factionId` acts first.
 
-- Given a Quick Battle group with `unitCount > 0` and cohesion integer range `0..3`  
-  When the System computes group effective strength in the current phase  
-  Then the System uses `unitCount * (cohesion / 3)` as the base group strength and applies action/province modifiers without requiring regiment tactical stats (`FPN`/`FPM`).
+- Given a Quick Battle group whose deployed regiments each have FPN, FPM, chevrons `0..4` and health `0..max`, and group cohesion `0..3`  
+  When the System computes group effective strength  
+  Then the System sums `(FPN + FPM) × chevronMultiplier × (hp / max)` over the deployed slice, scales the total by `cohesion / 3` and the lane/province modifiers, and never uses a bare unit count.
+
+- Given an action with published damage share `r`, acting side weight `W`, and enemy mean deployed regiment weight `m`  
+  When the System resolves the action  
+  Then the System breaks `ceil(r × W / m)` enemy regiments, capped by the deployed slice, so FPN, FPM, chevrons and health decide casualties.
 
 - Given two Quick Battle runs with the same Quick Battle seed and identical battle context, lane composition, and initial cohesion  
   When the System runs the Quick Battle resolver for both  
