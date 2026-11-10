@@ -107,7 +107,8 @@ port at its seat, so each turn it walks up to two idle merchant squadrons home
 — and, when colonial tonnage plus a four-hold trade allowance still outrun the
 projected berths, lays down one merchant hull through `FleetYard` while keeping
 £1,500 in the purse. Warships, moved fleets and squadrons carrying armies or
-colonists keep their course. See [DR-20261110-26](dr-20261110-26).
+colonists keep their course, and no step enters water held by a squadron the
+court is at war with. See [DR-20261110-26](dr-20261110-26).
 
 ## Related
 
