@@ -44,6 +44,21 @@ the published reading.
 
 Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
+**Land reinforcement (Empires of the Sea).** Rival Great Powers keep their order
+of battle alive from their own ledgers. At the open of each end-of-turn land
+pass, before any split or march, a court may raise **one** line regiment —
+light, regular or heavy infantry, the strongest `FPN + FPM` it can build today,
+then the newer era, then the lowest id — into its Home Army at its capital
+through the same `ArmyTraining.recruit` the human drill yard uses, paying the
+same treasury, material inputs and one peasant. The muster is throttled by the
+growth stage: a court musters only while under `army.regiment_target` (8)
+regiments, plus `army.war_extra` (4) at war, and only if it still holds
+`army.min_treasury` (1,000 ducats) and `army.min_peasants` (3) peasants after
+paying. A court at war arms up past its peace target; a poor court builds its
+economy first. A rival with no resolved ledger musters nothing, the human court
+is never mustered for, and each muster is one `reinforce` trace entry. See
+[DR-20261111-04](dr-20261111-04).
+
 **Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat, but only in water its own chart holds: a hull in uncharted water is neither seen nor hunted, and a blockade is posted only on a charted coast (DR-20261110-23). A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength): that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. A court **at peace** has no station to keep: every unengaged squadron sails home one legal step a turn and docks at its own harbour — its seat when the seat still has a harbour, otherwise the lowest-id harbour it holds — and a squadron reaching the seat merges into the home squadron, hulls and holds preserved. A squadron holding a station (patrol, blockade, beachhead) or carrying an army or civilians keeps its post. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog **to the human**, charts the zone it enters for its own court, and earns a sighting report only in a sea zone the human already charts. See [DR-20261110-30](dr-20261110-30).
 
 **Overseas invasions (Empires of the Sea).** With no hostile province on its own
