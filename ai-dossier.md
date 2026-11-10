@@ -29,7 +29,9 @@ Logical sections:
 
 ## Playable slice
 
-The court panel carries a dossier under the chronicle ([DR-20261110-05](dr-20261110-05)): a best-guess line with band and confidence, a row per agenda that has reached Possible, the three newest observations, and behaviour counts (provinces, wars, alliances, calls refused). Evidence is read on demand from the court chronicle, so a save carries no extra field; only the subject's own acts count, the newest 50 are kept, and names are masked against the viewer's contacts. The true agenda is never read: `Confirmed` still does not name it. Deferred: spy and espionage evidence, build/objective notes, and a full dossier screen with a per-agenda timeline.
+The court panel carries a dossier under the chronicle ([DR-20261110-05](dr-20261110-05)): a best-guess line with band and confidence, a row per agenda that has reached Possible, the three newest observations, and behaviour counts (provinces, wars, alliances, calls refused). Evidence is read on demand from the court chronicle, so a save carries no extra field; only the subject's own acts count, the newest 50 are kept, and names are masked against the viewer's contacts. The true agenda is never read: `Confirmed` still does not name it.
+
+All five sections are now live ([DR-20261110-25](dr-20261110-25)). A spy in a rival Great Power's land writes what only it can see into the chronicle: a finished study (`tech_thief` +2 — its only evidence path) and the works its builders began (build notes: estates, towns, roads, ports, forts, rails, weighing on no agenda). A button under the summary opens the full sheet: intel (leader and archetype, holdings against the crown's, the herald's word), the reading, one row per agenda that unfolds **its own timeline** with the points each act added, the whole observation list, and the behaviour/build notes. Back/Escape closes it.
 
 ## Related
 
