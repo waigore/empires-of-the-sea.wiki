@@ -37,9 +37,12 @@ fort, Explorers prospect and walk toward minerals, and Rail Builders upgrade
 roads. Rivals also send an idle Explorer or Builder by squadron to the other
 region ([DR-20261109-22](dr-20261109-22)). Each rival musters one Explorer,
 Builder and Engineer
-at its capital and trains up to `civilian.max_civilians`; explore, merchant and
-spy orders remain deferred. See [DR-20261109-14](dr-20261109-14); scoring and
-ties: [DR-20261109-19](dr-20261109-19).
+at its capital and trains up to `civilian.max_civilians`; a court with Merchant
+Companies and a buyable Minor or Tribe deed also trains one Merchant
+(`civilian.merchant_weight`), which walks to the deed it may sign and buys it
+with an embassy, no war and a prospected mineral
+([DR-20261110-31](dr-20261110-31)). See [DR-20261109-14](dr-20261109-14);
+scoring and ties: [DR-20261109-19](dr-20261109-19).
 
 ## Related
 

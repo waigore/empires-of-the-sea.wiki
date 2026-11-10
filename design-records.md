@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-31](dr-20261110-31) | A rival's merchant walks to the deed and signs it | Rival civilian policy: Merchant land purchase | accepted |
 | [DR-20261110-30](dr-20261110-30) | A peaceful navy comes home to its harbour | Rival naval policy: returning to port at peace | accepted |
 | [DR-20261110-29](dr-20261110-29) | The auction opens: orders, first refusal and profit shares | World-market matching engine | accepted |
 | [DR-20261110-28](dr-20261110-28) | Watching is not seeing: what a watched court's page may print | Gazette knowledge tiers: public, charted and shadowed news | accepted |

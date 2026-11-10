@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-31 — A rival's merchant walks to the deed and signs it
+- **Change:** Rivals run the published Merchant order. An idle Merchant buys only the tile it stands on — a charted Minor or Tribe province's resource tile with an embassy, no war, a prospected mineral where needed and a price the treasury covers — and otherwise walks one legal step toward the nearest such deed. A court trains one Merchant once Merchant Companies is researched, a buyable deed is on offer and the purse covers 2,000 cash + 4 paper; the deed is charged to that court's own ledger, never the human's, and no ledger means no deed. A court holding the merchant tech and a price it can pay values the next Consulate/Embassy with that Minor or Tribe at +12 utility and offers it even when its improve-relations desire is below the usual bar. Completed rival deeds redraw borders and tint; war scoring is untouched.
+- **Impact:** [ai-architecture](ai-architecture) § Merchant land purchase; [civilian-work-planner](civilian-work-planner) § Playable slice; `scripts/ai/{ai_merchant_work,ai_civilian_planner,ai_diplomacy_offers,ai_parameter_registry}.gd`, `scripts/rules/land_purchase.gd`, `scripts/map/{civilian_layer,map_play_civilians}.gd`, `tests/test_ai_merchant.gd`, `docs/{ai,civilians}.md`.
+- **Record:** [DR-20261110-31](dr-20261110-31)
+
 ## DR-20261110-30 — A peaceful navy comes home to its harbour
 - **Change:** a rival court at peace brings every unengaged sea-going squadron home instead of holding open water: it docks when its own home harbour borders its zone, else enters the next charted zone on the sea path; home is the seat while the seat is its own and has a harbour, else the lowest-id own harbour; stations, beachheads and embarked armies or civilians keep their post; a squadron reaching the seat merges into the home squadron by hull instance so its holds count at home; every homeward order is a named trace entry. War-time hunt/hold is unchanged.
 - **Impact:** [ai-architecture](ai-architecture) § Naval policy; `scripts/ai/ai_naval_planner.gd`, `scripts/map/map_play_fleet_ai.gd`, `tests/test_ai_rules.gd`, `docs/ai.md`.

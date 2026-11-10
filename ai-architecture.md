@@ -110,6 +110,18 @@ projected berths, lays down one merchant hull through `FleetYard` while keeping
 colonists keep their course, and no step enters water held by a squadron the
 court is at war with. See [DR-20261110-26](dr-20261110-26).
 
+**Merchant land purchase (Empires of the Sea).** A rival Merchant buys only the
+tile it stands on: a charted Minor Nation or Tribe province's resource tile with
+an embassy, no war with the seller, a prospected mineral where the resource needs
+one, and a price (15 × base) its treasury covers. With no legal deed underfoot it
+walks one `CivilianMovement` step toward the nearest one, through its own chart
+only. A court trains one Merchant after its earlier slots are filled, when
+Merchant Companies is researched and a buyable deed is on offer; the completion
+debit is charged to that crown's own ledger, never the human's. A court that could
+buy land values the next Consulate/Embassy with that Minor or Tribe higher and
+offers it even with little improve-relations desire; war scoring is unchanged.
+See [DR-20261110-31](dr-20261110-31).
+
 ## Related
 
 - [AI personalities](ai-personalities)
