@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261110-15 — The rival works the whole court menu
+- **Change:** A rival court now scores every order the court panel offers — overtures, alliance and break, trade pact and revoke, boycott and revoke, subsidy and cancel, grant aid — against each target and emits the highest-utility legal one, still one per court per turn with war above peace above the peaceful menu. Friendly acts are worth the improve-relations desire less what they spend; retaliation is worth how far the standing fell. Offers to a fellow AI court are answered by the published test during the same phase; alliance, overture and a favoured trading pact offered to the human queue for the court's answer, while aid, subsidies, boycotts and breaks apply at once in the rival's voice.
+- **Impact:** [diplomacy](diplomacy) § GP AI policy (Peaceful offers, Court proposals); record + indexes. `scripts/ai/ai_diplomacy_offers.gd` (new), `ai_diplomacy_planner.gd`, `ai_turn.gd`, `ai_turn_log.gd`, `scripts/rules/diplomacy_proposals.gd`, `tests/test_ai_diplomacy_offers.gd` (new), `docs/{ai,diplomacy}.md`.
+- **Record:** [DR-20261110-15](dr-20261110-15)
+
 ## DR-20261110-14 — The Gazette: imperial news at the turn's open
 - **Change:** From turn 2 the human crown opens a soft Gazette of the prior turn in thick imperial prose: exclusive World / Our court / Courts of interest classes (display World→player→interest, no cap), a seed watchlist (Embassy/NAP/alliance/war) the player may edit, the full v1 event catalog with no deferrals, and an unbounded saved history screen beside chronicle, spy despatch and toasts.
 - **Impact:** [the-gazette](the-gazette) (new); [Home](Home); [turn-time-mapping](turn-time-mapping); [diplomacy](diplomacy); [civilian-units](civilian-units); [campaign-persistence](campaign-persistence); record + indexes. Code not yet.

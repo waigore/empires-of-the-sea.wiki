@@ -42,6 +42,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
 | [DR-20261110-14](dr-20261110-14) | The Gazette: imperial news at the turn's open | Turn-start Gazette, watchlist, and news archive | accepted |
+| [DR-20261110-15](dr-20261110-15) | The rival works the whole court menu | AI diplomacy: every court order is a candidate | accepted |
 | [DR-20261110-13](dr-20261110-13) | The raid takes cargo, never a hull | Trade and transport raids, both directions | accepted |
 | [DR-20261110-12](dr-20261110-12) | The difficulty layer: rival stores and the rival's edge in the field | Ruleset difficulty layer | accepted |
 | [DR-20261110-11](dr-20261110-11) | Siege lanes in Quick Battle: the wall, the sortie and the gun | Siege wall lanes and gun loss | accepted |

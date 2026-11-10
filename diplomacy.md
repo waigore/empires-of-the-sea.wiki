@@ -199,8 +199,20 @@ See [DR-20261108-01](dr-20261108-01).
 - An overture proposal is eligible at improve-relations desire `>= 50` (`diplomacy.improve_min_desire`), off the 2-turn improve-relations cooldown. An **alliance** proposal needs relation `>= 76`, no formal alliance, and uses the agenda's `alliance_bias`; the higher utility wins, alliance preferred on a tie.
 - **Peace proposal.** While at war with the human court, a rival whose `warDesireScore` falls below the base (50) queues a **white peace** for the court's answer. Accepting ends the war for that same turn's movement and combat with no border changes; refusing changes no relation score. Either answer starts the pair's **3-turn peace-offer cooldown** (`diplomacy.peace_cooldown_turns`), so a court does not ask again every turn. See [DR-20261109-07](dr-20261109-07).
 - `Declare War` outranks everything; `Offer Peace` outranks proposals while at war. Accepting runs the shared alliance/overture rules; the **proposing rival pays** and the human treasury is untouched. Refusal changes no relation score. The 2-turn cooldown starts when the human answers.
+- **Trade-pact proposal.** A rival at peace, holding an embassy and standing ≥ 65 may queue a **Favoured Trading Pact** for the human court's answer; accepting runs the published pact rules, refusing changes no relation score ([DR-20261110-15](dr-20261110-15)).
 
 See [DR-20261109-06](dr-20261109-06).
+
+#### Peaceful offers (DR-20261110-15)
+
+The rival court works the **whole court menu**, not only overtures and alliances. Each turn it scores every legal peaceful order against each target and emits the highest-utility one; the one-order-per-court rule of § Planner selection still holds, with `Declare War` above `Offer Peace` above every peaceful candidate.
+
+- **Friendly acts** need improve-relations desire `>= 50` (registry `diplomacy.improve_min_desire`) and are worth the desire less what they spend: the next **overture** at full value, a **formal alliance** `+alliance_bias`, a **favoured trading pact** `−10` (need relation `>= 65`), lifting a **boycott** `−10` (need relation `>= 60`), a **subsidy** `−20` (one 5% step), **Grant Aid** `−25` (one £1,000 step, only below relation 65).
+- **Retaliation** is worth how far the standing has fallen: revoking a trade pact at `warDesireScore − 15` (relation `<= 35`), cancelling a subsidy and breaking a formal alliance at `desire − 20` (a break needs desire `>= 60`), imposing a **boycott** at `55 − relation` (relation `<= 45`). A boycott still needs a colony and a Great Power target at peace.
+- **Costs come from the rival's own ledger.** Stage costs, aid and subsidies spend the court's `PlayerEconomy`, so a rival never offers a stage it cannot pay for.
+- **Fellow AI courts answer by rule.** An offer to an AI-controlled court is applied during the same Diplomacy phase and the target answers with the published test (alliance `>= 76`, pact `>= 65`, overtures by stage).
+- **Human consent.** `Alliance`, `Establish Overture` and `Establish FTP` are queued as proposals for the court's answer. `Grant Aid`, `Set Subsidy`, `Cancel Subsidy`, `Boycott`, `Revoke Boycott`, `Revoke FTP` and `Break Alliance` are one-sided acts: no rule gives the target an answer, so they land at once and the chronicle records them.
+- The turn trace keeps every peaceful candidate with the reason it was passed over ([DR-20261110-15](dr-20261110-15)).
 
 ### Diplomatic Order Types
 
