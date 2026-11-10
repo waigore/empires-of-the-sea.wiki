@@ -67,6 +67,13 @@ The **military tech table in this doc is the GDD source of truth** for tech id, 
 ## Notes
 
 - Bowmen, Knights, Lancers have no upgrade path (obsolete in later eras). Starting regiments (e.g. Peasant Levies, Pikemen, Arquebusiers, Culverin, Squires) are buildable from game start or earliest techs.
+- **Re-equipping (Current product).** A Great Power's existing regiments become
+  the newest same-category type its `techUnlocked` set can build, in the phase
+  after Movement and before all combat phases — instance id, army and province
+  kept, the researched tech the whole price (no treasury, materials or worker).
+  The rung is the same era ladder the Minor parity pass uses, so a court never
+  downgrades; Harquebusiers (heavy cavalry) and Horse Artillery (light
+  artillery) open their ladders ([DR-20261110-17](dr-20261110-17)).
 - Military level for minor parity = highest era among regiment types any GP can build (per [factions](factions)).
 
 ---
@@ -75,6 +82,13 @@ The **military tech table in this doc is the GDD source of truth** for tech id, 
 
 - **Per-land-battle attack treasury:** Base cost **100** per Great Power attacker per battle context (`kLandBattleAttackTreasuryCostBase`); `industrial_machinery` applies **×0.75**, `modern_military_funding` applies **×0.85**, multiplied together when both unlocked. Deducted at combat resolution before battle outcome (see `military_attack_economy.dart`).
 - **Industrial funding of research:** **+20%** RP (floor) for allocations toward tech definitions whose `category` is `military` or `naval` when this tech is unlocked.
+
+**Current product.** The price is charged once per attacker-versus-defender
+exchange, off the attacking court's own treasury, floored at zero: a crown never
+fights on credit, an unfunded attack still resolves, and an unopposed occupation
+costs nothing. The factors multiply and floor — **100 / 75 / 85 / 63** ducats.
+The battle context reads every Great Power's researched set, and a land battle
+the human attacks prints the ducats spent ([DR-20261110-17](dr-20261110-17)).
 
 ---
 

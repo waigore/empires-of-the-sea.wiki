@@ -18,6 +18,13 @@ Land military forces consist of **regiments** grouped into **armies**, and **gen
 
 **Debug regiment hard-fail matrix:** Debug spawn hard-fails with no mutation and deterministic error when any of these checks fails: unknown `humanPlayerId`; targeted player is not human; unknown regiment id (not in catalog); missing `capitalProvinceId`; invalid capital province id region segment; invalid requested count (`<1`).
 
+**Great Power re-equipping:** in the same phase — after Movement, before all
+combat phases — each Great Power's land regiments become the newest
+same-category type its `techUnlocked` set can build. The regiment keeps its
+instance id, army and province, and the researched tech is the whole price: no
+treasury, materials or worker is taken, matching the Minor Nation parity rule
+below ([DR-20261110-17](dr-20261110-17)).
+
 **Minor military parity:** `maxGreatPowerMilitaryLevel` is derived from the set of **land regiment** types any Great Power can build (e.g. the highest era among those types). In the turn-resolution **Minor Regiment Upgrade** phase (after Movement; before all combat phases), each **Old World Minor Nation** `effectiveMilitaryLevel` is set to this maximum and minor land regiments are upgraded in place; **Tribes** do not receive parity and remain `effectiveMilitaryLevel = 1` (see [factions](factions)).
 
 ---
