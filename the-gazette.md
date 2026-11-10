@@ -135,8 +135,3 @@ Defined by [DR-20261110-14](dr-20261110-14). Implementation follows this page in
 full: soft overlay from turn 2, three classes, seed + editable watchlist,
 uncapped sheets in World → Our court → Courts of interest order, thick imperial
 templates for the whole catalog, and a persisted history screen.
-
-The archive is also reachable from the pause menu on any turn, so a skipped
-(empty) sheet never leaves the history without a door. A campaign saved before
-the sheet existed opens an empty archive and starts reading at the close of the
-log, never reprinting declarations it had already lived through.

@@ -37,7 +37,7 @@
 
 ## DR-20261110-14 — The Gazette: imperial news at the turn's open
 - **Change:** From turn 2 the human crown opens a soft Gazette of the prior turn in thick imperial prose: exclusive World / Our court / Courts of interest classes (display World→player→interest, no cap), a seed watchlist (Embassy/NAP/alliance/war) the player may edit, the full v1 event catalog with no deferrals, and an unbounded saved history screen beside chronicle, spy despatch and toasts.
-- **Impact:** [the-gazette](the-gazette) (new); [Home](Home); [turn-time-mapping](turn-time-mapping); [diplomacy](diplomacy); [civilian-units](civilian-units); [campaign-persistence](campaign-persistence); record + indexes. Shipped in this product: `scripts/rules/{gazette,gazette_state}.gd`, `scripts/map/map_play_gazette.gd`, `scripts/ui/gazette_overlay.gd`, pause-menu archive door, `tests/{test_gazette,test_gazette_overlay}.gd`, `docs/gazette.md`.
+- **Impact:** [the-gazette](the-gazette) (new); [Home](Home); [turn-time-mapping](turn-time-mapping); [diplomacy](diplomacy); [civilian-units](civilian-units); [campaign-persistence](campaign-persistence); record + indexes. Code not yet.
 - **Record:** [DR-20261110-14](dr-20261110-14)
 
 ## DR-20261110-13 — The raid takes cargo, never a hull
