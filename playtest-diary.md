@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-10 — Defending an AI turn: two crowns, one province, the court's news
+
+- **Rules:** [Combat](combat) § Multi-Attacker Chain, § Outcomes, § Garrison recovery; [Quick Battle](quick-battle) § Turn structure and actions
+- **Method:** `forge_playtest` still cannot drive this map, so a headless drive: `tests/playtest_combat_chain.gd` gained a two-attacker pass (seed 1500, Spain holds Cartagena with fort 1 and plan Defensive, England and France seated on it, one real AI turn through `MapPlayTurn` answering the rival proposal it raises).
+- **Found:** (1) the court's news is raised *under* the battle plate — four despatches of the turn (occupations, seat moves, the new calendar year) sat behind a plate that plays for seconds and expired unread; (2) a garrison the rules reform after mutual annihilation is minted straight into the roster, but the map layer only pruned standards, so the army holding the province had no standard and could not be seen, tapped or ordered. Working as written: both attackers fight in initiative order, the second exchange opens on the survivors of the first (no heal), the plate queue replays each battle with the player's own stance ("Your plan: Defensive · enemy: Balanced"), the fort's single gun falls in the first battle so the second opens without a battery, and France takes the province off the survivor.
+- **Fixed:** PR #198 — the HUD holds despatches while a plate is up and raises them when the last one closes (newest six kept); the layer reconciles standards after the combat pass. Regressions in `tests/test_quick_battle_overlay.gd` and `tests/test_army_orders.gd`.
+- **Harness:** `tests/playtest_combat_chain.gd` (extended: `_multi_defence_pass`, standards and court-news readout).
+
 ## 2026-11-10 — Espionage: despatch, presence, the share and the court's despatch
 
 - **Rules:** [Civilian units](civilian-units) § Spy, [Fog and exploration](fog-and-exploration) § Explorer vs Spy, [Diplomacy](diplomacy) § Diplomatic History, [Advanced starts](advanced-starts)
