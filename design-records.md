@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-08](dr-20261110-08) | The courts sell direct: Minor and Tribe market offers | Minor/Tribe market offers | accepted |
 | [DR-20261110-07](dr-20261110-07) | The spy's despatch: what a shadowed court reveals | Spy court reports | accepted |
 | [DR-20261110-06](dr-20261110-06) | The chart opens mid-age: advanced starts in this product | Advanced start presets | accepted |
 | [DR-20261110-04](dr-20261110-04) | The court speaks: voiced outcomes and envoy moods | Court dialogue and moods | accepted |
