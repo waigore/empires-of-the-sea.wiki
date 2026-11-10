@@ -13,7 +13,7 @@ Full AI scores and emits **diplomatic orders**: overtures, alliances, breaks, wa
 
 **Scoring:** each order type has a base utility adjusted by relation, threat, personality thresholds, hidden-agenda modifiers, and colony/overseas profit signals.
 
-**War desire:** computed score gated by agenda max-relation thresholds and target bonuses (weaker neighbor / ally for backstabber). Improve-relations desire is the peaceful counterpart.
+**War desire:** computed score gated by agenda max-relation thresholds and target bonuses (weaker neighbor / ally for backstabber). Improve-relations desire is the peaceful counterpart. A weak target's wardens are priced in: every Great Power a declaration would call to the victim's aid — embassy holders and deed holders alike — costs −8, capped at −24 ([DR-20261110-20](dr-20261110-20)), so a Minor Nation or Tribe whose land a crown has bought is the harder war.
 
 **Overture policies (seed):** decay-aware timing; embassy-kickback valuation; favoured-trading-partner competition.
 

@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261110-20](dr-20261110-20) | A deed is a stake a crown defends | Intervention: purchased land as investment protection | accepted |
 | [DR-20261110-19](dr-20261110-19) | Regiments take wounds and win chevrons | Land combat depth: per-regiment health and experience | accepted |
 | [DR-20261110-18](dr-20261110-18) | A colonial town manufactures from the tons that land | Overseas town manufacturing and the AI's town valuation | accepted |
 | [DR-20261110-17](dr-20261110-17) | Re-equipping in place: the researched tech is the whole price | Late military tech effects: in-place upgrades and the attack treasury | accepted |
