@@ -68,9 +68,9 @@ Quick Battle resolves regiment counts, not placed figures, so the two positions 
 - **Lanes:** infantry (`is_infantry`) man the wall; cavalry and artillery wait behind it. The split is read when the battle opens and reported with the battle record.
 - **Reaching the wall:** only regiments with RNG ≥ 2 (firearms, bows, artillery) can strike it. A besieger with RNG 1 regiments only is turned aside entirely — no casualties, no gun loss — and must bring firearms or guns.
 - **The wall's reduction:** one blow is scaled by `1 − damage reduction` (0.75 / 0.55 / 0.40) before wall-lane casualties are drawn. This mirrors the auto-resolve casualty scaling; the battery is not sheltered.
-- **Behind the wall:** the share of a blow that crosses the parapet is `round(blow × artillery / besieging regiments)`, drawn from the behind lane only. Without artillery, the behind lane takes nothing.
+- **Behind the wall:** the share of a blow that crosses the parapet is `round(blow × artillery / besieging regiments)`, drawn from the behind lane only. Without artillery, the behind lane takes nothing. Both lanes share one deployment limit: one blow bleeds at most the deployed slice, the wall drawing first.
 - **Sortie:** the defender's **Assault** action while garrisoned is the sortie. Every defending regiment may strike that round (the ranged-share rule below is suspended), but the garrison is exposed for the rest of the round, so wall-scaled reduction does not protect it. A garrison that holds the wall strikes only with its RNG ≥ 2 regiments: ranged share of its own count, and none for a pike garrison.
-- **Battery:** while any virtual gun stands, a besieger that can reach the wall spends its blow on the battery before the lanes; every gun lost by battle's end applies the fort downgrade below.
+- **Battery:** while any virtual gun stands, a besieger that can reach the wall spends its blow on the battery before the lanes — the guns take the blow up to their remaining HP, and only what is left of it reaches the wall or behind it. Every gun lost by battle's end applies the fort downgrade below.
 
 ---
 
