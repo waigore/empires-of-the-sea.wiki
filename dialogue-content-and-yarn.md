@@ -39,7 +39,7 @@ Content keys must be stable so authored scripts and localization stay aligned. P
 | Authorship | GDScript catalogue, 2–3 variants per point | Yarn scripts and localization deferred; keys stay stable for them |
 | Variables | `{speaker}`, `{other}` | Names arrive already masked; no asset paths, no ids |
 | Options | Accept / Reject / Intervene / Protest / Stand aside / Join / Refuse | Bound to the shipped consent prompts, not Yarn commands |
-| Intro | Deferred | No `game_start_intro` gate yet |
+| Intro | Yes (the crown's charge) | `intro/opening` in `CampaignIntro` — the one point the reader's own court speaks, so it stays out of the court-to-court catalogue ([DR-20261110-35](dr-20261110-35)) |
 
 ## Related
 
