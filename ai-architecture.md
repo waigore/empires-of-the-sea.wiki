@@ -20,8 +20,8 @@ Design principles:
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
 own court's chart. An overseas voyage lands on a charted coast and sails charted
 water, taking one blind step into an uncharted adjacent zone when no charted
-route exists; an invasion needs a charted hostile or Tribe coast; a sortie or
-blockade never targets an uncharted zone or coast; an idle Explorer first
+route exists; an invasion needs a charted hostile or Tribe coast; an idle
+Explorer first
 surveys a known-but-not-fully-charted province, then prospects, then marches
 toward the nearest unexplored chart. `ResearchState.revealed` comes from the
 court's own chart and prospected set, so a discovery tech is earned by
@@ -44,7 +44,7 @@ the published reading.
 
 Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
-**Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat. A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength), and while at peace: that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog, and earns a sighting report only in a sea zone the human already charts. Returning to port remains unimplemented.
+**Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat. A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength), and while at peace: that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog **to the human**, and earns a sighting report only in a sea zone the human already charts; a rival's own chart still grows from its voyages (DR-20261110-21), and its naval pass follows. Returning to port remains unimplemented.
 
 **Overseas invasions (Empires of the Sea).** With no hostile province on its own
 border, a court with a lawful far shore — a declared enemy's coast, or a Tribe's,
