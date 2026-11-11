@@ -3,7 +3,7 @@
 ## Lessons
 
 - `forge_playtest` cannot drive this map; drive headless.
-- **A held site is note plus stake:** the mission block names the beachhead, so the hint under it must say what the site costs, never repeat it.
+- **A held site is note plus stake:** the mission block names the beachhead, so the hint under it must say what the site costs (one turn), never repeat it.
 - **A headless drive must press Continue:** `skip()` ends the battle animation but the plate keeps input until Continue, so the calendar stays shut.
 - **The marker has three deaths:** unused at the end of the ready turn, sailed away, and peace made. Play all three.
 - **Per-turn passes read rules state, not the view:** `visibility_by_region` is truth; the view only repaints.
