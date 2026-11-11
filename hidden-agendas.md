@@ -34,6 +34,8 @@ CT seed: tech-thief “steal tech” spy evidence was retired with that work ord
 
 Suspicion is computed from the court chronicle ([DR-20261110-05](dr-20261110-05)): war declarations (heavier against a smaller court), wars on former allies and broken alliances, refused calls to arms, interventions, white peace, alliances, answered offers, aid and Join Empire each add points to one or more agendas. `tech_thief` reads only through espionage: a study the court finished while your spy watched is +2 ([DR-20261110-25](dr-20261110-25)). The dossier shows the bands, the best guess, one timeline per agenda and every observation; the dossier never reads `agendaSeed`.
 
+A court also lets a veiled word slip about its own motive — one line in seven turns, in its own voice and never naming the agenda — but only once the dossier already reads that motive as **Likely**; before that it keeps its counsel ([DR-20261111-19](dr-20261111-19)). Flavour confirms evidence; it never hands out the answer.
+
 ## Related
 
 - [AI personalities](ai-personalities)
