@@ -32,6 +32,9 @@ turn on the shared market. `AiEconomyPlanner` scores available recipes by
 `max(economy.reserve_target − stock[output], 0) × economy.recipe_weight` (build
 inputs add one weight), allocates whole runs greedily under labour and inputs,
 and trains the highest affordable worker tier up to `economy.worker_target`;
+it keeps one peasant in the fields and `economy.min_treasury` (500) in the
+purse while a training it could repeat next turn still waits
+([DR-20261111-06](dr-20261111-06));
 see [DR-20261109-14](dr-20261109-14) and, for the score arithmetic and
 tie-breaks, [DR-20261109-19](dr-20261109-19). The research planner fills rival
 slots each turn ([DR-20261109-20](dr-20261109-20)); the market planner sells

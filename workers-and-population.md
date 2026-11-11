@@ -120,6 +120,16 @@ Regiments and ships continue to consume **1 peasant** per build (headcount, not 
 
 ---
 
+## Rival training throttle
+
+A rival Great Power trains through the same rows as the human, but it holds no player judgement to spend a pool back, so the [economy planner](economy-planner) keeps two floors. They bound the rival only; the human worker tab may still train away its last peasant.
+
+- **One peasant stays in the fields.** A training that consumes a peasant (apprentice, journeyman, master; a peasant recruit consumes none) is never planned while the pool holds **one or no** peasants. A court at two may train down to one and no further, so it can still muster and grow.
+- **The purse keeps `economy.min_treasury` (500 ducats) while the court could train again next turn.** If a trained-tier row the court's own techs open could still be paid out of the purse above 500, no training that would leave less than 500 behind is planned. If no such row is payable, the one training the purse affords is taken and the reserve does not block it. Materials are never reserved; Production refills them in the same turn.
+- **Order:** up to `economy.max_recruits` (1) rows a turn, highest tech-gated tier first, each checked against both floors before it is planned — the plan ends one row early rather than abandoning a row. A court at or over `economy.worker_target` (10) plans nothing.
+
+See [DR-20261111-06](dr-20261111-06).
+
 ## Relations
 
 - **Player** → **WorkerPool** (or Population): per-player worker counts by tier.

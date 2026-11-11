@@ -55,7 +55,10 @@ growth stage: a court musters only while under `army.regiment_target` (8)
 regiments, plus `army.war_extra` (4) at war, and only if it still holds
 `army.min_treasury` (1,000 ducats) and `army.min_peasants` (3) peasants after
 paying. A court at war arms up past its peace target; a poor court builds its
-economy first. A rival with no resolved ledger musters nothing, the human court
+economy first. The pool it draws on is thinned by rival worker training, which
+keeps one peasant in the fields exactly so this muster can continue
+([DR-20261111-06](dr-20261111-06), [workers-and-population](workers-and-population)
+§ Rival training throttle). A rival with no resolved ledger musters nothing, the human court
 is never mustered for, and each muster is one `reinforce` trace entry. See
 [DR-20261111-04](dr-20261111-04).
 

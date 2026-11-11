@@ -42,6 +42,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
 | [DR-20261111-04](dr-20261111-04) | A rival raises its own men | AI: rival land regiment mustering | accepted |
+| [DR-20261111-06](dr-20261111-06) | A rival trains and keeps its kine | AI: rival worker training throttle | accepted |
 | [DR-20261111-05](dr-20261111-05) | A rival's expedition musters at its own harbour | Rival fog: crossing and the New World claim | accepted |
 | [DR-20261111-03](dr-20261111-03) | The court reads the standing | Diplomacy panel: the relative power line on every Great Power row | accepted |
 | [DR-20261111-02](dr-20261111-02) | The crown chooses how the age ends | Campaign length: Historical calendar versus an open age | accepted |
