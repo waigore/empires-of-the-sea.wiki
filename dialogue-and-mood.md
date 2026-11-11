@@ -33,8 +33,9 @@ Selection is **deterministic** given game state + dialogue seed.
 
 | Area | Shipped | Notes |
 |------|---------|-------|
-| Categories | diplomatic, reactive, negotiation, event | `event` ships for battle results; era change and `agenda` beats deferred |
+| Categories | diplomatic, reactive, negotiation, event | `event` ships for battle results and the crown's own turn; era change and `agenda` beats deferred |
 | Battle beats | Yes — field, siege and sea verdicts | The court that read the verdict speaks it; a standoff or withdrawal with no verdict stays silent ([DR-20261111-01](dr-20261111-01)) |
+| Home-front beats | Yes — a finished study, a host at the seat, a colony | The watching rival, the strongest hostile host and the colonised Tribe speak; only the recording crown reads them ([DR-20261111-08](dr-20261111-08)) |
 | Portrait moods | all eight | Face only; no portrait art yet |
 | Mood machine | Negotiation (rival proposals) | Stall = turns since queued; quality = relation surplus over the offer's own requirement; seed breaks ties ([DR-20261110-04](dr-20261110-04)) |
 | Determinism | Stable hash of (turn, speaker, viewer, point) | Same words and face after a save; no RNG |

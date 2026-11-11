@@ -39,6 +39,7 @@ Intro is a client-side gate: no resume API, dismiss-only, before orders/end-turn
 | call to arms | Yes | Join / Refuse breaks the alliance |
 | dialogue_flavour | Yes | The envoy strip under the court panel's herald line |
 | battle result (event beat) | Yes | The court that read the verdict answers the field, the siege or the water on its own page; the line never enters the chronicle ([DR-20261111-01](dr-20261111-01)) |
+| home-front event beat | Yes | A study the crown finished, a hostile host at its seat and a Tribe it colonised are answered by the court each act belongs to, on that court's page; no modal, no toast ([DR-20261111-08](dr-20261111-08)) |
 | game_start_intro | Yes (the crown's charge) | A printed broadside between the capital chart and the first turn: one press (or back) begins the age, and the campaign's terms are printed on it ([DR-20261110-35](dr-20261110-35)) |
 
 Presentation is the court panel and the proposal banner, never a separate modal

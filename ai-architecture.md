@@ -105,19 +105,6 @@ need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own every
 gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. See [DR-20261109-22](dr-20261109-22), [DR-20261111-05](dr-20261111-05).
 
-**Colonial claims (Empires of the Sea).** A chart is a claim's licence. Once a
-rival's **own** chart of the other region holds a Minor Nation or Tribe province
-whose resource tile it could buy today — embassy standing, no war with the
-seller, a prospected mineral where the resource needs one, and a price (15 ×
-base) inside its purse — the court sends a **Merchant** on the next voyage
-instead of a second Explorer. The Merchant lands on any coast, walks to the deed
-under its own chart only, and signs it ashore; the crown then owns New World
-land, its estates ship their yield home on the holds the market already uses,
-and the voyage that follows sends a Builder to work it. A region not yet laid
-out, or a coast no court has charted, yields no claim. Discovery techs follow
-the same chart ([DR-20261110-21](dr-20261110-21)). See
-[DR-20261111-05](dr-20261111-05).
-
 **Town-per-province roads (Empires of the Sea).** Every province town must reach
 the capital network before its Town rule connects the estates beside it. An idle
 Engineer ranks the first unroaded tile on the shortest owned-land path from each

@@ -35,8 +35,8 @@ Content keys must be stable so authored scripts and localization stay aligned. P
 
 | Area | Shipped | Notes |
 |------|---------|-------|
-| Content keys | `DialoguePoint/<category>/<situation>` | Stable; 34 points across diplomatic / negotiation / reactive / event ([DR-20261110-04](dr-20261110-04), [DR-20261111-01](dr-20261111-01)) |
-| Authorship | GDScript catalogue, 2–3 variants per point | Yarn scripts and localization deferred; keys stay stable for them |
+| Content keys | `DialoguePoint/<category>/<situation>` | Stable; 37 points across diplomatic / negotiation / reactive / event ([DR-20261110-04](dr-20261110-04), [DR-20261111-01](dr-20261111-01), [DR-20261111-08](dr-20261111-08)) |
+| Authorship | GDScript catalogue, 2–3 variants per point | `event` beats live in their own table and read as one catalogue; Yarn scripts and localization deferred; keys stay stable for them |
 | Variables | `{speaker}`, `{other}` | Names arrive already masked; no asset paths, no ids |
 | Options | Accept / Reject / Intervene / Protest / Stand aside / Join / Refuse | Bound to the shipped consent prompts, not Yarn commands |
 | Intro | Yes (the crown's charge) | `intro/opening` in `CampaignIntro` — the one point the reader's own court speaks, so it stays out of the court-to-court catalogue ([DR-20261110-35](dr-20261110-35)) |
