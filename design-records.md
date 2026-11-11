@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-23](dr-20261111-23) | The load row and the charge name the difficulty | Difficulty: reading the fixed layer before a load and on the crown's charge | accepted |
 | [DR-20261111-22](dr-20261111-22) | A thin capital province's grain farms are levelled, not regenerated | Setup: guaranteed grain farms stay on legal ground | accepted |
 | [DR-20261111-21](dr-20261111-21) | The college goal stays with the campaign | Research: ledger goal persistence and its legacy default | accepted |
 | [DR-20261111-20](dr-20261111-20) | A rival's blockade pays the rival | Raids: rival-on-rival interception and the ledger a prize lands in | accepted |

@@ -23,7 +23,7 @@ Canonical leaders / archetypes:
 
 Domain weight vectors (economy / military / diplomacy / research) differ by archetype. Behavioral thresholds also shift: war likelihood, peace tendency, alliance tendency, research category preference. Effects **combine with** [hidden agendas](hidden-agendas).
 
-**Difficulty does not change personality or AI algorithm**—only starting resources and ruleset modifiers.
+**Difficulty does not change personality or AI algorithm**—only starting resources and ruleset modifiers. No planner, score or tie-break reads the level; in battle every rival shares one factor and the human has none, so a rival-versus-rival ratio never moves ([DR-20261111-23](dr-20261111-23)).
 
 ## Architecture / implementation
 

@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-23 — The load row and the charge name the difficulty
+- **Change:** the difficulty layer is named after setup too. A readable load slot prints its level beside the campaign length, read from the save's own key with the published legacy default (none reads normal), as Rivals at strength for the published level and a level word before rivals for the other three. The crown's charge adds a line naming the level and its published effect in the setup screen's words. Wording only: the percentages, the opening-store scale and every save field are untouched. A level never changes an AI decision, and a test now asserts it: all rivals share one battle factor and the human has none.
+- **Impact:** campaign-persistence Load and resume; ruleset-config Difficulty; game-setup Config; ai-architecture Design intent; ai-personalities; rules difficulty and campaign_intro, save_codec, save_browser, main scene, four rule suites, impact map, difficulty and deferred docs.
+- **Record:** [DR-20261111-23](dr-20261111-23)
+
 ## DR-20261111-22 — A thin capital province's grain farms are levelled, not regenerated
 - **Change:** the setup post-pass no longer seeds a crop its ground cannot carry. `WorldBootstrap` reads `grain`'s terrain list from the map's own resource catalog, ranks farm sites nearest the seat on legal ground first (seat and province town never eligible), and when the capital province holds fewer than four such sites, **levels the remaining sites to plains** before the `grain` resource and level-1 improvement go down — the same select-then-convert the town assignment uses. The four farms, their road wiring and the opening larder are unchanged; no init retry pass is added. On the stock chart (seed 1500, Standard) France's capital province grows four clearings where it once farmed hardwood forest and swamp.
 - **Impact:** [tile-map-and-generation](tile-map-and-generation) § Great Power starting grain (current product); [resource-terrain-region-rules](resource-terrain-region-rules) § Table; `scripts/rules/world_bootstrap.gd`, `tests/test_world_bootstrap.gd`, `docs/{world,improvements}.md`.

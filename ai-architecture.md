@@ -26,7 +26,9 @@ surveys a known-but-not-fully-charted province, then prospects, then marches
 toward the nearest unexplored chart. `ResearchState.revealed` comes from the
 court's own chart and prospected set, so a discovery tech is earned by
 exploring. Difficulty never widens a chart, and garrisons and hull counts remain
-the published reading.
+the published reading. In the field the level is one factor shared by every rival
+and never applied to the human, so two rivals meeting each other are scaled by
+the same factor and their ratio is the published one ([DR-20261111-23](dr-20261111-23)).
 
 ## Architecture / implementation
 
