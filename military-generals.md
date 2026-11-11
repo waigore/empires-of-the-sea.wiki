@@ -30,6 +30,7 @@ The System **persists** each Great Power's effective general cap (`Player.genera
 
 - The effective cap is the persisted `Player.generalCap`. When a loaded save has **no** persisted cap (legacy migration), the System derives it from `techUnlocked` via the cap-stacking rules above (minimum 1).
 - Reconciliation is **spawn-only**: when the roster has fewer generals than the cap, the System spawns missing generals with 0 medals until the roster size equals the cap. The System **never deletes** generals; a roster that already **exceeds** the cap is retained (above-cap rosters are tolerated, not trimmed). Cap growth is therefore monotonic.
+- **Names ([DR-20261112-03](dr-20261112-03)).** Each general also carries a period name ([naming](naming) § General names), persisted beside the id and medals. A loaded save whose general carries no name is christened by the same stable arithmetic at load, so no commander is anonymous and no existing name is re-drawn. No rule reads the name.
 
 ### Assignment (pre-Combat phase)
 
@@ -50,7 +51,7 @@ Assignment applies only combat modifiers; it does not place generals on the map.
 
 Each general has **medals** 0–4.
 
-- **Gain:** Each time a general **wins** a battle (they commanded the winning side), they gain one medal, up to a maximum of 4.
+- **Gain:** Each time a general **wins** a battle (they commanded the winning side), they gain one medal, up to a maximum of 4. The land-battle despatch credits the gain to the commander by name and his new count ([DR-20261112-03](dr-20261112-03)).
 - **Loss:** Medals never decrease. Generals are never removed.
 
 Medal effects in combat (see [combat](combat) and combat-resolution _(CT program spec; out of wiki scope)_):

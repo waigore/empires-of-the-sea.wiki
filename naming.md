@@ -176,6 +176,39 @@ fields, one entry per province, newest first.
 
 ---
 
+## General names
+
+**Current product ([DR-20261112-03](dr-20261112-03)).** Every general in play
+bears a period name beside his stable `general_<n>` id
+([military-generals](military-generals) § Generals). The name is display and
+identity only: the cap, binding, medals, deployment, morale aura and initiative
+still read the id, so no rule outcome changes.
+
+- **Pools.** One ten-name pool per Great Power (Spanish, English, French,
+  Portuguese, Dutch and Swedish commanders); one neutral generic pool for a court
+  with no pool of its own. Minor Nations and Tribes hold no generals.
+- **When it is given.** At spawn, when a tech raises the cap, and on load: every
+  commander with no name is christened then, in roster order. A general keeps his
+  name for the life of the save; generals are never removed, so a name is never
+  released.
+- **How it is chosen.** A stable FNV-1a hash of `(owner, general id)` indexes the
+  crown's pool, advanced past the names its other generals already bear; no RNG
+  is drawn, so the same crown and general always speak the same name after a
+  reload. Once all ten are in service the pick repeats with an ordinal
+  (`Duke of Alba II`, …, eight cycles), so a crown never holds two of the same
+  name — per crown, not per battle.
+- **Persistence.** Names are written with the roster and restored with it. A save
+  written before names existed keeps its ids and medals and is christened on load
+  by the same arithmetic.
+- **Where it prints.** The army dossier's commander block names every general
+  with the medals he carries, then what a medal buys —
+  `Coligny (2 medals) · Villars (0 medals)` over
+  `Each medal: +1 line, +5% morale, +10 initiative` — under a commander's
+  medallion. The land-battle despatch credits the winning general by name and his
+  new count: `Coligny earns a medal (2 now)`.
+
+---
+
 ## Acceptance Criteria
 
 - Given a naming config for the active ruleset that defines Great Power, Minor Nation, and Tribe entries as described in this document  
@@ -246,3 +279,11 @@ fields, one entry per province, newest first.
   When the aftermath attaches in auto-resolve or Quick Battle  
   Then every surviving regiment on that side bears `P` on its colours once (line and reserve alike), a standoff, a mutual annihilation and an unopposed occupation add no colour, a second win at `P` adds no second entry, the colours travel through a split, a merge and a save as province ids, and the army dossier prints the two newest colours by name with `+N more` for the rest.
 
+
+- Given a Great Power spawns a general, raises its cap by a tech, or loads a roster whose general carries no name  
+  When the roster is read  
+  Then the general bears a non-empty name from his crown's pool (the generic pool when the crown has none), the same crown and general id always yield the same name, a crown never holds two generals of the same name (`Duke of Alba II` and later ordinals cover a pool in full service), and a save written before names existed is christened on load with its medals intact.
+
+- Given a general carries a name and medals  
+  When the army dossier opens for his crown  
+  Then the commander block names every general with his medal count and states what a medal buys (`+1 line, +5% morale, +10 initiative`), and when that general wins an engagement the land-battle despatch names him and his new count (`Coligny earns a medal (2 now)`).
