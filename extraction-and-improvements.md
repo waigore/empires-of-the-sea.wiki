@@ -218,7 +218,11 @@ A Builder may build an improvement on a tile only if: (a) the tile has a **resou
 
 **Town upgrades** (`upgrade_town`) use the same material table and target-level
 turn count as an **interim** ruleset choice until a town cost row is published
-([DR-20261109-18](dr-20261109-18)).
+([DR-20261109-18](dr-20261109-18)). A finished order adds its level to what the
+town held when the crew started; it never lowers a town raised while the crew
+was at work (a Great Power seat moved to the province is set to 4 —
+[capital-and-connectivity](capital-and-connectivity) § Capital province town
+development).
 
 **H8 feedstock bootstrap (level 1 only).** When the feedstock-extraction gate is active for a player (`feedstockExtractionResourceIdsForPlayer` non-empty; see economy-planner _(CT AI spec; out of wiki scope)_ § H8-extraction) and the Builder targets an **unimproved** tile whose resource id is in that gate set, the level-0 `build_improvement` cost may omit material inputs under two waivers:
 

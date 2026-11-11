@@ -80,6 +80,8 @@ Pass 7 may still roll RNG resources on land cells that **later** become town or 
 
 **Edge case:** If the capital province has **fewer than four** **eligible** land cells that can legally host `grain` (after excluding town/capital), the post-pass cannot satisfy the guarantee and raises its error. The **init orchestrator** treats this like other infeasible-layout failures (e.g. partition-gate exhaustion): it **regenerates with a bumped map seed** for up to the bounded retry budget (`kMaxInitPipelineAttempts`). Only when **every** attempt remains infeasible does The System surface a **fatal setup error** with `logic:` diagnostics (exact message implementation-defined). Maps or rulesets used for shipping **must** ensure sufficient candidates (e.g. by province size and terrain mix) so a feasible seed is found well within the retry budget.
 
+**Current product (DR-20261111-22).** The post-pass never seeds a crop its ground cannot carry. It reads `grain`'s terrain list from the map's own resource catalog, prefers ground on that list (nearest the seat, ties by ascending `y` then `x`), and when the capital province is too thin in it, **levels the remaining farm sites to plains** before seeding — the same select-then-convert the town assignment uses. The four farms and the opening larder are unchanged; on the stock chart (seed 1500, Standard) France's capital province gains four clearings where it once farmed hardwood forest and swamp. No init retry pass exists in this product, so the regenerate-and-bump path above is not exercised; the levelling keeps every farm rules-legal instead.
+
 ---
 
 ## Acceptance Criteria
