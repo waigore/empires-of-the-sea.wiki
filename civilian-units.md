@@ -18,7 +18,7 @@
 
 | Unit | Role | Training cost | Unlock | Special |
 |------|------|---------------|--------|---------|
-| **Explorer** | Explore fog of war; prospect for minerals | 1000 cash, 2 paper | Starting | Minerals must be prospected before extraction; exploration/prospecting carries **no material cost** ("free"), but `explore`/`prospect` inside a Minor/Tribe province require a **Consulate** (or higher) with that faction (Refs #3753 R4) |
+| **Explorer** | Explore fog of war; prospect for minerals | 1000 cash, 2 paper | Starting | Prospect uncovers a hidden mineral (or none) on prospectable terrain per court ([DR-20261111-26](dr-20261111-26)); exploration/prospecting carries **no material cost** ("free"), but `explore`/`prospect` inside a Minor/Tribe province require a **Consulate** (or higher) with that faction (Refs #3753 R4) |
 | **Engineer** | Build roads, ports, fortifications | 1000 cash, 2 paper | Starting | Roads gather resources; ports and forts in cities/rivers |
 | **Builder** | Improve terrain production (mines, farms, ranches, plantations, fur posts, towns) | 1000 cash, 2 paper | Starting | Increases output 1→2→3→4; tech caps max level |
 | **Spy** | Presence reveal; passive RP boost in rival GP territory; counter-spy (empire-wide) | 2000 cash, 4 paper | Starting | Presence reveal in non-owner province; passive research boost when spies are in rival GP provinces; `counter_spy` is the only active work order; invisible to other players |
@@ -36,7 +36,7 @@ Canonical list of WorkOrder targets per civilian type. Order engine and suggesti
 | Target | Unit | Cost / gates | Duration | Notes |
 |--------|------|--------------|----------|-------|
 | explore | Explorer | Free (no material cost) | Multi-turn (province size) | Province-level; reveals tiles; in a Minor/Tribe province requires a **Consulate** (or higher) with the owner (Refs #3753 R4) |
-| prospect | Explorer | Free (no material cost) | 1 turn (`currentWork`) | Tile-level; mineral-eligible; prospected set updated when work **completes**; in a Minor/Tribe province requires a **Consulate** (or higher) with the owner (Refs #3753 R4) |
+| prospect | Explorer | Free (no material cost) | 1 turn (`currentWork`) | Tile-level on prospectable terrain (may be empty); uncovers hidden mineral per court when work **completes**; in a Minor/Tribe province requires a **Consulate** (or higher) with the owner (Refs #3753 R4); [DR-20261111-26](dr-20261111-26) |
 | build_improvement | Builder | Lumber + cast iron per level | Config (default 1) | Tile-level; level 1–4; prospect-required minerals → tile must be prospected (same gate as extraction / `purchase_land`) |
 | upgrade_town | Builder | Per ruleset | Config | Town tile; town development level |
 | build_road | Engineer | 1 lumber + 1 cast iron (level 1); Road Construction for level 2 | Config | 0→1→2; tech for 2 |

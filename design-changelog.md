@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-26 — Prospect uncovers a hidden mineral
+- **Change:** Prospect is the Explorer's uncover of a hidden mineral (or nothing) on prospectable terrain; minerals stay hidden per court until that survey completes; Builder may mine immediately; supersedes the "deed, not a look" prospect clause of DR-20261109-04 (landfall/presence/explore rules stand).
+- **Impact:** fog-and-exploration, civilian-units, extraction-and-improvements; prospect rules, mineral catalog, survey/UI/AI; tests.
+- **Record:** [DR-20261111-26](dr-20261111-26)
+
 ## DR-20261111-25 — A rival's navy fights at the campaign's difficulty
 - **Change:** the difficulty layer reaches the sea. A rival side's aggregated naval strength is multiplied by the level's percentage when it meets the human crown, after the squadron's rations and before the zone share — the naval analogue of the field's fold, with the same published table and no new percentages. The fleet dossier's zone odds and the naval despatch read that same value through one source (`MapPlayNavalTurn.strength_multipliers`), so the share printed is the share struck; the human crown and rival-versus-rival actions keep the published maths, and no AI decision reads the level. Normal is byte-identical to the published game.
 - **Impact:** ruleset-config Difficulty (table heading, Land strength, Outside this layer, Conflicts resolved); ships-and-naval Naval Combat Resolution; ai-architecture Design intent; rules difficulty, naval_combat and naval_strength, map_play_naval_turn, map_play_fleets, test_difficulty, difficulty and deferred docs.

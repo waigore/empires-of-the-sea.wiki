@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-26](dr-20261111-26) | Prospect uncovers a hidden mineral | Prospecting: uncover hidden minerals on prospectable terrain | accepted |
 | [DR-20261111-25](dr-20261111-25) | A rival's navy fights at the campaign's difficulty | Difficulty: the level's strength table reaches the sea | accepted |
 | [DR-20261111-23](dr-20261111-23) | The load row and the charge name the difficulty | Difficulty: reading the fixed layer before a load and on the crown's charge | accepted |
 | [DR-20261111-22](dr-20261111-22) | A thin capital province's grain farms are levelled, not regenerated | Setup: guaranteed grain farms stay on legal ground | accepted |

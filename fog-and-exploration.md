@@ -48,7 +48,7 @@ Province ownership shown in UI (Political sections, labels, ownership metadata) 
 
 - **Landfall is a beach, not a country.** Ship entry into a New World sea zone reveals that zone's water and its strict orthogonal coastal ring (`fullyVisible`) — the standard ship reveal. Unloading a civilian onto a New World land tile reveals that **tile and its orthogonally adjacent tiles** (`fullyVisible`). Taking ownership of a tile (foundation, conquest, purchase) reveals **only that tile**. The province interior stays `unknown` until `explore` completes there. A landing never reveals a whole province.
 - **Ownership is sight.** Any tile a Great Power owns (home province, purchased deed, colony) is always fully visible to it and never decays. Ownership never reveals a neighbour.
-- **Prospect is a deed, not a look.** `prospect` adds the tile to the prospected set when the work completes and changes **no** visibility. It may only target a tile already known at `fogged` or better (§ Order Visibility Requirements).
+- **Prospect uncovers a deposit ([DR-20261111-26](dr-20261111-26)).** `prospect` surveys one already-charted (`fogged` or better) prospectable tile for that court. On completion the tile joins the court's prospected set and the court learns the hidden mineral — or that there is none. Fog level is unchanged; only the mineral icon (or its absence) is revealed. Supersedes the "deed, not a look" prospect clause of [DR-20261109-04](dr-20261109-04).
 - **Explorer is the only survey.** Only `explore` (region-scaled formula, max 3 turns) turns a New World province fully visible.
 - **Presence holds, presence never reveals.** An Explorer or Spy in a province holds that province's already-charted tiles (`fogged` or better) `fullyVisible`; neither promotes an `unknown` tile. A Spy never reveals an unprospected mineral to its owner and stays invisible to other players ([civilian-units](civilian-units) § Spy). The first reveal of a New World province is therefore always `explore`, a landing, or a ship's coastal ring.
 - **Knowledge stays regional.** Arrival reveals, exploration, prospecting and decay are per region and per player. Discovery techs are earned only by the region that plants the commodity; a New World commodity never unlocks an Old World discovery prerequisite.
@@ -85,17 +85,17 @@ For explore target selection, a province is **partially revealed** for a player 
 
 ### Prospecting (Tile-Level)
 
-Explorer with work order target `prospect` prospects the target tile. **One** `currentWork` turn; the tile is added to the player's prospected set when that work **completes** in the Build/Work phase (not merely when the order is accepted). Per-player; minerals must be prospected before extraction. Prospecting changes **no** visibility ([DR-20261109-04](dr-20261109-04)); only `explore` reveals.
+Explorer with work order target `prospect` surveys one **prospectable** tile ([DR-20261111-26](dr-20261111-26)). **One** `currentWork` turn; when the work **completes** in Build/Work the tile joins that court's prospected set and the court learns whether a mineral is present. Map generation placed (or omitted) the mineral; Prospect does not roll a new one. Per-court: a rival's uncover does not reveal the deposit to another crown. Fog level is unchanged ([DR-20261109-04](dr-20261109-04) landfall/presence/`explore` rules); only `explore` charts ground. Once uncovered for a court, a Builder may mine immediately — no separate claim.
 
 ### Prospect-Required Resources
 
-**Require prospecting:** iron, copper, tin, coal, silver, gold, gems, diamonds.
+**Hidden until that court Prospects:** iron, copper, tin, coal, silver, gold, gems, diamonds. No icon, survey row, dossier line or extraction uses the mineral before that court's Prospect completes (including empty finds).
 
 **Known from terrain when visible:** grain, meat, wool, horses, timber, sugarCane, tobacco, cotton, furs, spices.
 
-Tiles with a **known** non-prospect (terrain-known) resource are not mineral-eligible for `prospect`, even when the underlying terrain type is normally prospectable.
+Tiles that already show a terrain-known resource are not prospect-eligible, even on prospectable terrain.
 
-Mineral-eligible terrain: swamp, hills, mountain, desert (for diamonds). See [resource-terrain-region-rules](resource-terrain-region-rules).
+**Prospectable terrain:** swamp, hills, mountain, desert. Empty prospectable tiles may be prospected and can find nothing. See [resource-terrain-region-rules](resource-terrain-region-rules).
 
 ### Fog Decay
 
@@ -223,9 +223,9 @@ Per [world-model-identity](world-model-identity):
   When Movement resolves and a civilian is unloaded onto a land tile of that shore  
   Then that tile and its orthogonally adjacent tiles are `fullyVisible` for that player, every other tile of the province stays `unknown`, and no other player's visibility changes.
 
-- Given an Explorer owned by player A completes `prospect` on a tile that is `fogged` for player A  
+- Given an Explorer owned by player A completes `prospect` on a prospectable tile that is `fogged` for player A  
   When the Build/Work phase resolves  
-  Then the tile joins player A's prospected set, its visibility for player A is unchanged, and no other tile changes visibility for any player.
+  Then the tile joins player A's prospected set, player A learns the tile's mineral or that there is none (mineral icon only if present), fog visibility for player A is unchanged, and no other court learns the deposit.
 
 - Given a fresh game where a Great Power player owns only Old World provinces and has no units in the New World, and every New World **land** tile for that player is `unknown` after setup  
   When the system completes `runEndOfTurnPhase` advancing from turn 0 to turn 1  

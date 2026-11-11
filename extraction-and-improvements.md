@@ -138,7 +138,7 @@ When `Province.townDevelopmentLevel` is **2** or **4**, connected raw extraction
 
 ### Mineral Prospecting Gate
 
-Iron, copper, tin, coal, silver, gold, gems, diamonds require prospecting before extraction. Tile must be (a) connected and (b) prospected by that player. Non-minerals do not require prospecting. See [fog-and-exploration](fog-and-exploration).
+Iron, copper, tin, coal, silver, gold, gems, diamonds stay hidden until that court Prospects the tile ([DR-20261111-26](dr-20261111-26)); then extraction needs (a) connected and (b) prospected by that player. Non-minerals do not require prospecting. See [fog-and-exploration](fog-and-exploration).
 
 ### Transport Level (Per Tile)
 
