@@ -112,6 +112,53 @@ type and the instance id, so no rule outcome changes.
 
 ---
 
+## Regiment names
+
+**Current product ([DR-20261111-18](dr-20261111-18)).** Every land regiment
+**instance** wears a regimental title beside its stable `unit_<n>` id and its
+catalog type ([military-armies](military-armies) § Definition). The title is
+display and identity only: cost, stats, food, movement, combat and chevrons
+still read the type and the instance id, so no rule outcome changes.
+
+- **Pools.** One ten-title period pool per Great Power (Spanish tercios, English
+  foot, French regiments, Portuguese tercos, Dutch and Swedish regiments); one
+  neutral generic pool for a Minor Nation, a Tribe, or any faction without a
+  pool of its own.
+- **When it is given.** At a recruit into the Home Army, at a scenario muster
+  and on load: every instance with no title is christened then, in roster order.
+  A regiment keeps its title for the life of the save; a destroyed or dismissed
+  regiment releases it.
+- **How it is chosen.** A stable FNV-1a hash of `(owner, army id, unit instance
+  id)` indexes the crown's pool, advanced past the titles the army already
+  wears; no RNG is drawn, so the same crown, army and instance always speak the
+  same title after a reload. Once every pool title is in service the pick
+  repeats with an ordinal (`The Buffs II`, …, eight cycles).
+- **Uniqueness.** Per army, not per crown: two armies of one crown may both wear
+  `Tercio de Flandes`, but no army wears a title twice. A split or a merge
+  carries each title with its instance, so a merge may seat two regiments of the
+  same title — each keeps the one it was christened with.
+- **Where it prints.** The army dossier's roster (`Coldstream Guards —
+  Musketeers`), the muster and single-regiment detach despatches, and the
+  battle aftermath's Mauled line, which names mauled survivors by title.
+
+## Regiment records
+
+**Current product ([DR-20261111-18](dr-20261111-18)).** Every regiment keeps a
+service record: the **engagements** it stood in and the **wins** its side took.
+It is written in the one aftermath hook that both auto-resolve and Quick Battle
+call, so both tally alike.
+
+- **What counts.** Every engagement the regiment survives counts, whether the
+  line held, broke or stood off; a victory or an advantage also credits a win (a
+  standoff does not). Chevrons are awarded by their own rule
+  ([combat](combat) § Regiment condition) and are unchanged.
+- **What does not.** A destroyed regiment's record leaves with it, and a
+  regiment that has never been blooded carries no line. No rule reads the record.
+- **Where it prints.** The army dossier, under the regiment's condition:
+  `3 engagements · 2 won`.
+
+---
+
 ## Acceptance Criteria
 
 - Given a naming config for the active ruleset that defines Great Power, Minor Nation, and Tribe entries as described in this document  
@@ -165,3 +212,16 @@ type and the instance id, so no rule outcome changes.
 - Given a hull is broken up at the breaker’s yard  
   When the order resolves  
   Then the despatch and the confirmation name that hull, and its name is released for a later launch.
+
+- Given a regiment is recruited, mustered by a scenario, or loaded from a save  
+  When the system christens it  
+  Then it carries a non-empty title from its crown's pool (the generic pool when the faction has none), the same crown, army and instance id always yield the same title, the N regiments of one army wear N pairwise distinct titles (`The Buffs II` and later ordinals cover a pool in full service), and two armies of one crown may wear the same title.
+
+- Given a regiment carries a title and a record  
+  When the campaign is saved and loaded, the regiment is detached into a new army, or its army is merged into another  
+  Then it keeps that title and that record; and when a save written before regiment titles existed is loaded, every regiment is christened by the same rule and its record starts at zero.
+
+- Given a regiment survives an engagement  
+  When the aftermath resolves in auto-resolve or Quick Battle  
+  Then its record counts one engagement, a victory or an advantage also counts one win, a standoff counts no win, a destroyed regiment's record leaves with it, and the army dossier prints `<title> — <type>` with `<n> engagements · <m> won` once it has fought.
+

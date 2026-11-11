@@ -14,6 +14,7 @@ An **army** is a persistent, owner-scoped collection of **land military regiment
 
 - **Station:** Every army occupies exactly **one province** at a time (prefixed `regionId|localId`). All regiments in that army share that province.
 - **Membership:** Every land military regiment belongs to **exactly one** army at all times. There are **no** “unassigned” regiments in valid game state.
+- **Named instances ([DR-20261111-18](dr-20261111-18)).** Every regiment instance wears a period title from its crown's pool beside its `unit_<n>` id, and carries a record of the engagements it has stood in and the ones it has won. Both are display and identity only ([naming](naming) § Regiment names, § Regiment records): a title is never shared inside one army, and it travels with the instance through split, merge and save.
 - **Orders:** The player issues **movement and attack intent per army** (not per regiment). Resolution updates every regiment in the army to the destination province together.
 
 ---
