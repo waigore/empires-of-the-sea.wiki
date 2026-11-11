@@ -21,6 +21,7 @@ Three campaign endings coexist ([DR-20261109-05](dr-20261109-05), [DR-20261108-0
 - **Condition:** A Great Power controls **31 or more Old World provinces**. Control means the province’s owner is that Great Power (i.e. the province’s `ownerId` equals the GP’s player id).
 - **Province identity:** Ownership and counting of provinces for the victory check use the same province identity and lookup rules as the rest of the game: prefixed province id (`regionId|localId`) and region-scoped lookup. See [world-model-identity](world-model-identity). The **Old World** region identity (e.g. `oldWorld`) is defined in [world-model](world-model) (§ Regions).
 - **Eligibility:** Only Great Powers are eligible. Minor Nations and Tribes do not win.
+- **The crown's own bar (current product, [DR-20261111-28](dr-20261111-28)):** at a difficulty other than `normal` the **human Great Power's** threshold is the published 31 scaled by the level's **published percentage** (the same 85 / 100 / 115 / 130 table that scales a rival's strength), rounded onto whole provinces — **26** at `introductory`, **36** at `hard`, **40** at `impossible`. Every rival Great Power keeps the published 31 at every level, so a rival-versus-rival race and the full-AI observer play the published age. The bar the crown must clear is printed in the setup screen's difficulty row and in the crown's charge.
 - **Tie-breaking:** If two or more GPs each control ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id (deterministic).
 
 ### Great Power defeat (terminal fall)
@@ -62,7 +63,7 @@ The crown may choose the **Endless** length at setup ([DR-20261111-02](dr-202611
 ## Victory Check
 
 - **When:** At the **end of each turn**, after all phases (Orders through Build/Work) have run, during the **End-of-turn** phase.
-- **Logic:** Count Old World provinces by owner; if any GP has count ≥ 31, set the game’s victory state (winner player id, victory type military, turn number). If victory is already set, leave it unchanged (no re-check).
+- **Logic:** Count Old World provinces by owner; if any GP has count at or above **its own** bar — the published 31 for every rival, and the level's bar for the human crown at a difficulty other than `normal` ([DR-20261111-28](dr-20261111-28)) — set the game’s victory state (winner player id, victory type military, turn number). If victory is already set, leave it unchanged (no re-check).
 - **State:** `Game.victory` holds `VictoryState` (winnerPlayerId, type, turnNumber). When non-null, the game is finished.
 - **Defeat interaction:** If the human Great Power already fell this turn, the session is already finished by defeat; do not open a military-victory plate for another crown on that same seal. AI falls never set `Game.victory` by themselves.
 - **Implementation:** See turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § End-of-turn (step (1)).
@@ -72,7 +73,7 @@ The crown may choose the **Endless** length at setup ([DR-20261111-02](dr-202611
 ## Acceptance criteria
 
 - **Check timing:** Victory is evaluated once per turn during the End-of-turn phase, after all other phases (Orders through Build/Work) have run; see turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § End-of-turn.
-- **Condition:** A Great Power wins (military victory) when it controls ≥31 Old World provinces; control is province `ownerId` equals that GP’s player id; province identity and counting use prefixed id and region-scoped lookup per [world-model-identity](world-model-identity). **current product:** The 31-province threshold is **fixed** (not ruleset-configurable). This may be made configurable in a future phase.
+- **Condition:** A Great Power wins (military victory) when it controls ≥31 Old World provinces; control is province `ownerId` equals that GP’s player id; province identity and counting use prefixed id and region-scoped lookup per [world-model-identity](world-model-identity). **current product:** The 31-province threshold is **fixed** (not ruleset-configurable); the difficulty layer scales it for the human crown only (26 / 31 / 36 / 40, [DR-20261111-28](dr-20261111-28)) and every rival keeps the published 31. This may be made configurable in a future phase.
 - **Idempotence:** If `Game.victory` is already set, the check does not overwrite it (no re-evaluation).
 - **Tie-breaking:** When two or more GPs each have ≥31 OW provinces in the same turn, the winner is the one with the lexicographically smallest player id.
 - **UI:** When `Game.victory != null`, the app shows the victory screen and does not allow further orders or turn advancement.

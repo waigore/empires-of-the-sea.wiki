@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-28](dr-20261111-28) | The age is won on the crown's own bar | Difficulty: the level's percentage reaches the victory bar | accepted |
 | [DR-20261111-27](dr-20261111-27) | Every hidden agenda pulls on a decision | Hidden agendas: the traits the planners read | accepted |
 | [DR-20261111-26](dr-20261111-26) | Prospect uncovers a hidden mineral | Prospecting: uncover hidden minerals on prospectable terrain | accepted |
 | [DR-20261111-25](dr-20261111-25) | A rival's navy fights at the campaign's difficulty | Difficulty: the level's strength table reaches the sea | accepted |
