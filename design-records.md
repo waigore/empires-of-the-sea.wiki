@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-16](dr-20261111-16) | A rival raises its own hospitals | Rival engineer policy: province hospitals on both sides of the court | accepted |
 | [DR-20261111-15](dr-20261111-15) | The line and the reserve | Land combat: the deployment slice, reserve immunity and the plate line | accepted |
 | [DR-20261111-14](dr-20261111-14) | A rival opens the New World's courts | Diplomacy: rival GP–Tribe first contact and the court it unlocks | accepted |
 | [DR-20261111-13](dr-20261111-13) | The home fleet takes her own back | Home fleet: the join order, one squadron per seat, and the reports | accepted |

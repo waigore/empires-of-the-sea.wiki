@@ -123,7 +123,19 @@ the capital network before its Town rule connects the estates beside it. An idle
 Engineer ranks the first unroaded tile on the shortest owned-land path from each
 unconnected town to that network; the candidate is validated by `CivilianWork`
 like any player order. Town roads outrank incidental works but not a court's own
-fort when invaded. See [DR-20261109-22](dr-20261109-22).
+fort when invaded, nor a hospital while the court is at war
+([DR-20261111-16](dr-20261111-16)). See [DR-20261109-22](dr-20261109-22).
+
+**Province hospitals (Empires of the Sea).** An idle Engineer also raises
+province hospitals — the rest tempo and battle-wear relief of
+[combat](combat) § Regiment condition — in every owned province with a town
+whose hospital is below level 2. The order is `build_hospital` on the town tile,
+validated by `CivilianWork` with the player's own tech gates and prices; a
+province with no town is never offered, and a town another Engineer reserved
+this turn waits. Score is `civilian.hospital_weight` (30) + 25 at war + 15 for
+the seat + 5 per town level, ties by row-major tile then action name, so a court
+heals its seat first and its best-developed towns after. See
+[DR-20261111-16](dr-20261111-16).
 
 **Minor regiment parity (Empires of the Sea).** After movement and before combat,
 the strongest Great Power's buildable land-regiment era becomes every Minor

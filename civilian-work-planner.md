@@ -32,10 +32,12 @@ civilian: Builders improve the resource furthest below
 base prices on raw the crown actually gathers — overseas, only the tons the
 holds landed; `civilian.town_upgrade_weight`, [DR-20261110-18](dr-20261110-18)),
 Engineers first link each province town to the capital
-network and then build resource roads, a province port or (at war) a capital
-fort, Explorers prospect and walk toward minerals, and Rail Builders upgrade
-roads. A Builder's candidates come from the estates ledger
-(`ImprovementLedger`) the player reads, so a level the town, road or
+network and then build resource roads, a province port, (at war) a capital
+fort, or a province hospital — the seat first, then the best-developed towns,
+and at war that triage build outranks the town sweep (`civilian.hospital_weight`,
+[DR-20261111-16](dr-20261111-16)); Explorers prospect and walk toward minerals,
+and Rail Builders upgrade roads. A Builder's candidates come from the estates
+ledger (`ImprovementLedger`) the player reads, so a level the town, road or
 technology cap will not pay earns no shortage premium, and a town that is
 capping its own province's estates is worth the estate levels it unlocks —
 raised before the estates it holds back ([DR-20261111-10](dr-20261111-10)).
