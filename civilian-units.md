@@ -68,7 +68,7 @@ Spy does not have explore/prospect; Spy's garrison reveal is handled by visibili
 
 [DR-20261109-17](dr-20261109-17). A civilian reaches the New World aboard a crown squadron; no settler unit exists.
 
-- **Boarding.** A civilian standing in a province where its owner keeps a squadron **in port** may board it. One hull carries one civilian; a squadron carrying an army carries none. Boarding spends the civilian's move and takes it off the map; the squadron keeps its own move.
+- **Boarding.** A civilian standing in a province where its owner keeps a squadron **in port** may board it. One hull carries one civilian; a squadron carrying an army carries none. Boarding spends the civilian's move and takes it off the map; the squadron keeps its own move. A rival court musters its colonist at its **own harbour** — its seat when the seat has a port, else its lowest-id port province — and sends the squadron there to take it aboard; a court with no harbour starts no voyage ([DR-20261111-05](dr-20261111-05)).
 - **Landing.** A squadron carrying colonists may put one ashore at its **port province**, or — at sea — on a **coastal land tile** bordering its sea zone. Explorers and Merchants may land on any coast; Builder, Engineer, Rail Builder and Spy need **crown land** (a purchased deed counts). A landing reveals the tile and its orthogonal neighbours ([DR-20261109-04](dr-20261109-04)) and never the province. A civilian may land the same turn it boarded and sailed.
 - **Passages and losses.** Colonists cross a warp passage with their squadron. A squadron sunk in naval combat takes its passengers with it, and a squadron cannot break up a hull while that would leave fewer hulls than passengers (regiments or colonists).
 

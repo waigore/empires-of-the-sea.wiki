@@ -89,12 +89,31 @@ and victory progress, power and rank, forces, ledger, wars and last-turn orders)
 is fixed by [DR-20261109-21](dr-20261109-21).
 
 **Colonisation voyages (Empires of the Sea).** A rival with no civilian in the
-other region docks at a colonist's port, takes an idle Explorer aboard — or a
-Builder when it already owns overseas land — sails one zone per turn, crosses at
-a Passage and lands on the first legal coast. Explorers may land anywhere;
-Builders need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own
-every gate, and the ordinary civilian planner prospects or improves once the
-colonist is ashore. See [DR-20261109-22](dr-20261109-22).
+other region musters its colonist at its **own harbour** — the seat when the
+seat has a port, else its lowest-id port province — sends a free squadron there,
+takes an idle Explorer aboard — or a Builder when it already owns overseas land
+— sails one zone per turn, crosses at a Passage and lands on the first legal
+coast. The squadron docks only where the crown owns land and the colonist boards
+only in that port province, so the Explorer policy holds an idle Explorer at the
+muster port instead of marching it off to survey; a court with no port plans no
+voyage. One colonist of each kind is abroad at a time, and with no colonist
+abroad the Explorer resumes its chart. Explorers may land anywhere; Builders
+need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own every
+gate, and the ordinary civilian planner prospects or improves once the colonist
+is ashore. See [DR-20261109-22](dr-20261109-22), [DR-20261111-05](dr-20261111-05).
+
+**Colonial claims (Empires of the Sea).** A chart is a claim's licence. Once a
+rival's **own** chart of the other region holds a Minor Nation or Tribe province
+whose resource tile it could buy today — embassy standing, no war with the
+seller, a prospected mineral where the resource needs one, and a price (15 ×
+base) inside its purse — the court sends a **Merchant** on the next voyage
+instead of a second Explorer. The Merchant lands on any coast, walks to the deed
+under its own chart only, and signs it ashore; the crown then owns New World
+land, its estates ship their yield home on the holds the market already uses,
+and the voyage that follows sends a Builder to work it. A region not yet laid
+out, or a coast no court has charted, yields no claim. Discovery techs follow
+the same chart ([DR-20261110-21](dr-20261110-21)). See
+[DR-20261111-05](dr-20261111-05).
 
 **Town-per-province roads (Empires of the Sea).** Every province town must reach
 the capital network before its Town rule connects the estates beside it. An idle
