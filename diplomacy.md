@@ -133,6 +133,8 @@ The **favoured trading partner** of a Minor Nation or Tribe is a deterministic *
 
 This lookup is a read-only query over `Game.colonyStates` and `Game.diplomacyRelations`; it does not itself transfer goods or treasury. The favoured trading partner (R7.1), the world-market sell-priority relation tiebreaker (R7.3, [world-market](world-market)), first right of refusal (R7.2, [world-market-first-right-of-refusal](world-market-first-right-of-refusal)), and overseas profit-share (R8) are **independent** concepts.
 
+**Current product ([DR-20261111-11](dr-20261111-11)).** `MarketFavoured.of(minor)` is the lookup the auction reads: a colony returns its suzerain whatever the relations, an independent court returns the Great Power with the highest decimal relation (ties to the smaller faction id), and no relation leaves it undefined. Inside one integer priority tier a colony's auto-offer fills its suzerain's bid before every Consulate holder and every warmer rival — never across tiers, never over first right of refusal. An independent court keeps the R7.3 Consulate-then-relation order, because the R7.1 lookup names the same warmest buyer that order already ranks. Favour is a fill order only: the price, the pact terms and the overseas share are unchanged, and the clearing line says "as its favoured partner".
+
 ### GP AI policy for war vs. relations (Full AI only)
 
 This policy applies only to **Phase 6 Full AI**. It does not apply to Phase 4 simple AI.

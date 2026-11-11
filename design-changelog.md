@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-11 — A colony's goods clear to its suzerain first
+- **Change:** `MarketFavoured.of(minor)` is now the R7.1 lookup the auction reads — a colony returns its suzerain whatever the relations, an independent court the Great Power with the highest decimal relation (ties to the smaller faction id), none → undefined. Inside one integer priority tier a colony's auto-offer fills its suzerain's bid before every Consulate holder and warmer rival, never across tiers and never over first right of refusal; every other Minor/Tribe seller keeps the R7.3 Consulate-then-relation order. Favour is a fill order only (no price, pact or share change); the deal carries `is_favoured` and the ledger's LAST CLEARING line says "as its favoured partner".
+- **Impact:** [diplomacy](diplomacy) § Favoured trading partner; [world-market](world-market) § Sell-priority relation tiebreaker; `scripts/rules/market_favoured.gd` (new), `scripts/rules/{market_matcher,market_clearing}.gd`, `scripts/ui/ledger_market.gd`, `tests/{test_market_engine,test_economy_screen}.gd`, `docs/{economy,deferred}.md`.
+- **Record:** [DR-20261111-11](dr-20261111-11)
+
 ## DR-20261111-10 — A rival Builder builds where the crown can gather
 - **Change:** rival Builders take their candidates from `ImprovementLedger` (the player's own ESTATES rows, one read per region per court per turn). `civilian.need_target` now weights only an order whose next level the caps will pay; an estate held back by the town, road or technology cap scores the base `civilian.improvement_weight`, while an estate off the crown network keeps its shortage weight for the road. A town scores the manufactures it pays (DR-20261110-18) plus `UNLOCK_VALUE` (20) per estate level it would let its province gather. A court whose town caps its estates therefore raises the town first, then the levels the lifted cap pays.
 - **Impact:** [civilian-work-planner](civilian-work-planner) § Playable slice; [ai-architecture](ai-architecture) § Builder estate valuation; `scripts/ai/ai_builder_work.gd`, `scripts/ai/ai_civilian_planner.gd`, `tests/test_ai_builder_work.gd`, `docs/{ai,civilians,improvements}.md`.
