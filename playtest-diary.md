@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-12 — The mid-game purse: the tier the bar forgot, and the auction no line named
+
+- **Rules:** [Stockpiles and production](stockpiles-and-production) § Production flow; [World market](world-market) § Trade orders, § First right of refusal; [Advanced starts](advanced-starts) § Tier tables; [Tech tree](tech-tree) § Research Model
+- **Method:** `forge_playtest` still cannot drive this turn-based map ("Nothing happens"), so a headless drive: `tests/playtest_treasury.gd` (new; seed 1500, Spain, turn-100 advanced start). It reads only what a player reads — the chip and its tooltip, the ledger's summary and "Next turn" preview, the MARKET tab's own rows, the college's slot funding — presses the ledger's own Offer button for the biggest surplus, starts a study from the college's own row, and closes real turns through `MapPlayTurn`, printing each promise against the ducats the turn paid.
+- **Found:** (1) a court opening on the turn-100 tier read **2,500 / +0** while its purse held **40,000**, and stayed wrong for 30 frames until an unrelated order repainted it; (2) a turn that paid **+139** was promised "+0 per turn": the sale (50) and the court's overseas share of other courts' Minor/Tribe purchases (89) were named nowhere — the toast said "sold 1", the LAST CLEARING row "Sold 1 Grain … at 50" carried no ducats, and the share had no line at all; (3) the "Next turn" promise read as the whole purse movement although the auction settles after it; (4) a 150-gold study left the chip at "+0 per turn" until the turn closed. Working as written: the promise's arithmetic (riches − research gold) matches the turn exactly once the auction is named (−150 promised, −67 paid after +83 of shares); a slot at Medium pays 300 RP and 150 ducats; the college's treasury floor is −500 with money lending.
+- **Fixed:** [PR #319](https://github.com/waigore/empires-of-the-sea/pull/319) — the advanced start repaints the chip and its per-turn figure where the preset lands; a sale's receipt carries its ducats, and the turn toast and the ledger's LAST CLEARING name them ("Sold 1 Grain to the world market at 50 — 50 ducats", "Overseas shares +89 ducats"); the preview names the orders that settle at the auction and the chip's tooltip says "before the auction"; starting, abandoning or re-funding a study repaints the per-turn figure at once. Regressions in `tests/test_advanced_start_live.gd`, `tests/test_ledger_text.gd`, `tests/test_market_engine.gd`, `tests/test_economy_screen.gd`.
+- **Harness:** `tests/playtest_treasury.gd` (new; opt-in, documented in `docs/testing.md`, mapped to the economy domain).
+
 ## 2026-11-11 — Beachhead: the site the dossier named twice, and the landing it would not open early
 
 - **Rules:** [Ships and naval](ships-and-naval) § Missions and Movement, § Naval transport; [DR-20261109-13](dr-20261109-13)
