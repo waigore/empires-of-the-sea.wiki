@@ -157,6 +157,23 @@ call, so both tally alike.
 - **Where it prints.** The army dossier, under the regiment's condition:
   `3 engagements · 2 won`.
 
+**Battle honours ([DR-20261112-02](dr-20261112-02)).** A winning side's
+surviving regiments also bear the **province** they won — the colours keep the
+fields, one entry per province, newest first.
+
+- **What wins one.** An attacker victory or an advantage, or a defender
+  victory: the same outcomes that award a chevron, and the same set — every
+  survivor, line and reserve alike. A standoff, a mutual annihilation and an
+  unopposed occupation add nothing, and a province already borne is not added
+  twice (the engagement and the win are still counted).
+- **What carries it.** A split, a merge, a dismissal and the save carry or drop
+  the colours with the instance, as the title and the tally travel. Honours are
+  stored as province ids, so a reload prints the chart's current names.
+- **Where it prints.** After the tally: `4 engagements · 3 won · Évora ·
+  Lisboa · +2 more` — the two newest colours by province name, then the count of
+  the rest. The battle plate adds
+  `Honours — España: Évora added to 3 colours` once the engagement is known.
+
 ---
 
 ## Acceptance Criteria
@@ -224,4 +241,8 @@ call, so both tally alike.
 - Given a regiment survives an engagement  
   When the aftermath resolves in auto-resolve or Quick Battle  
   Then its record counts one engagement, a victory or an advantage also counts one win, a standoff counts no win, a destroyed regiment's record leaves with it, and the army dossier prints `<title> — <type>` with `<n> engagements · <m> won` once it has fought.
+
+- Given a side wins an engagement at province `P`  
+  When the aftermath attaches in auto-resolve or Quick Battle  
+  Then every surviving regiment on that side bears `P` on its colours once (line and reserve alike), a standoff, a mutual annihilation and an unopposed occupation add no colour, a second win at `P` adds no second entry, the colours travel through a split, a merge and a save as province ids, and the army dossier prints the two newest colours by name with `+N more` for the rest.
 

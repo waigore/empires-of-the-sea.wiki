@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261112-02](dr-20261112-02) | The colours bear the fields the crown won | Naming: battle honours on a regiment's record | accepted |
 | [DR-20261112-01](dr-20261112-01) | A deed raises the Minor's town | Minor/Tribe town development: a purchased tile lifts the province town | accepted |
 | [DR-20261111-28](dr-20261111-28) | The age is won on the crown's own bar | Difficulty: the level's percentage reaches the victory bar | accepted |
 | [DR-20261111-27](dr-20261111-27) | Every hidden agenda pulls on a decision | Hidden agendas: the traits the planners read | accepted |

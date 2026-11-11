@@ -29,6 +29,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 - **Wounds in Quick Battle:** an action that breaks `N` regiments spends `N × 60` health over the target's deployed survivors, softened by each survivor's DEF; assaults and sorties maul their own side the same way. The round log records every hit (`id`, type, damage, hp, max, chevrons).
 - **Wounds in auto-resolve:** after casualties, every survivor loses `0.5 ×` its side's loss fraction of its pool, so the side that lost more carries more wounds into the next engagement of the chain.
 - **Chevrons won:** each surviving regiment on the winning side gains exactly one chevron (cap 4) when the engagement ends; a wiped side and a stalemate gain nothing. Chevrons never decrease, are saved with the army, and multiply firepower by 1.0/1.1/1.2/1.3/1.4.
+- **Battle honours (DR-20261112-02):** each surviving regiment on the winning side also adds the engagement's **province** to its colours, once per province — line and reserve alike, the same set the chevron reaches. A standoff, a mutual annihilation and an unopposed occupation add none, and a second win in a province already borne adds no second entry. Display only: no strength, casualty, chevron or upkeep rule reads it ([naming](naming) § Regiment records).
 - **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full. In a province with a hospital the share is `25% + 15% × level` (40% at L1, 55% at L2), and the province's owner takes `1 − 20% × level` of the battle wear described above (DR-20261111-12).
 
 ### The line and the reserve (DR-20261111-15)
@@ -130,6 +131,10 @@ A side does not field every regiment it has. The **line** is the strongest regim
 - Given a winning side kept a reserve  
   When the engagement ends  
   Then every surviving regiment, line and reserve alike, gains exactly one chevron (cap 4).
+
+- Given a resolved engagement in which a side won at province `P`  
+  When the aftermath attaches  
+  Then every surviving regiment on that side bears `P` once on its colours (line and reserve alike), a second win at `P` adds no second entry, and the army dossier prints the two newest colours by name with `+N more` for the rest.
 
 - Given a resolved engagement in which a side kept a reserve  
   When the battle record is read  
