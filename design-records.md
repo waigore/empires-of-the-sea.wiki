@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261112-04](dr-20261112-04) | A hospital keeps a staff, and the staff eats | Land tempo: hospital rations and the unstaffed ward | accepted |
 | [DR-20261112-03](dr-20261112-03) | Every commander bears a name | Naming: the crown's generals, their medals and the despatch that credits them | accepted |
 | [DR-20261112-02](dr-20261112-02) | The colours bear the fields the crown won | Naming: battle honours on a regiment's record | accepted |
 | [DR-20261112-01](dr-20261112-01) | A deed raises the Minor's town | Minor/Tribe town development: a purchased tile lifts the province town | accepted |

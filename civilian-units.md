@@ -42,7 +42,7 @@ Canonical list of WorkOrder targets per civilian type. Order engine and suggesti
 | build_road | Engineer | 1 lumber + 1 cast iron (level 1); Road Construction for level 2 | Config | 0→1→2; tech for 2 |
 | build_port | Engineer | 5 lumber + 5 cast iron | Config | Coastal/river; transport 4 |
 | build_fort | Engineer | Per siege-mechanics | 1 turn per level (1/2/3) | Any owned land; raised on the province town tile; fort level 1–3 for the whole province |
-| build_hospital | Engineer | 3 lumber + 2 fabric (L1), + 4 lumber + 3 fabric + 2 steel (L2) | 1 turn (L1), 2 turns (L2) | Owned town province; raised on the town tile; Organised Regiments, then Modern Military Funding |
+| build_hospital | Engineer | 3 lumber + 2 fabric (L1), + 4 lumber + 3 fabric + 2 steel (L2) | 1 turn (L1), 2 turns (L2) | Owned town province; raised on the town tile; Organised Regiments, then Modern Military Funding. The staff eats **2 food per level** a turn, paid last in Consumption; an unfed ward heals at the field's rate ([combat](combat) § Regiment condition; [DR-20261112-04](dr-20261112-04)) |
 | build_rail | Rail Builder | 2 lumber + 2 steel | Config | Road 1–2→4; rail tech vs terrain |
 | counter_spy | Spy | — | Ongoing | Target = **owned province**; one spy on `counter_spy` anywhere grants empire-wide +5% kill bonus and 10%/turn defection chance against enemy spies in all owned provinces (Refs #3834) |
 | purchase_land | Merchant | 15 × resource base price (treasury); validate ≥ cost at assign; **debit at completion**; embassy in Minor/Tribe | 1 turn (`currentWork`) | Tile in Minor/Tribe with resource; not at war; mineral → must be prospected; `purchasedTilesByTileKey` updated at completion |

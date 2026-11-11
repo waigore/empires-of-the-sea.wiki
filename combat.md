@@ -31,6 +31,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 - **Chevrons won:** each surviving regiment on the winning side gains exactly one chevron (cap 4) when the engagement ends; a wiped side and a stalemate gain nothing. Chevrons never decrease, are saved with the army, and multiply firepower by 1.0/1.1/1.2/1.3/1.4.
 - **Battle honours (DR-20261112-02):** each surviving regiment on the winning side also adds the engagement's **province** to its colours, once per province — line and reserve alike, the same set the chevron reaches. A standoff, a mutual annihilation and an unopposed occupation add none, and a second win in a province already borne adds no second entry. Display only: no strength, casualty, chevron or upkeep rule reads it ([naming](naming) § Regiment records).
 - **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full. In a province with a hospital the share is `25% + 15% × level` (40% at L1, 55% at L2), and the province's owner takes `1 − 20% × level` of the battle wear described above (DR-20261111-12).
+- **The wards eat (DR-20261112-04):** a hospital's staff costs **2 food per level** each turn (2 at L1, 4 at L2), paid from the central stockpile in the Consumption phase **after** the army, the navy and the workers. A staff is fed whole — no half ration — the seat's hospital first, then the crown's other wards in the chart's order, and a ward the larder cannot cover goes **unstaffed** while the rest of the larder is offered to the next. An unstaffed ward keeps its **walls** (the battle-wear relief still applies) but loses its **nurses**: that province's rest share is the field's `25%` for the turn. The level is not lost; a completed build hires its staff at once. The province sheet prints `staff 2 food` or `unstaffed`, the army dossier prints the ward's state, and the turn summary names the wards that went unfed.
 
 ### The line and the reserve (DR-20261111-15)
 
@@ -120,6 +121,18 @@ A side does not field every regiment it has. The **line** is the strongest regim
   When the province owner's survivors take battle wear  
   Then that wear is multiplied by `0.80` or `0.65` respectively, while casualty counts and the battle outcome are unchanged.
 
+- Given a crown owns a Field hospital (L1) in one province and a General hospital (L2) in another  
+  When the Consumption phase resolves  
+  Then it deducts 2 and 4 food from the central stockpile after the army, navy and worker rations, and both wards are staffed for the turn.
+
+- Given a crown's larder cannot cover every ward in full  
+  When the Consumption phase resolves  
+  Then no half ration is spent, the seat's hospital is served first and the remaining larder is offered to the next ward, each unfed ward is marked unstaffed for the turn, and its province's next turn-start rest is the field's `25%` while its battle-wear relief still applies.
+
+- Given a province's ward went unfed and the campaign is saved and loaded  
+  When the next turn begins  
+  Then the ward is still unstaffed and rests at `25%`, and a save written before this rule reads every ward as staffed.
+
 - Given a side of 14 regiments with no general medals and no Nationalism  
   When the system resolves an engagement  
   Then exactly the 10 strongest regiments (rank `(FPN + FPM) × chevrons × health`, ties by ascending id) stand in the line, the other 4 are the reserve, and the reserve adds no strength, takes no casualties and takes no battle wear.
@@ -192,6 +205,7 @@ A side does not field every regiment it has. The **line** is the strongest regim
 | Auto-resolve wear | 50% | Share of a side's loss fraction applied to each survivor |
 | Turn rest | 25% of max (ceil) | Health recovered at the start of each turn |
 | Hospital rest | 40% / 55% of max (ceil) | Field / General hospital; replaces the 25% turn rest |
+| Hospital rations | 2 food per level (2 / 4) | Paid last in Consumption, whole staffs, seat first; an unfed ward heals at 25% (DR-20261112-04) |
 | Hospital wear | 80% / 65% | Multiplier on the province owner's battle wear; Field / General |
 | Recovery % | 20% (ceil) | Mutual-annihilation garrison count (min 1, max initial defender count in that exchange) |
 | Garrison recovery type | Most-advanced infantry at era `E` | Per § Garrison recovery type; `garrisonRecoveryRegimentTypeForEra` in `combat_config.dart` |
