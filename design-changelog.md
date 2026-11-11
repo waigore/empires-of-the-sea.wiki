@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-25 — A rival's navy fights at the campaign's difficulty
+- **Change:** the difficulty layer reaches the sea. A rival side's aggregated naval strength is multiplied by the level's percentage when it meets the human crown, after the squadron's rations and before the zone share — the naval analogue of the field's fold, with the same published table and no new percentages. The fleet dossier's zone odds and the naval despatch read that same value through one source (`MapPlayNavalTurn.strength_multipliers`), so the share printed is the share struck; the human crown and rival-versus-rival actions keep the published maths, and no AI decision reads the level. Normal is byte-identical to the published game.
+- **Impact:** ruleset-config Difficulty (table heading, Land strength, Outside this layer, Conflicts resolved); ships-and-naval Naval Combat Resolution; ai-architecture Design intent; rules difficulty, naval_combat and naval_strength, map_play_naval_turn, map_play_fleets, test_difficulty, difficulty and deferred docs.
+- **Record:** [DR-20261111-25](dr-20261111-25)
+
 ## DR-20261111-24 — Every crown's captain has a land bonus
 - **Change:** the leader bonus table grows from the seed's two captains to every Great Power the product fields. Napoleon keeps +25% land strength; Gustavus +20%, Isabella +15%, Victoria +10%, De Ruyter +10%, Henry +5%; the neutral `reserve` and unknown keys stay at 0%, and the seed's `frederick` (+15%) remains for variant ids though no shipped crown fields it. The order follows field reputation and the roster's AI war appetite, and the published fallback-medal bands now resolve for every crown (4 / 3 / 2 / 1 / 1 / 0 medals). Bonuses stay land-only and combat-only; naval resolution is untouched. The new-game leader row prints the chosen captain's percentage, so Spain, England, Portugal, the United Provinces and Sweden no longer read "no land-combat bonus" while fighting at 1.0.
 - **Impact:** [leader-bonuses](leader-bonuses) § Bonus Table, § LeaderKey format and matching, § Acceptance criteria; `scripts/rules/leader_catalog.gd`, `tests/{test_catalogs,test_battle_rules,test_game_setup}.gd`.

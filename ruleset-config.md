@@ -27,7 +27,7 @@ Parameters are grouped into: **units** (movement, strength, caps, costs), **map*
 
 The current product resolves **Base → Difficulty** only (no scenario layer, no JSON merge). The level is chosen in new-game setup, fixed at creation like the rest of the ruleset, and stored with the campaign; a campaign saved without a level reads as `normal`.
 
-| Level | Rival opening stores | Rival land strength vs the human crown |
+| Level | Rival opening stores | Rival strength vs the human crown (field and sea) |
 |-------|----------------------|----------------------------------------|
 | `introductory` | 60 % | 85 % |
 | `normal` | 100 % (published row) | 100 % (published maths) |
@@ -37,11 +37,12 @@ The current product resolves **Base → Difficulty** only (no scenario layer, no
 - **Normal is the published game.** It overrides nothing, so § Starting stockpiles stays symmetric and every combat table reads as published. It is the default and the fallback for an unknown or missing id.
 - **Opening stores.** A rival Great Power's ledger is founded from the published starting row and scaled once — treasury and every stockpile commodity, rounded to the nearest unit, floored at zero. Peasants, techs and production assignments are not scaled. The human crown's ledger is never scaled, so it holds the published row at every level.
 - **Land strength.** A rival side's strength is multiplied by the level's percentage when it meets the human crown, folded into the side multiplier after medals, feeding and leader and before terrain and fort terms. Auto-resolve, Quick Battle and the battle report read the same value.
+- **Sea strength.** A rival side's aggregated naval strength is multiplied by the level's same percentage when it meets the human crown, applied after the squadron's rations and before the zone share is struck. The fleet dossier's zone odds and the naval despatch's strength note read the same value ([DR-20261111-25](dr-20261111-25)).
 - **AI courts play each other on the published maths.** Every rival shares one multiplier and the human is excluded, so a rival-versus-rival ratio is unchanged; a campaign with no human court (the full-AI observer) therefore also stays on the published rows.
-- **Outside this layer.** Naval battle strength, per-turn AI income and advisor/tutorial toggles are not difficulty modifiers in this product.
+- **Outside this layer.** Per-turn AI income and advisor/tutorial toggles are not difficulty modifiers in this product.
 - **Named where the layer is read.** After setup the level is stated wherever the player meets it again ([DR-20261111-23](dr-20261111-23)): the slot row that offers a one-way load prints **`Rivals at strength`** (`normal`) or **`<Level> rivals`**, read from the save's own `difficulty` under the legacy default, and the crown's charge at the opening of the campaign prints **`Difficulty <Level>: <effect>`** in the setup screen's own words.
 
-**Conflicts resolved:** § Starting stockpile symmetry applies when no difficulty layer overrides it (i.e. at `normal`); at the other levels the rival courts deliberately diverge from the human crown. The layer changes *starting resources* and *combat strength only*; it never changes an AI's decision algorithm ([ai-architecture](ai-architecture), [ai-personalities](ai-personalities)). Decision record: [DR-20261110-12](dr-20261110-12).
+**Conflicts resolved:** § Starting stockpile symmetry applies when no difficulty layer overrides it (i.e. at `normal`); at the other levels the rival courts deliberately diverge from the human crown. The layer changes *starting resources* and *combat strength only* — in the field and at sea; it never changes an AI's decision algorithm ([ai-architecture](ai-architecture), [ai-personalities](ai-personalities)). Decision records: [DR-20261110-12](dr-20261110-12), [DR-20261111-25](dr-20261111-25).
 
 ### Overridable Parameter Contract
 This spec defines the exact keys each layer may override, per category. Do not add overridable keys without updating this contract.

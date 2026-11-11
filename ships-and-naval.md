@@ -288,6 +288,12 @@ Empires of the Sea resolves one engagement per defending faction whenever fleets
 
 Both aggregate over the side's hulls.
 
+*Difficulty.* At any level other than `normal`, a rival side's strength is
+multiplied by the level's percentage when it meets the human crown, after its
+rations and before the share ([ruleset-config](ruleset-config) § Difficulty;
+[DR-20261111-25](dr-20261111-25)). The human side and rival-versus-rival
+actions keep the published maths.
+
 **Outcome.** Let `share = attackerStrength / (attackerStrength + defenderStrength)`.
 
 - `share > 0.53` → attacker victory; `share < 0.47` → defender victory.

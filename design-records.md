@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-25](dr-20261111-25) | A rival's navy fights at the campaign's difficulty | Difficulty: the level's strength table reaches the sea | accepted |
 | [DR-20261111-24](dr-20261111-24) | Every crown's captain has a land bonus | Leader bonuses: the six shipped crowns and their land multipliers | accepted |
 | [DR-20261111-23](dr-20261111-23) | The load row and the charge name the difficulty | Difficulty: reading the fixed layer before a load and on the crown's charge | accepted |
 | [DR-20261111-22](dr-20261111-22) | A thin capital province's grain farms are levelled, not regenerated | Setup: guaranteed grain farms stay on legal ground | accepted |
