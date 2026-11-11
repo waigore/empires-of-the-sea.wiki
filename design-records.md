@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-12](dr-20261111-12) | Hospitals set the recovery and attrition tempo | Province hospital: rest share and battle wear | accepted |
 | [DR-20261111-11](dr-20261111-11) | A colony's goods clear to its suzerain first | World market: the favoured trading partner (R7.1) | accepted |
 | [DR-20261111-10](dr-20261111-10) | A rival Builder builds where the crown can gather | Rival civilian policy: estate valuation and the town cap | accepted |
 | [DR-20261111-09](dr-20261111-09) | The slot says how the age will end | Campaign length: the load row names it | accepted |

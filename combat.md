@@ -29,7 +29,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 - **Wounds in Quick Battle:** an action that breaks `N` regiments spends `N × 60` health over the target's deployed survivors, softened by each survivor's DEF; assaults and sorties maul their own side the same way. The round log records every hit (`id`, type, damage, hp, max, chevrons).
 - **Wounds in auto-resolve:** after casualties, every survivor loses `0.5 ×` its side's loss fraction of its pool, so the side that lost more carries more wounds into the next engagement of the chain.
 - **Chevrons won:** each surviving regiment on the winning side gains exactly one chevron (cap 4) when the engagement ends; a wiped side and a stalemate gain nothing. Chevrons never decrease, are saved with the army, and multiply firepower by 1.0/1.1/1.2/1.3/1.4.
-- **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full.
+- **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full. In a province with a hospital the share is `25% + 15% × level` (40% at L1, 55% at L2), and the province's owner takes `1 − 20% × level` of the battle wear described above (DR-20261111-12).
 
 **Modifiers:** Terrain (province type), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses), including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
 
@@ -101,6 +101,14 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
   When the turn begins  
   Then it recovers `ceil(0.25 × max)` health, never exceeding `max`, and a full-strength regiment is unchanged.
 
+- Given a mauled regiment begins a turn in a province with a Field or General hospital  
+  When the turn begins  
+  Then it recovers `ceil(0.40 × max)` or `ceil(0.55 × max)` respectively, never exceeding `max`.
+
+- Given a battle is fought in a province with a Field or General hospital  
+  When the province owner's survivors take battle wear  
+  Then that wear is multiplied by `0.80` or `0.65` respectively, while casualty counts and the battle outcome are unchanged.
+
 - Given an army carries mauled regiments and chevrons into a save round-trip  
   When the campaign is restored  
   Then every regiment instance keeps its stored health and chevrons.
@@ -150,6 +158,8 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 | Quick Battle health per slot | 60 | Health a broken regiment costs its surviving side |
 | Auto-resolve wear | 50% | Share of a side's loss fraction applied to each survivor |
 | Turn rest | 25% of max (ceil) | Health recovered at the start of each turn |
+| Hospital rest | 40% / 55% of max (ceil) | Field / General hospital; replaces the 25% turn rest |
+| Hospital wear | 80% / 65% | Multiplier on the province owner's battle wear; Field / General |
 | Recovery % | 20% (ceil) | Mutual-annihilation garrison count (min 1, max initial defender count in that exchange) |
 | Garrison recovery type | Most-advanced infantry at era `E` | Per § Garrison recovery type; `garrisonRecoveryRegimentTypeForEra` in `combat_config.dart` |
 | Feeding modifiers | 1.0 / 0.75 / 0.5 | Coverage ≥ 1.0 / 0.5–1.0 / < 0.5; implemented via morale multiplier and **adopted as the intended rule** (no open question). |

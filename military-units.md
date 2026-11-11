@@ -41,7 +41,7 @@ below ([DR-20261110-17](dr-20261110-17)).
 
 Stats are configurable per [ruleset-config](ruleset-config). Experience (chevrons, 0-4) multiplies FPN and FPM: 1.0, 1.1, 1.2, 1.3, 1.4.
 
-**Regiment condition (DR-20261110-19):** experience is carried per regiment instance, not per type. A fresh regiment starts at 0 chevrons; each surviving regiment on the winning side of a battle gains one (cap 4) and never loses one. A regiment's health pool is `60 + 10 × DEF` — 80 for a gun crew, 110 for pikes, 120 for guards — and its firepower is scaled by remaining health. A wound never destroys a regiment by itself; destruction comes from the casualty list. Wounded regiments recover a quarter of their pool at the start of each turn. The battle plate, the despatch and the army dossier all show the same chevrons and health.
+**Regiment condition (DR-20261110-19):** experience is carried per regiment instance, not per type. A fresh regiment starts at 0 chevrons; each surviving regiment on the winning side of a battle gains one (cap 4) and never loses one. A regiment's health pool is `60 + 10 × DEF` — 80 for a gun crew, 110 for pikes, 120 for guards — and its firepower is scaled by remaining health. A wound never destroys a regiment by itself; destruction comes from the casualty list. Wounded regiments recover a quarter of their pool at the start of each turn, or 40%/55% in a province with a Field/General hospital (DR-20261111-12). The battle plate, the despatch and the army dossier all show the same chevrons and health.
 
 ---
 
