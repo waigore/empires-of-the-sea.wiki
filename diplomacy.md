@@ -159,6 +159,7 @@ This policy applies only to **Phase 6 Full AI**. It does not apply to Phase 4 si
   - relation score `>= 70` => `-40`
   - relation score `50..69` => `-20`
   - relation score `<= 25` => `+10`
+- **Agenda factor:** the court's `war_bias`; `+betray_bias` (backstabber 25) while a formal alliance stands with the target; and `+rival_bias` (envy 20) against the **human court** while the human's power score is at or above the court's own ([hidden-agendas](hidden-agendas) § Scoring hooks, [DR-20261111-27](dr-20261111-27)).
 
 For **Minor/Tribe targets**, add:
 
@@ -190,7 +191,7 @@ For **Minor/Tribe targets**, add:
 - Each AI Great Power emits **at most one** diplomatic order per turn: the highest-utility legal candidate, with `Declare War` ranked above `Offer Peace`.
 - `Declare War` is selected when the order is legal, the pair is off its war-declaration cooldown, the relation score is at or below the court's **relation ceiling**, and `warDesireScore >= 51`.
 - The relation ceiling is `50` by default, shifted by personality and hidden agenda: warmonger `70`, peacemaker `30`.
-- While at war, `warDesireScore < 50` makes `Offer Peace` the preferred action.
+- While at war, `warDesireScore` below the court's **peace bar** — `50` shifted by the agenda's `peace_bias` (peacemaker `65`, warmonger `40`, isolationist `55`) — makes `Offer Peace` the preferred action ([DR-20261111-27](dr-20261111-27)).
 - The AI never resolves a decision the human must make: peace and overture offers toward the human court wait for the court UI. Declarations may target the human.
 - War goals remain planner output; the planner emits `desiredTerritory` for trace and action scoring.
 
@@ -211,8 +212,8 @@ See [DR-20261109-06](dr-20261109-06).
 
 The rival court works the **whole court menu**, not only overtures and alliances. Each turn it scores every legal peaceful order against each target and emits the highest-utility one; the one-order-per-court rule of § Planner selection still holds, with `Declare War` above `Offer Peace` above every peaceful candidate.
 
-- **Friendly acts** need improve-relations desire `>= 50` (registry `diplomacy.improve_min_desire`) and are worth the desire less what they spend: the next **overture** at full value, a **formal alliance** `+alliance_bias`, a **favoured trading pact** `−10` (need relation `>= 65`), lifting a **boycott** `−10` (need relation `>= 60`), a **subsidy** `−20` (one 5% step), **Grant Aid** `−25` (one £1,000 step, only below relation 65).
-- **Retaliation** is worth how far the standing has fallen: revoking a trade pact at `warDesireScore − 15` (relation `<= 35`), cancelling a subsidy and breaking a formal alliance at `desire − 20` (a break needs desire `>= 60`), imposing a **boycott** at `55 − relation` (relation `<= 45`). A boycott still needs a colony and a Great Power target at peace.
+- **Friendly acts** need improve-relations desire `>= 50` (registry `diplomacy.improve_min_desire`) and are worth the desire less what they spend: the next **overture** at full value, a **formal alliance** `+alliance_bias`, a **favoured trading pact** `−10` (need relation `>= 65`), lifting a **boycott** `−10` (need relation `>= 60`), a **subsidy** `−20` (one 5% step), **Grant Aid** `−25` (one £1,000 step, only below relation 65). A pact and a subsidy also carry the agenda's `trade_bias` (isolationist `−20`), so a court that keeps to itself prices trade down ([DR-20261111-27](dr-20261111-27)).
+- **Retaliation** is worth how far the standing has fallen: revoking a trade pact at `warDesireScore − 15` (relation `<= 35`), cancelling a subsidy and breaking a formal alliance at `desire − 20` (a break needs desire `>= 60`, and a backstabber's desire against its own ally carries `+betray_bias` 25), imposing a **boycott** at `55 − relation` (relation `<= 45`). A boycott still needs a colony and a Great Power target at peace.
 - **Costs come from the rival's own ledger.** Stage costs, aid and subsidies spend the court's `PlayerEconomy`, so a rival never offers a stage it cannot pay for.
 - **Fellow AI courts answer by rule.** An offer to an AI-controlled court is applied during the same Diplomacy phase and the target answers with the published test (alliance `>= 76`, pact `>= 65`, overtures by stage).
 - **Human consent.** `Alliance`, `Establish Overture` and `Establish FTP` are queued as proposals for the court's answer. `Grant Aid`, `Set Subsidy`, `Cancel Subsidy`, `Boycott`, `Revoke Boycott`, `Revoke FTP` and `Break Alliance` are one-sided acts: no rule gives the target an answer, so they land at once and the chronicle records them.

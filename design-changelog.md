@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-27 — Every hidden agenda pulls on a decision
+- **Change:** each of the six hidden agendas now carries one trait per behaviour it publishes, and every trait reaches a planner. The peace bar becomes `50 + peace_bias` (peacemaker 65 offers peace early, warmonger 40 keeps the war alive, isolationist 55); a backstabber's desire against a court it is allied to gains `betray_bias` 25, so it reaches the published break bar (desire `>= 60`, worth `desire − 20`) and dissolves a treaty it would otherwise keep; a favoured trading pact and a subsidy carry `trade_bias` (isolationist −20, minimal trade); an envious court gains `rival_bias` 20 against the human crown while the human's power is at or above its own; a tech thief pays one research funding step higher (`research_bias` 1). Every trait is a score shift on the published rule — no legality gate, war goal, save field or difficulty term changes, and a court with neutral traits plays exactly what shipped.
+- **Impact:** [hidden-agendas](hidden-agendas) § Design intent, § Scoring hooks (new trait table), § Playable slice; [diplomacy](diplomacy) § War desire score, § Planner selection, § Peaceful offers; [ai-personalities](ai-personalities) § Design intent; rules `ai_agenda`, `ai_config`, `ai_diplomacy_planner`, `ai_diplomacy_offers`, `ai_research_planner`; tests `test_ai_rules`, `test_ai_planner`, `test_ai_diplomacy_offers`; docs `ai`, `deferred`.
+- **Record:** [DR-20261111-27](dr-20261111-27)
+
 ## DR-20261111-26 — Prospect uncovers a hidden mineral
 - **Change:** Prospect is the Explorer's uncover of a hidden mineral (or nothing) on prospectable terrain; minerals stay hidden per court until that survey completes; Builder may mine immediately; supersedes the "deed, not a look" prospect clause of DR-20261109-04 (landfall/presence/explore rules stand).
 - **Impact:** fog-and-exploration, civilian-units, extraction-and-improvements; prospect rules, mineral catalog, survey/UI/AI; tests.
