@@ -93,6 +93,8 @@ A tile in an **overseas** province is connected iff it satisfies the **port and 
 
 **Path transport cap** for yield uses **transport level** along the chosen connectivity path; if multiple paths exist, the **maximum** path transport cap is used per [extraction-and-improvements](extraction-and-improvements). Railroads remain tech-gated for building (see [tech-tree-transport](tech-tree-transport)).
 
+**Current product.** Roads are not drawn on the chart itself: at fit zoom a full network buries the coastline, borders and names. The **survey lens** (`LENS`, **L**) carries the built network instead — a stroke between every pair of 4-adjacent road tiles the crown owns, solid where the stroke reaches the capital along the crown network and dashed where it does not, with railroad sleepers at transport level 4. Every province plaque also prints a **link** row, `linked/developed`: how many of the crown's **developed** estates (improvement level ≥ 1) reach the capital under the **Road rule** or **Town rule**, out of how many are developed. The row is green when every developed estate is linked, amber when some are, crimson when none is, and `—` when the province has no developed estate yet. The plaque's badge remains the worked/total estate count and its bar the worked share; the link row is the connectivity reading. Unknown ground contributes neither a road nor a link.
+
 ---
 
 ## Sea paths
