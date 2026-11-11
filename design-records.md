@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-07](dr-20261111-07) | Every hull bears a name | Naming: ship names, pools and persistence | accepted |
 | [DR-20261111-04](dr-20261111-04) | A rival raises its own men | AI: rival land regiment mustering | accepted |
 | [DR-20261111-06](dr-20261111-06) | A rival trains and keeps its kine | AI: rival worker training throttle | accepted |
 | [DR-20261111-05](dr-20261111-05) | A rival's expedition musters at its own harbour | Rival fog: crossing and the New World claim | accepted |

@@ -83,6 +83,35 @@ When a faction has no matching entry in the naming config (e.g. tribe count > 10
 
 ---
 
+## Ship names
+
+**Current product ([DR-20261111-07](dr-20261111-07)).** Every ship **hull** in
+play bears a name beside its stable instance id and its catalog type
+([ships-and-naval](ships-and-naval) § Ship instances). The name is display and
+identity only: cost, stats, cargo, upkeep, combat and movement still read the
+type and the instance id, so no rule outcome changes.
+
+- **Pools.** One ten-name period pool per Great Power (Spain, England, France,
+  Portugal, Netherlands, Sweden); a neutral generic pool for a Minor Nation, a
+  Tribe, or any faction with no pool of its own.
+- **When it is given.** At launch, at a scenario muster and on load: every hull
+  that carries no name is christened then, in roster order. A hull keeps its
+  name for the life of the save, and breaking a hull up releases its name.
+- **How it is chosen.** A stable FNV-1a hash of `(owner, fleet id, hull instance
+  id)` indexes the crown's pool, advanced past the names that squadron already
+  flies; no RNG is drawn, so the same crown, squadron and hull always speak the
+  same name after a reload. Once every pool name is in service the pick repeats
+  with an ordinal (`Revenge II`, `Revenge III`, …, eight cycles), so a squadron
+  never flies the same name twice.
+- **Persistence.** Names are written with the fleet and restored with it,
+  including across a merge. A save written before names existed is christened on
+  load by the same arithmetic and keeps those names thereafter.
+- **Where it prints.** The fleet dossier's hull list (`Revenge — Carrack`), the
+  launch and break-up despatches, and the break-up confirmation, which names the
+  hull it will break.
+
+---
+
 ## Acceptance Criteria
 
 - Given a naming config for the active ruleset that defines Great Power, Minor Nation, and Tribe entries as described in this document  
@@ -124,3 +153,15 @@ When a faction has no matching entry in the naming config (e.g. tribe count > 10
 - Given a `GameSetupConfig` where at least one tribe owns more home provinces in the New World than there are distinct strings in that tribe’s configured `provinceNamePool`  
   When the Naming phase runs  
   Then every such province still receives a non-empty `Province.displayName`, and all New World land province display names remain pairwise distinct (procedural fallback covers the shortfall).
+
+- Given a hull is launched into a squadron, mustered by a scenario, or loaded from a save  
+  When the system christens it  
+  Then the hull carries a non-empty name from its crown’s pool (the generic pool when the faction has none), the same crown, squadron and hull instance id always yield the same name, and the N hulls a squadron flies have N pairwise distinct names (`Revenge II` and later ordinals cover a pool in full service).
+
+- Given a hull carries a name  
+  When the campaign is saved and loaded, or the hull is merged into another squadron  
+  Then it keeps that name; and when a save written before ship names existed is loaded, every hull is christened by the same rule and keeps that name thereafter.
+
+- Given a hull is broken up at the breaker’s yard  
+  When the order resolves  
+  Then the despatch and the confirmation name that hull, and its name is released for a later launch.
