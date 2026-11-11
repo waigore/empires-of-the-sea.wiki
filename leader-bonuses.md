@@ -29,37 +29,21 @@ Bonuses are **combat-only** (no economy or research bonus from leader).
 
 ---
 
-## Bonus Table
+## Bonus Table (ColonizeThis-Specific)
 
-Leaders are identified by **leaderKey** (string). Each key maps to a **combat
-modifier**. Every Great Power the product fields has one, so no crown sails
-under a captain with no land bonus ([DR-20261111-24](dr-20261111-24)):
+Leaders are identified by **leaderKey** (string). Each key maps to a **combat modifier**:
 
-| leaderKey | Crown | Effect |
-|---|---|---|
-| `napoleon` | France | +25% land strength (attacker and defender side) |
-| `gustavus` | Sweden | +20% land strength |
-| `isabella` | Spain | +15% land strength |
-| `victoria` | England | +10% land strength |
-| `de_ruyter` | United Provinces | +10% land strength |
-| `henry` | Portugal | +5% land strength |
-| `reserve` / default | Minors, Tribes, no leader | No bonus (0%) |
-| `frederick` | seed key; no shipped crown fields it | +15% land strength |
+| leaderKey (example) | Effect |
+|--------------------|--------|
+| `napoleon` | +25% melee strength (attacker and defender side) |
+| `frederick` | +15% melee strength |
+| `reserve` / default | No bonus (0%) |
 
-The order follows the captain's field reputation and the roster's war appetite
-(high → very low, see [ai-personalities](ai-personalities) § Canonical leaders),
-so the strongest land captain carries the strongest multiplier. A captain whose
-reputation is naval (Henry the Navigator, De Ruyter) still carries a small land
-bonus: leader bonuses are land-only, so a naval hero is not given a sea bonus
-here.
+Modifiers are applied as multipliers to the side’s effective strength (e.g. 1.25 for +25% melee) before the combat formula. If a leaderKey is unknown, treat as no bonus.
 
-Modifiers are applied as multipliers to the side’s effective strength (e.g. 1.25
-for +25% melee) before the combat formula. If a leaderKey is unknown, treat as no
-bonus.
+**LeaderKey format and matching:** The value stored on the Player may be an exact key (`napoleon`, `frederick`, `reserve`) or a variant id (e.g. `france_napoleon_leader`, `prussia_frederick_leader`). Lookup is: (1) exact key in the table first; (2) if no exact match, case-insensitive substring: key containing `napoleon` → +25%, containing `frederick` → +15%. Any other or unknown key receives no bonus (multiplier 1.0).
 
-**LeaderKey format and matching:** The value stored on the Player may be an exact key (`napoleon`, `gustavus`, `reserve`) or a variant id (e.g. `france_napoleon_leader`, `sweden_gustavus_leader`). Lookup is: (1) exact key in the table first; (2) if no exact match, case-insensitive substring: key containing `napoleon` → +25%, containing `gustavus` → +20%, and so on down the table. Any other or unknown key receives no bonus (multiplier 1.0).
-
-**Where defined (current product):** The leaderKey → melee multiplier table above is the **source of truth** for design defaults. In the current (current product) implementation, the program does **not** read this table from the ruleset. The mapping is implemented as **code constants** in `scripts/rules/leader_catalog.gd` (`LeaderCatalog.MULTIPLIERS`), which setup, the save codec and combat modifiers all read. Ruleset-driven override for the leader bonus table is **deferred**. When added, the key path and loader contract will be specified in this document and in [ruleset-config](ruleset-config); program loading: ruleset-config _(CT program spec; out of wiki scope)_.
+**Where defined (current product):** The leaderKey → melee multiplier table above is the **source of truth** for design defaults. In the current (current product) implementation, the program does **not** read this table from the ruleset. The mapping is implemented as **code constants** in `CT/`logic`` (e.g. `leader_bonuses.dart`: `_leaderMeleeBonus` or equivalent). Ruleset-driven override for the leader bonus table is **deferred**. When added, the key path and loader contract will be specified in this document and in [ruleset-config](ruleset-config); program loading: ruleset-config _(CT program spec; out of wiki scope)_.
 
 ---
 
@@ -75,6 +59,6 @@ bonus.
 
 - **Leader selection:** Each Great Power has exactly one leader for the game, chosen at game start (human via UI or default; AI from config). Leader is stored as leaderKey on the Player and serialized; no mid-game change.
 - **Combat-only (land):** Leader bonuses apply only in land auto-resolve combat and Quick Battle; they do not apply to naval combat. No economy or research effect.
-- **Bonus table:** The leaderKey → modifier mapping is the source of truth, and every Great Power the product fields has a row (`napoleon` +25%, `gustavus` +20%, `isabella` +15%, `victoria` +10%, `de_ruyter` +10%, `henry` +5%; `reserve`/default 0%). Unknown leaderKey is treated as no bonus. Variant ids (e.g. `france_napoleon_leader`) are matched per § LeaderKey format and matching (exact first, then case-insensitive substring).
+- **Bonus table:** The leaderKey → modifier mapping (e.g. napoleon +25%, frederick +15%, reserve/default 0%) is the source of truth. Unknown leaderKey is treated as no bonus. Variant ids (e.g. france_napoleon_leader) are matched per § LeaderKey format and matching (exact first, then case-insensitive substring).
 - **Application:** Defender uses province owner's GP leader (province lookup prefixed and region-scoped per [world-model-identity](world-model-identity)); each attacker side uses that side's GP leader. Bonuses are applied as multipliers to effective strength before resolution.
 - **Implementation:** Combat resolver and quick battle apply leader bonuses per combat-resolution _(CT program spec; out of wiki scope)_ and quick-battle-resolution _(CT program spec; out of wiki scope)_.
