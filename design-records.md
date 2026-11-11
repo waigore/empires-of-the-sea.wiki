@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-14](dr-20261111-14) | A rival opens the New World's courts | Diplomacy: rival GP–Tribe first contact and the court it unlocks | accepted |
 | [DR-20261111-13](dr-20261111-13) | The home fleet takes her own back | Home fleet: the join order, one squadron per seat, and the reports | accepted |
 | [DR-20261111-12](dr-20261111-12) | Hospitals set the recovery and attrition tempo | Province hospital: rest share and battle wear | accepted |
 | [DR-20261111-11](dr-20261111-11) | A colony's goods clear to its suzerain first | World market: the favoured trading partner (R7.1) | accepted |
