@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-21](dr-20261111-21) | The college goal stays with the campaign | Research: ledger goal persistence and its legacy default | accepted |
 | [DR-20261111-20](dr-20261111-20) | A rival's blockade pays the rival | Raids: rival-on-rival interception and the ledger a prize lands in | accepted |
 | [DR-20261111-19](dr-20261111-19) | A rival lets a veiled word slip | Dialogue: the `agenda` beats, their cadence and their evidence gate | accepted |
 | [DR-20261111-18](dr-20261111-18) | Every regiment bears a name and a record | Naming: regiment titles, service records and their surfaces | accepted |

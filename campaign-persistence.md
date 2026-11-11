@@ -28,6 +28,7 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 | Hidden agenda per AI court, per-pair war/overture cooldown clocks | [hidden-agendas](hidden-agendas), [diplomacy](diplomacy) § Cooldowns | yes | agenda absent → the court re-derives its default assignment from the run seed; cooldown absent → pair is **off** cooldown |
 | Leader assignment per Great Power | [leader-bonuses](leader-bonuses) | yes | absent → no leader key (neutral leader modifiers) |
 | Research slots, progress, funding | [research-state](research-state) | yes | absent → empty slots |
+| College ledger goal (queue sorting) | [research-state](research-state) § Ledger goal, [tech-tree](tech-tree) § Research Model | yes | absent or unreadable → no goal, catalog order ([DR-20261111-21](dr-20261111-21)) |
 | General cap and rosters | [military-generals](military-generals) | yes (cap; rosters when generals ship) | spawn-only reconciliation |
 | Decided campaign | [victory](victory) | yes | absent → campaign undecided, turns stay open |
 | Human Great Power defeat | [victory](victory) § Great Power defeat | yes | absent → human not defeated, turns stay open unless victory/halt |
@@ -62,6 +63,8 @@ All other mechanics pages remain the source of truth for *what* state means; thi
 - Given a campaign at turn T with an AI court on a war cooldown with the human, when the player saves to slot S and later loads slot S, then the campaign resumes at turn T, the same orders issued this turn stay issued, the war cooldown still runs on the same clock, and hidden agendas are unchanged.
 
 - Given a campaign where the player set the crown's battle plan to `aggressive`, when the player saves to slot S and later loads slot S, then the loaded crown still fights with `aggressive` and no plate or dossier renames it.
+
+- Given a campaign where the player set a college goal of `bayonet`, when the player saves to slot S and later loads slot S, then the reopened college still orders its queue toward `bayonet`, funds nothing for it, and the research slots and progress are the same ones the save carried.
 
 - Given a campaign that was decided by military victory, when the player uses "View final state", saves from the pause menu, and later loads that slot, then the loaded campaign shows the victory overlay, the winner and victory turn match the save, and the end-turn seal is shut.
 - Given a campaign that ended by human Great Power terminal fall, when the player saves after the defeat plate and later loads that slot, then the loaded campaign shows the defeat plate and the end-turn seal is shut.

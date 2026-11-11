@@ -96,7 +96,7 @@ These costs target one completed tech per active slot roughly every 6–12 turns
 | High    | 400       | 800     | 2.0 RP/gold                    |
 | Maximum | 1000      | 2500    | 2.5 RP/gold (efficiency bonus) |
 
-**Goal slot:** Optional goal tech for UI sorting only; no spending. **The goal slot is UI-only and is NOT part of the research order payload**; it is purely client/UI state for sorting the research queue display. **Cancel:** Clearing a slot **loses all progress** (per Imp2). Research phase runs after Production and Consumption; see research-resolution _(CT program spec; out of wiki scope)_.
+**Goal slot:** Optional goal tech for UI sorting only; no spending. **The goal slot is UI-only and is NOT part of the research order payload**; it is purely client/UI state for sorting the research queue display. **current product:** the goal is kept with the campaign, so a load reopens the queue on the same path ([research-state](research-state) § Ledger goal, [DR-20261111-21](dr-20261111-21)). **Cancel:** Clearing a slot **loses all progress** (per Imp2). Research phase runs after Production and Consumption; see research-resolution _(CT program spec; out of wiki scope)_.
 
 ---
 

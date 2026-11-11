@@ -36,6 +36,32 @@ An in-progress tech keeps occupying the slot it was assigned to until that tech 
 - **Load/resolver layer (catalog-aware):** Entries whose `techId` is absent from the tech catalog, or whose slot index is `>= researchSlots`, are dropped during catalog-aware load/resolution reconciliation (defined in research-resolution _(CT program spec; out of wiki scope)_); the model layer does not depend on the catalog.
 - **Progress pruning:** `researchProgressByTechId` entries are retained while the tech occupies a persisted slot; they are pruned only on tech completion (progress ≥ cost → unlock) or slot cancellation. Detailed resolution and pruning rules are in research-resolution _(CT program spec; out of wiki scope)_.
 
+## Ledger goal (current product)
+
+The college ledger's goal is the tech whose prerequisite path the AVAILABLE queue
+lists first ([tech-tree](tech-tree) § Research Model — goal slot). It is
+**client state**: it funds nothing, occupies no slot, never enters the research
+order payload, and the Research phase's arithmetic ignores it.
+
+- **Persisted with the campaign:** the goal rides the research snapshot beside
+  `techUnlocked`, progress, slot assignments and revealed commodities, so a
+  save/load reopens the queue on the same path.
+- **Legacy default:** a save whose research snapshot carries no goal, or whose
+  goal names a tech the catalog does not have, loads with **no goal** — the
+  queue opens in catalog order, exactly as a first campaign does. No migration
+  is performed.
+- **One goal per crown:** the human court keeps its own; rival ledgers carry
+  none (their snapshots write an empty goal).
+
+Decision record: [DR-20261111-21](dr-20261111-21).
+
+- **Given** a crown whose ledger goal is tech `T`, **when** the campaign is
+  saved and the slot loaded, **then** the loaded ledger still orders its queue
+  toward `T` and still funds nothing.
+- **Given** a save whose research snapshot carries no goal (or a goal id the
+  catalog does not have), **when** the campaign is loaded, **then** the ledger
+  opens with no goal and the queue is in catalog order.
+
 ## Stubs (sim game)
 
 Currently:
