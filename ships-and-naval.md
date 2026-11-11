@@ -149,7 +149,7 @@ The **home fleet** is a special fleet for each Great Power:
 - Ships **enter** the home fleet when:
   - They are built as naval units via `BuildUnitOrder` (default spawn into the home fleet in port at the capital), or
   - A naval **move** order **docks** at the player’s **capital province** during turn resolution, or
-  - A `join home fleet` order resolves successfully when a sea‑going fleet is **in port at the capital** (legacy or transitional saves only; under normal rules no sea‑going fleet occupies the capital port).
+  - A `join home fleet` order resolves successfully when a sea‑going fleet is **in port at the capital**: one tap in the fleet dossier, spending no move, keeping every instance id and passenger ([DR-20261111-13](dr-20261111-13)). It exists for a squadron already moored at the seat; a docking move merges on its own.
 - Ships **leave** the home fleet when they receive a naval move or mission order that creates or updates a non‑home fleet (a fleet that can move and receive missions).
 - Debug console `/spawn_ship` also appends new hulls to the home fleet (in port at capital), bypassing normal tech and build-cost checks; it must fail with no mutation when the player has no valid capital/home-fleet context.
 
@@ -177,7 +177,7 @@ The **home fleet** is a special fleet for each Great Power:
   - (1) transport of cross‑region resources (e.g. New World → Old World), and
   - (2) trade/export shipments on the open market. See [world-market](world-market) § Cargo for which side ships a deal.
 
-**Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), and docking a sea-going squadron there still parks it directly — the hull-by-hull merge is deferred ([DR-20261109-03](dr-20261109-03)). Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. The opening muster moors the player's third squadron (one Fluyte, 4 holds) at the seat. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
+**Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), a squadron docking there merges hull by hull ([DR-20261109-03](dr-20261109-03), [DR-20261111-13](dr-20261111-13)), and a squadron already moored beside her takes the one-tap **Join the home fleet** order from its dossier. The merge keeps hull ids, names and passengers, reports the hulls and holds it moved, leaves the player looking at the home fleet, and a save written before the merge repairs itself on load. Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. The opening muster moors the player's third squadron (one Fluyte, 4 holds) at the seat. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
 
 Transport and trade use this capacity in priority order (cross‑region extraction first, then trade) per auto-transport _(CT program spec; out of wiki scope)_.
 
