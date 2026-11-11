@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261111-10](dr-20261111-10) | A rival Builder builds where the crown can gather | Rival civilian policy: estate valuation and the town cap | accepted |
 | [DR-20261111-09](dr-20261111-09) | The slot says how the age will end | Campaign length: the load row names it | accepted |
 | [DR-20261111-08](dr-20261111-08) | The court minds the crown's studies, its seat and its flag | Dialogue: `event` beats for the crown's own turn | accepted |
 | [DR-20261111-07](dr-20261111-07) | Every hull bears a name | Naming: ship names, pools and persistence | accepted |

@@ -105,6 +105,19 @@ need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own every
 gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. See [DR-20261109-22](dr-20261109-22), [DR-20261111-05](dr-20261111-05).
 
+**Builder estate valuation (Empires of the Sea).** An idle Builder prices an
+estate from the same `ImprovementLedger` rows the player's ESTATES ledger
+renders — one read per region per court per turn — instead of from the tile
+shape. Its next level earns the shortage weight (`civilian.need_target`) only
+when the town, road and technology caps would actually gather more; a level a
+cap holds back is worth the base `civilian.improvement_weight` alone, and an
+estate still off the crown network keeps its shortage weight because the road
+that links it is the Engineer's order. A town's score adds `UNLOCK_VALUE` (20)
+per estate level its province would gather once the town is fully developed,
+beside the manufactures priced by [DR-20261110-18](dr-20261110-18), so a seat or
+colony whose town caps its estates raises the town first and the lifted levels
+after. See [DR-20261111-10](dr-20261111-10).
+
 **Town-per-province roads (Empires of the Sea).** Every province town must reach
 the capital network before its Town rule connects the estates beside it. An idle
 Engineer ranks the first unroaded tile on the shortest owned-land path from each

@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261111-10 — A rival Builder builds where the crown can gather
+- **Change:** rival Builders take their candidates from `ImprovementLedger` (the player's own ESTATES rows, one read per region per court per turn). `civilian.need_target` now weights only an order whose next level the caps will pay; an estate held back by the town, road or technology cap scores the base `civilian.improvement_weight`, while an estate off the crown network keeps its shortage weight for the road. A town scores the manufactures it pays (DR-20261110-18) plus `UNLOCK_VALUE` (20) per estate level it would let its province gather. A court whose town caps its estates therefore raises the town first, then the levels the lifted cap pays.
+- **Impact:** [civilian-work-planner](civilian-work-planner) § Playable slice; [ai-architecture](ai-architecture) § Builder estate valuation; `scripts/ai/ai_builder_work.gd`, `scripts/ai/ai_civilian_planner.gd`, `tests/test_ai_builder_work.gd`, `docs/{ai,civilians,improvements}.md`.
+- **Record:** [DR-20261111-10](dr-20261111-10)
+
 ## DR-20261111-09 — The slot says how the age will end
 - **Change:** every readable save slot names the campaign length inside it (`Endless` or `Historical`) beside the turn, before the one-way load is pressed; it reads the save's own `infiniteMode` with the published legacy default (absent → Historical), and no length is invented for an unreadable file.
 - **Impact:** [campaign-persistence](campaign-persistence) § Load and resume; `scripts/save/save_codec.gd` (`summary.length`, `length_label`), `scripts/ui/save_browser.gd`, `tests/{test_save_store,test_menu_flow}.gd`.

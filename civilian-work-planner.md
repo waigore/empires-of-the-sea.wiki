@@ -34,7 +34,12 @@ holds landed; `civilian.town_upgrade_weight`, [DR-20261110-18](dr-20261110-18)),
 Engineers first link each province town to the capital
 network and then build resource roads, a province port or (at war) a capital
 fort, Explorers prospect and walk toward minerals, and Rail Builders upgrade
-roads. Rivals also send an idle Explorer or Builder by squadron to the other
+roads. A Builder's candidates come from the estates ledger
+(`ImprovementLedger`) the player reads, so a level the town, road or
+technology cap will not pay earns no shortage premium, and a town that is
+capping its own province's estates is worth the estate levels it unlocks —
+raised before the estates it holds back ([DR-20261111-10](dr-20261111-10)).
+Rivals also send an idle Explorer or Builder by squadron to the other
 region ([DR-20261109-22](dr-20261109-22)). Each rival musters one Explorer,
 Builder and Engineer
 at its capital and trains up to `civilian.max_civilians`; a court with Merchant
