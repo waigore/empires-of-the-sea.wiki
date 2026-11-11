@@ -55,7 +55,7 @@ Each general has **medals** 0–4.
 
 Medal effects in combat (see [combat](combat) and combat-resolution _(CT program spec; out of wiki scope)_):
 
-- **Deployment:** +1 regiment per general medal to the per-side deployment limit (base 10; Nationalism tech → 12).
+- **Deployment:** +1 regiment per general medal to the per-side deployment limit (base 10; Nationalism tech → 12). The line is the strongest regiments up to that limit and the rest are reserves that take no strength, casualties or wear ([combat](combat) § The line and the reserve; [DR-20261111-15](dr-20261111-15)).
 - **Morale aura:** Regiments on that side receive a strength bonus of **5% per general medal**, up to a maximum of **20%** (at 4 medals). These values are program-level constants; ruleset-configurable morale aura is deferred to a future phase.
 - **Initiative:** Army initiative uses `cavalryShare × W_cav + generalMedals × W_medal` for ordering multi-attacker chains.
 

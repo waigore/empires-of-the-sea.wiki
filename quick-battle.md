@@ -78,7 +78,7 @@ Current phase formula:
 - An action's published casualty share is spent as tactical weight: `casualties = ceil(share × Σ attackWeight / meanEnemyWeight)`. A stronger line breaks more of the enemy, a tougher enemy line loses fewer regiments to the same blow, and chevrons or wounds change both terms.
 - Emplaced fort guns add their own emplaced type's weight (`FPN + FPM`), scaled by the share of their HP still standing. The Quick Battle path never adds the aggregate emplaced bonus on top (no double-counting).
 
-Tactical-stat aggregation replaced the count-based formula in DR-20261110-24; reserves behind the deployment limit never count.
+Tactical-stat aggregation replaced the count-based formula in DR-20261110-24; reserves behind the deployment limit never count. The line and the reserve — the limit, the strongest-first selection and the reserve's immunity to casualties and wear — are defined once in [combat](combat) § The line and the reserve ([DR-20261111-15](dr-20261111-15)).
 
 **Regiment condition on the plate (DR-20261110-19):** every action that breaks
 regiments also spends health over the target's deployed survivors, so the plate

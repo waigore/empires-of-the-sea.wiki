@@ -8,7 +8,7 @@
 
 ## Overview
 
-Auto-resolved combat triggers when **armies** move into enemy-controlled provinces ([military-armies](military-armies)); all regiments in the attacking army attack together. Battles are deterministic, with initiative-ordered multi-attacker chains resolved per province.
+Auto-resolved combat triggers when **armies** move into enemy-controlled provinces ([military-armies](military-armies)); the strongest regiments up to the side's **deployment limit** attack together, and the rest stand in **reserve** (§ The line and the reserve). Battles are deterministic, with initiative-ordered multi-attacker chains resolved per province.
 
 ## Rules
 
@@ -30,6 +30,16 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 - **Wounds in auto-resolve:** after casualties, every survivor loses `0.5 ×` its side's loss fraction of its pool, so the side that lost more carries more wounds into the next engagement of the chain.
 - **Chevrons won:** each surviving regiment on the winning side gains exactly one chevron (cap 4) when the engagement ends; a wiped side and a stalemate gain nothing. Chevrons never decrease, are saved with the army, and multiply firepower by 1.0/1.1/1.2/1.3/1.4.
 - **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full. In a province with a hospital the share is `25% + 15% × level` (40% at L1, 55% at L2), and the province's owner takes `1 − 20% × level` of the battle wear described above (DR-20261111-12).
+
+### The line and the reserve (DR-20261111-15)
+
+A side does not field every regiment it has. The **line** is the strongest regiments up to the side's **deployment limit**; every other regiment is the **reserve**. The same rule governs auto-resolve and Quick Battle ([quick-battle](quick-battle) § Cohesion and effective strength).
+
+- **The limit is per side, not per army.** `limit = 10` (12 with **Nationalism**) `+ the side's general medals` (0–4). The side's medals are its **primary army's** bound general, else the leader-multiplier fallback ([military-generals](military-generals) § Medals, § Assignment). Every army of the same faction in the province merges into one side and shares one line.
+- **Who stands in the line.** A regiment's rank is `(FPN + FPM) × chevronMultiplier × healthFraction`; the strongest `limit` regiments stand in the line, ties broken by ascending regiment id. A mauled or green regiment yields its place to a fresher or veteran one.
+- **Reserves are safe.** A reserve adds no strength, takes no casualties, and takes no battle wear. Casualties are drawn **weakest-first from the line**, so the strongest regiments are the last to fall.
+- **Reserves are survivors.** A winning side's chevron goes to every surviving regiment, line and reserve alike (the published "each surviving regiment" rule). A reserve that never fought still rises.
+- **The player sees the line.** The battle plate prints `Line — <crown> N of M in the line` for each side that kept a reserve, and the land-battle despatch appends `— N regiments held in reserve`. The army dossier does not predict the line, because the limit depends on the general bound at combat; the plate and despatch report it once known.
 
 **Modifiers:** Terrain (province type), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses), including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
 
@@ -109,6 +119,22 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
   When the province owner's survivors take battle wear  
   Then that wear is multiplied by `0.80` or `0.65` respectively, while casualty counts and the battle outcome are unchanged.
 
+- Given a side of 14 regiments with no general medals and no Nationalism  
+  When the system resolves an engagement  
+  Then exactly the 10 strongest regiments (rank `(FPN + FPM) × chevrons × health`, ties by ascending id) stand in the line, the other 4 are the reserve, and the reserve adds no strength, takes no casualties and takes no battle wear.
+
+- Given a side of 14 regiments whose general has 2 medals and whose court has Nationalism  
+  When the system resolves an engagement  
+  Then the deployment limit is 14 and every regiment stands in the line.
+
+- Given a winning side kept a reserve  
+  When the engagement ends  
+  Then every surviving regiment, line and reserve alike, gains exactly one chevron (cap 4).
+
+- Given a resolved engagement in which a side kept a reserve  
+  When the battle record is read  
+  Then it carries that side's deployed count, reserve count and limit, the battle plate prints `Line — <crown> N of M in the line`, and the land-battle despatch appends `— N regiments held in reserve`.
+
 - Given an army carries mauled regiments and chevrons into a save round-trip  
   When the campaign is restored  
   Then every regiment instance keeps its stored health and chevrons.
@@ -152,6 +178,8 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 | W_cav | 50.0 | Initiative cavalry weight; tuned to make high-cavalry forces reliably win initiative. Matches `initiativeCavalryShareWeight` in `combat_config.dart`. |
 | W_medal | 10.0 | Initiative medal weight; tuned so each general medal gives a noticeable but smaller boost than full cavalry share. Matches `initiativeGeneralMedalWeight` in `combat_config.dart`. |
 | Medal multipliers | 1.0 / 1.1 / 1.2 / 1.3 / 1.4 | Per medal level 0–4 |
+| Deployment limit | 10 (12 with Nationalism) | Per side; +1 per general medal (0–4) |
+| Reserve | Strongest `limit` in the line | Reserves take no strength, casualties or wear |
 | DEF divisor | 9 | Durability scaling |
 | Regiment health pool | `60 + 10 × DEF` | Per regiment type; 80 (gun crew) to 120 (guards) |
 | Chevron step / cap | +10% firepower each / 4 | Regiment experience (DR-20261110-19) |
