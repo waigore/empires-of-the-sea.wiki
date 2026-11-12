@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261112-07](dr-20261112-07) | The train marches with the standard | Land tempo: an army's own field hospital train, its rest and its rations | accepted |
 | [DR-20261112-06](dr-20261112-06) | Every court inherits the Passage chart | Advanced start: the New World chart is per court and holds the S–S lanes from the Passage | accepted |
 | [DR-20261112-05](dr-20261112-05) | The age's race is read while it can still be lost | Victory: Old World holdings against each crown's bar, in the court panel and the turn's despatch | accepted |
 | [DR-20261112-04](dr-20261112-04) | A hospital keeps a staff, and the staff eats | Land tempo: hospital rations and the unstaffed ward | accepted |

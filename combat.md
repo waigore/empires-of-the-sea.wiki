@@ -32,6 +32,7 @@ Auto-resolved combat triggers when **armies** move into enemy-controlled provinc
 - **Battle honours (DR-20261112-02):** each surviving regiment on the winning side also adds the engagement's **province** to its colours, once per province — line and reserve alike, the same set the chevron reaches. A standoff, a mutual annihilation and an unopposed occupation add none, and a second win in a province already borne adds no second entry. Display only: no strength, casualty, chevron or upkeep rule reads it ([naming](naming) § Regiment records).
 - **Rest:** at the start of each turn every regiment recovers `ceil(25% of max)` health, never past full. In a province with a hospital the share is `25% + 15% × level` (40% at L1, 55% at L2), and the province's owner takes `1 − 20% × level` of the battle wear described above (DR-20261111-12).
 - **The wards eat (DR-20261112-04):** a hospital's staff costs **2 food per level** each turn (2 at L1, 4 at L2), paid from the central stockpile in the Consumption phase **after** the army, the navy and the workers. A staff is fed whole — no half ration — the seat's hospital first, then the crown's other wards in the chart's order, and a ward the larder cannot cover goes **unstaffed** while the rest of the larder is offered to the next. An unstaffed ward keeps its **walls** (the battle-wear relief still applies) but loses its **nurses**: that province's rest share is the field's `25%` for the turn. The level is not lost; a completed build hires its staff at once. The province sheet prints `staff 2 food` or `unstaffed`, the army dossier prints the ward's state, and the turn summary names the wards that went unfed.
+- **The train (DR-20261112-07):** an army may carry its own **field hospital train** — tents and a surgeon's chest, level 1 only, one per army, never a province record. The crown's own army pitches it from its dossier on the crown's own land for **2 lumber + 1 fabric** (paid at once) once it holds **Organised Regiments**; a blocked order still shows, disabled, with the rule's reason. At turn start the army recovers `ceil(40% × max)` wherever it stands, and **the better of the train and the province's ward applies, never both** (a General hospital still gives 55%). The train gives **no battle-wear relief** — the triage stays the province's walls — and its staff eat **2 food** inside the army's own upkeep line, so a hungry larder starves the train with the men. It marches and boards with its army at no cost, is saved with it, stays with the parent standard through a split (moving to the men when a detach drops an emptied field army), and a combine keeps one train.
 
 ### The line and the reserve (DR-20261111-15)
 
@@ -133,6 +134,22 @@ A side does not field every regiment it has. The **line** is the strongest regim
   When the next turn begins  
   Then the ward is still unstaffed and rests at `25%`, and a save written before this rule reads every ward as staffed.
 
+- Given a crown's army stands on its own land, holds Organised Regiments and the stockpile holds 2 lumber and 1 fabric  
+  When the crown pitches a field hospital train from the army dossier  
+  Then the materials are deducted at once, the army carries the train, and its next turn-start rest is `ceil(0.40 × max)` wherever it stands.
+
+- Given an army carrying a train begins a turn in a province with a General hospital  
+  When the turn begins  
+  Then it recovers `ceil(0.55 × max)` — the better of the two, never both.
+
+- Given an army carrying a train fights a battle in a province with no hospital  
+  When the province owner's survivors take battle wear  
+  Then the wear is unchanged: a train gives no triage relief.
+
+- Given an army carrying a train is split, combined or saved  
+  When the order resolves  
+  Then the train stays with the parent standard (moving to the men when a detach drops an emptied field army), a combine keeps one train, and a load restores it.
+
 - Given a side of 14 regiments with no general medals and no Nationalism  
   When the system resolves an engagement  
   Then exactly the 10 strongest regiments (rank `(FPN + FPM) × chevrons × health`, ties by ascending id) stand in the line, the other 4 are the reserve, and the reserve adds no strength, takes no casualties and takes no battle wear.
@@ -207,6 +224,9 @@ A side does not field every regiment it has. The **line** is the strongest regim
 | Hospital rest | 40% / 55% of max (ceil) | Field / General hospital; replaces the 25% turn rest |
 | Hospital rations | 2 food per level (2 / 4) | Paid last in Consumption, whole staffs, seat first; an unfed ward heals at 25% (DR-20261112-04) |
 | Hospital wear | 80% / 65% | Multiplier on the province owner's battle wear; Field / General |
+| Train rest | 40% of max (ceil) | An army's own field hospital train; the better of it and the ward, never both (DR-20261112-07) |
+| Train price | 2 lumber + 1 fabric | Paid at once from the stockpile; Organised Regiments; crown land |
+| Train rations | 2 food | Inside the army's own upkeep line, not the wards' pass |
 | Recovery % | 20% (ceil) | Mutual-annihilation garrison count (min 1, max initial defender count in that exchange) |
 | Garrison recovery type | Most-advanced infantry at era `E` | Per § Garrison recovery type; `garrisonRecoveryRegimentTypeForEra` in `combat_config.dart` |
 | Feeding modifiers | 1.0 / 0.75 / 0.5 | Coverage ≥ 1.0 / 0.5–1.0 / < 0.5; implemented via morale multiplier and **adopted as the intended rule** (no open question). |
