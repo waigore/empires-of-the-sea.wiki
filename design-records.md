@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-08](dr-20261113-08) | A court keeps the cloth for the regiment it is raising | Growth stage: the military fabric reservation and the bid that feeds it | accepted |
 | [DR-20261113-07](dr-20261113-07) | A sea zone is named for the water it lies on | Naming: the chart's waters answer to their geography | accepted |
 | [DR-20261113-06](dr-20261113-06) | The court speaks French | Dialogue: the French words behind every authored line, keyed and guarded | accepted |
 | [DR-20261113-05](dr-20261113-05) | The crown names its colours | Naming: a player-given title for one of his regiments | accepted |

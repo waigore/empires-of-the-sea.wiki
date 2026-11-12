@@ -21,7 +21,7 @@ AI economy decisions cover **worker allocation** (what to produce), **cargo capa
 2. Prioritize extraction/improvement of feedstock tiles that supply those inputs.
 3. When domestic supply cannot close the gap, signal acquisition targets (EXPAND / diplomacy / conquest biases) rather than cheating resources.
 
-**Reservations:** co-availability rules avoid spending the same feedstock twice across build, work, and trade planners. Integration order with [treasury planner](treasury-planner) and civilian planners is fixed so budgets compose.
+**Reservations:** co-availability rules avoid spending the same feedstock twice across build, work, and trade planners. The trade planner reserves, in one pass, this turn's production inputs, the court's rations and the whole input row of the regiment the court is next raising — a shortfall in that row is bid for before any other build input — so a court never sells the cloth its muster needs ([growth stage planner](growth-stage-planner) § Playable slice, [DR-20261113-08](dr-20261113-08)). Integration order with [treasury planner](treasury-planner) and civilian planners is fixed so budgets compose.
 
 Edge cases: zero workers, locked world-market, missing tech gates—all must yield deterministic no-ops or legal fallbacks.
 
