@@ -52,7 +52,12 @@ Content lives in `scripts/rules/dialogue_catalog.gd` (the pair beats), the
 episodes in `dialogue_episodes.gd` and the six veiled agenda points in
 `dialogue_agenda_lines.gd`; the cadence and evidence gate sit in
 `dialogue_agenda.gd`, the mood machine in `dialogue_mood.gd`, the binding in
-`dialogue_events.gd`; Yarn runtime and localization stay deferred.
+`dialogue_events.gd`. The five standing points are authored as a Yarn script in
+`dialogue_yarn.gd` and read by the `yarn_*` runtime, and every variant answers to
+a locale key through `dialogue_locale.gd`: the runtime, the script authorship and
+the keys ship ([DR-20261113-01](dr-20261113-01)), while the translation words
+stay deferred content. A jump loop is bounded, so a script can never hang a
+refresh.
 
 ## Related
 
