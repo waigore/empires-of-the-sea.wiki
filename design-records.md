@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-04](dr-20261113-04) | A citation is half a chevron, a laurel a whole one | Land combat: what the colours' stand buys in the line | accepted |
 | [DR-20261113-03](dr-20261113-03) | A court treats only with land it has charted | Rival fog: the diplomacy planner's commodity need and envoy-chain nudge read its own chart | accepted |
 | [DR-20261113-02](dr-20261113-02) | One piece at a time | Production: per-unit staggered completion inside one batch | accepted |
 | [DR-20261113-01](dr-20261113-01) | The court's words are a script, and every line has a key | Dialogue authorship: a Yarn runtime and a locale key per line | accepted |

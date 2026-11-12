@@ -72,7 +72,7 @@ Each group has cohesion on a 0-3 integer scale. Current implementation uses cohe
 
 Current phase formula:
 
-- Group effective strength = `Σ ((FPN + FPM) × chevronMultiplier × healthFraction)` over the deployed regiments, `× (cohesion / 3) × laneModifier`.
+- Group effective strength = `Σ ((FPN + FPM) × chevronMultiplier × healthFraction × decorationMultiplier)` over the deployed regiments, `× (cohesion / 3) × laneModifier` (a citation `×1.05`, a laurel `×1.10`; [combat](combat) § Strength, [DR-20261113-04](dr-20261113-04)).
 - Lane modifier is OPEN baseline for current phase behavior.
 - Side effective strength = sum of group effective strengths, then action modifiers and province-level combat modifiers are applied.
 - An action's published casualty share is spent as tactical weight: `casualties = ceil(share × Σ attackWeight / meanEnemyWeight)`. A stronger line breaks more of the enemy, a tougher enemy line loses fewer regiments to the same blow, and chevrons or wounds change both terms.
@@ -199,7 +199,7 @@ The game then applies casualties and province ownership changes using the same w
 
 - Given a Quick Battle group whose deployed regiments each have FPN, FPM, chevrons `0..4` and health `0..max`, and group cohesion `0..3`  
   When the System computes group effective strength  
-  Then the System sums `(FPN + FPM) × chevronMultiplier × (hp / max)` over the deployed slice, scales the total by `cohesion / 3` and the lane/province modifiers, and never uses a bare unit count.
+  Then the System sums `(FPN + FPM) × chevronMultiplier × (hp / max) × decorationMultiplier` over the deployed slice, scales the total by `cohesion / 3` and the lane/province modifiers, and never uses a bare unit count.
 
 - Given an action with published damage share `r`, acting side weight `W`, and enemy mean deployed regiment weight `m`  
   When the System resolves the action  

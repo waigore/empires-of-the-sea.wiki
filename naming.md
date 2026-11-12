@@ -185,7 +185,10 @@ there. The newest eight entries are kept; the tally still counts every one.
   a loss cite nobody. The citation count is monotone: the kept despatch rolls,
   the count does not.
 - **The ladder.** `cited` from one citation, `laurelled` from three; a colours
-  with none carries no word. Display only: no rule reads the ladder.
+  with none carries no word. **What it buys.** A citation multiplies the
+  regiment's rank by `1.05` and a laurel by `1.10` ([combat](combat) § Strength;
+  [DR-20261113-04](dr-20261113-04)), so a decorated colours holds the line and
+  is the last of its equals to be broken.
 - **Where it prints.** A second line under the record, for a regiment that has
   stood in a field: `Cited — Lisboa won · Évora lost · +3 earlier` — the
   decoration word (or `History`), the two newest fields by province name with
@@ -307,7 +310,7 @@ still read the id, so no rule outcome changes.
 
 - Given a regiment wins an engagement at `P` and ends it under its full strength  
   When the aftermath attaches  
-  Then it is cited for that field and its citation count rises by one; a clean win, a standoff, a mutual annihilation and a loss cite nobody, and the count never falls when the kept despatch rolls. One or two citations read `cited`, three or more read `laurelled`, and the dossier prints `Cited — P won · <next field> lost · +N earlier` (`History` in place of the decoration word when the colours bear none) while the battle plate prints `<side>: N colours cited at P` only when a colour was cited.
+  Then it is cited for that field and its citation count rises by one; a clean win, a standoff, a mutual annihilation and a loss cite nobody, and the count never falls when the kept despatch rolls. One or two citations read `cited`, three or more read `laurelled`, and the dossier prints `Cited +5% — P won · <next field> lost · +N earlier` (`Laurelled +10%` at three, `History` with no percent when the colours bear none) while the battle plate prints `<side>: N colours cited at P (+5% each)` only when a colour was cited; the cited colours ranks `×1.05` (laurelled `×1.10`) in its side's line order and strength.
 
 
 - Given a Great Power spawns a general, raises its cap by a tech, or loads a roster whose general carries no name  
