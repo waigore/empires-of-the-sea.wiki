@@ -174,6 +174,28 @@ fields, one entry per province, newest first.
   the rest. The battle plate adds
   `Honours — España: Évora added to 3 colours` once the engagement is known.
 
+**Citations and the despatch ([DR-20261112-10](dr-20261112-10)).** Every
+engagement a regiment survives also writes one entry to its **despatch**: the
+field it stood in, whether its side won it, and whether the colours were cited
+there. The newest eight entries are kept; the tally still counts every one.
+
+- **When it is cited.** A regiment is **cited** for a field it **won while
+  mauled** — it ended the engagement under its full strength, the same set the
+  aftermath counts as mauled. A clean win, a standoff, a mutual annihilation and
+  a loss cite nobody. The citation count is monotone: the kept despatch rolls,
+  the count does not.
+- **The ladder.** `cited` from one citation, `laurelled` from three; a colours
+  with none carries no word. Display only: no rule reads the ladder.
+- **Where it prints.** A second line under the record, for a regiment that has
+  stood in a field: `Cited — Lisboa won · Évora lost · +3 earlier` — the
+  decoration word (or `History`), the two newest fields by province name with
+  whether each was won, then how many earlier fields the tally counts. The
+  battle plate adds `Citations — España: 2 colours cited at Lisboa`, and no line
+  when no colour bled.
+- **What carries it.** The despatch travels with the title, the tally and the
+  colours through a split, a merge, a dismissal and a save. Names are read from
+  the chart when printed, so nothing is frozen into the save.
+
 ---
 
 ## General names
@@ -278,6 +300,14 @@ still read the id, so no rule outcome changes.
 - Given a side wins an engagement at province `P`  
   When the aftermath attaches in auto-resolve or Quick Battle  
   Then every surviving regiment on that side bears `P` on its colours once (line and reserve alike), a standoff, a mutual annihilation and an unopposed occupation add no colour, a second win at `P` adds no second entry, the colours travel through a split, a merge and a save as province ids, and the army dossier prints the two newest colours by name with `+N more` for the rest.
+
+- Given a regiment survives an engagement at province `P`  
+  When the aftermath attaches in auto-resolve or Quick Battle  
+  Then its despatch gains one entry naming `P` and whether its side won, the newest eight entries are kept while the tally still counts every engagement, an unopposed occupation writes no entry, and the despatch travels through a split, a merge, a dismissal and a save.
+
+- Given a regiment wins an engagement at `P` and ends it under its full strength  
+  When the aftermath attaches  
+  Then it is cited for that field and its citation count rises by one; a clean win, a standoff, a mutual annihilation and a loss cite nobody, and the count never falls when the kept despatch rolls. One or two citations read `cited`, three or more read `laurelled`, and the dossier prints `Cited — P won · <next field> lost · +N earlier` (`History` in place of the decoration word when the colours bear none) while the battle plate prints `<side>: N colours cited at P` only when a colour was cited.
 
 
 - Given a Great Power spawns a general, raises its cap by a tech, or loads a roster whose general carries no name  
