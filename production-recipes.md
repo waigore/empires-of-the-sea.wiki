@@ -19,7 +19,9 @@ Each **production recipe** has:
   inputs and labour when it starts and lands its output after that many
   Production phases, the phase it started in counting as the first. The
   unfinished batch is carried between turns and in the save
-  ([DR-20261112-11](dr-20261112-11)).
+  ([DR-20261112-11](dr-20261112-11)). A multi-turn batch then lands **one unit a
+  Production phase** until it is spent, so a batch of three started in turn 1
+  delivers its last unit in turn 4 ([DR-20261113-02](dr-20261113-02)).
 
 Industry consumes inputs and labour from stockpile and WorkerPool; produces output into stockpile. When available inputs or labour do not allow all theoretically possible runs for a recipe, the System executes the recipe as many whole times as possible (maximum complete runs) and scales inputs and outputs accordingly; production-phase ordering and stockpile updates follow [stockpiles-and-production](stockpiles-and-production) and economy-models _(CT program spec; out of wiki scope)_.
 
@@ -44,7 +46,9 @@ The following recipes are defined for current product:
 
 The two alloy rows take two turns: each combines two inputs, and the workshop
 holds the batch while it serves. Every other row lands its output in the phase
-it runs.
+it runs. A batch on the anvil gives up **one unit a Production phase**, so three
+steel ordered in one turn deliver in the three turns after it
+([DR-20261113-02](dr-20261113-02)).
 
 ---
 
@@ -80,9 +84,10 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
 
 - **current product:** one or more turns per output unit; a row that omits
   turns-per-unit defaults to 1. The unfinished batch rides the save
-  ([DR-20261112-11](dr-20261112-11)).
-- **deferred:** staggered per-unit completion inside one batch; recipes gated on
-  a building or a worker tier; further multi-turn rows beyond steel and bronze.
+  ([DR-20261112-11](dr-20261112-11)) and lands one unit a Production phase
+  ([DR-20261113-02](dr-20261113-02)).
+- **deferred:** recipes gated on a building or a worker tier; further multi-turn
+  rows beyond steel and bronze; a workshop queue cap.
 
 ---
 
@@ -132,7 +137,7 @@ Testable conditions for "done": recipe structure (output commodity + quantity, i
 
 - Given a batch of a multi-turn recipe is serving its turns  
   When the System executes the next Production phase for that player  
-  Then the System decrements the batch's remaining turns without consuming further inputs or labour, and adds the batch's full output to the stockpile in the phase its remaining turns reach zero.
+  Then the System decrements the batch's remaining turns without consuming further inputs or labour, and adds **one unit** of the batch's output to the stockpile in the phase its remaining turns reach zero, keeping the rest of the batch for the phases that follow ([DR-20261113-02](dr-20261113-02)).
 
 - Given a batch of a multi-turn recipe is serving its turns and the player clears that recipe's assignment  
   When the System executes the next Production phase  
@@ -145,3 +150,12 @@ Testable conditions for "done": recipe structure (output commodity + quantity, i
 - Given a player's economy holds a multi-turn batch that lands this turn  
   When the UI requests the per-commodity stockpile delta preview  
   Then the preview includes the batch's output, computed by the same routine as live turn resolution.
+
+- Given a player's economy holds a multi-turn batch of N whole units on the anvil, its inputs and labour already paid  
+  When the System executes the Production phase  
+  Then exactly one output unit lands in the stockpile and the batch keeps N−1 units for the phases that follow, and this repeats once a phase until the batch is spent  
+  And a one-turn row that never waited still lands every unit in the phase it runs.
+
+- Given a player orders N units of a multi-turn recipe in one phase and another player orders the same N runs one phase apart  
+  When the runs' turns are served  
+  Then both economies hold the same output and have spent the same inputs by the phase the batch's last unit lands.
