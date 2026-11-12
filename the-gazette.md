@@ -12,6 +12,12 @@ player — not a second chronicle, spy despatch, or toast channel.
 
 Calendar stamps use [turn-time-mapping](turn-time-mapping) (`Year Y (Turn N)`).
 
+**The state of the age.** The live sheet also prints, at its foot, the race for
+the military victory: the crown's **Old World** holdings against its own bar,
+the leader and the calendar, read from the same numbers the victory check acts
+on ([victory](victory) § Victory Check, [DR-20261112-05](dr-20261112-05)). A
+past sheet in the archive carries no standing.
+
 ## When it appears
 
 - **First open:** at the **start of turn 2** and every later turn. Turn 1 never
