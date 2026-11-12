@@ -32,4 +32,6 @@
 - Rival trains: a mauled rival field army at home
 - College debt floor when the purse goes under
 - Save during a pending consent decision
-- Sea-zone names come from a fixed pool, not geography
+
+Closed: sea-zone names now follow the chart's geography, not the pool's order
+([DR-20261113-07](dr-20261113-07)).

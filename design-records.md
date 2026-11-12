@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-07](dr-20261113-07) | A sea zone is named for the water it lies on | Naming: the chart's waters answer to their geography | accepted |
 | [DR-20261113-06](dr-20261113-06) | The court speaks French | Dialogue: the French words behind every authored line, keyed and guarded | accepted |
 | [DR-20261113-05](dr-20261113-05) | The crown names its colours | Naming: a player-given title for one of his regiments | accepted |
 | [DR-20261113-04](dr-20261113-04) | A citation is half a chevron, a laurel a whole one | Land combat: what the colours' stand buys in the line | accepted |

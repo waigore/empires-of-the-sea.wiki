@@ -27,7 +27,7 @@ Per active ruleset, naming config defines:
     - **Default map colour id:** semantic id is also the **colour identity** for that Great Power. GDD 09 defines a default RGB ownership colour per semantic id (e.g. `england` = red, `france` = dark blue). Tools such as dev tools present colour choices in terms of semantic ids; the runtime `Game` model and map view builders may re-key these colours to per-game `Player.id` values (e.g. `gp1`, `gp2`) during setup, but the source of truth for which colour “belongs” to which country remains the semantic id.
 - **Minor Nations:** `displayName` (e.g. Italy, Germany) and **province name pool** (default: **5** names per minor). The default ruleset has **6** entries per **GDD 09b (Minor Nations)**.
 - **Tribes:** `displayName` for New World peoples and **province name pool** (default: **5** names per tribe; historically inspired **Amerindian / indigenous** place or region names). The default ruleset has **10** entries per **GDD 09c (New World Tribes)**.
-- **Sea zones:** Region-specific display-name presets for sea zones. `oldWorld` uses well-known European and nearby Atlantic/Mediterranean sea names; `newWorld` uses well-known North/South American sea names. Sea-zone names are display-only and do not alter topology semantics.
+- **Sea zones:** Region-specific display-name presets for sea zones. `oldWorld` uses well-known European and nearby Atlantic/Mediterranean sea names; `newWorld` uses well-known North/South American sea names. Every preset also carries an **anchor** on the period chart (§ Sea-zone display names), so a generated zone wears the water it lies nearest. Sea-zone names are display-only and do not alter topology semantics.
 
 All names are **ruleset-driven**; game logic only consumes resolved naming data.
 
@@ -49,7 +49,7 @@ Order: during game setup/map creation, after province assignment and after capit
   - Different seed ⇒ different names across games.
   - **Without replacement across the region:** a pool string already assigned to any province in that region (including the assigning faction’s capital) is never assigned again to another province in the same region; the walk continues to the next shuffled pool candidate.
 - **Faction display names:** Great Powers get `countryName` (e.g. England, France); Minor Nations and Tribes get `displayName` from the naming config. These are applied to the game’s players, minorNations, and tribes so UI can show human-readable faction names.
-- **Sea-zone display names:** Every sea zone node in topology receives a non-empty display name keyed by prefixed id (`regionId|seaZoneLocalId`). **Implementation (fixed-order, no shuffle):** Sea-zone local ids are sorted, and the System walks that order while assigning names from the region preset list in declared list order (`preset[i % preset.length]`). When there are more zones than preset entries, later cycles append deterministic numeric ordinals `(2)`, `(3)`, … to preserve non-empty stable labels. Assignment does **not** use shuffle/permutation. **The same generated topology must always yield the same display string for each prefixed sea-zone id** when setup runs again. **Pairwise distinct** display names across all sea zones in a region are **not** required unless the GDD explicitly adds that requirement later.
+- **Sea-zone display names:** Every sea zone node in topology receives a non-empty display name keyed by prefixed id (`regionId|seaZoneLocalId`). **Implementation (chart geography, no shuffle):** each preset in the region list carries an **anchor** — where that water lies on the period chart, in chart-normalised coordinates (x: 0 west → 1 east, y: 0 north → 1 south). Sea-zone local ids are sorted, and each zone in that order takes the **nearest anchor** among the presets the region has not spent yet (`MapNaming.nearest_water`), so the northern water reads as the North Sea and the southern as the Mediterranean instead of the first zone on the map taking the first name in the list. A tie goes to the preset declared first, so the same chart always yields the same label. Every label is spent **once**: a second zone never repeats a water while an unspent preset is nearer, and **pairwise distinct** display names are required within a region. **The same generated topology must always yield the same display string for each prefixed sea-zone id** when setup runs again. Assignment does **not** use shuffle/permutation.
 
 Pool sizes: default ruleset uses **10** names per Great Power and **5** per Minor Nation and Tribe. Tribes use historically inspired **Amerindian / indigenous** place or region names.
 
@@ -61,7 +61,7 @@ Pool sizes: default ruleset uses **10** names per Great Power and **5** per Mino
 
 ### Sea-zone list overflow fallback
 
-When a region has more sea zones than unique preset names in that region list, setup must continue assigning names using deterministic suffixes derived from stable sea-zone ordering (for example appending a Roman or numeric ordinal). Overflow fallback must still produce non-empty names for all sea zones.
+When a region has more sea zones than unique preset names in that region list, setup must continue assigning names using deterministic suffixes derived from stable sea-zone ordering (for example appending a Roman or numeric ordinal). Overflow fallback must still produce non-empty names for all sea zones and must keep every label in the region distinct: the presets are spent again in declared list order with the next free ordinal — `Mar Báltico (2)`, `Mar Báltico (3)`, … — never repeating a label already on the chart.
 
 ### Provinces acquired during play
 
@@ -277,7 +277,7 @@ still read the id, so no rule outcome changes.
 
 - Given a region topology includes at least one sea-zone node  
   When the System assigns sea-zone display names during setup  
-  Then the System sorts local sea-zone ids, assigns display strings by cycling the region preset in declared list order (no shuffle/permutation), and applies numeric ordinal suffixes on later cycles when zone count exceeds preset length (`game data package` `sea_zone_naming_test.dart`; `CT/`logic`` `init_game_orchestrator_test.dart`).
+  Then the System sorts local sea-zone ids and gives each zone the region preset whose chart anchor (x: 0 west → 1 east, y: 0 north → 1 south) lies nearest that zone’s centre among the presets not yet spent, breaking a tie by declared list order; a zone never repeats a water another zone already wears while an unspent preset lies nearer, so the northernmost water reads northern and the southernmost southern; every label in a region is distinct; the same topology yields the same label per prefixed sea-zone id on every run; and overflow past the preset list appends the next free ordinal (`… (2)`, `… (3)`) in declared list order (`test_map_generator.gd`).
 
 - Given the Naming phase has completed for a game created from generated maps  
   When a tester collects `Province.displayName` for every **Old World** land province  
