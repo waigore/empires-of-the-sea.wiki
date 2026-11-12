@@ -15,6 +15,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 
 ## Entries
 
+## 2026-11-12 — The seat lost: the news the plate swallowed, and the province the sheet would not name
+
+- **Rules:** [Capital and connectivity](capital-and-connectivity) § Capital loss and reassignment, § Great Power fall; [Victory](victory) § Great Power defeat, § Persistence; [The Gazette](the-gazette) § Item catalog
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` still reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells — the bot cannot end a turn), so a headless drive: `tests/playtest_capital_move.gd` (new; seed 1500, Spain, turn-0 campaign). It storms the crown's seat with a rival army while the crown still holds another province — plus a second front in the same turn — closes a real turn through `MapPlayTurn`, and reads the despatches, the new seat, the old seat's flag, the home squadron, the purse and the Gazette sheet; then strips the crown to its seat, storms that, and reads the defeat plate, the sealed turn and the save/load of the defeated campaign.
+- **Found:** (1) the held-news cap (6) spent the *oldest* lines while a battle plate was up, so the despatch for the battle that took the seat was dropped — and on a two-front turn the court's own "moves its court" line was one slot from the same fate; (2) the Gazette printed a fought capture as "England holds the field at Madrid against our crown", so the crown's own sheet never said the province was lost, though the item catalog requires "provinces the crown took or lost"; (3) "1 regiments" in the land despatch and the sheet. Working as written: the court moves to the lowest-id seaboard province (town level 4, old seat's flag cleared), the home squadron re-moors at the new seat, the Builder withdraws and the Engineer is lost with the province, the defeat plate names crown and conqueror, turns stay sealed, and a save after defeat reloads defeated with the plate re-mounted. **Observation (out of scope):** sea-zone names come from a fixed pool, so a Spanish coast can read "Mar Báltico".
+- **Fixed:** [PR #361](https://github.com/waigore/empires-of-the-sea/pull/361) — the plate's own despatch is the line the cap spends first (`HudDespatches.toast_plate_line`), a fought capture prints as a capture, and the land/sheet copy pluralises. Regressions in `tests/test_quick_battle_overlay.gd`, `tests/test_gazette.gd`, `tests/test_battle_rules.gd`.
+- **Harness:** `tests/playtest_capital_move.gd` (new; opt-in, documented in `docs/testing.md`, mapped to the land_turn domain).
+
 ## 2026-11-12 — Persistence: the save a campaign advanced by play writes, and the plan line the drive never read
 
 - **Rules:** [Campaign persistence](campaign-persistence) § Snapshots, § Load and resume; [Research state](research-state) § Slot Occupancy Persistence; [Extraction and improvements](extraction-and-improvements)
