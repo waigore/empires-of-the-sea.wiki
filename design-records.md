@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261112-09](dr-20261112-09) | A docket is read, not published | Rival fog: each court reads another's garrisons and hulls through its own chart | accepted |
 | [DR-20261112-08](dr-20261112-08) | A rival's surgeons march too | Land tempo: rival courts pitch field hospital trains from their own ledger | accepted |
 | [DR-20261112-07](dr-20261112-07) | The train marches with the standard | Land tempo: an army's own field hospital train, its rest and its rations | accepted |
 | [DR-20261112-06](dr-20261112-06) | Every court inherits the Passage chart | Advanced start: the New World chart is per court and holds the S–S lanes from the Passage | accepted |

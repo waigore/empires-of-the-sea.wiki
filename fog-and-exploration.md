@@ -117,6 +117,17 @@ Own provinces never decay (they remain fully visible regardless of Explorer/Spy 
 
 **Spy** reveals everything including garrison and naval strength, but only across terrain player A already knows. When a Spy belonging to player A is safely located in a province owned by another faction, that province's tiles already at `fogged` or better are treated as fully visible for player A while the Spy remains there, without changing the underlying stored visibility for other systems. A Spy never promotes `unknown` and never reveals an unprospected mineral to its owner. The same limit applies to the Explorer: presence holds charted tiles, it does not survey them ([DR-20261109-04](dr-20261109-04)).
 
+**Order-of-battle readings (current product, [DR-20261112-09](dr-20261112-09)).**
+A court's **garrison** and **hull** counts are read, never published, for other
+courts: its own forces everywhere, a foreign army in a province its grid holds
+at `fogged` or better, a foreign squadron in a charted sea zone or a charted
+port, and a regiment aboard a squadron wherever that squadron is seen. A Spy
+holds its province's charted tiles `fullyVisible`, so the garrison and the hulls
+beside it are counted by the court that posted it. Province **ownership** stays
+authoritative for every court (§ Province ownership intel), so the published
+province count is never fogged. An order's reading is the reading its court can
+make: no planner counts a force its chart has never reached.
+
 ### Order Visibility Requirements
 
 **Move orders:**

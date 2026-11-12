@@ -7,7 +7,7 @@
 
 ## Design intent
 
-Empires of the Sea AI (seed) is a **hybrid, deterministic** stack: characterful leaders using **only observable state**. Difficulty changes starting resources/modifiers, not the decision algorithm.
+Empires of the Sea AI (seed) is a **hybrid, deterministic** stack: characterful leaders using **only observable state**. What that means for force is fixed in [DR-20261112-09](dr-20261112-09): a rival reads another court's garrisons and hulls through its own chart (and a Spy's hold), never the published docket, so its war desire is scored against what it has seen. Difficulty changes starting resources/modifiers, not the decision algorithm.
 
 **current product:** the difficulty layer ([ruleset-config](ruleset-config) § Difficulty) scales a rival court's opening treasury and stockpile, and its strength in the field and at sea when it meets the human crown; every planner, score and tie-break in this page is difficulty-independent.
 
