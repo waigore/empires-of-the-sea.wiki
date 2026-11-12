@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-01](dr-20261113-01) | The court's words are a script, and every line has a key | Dialogue authorship: a Yarn runtime and a locale key per line | accepted |
 | [DR-20261112-11](dr-20261112-11) | A run that takes two turns | Production: multi-turn recipes, the workshop between phases | accepted |
 | [DR-20261112-10](dr-20261112-10) | The crown names the colours that bled | Naming: citations, the decoration ladder and a regiment's despatch | accepted |
 | [DR-20261112-09](dr-20261112-09) | A docket is read, not published | Rival fog: each court reads another's garrisons and hulls through its own chart | accepted |
