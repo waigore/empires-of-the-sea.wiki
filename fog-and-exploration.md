@@ -32,7 +32,9 @@ squadron enters a zone, chart a beach on a landing and a province on `explore`
 completion, and decay foreign knowledge at end of turn — each for its own court
 alone. `CourtCharts` owns the rivals' grids and aliases the player's, so the map,
 the order suggestions and every AI planner read one engine, and a planner may
-act only on what its court has charted. Difficulty never widens a grid.
+act only on what its court has charted. Difficulty never widens a grid. An
+advanced start gives **every** court the tier's New World chart and the S–S
+lanes from the Passage that reach it ([DR-20261112-06](dr-20261112-06)).
 
 ### Own vs Other Provinces
 

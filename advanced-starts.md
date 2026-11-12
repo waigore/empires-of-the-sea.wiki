@@ -62,6 +62,15 @@ After step 8 province flood-fill per GP, the System reveals NW **sea-zone water 
 
 At **100-turn** only, after step 9 colonization assigns GP-owned NW provinces, the bootstrap runs the standard coastal sea-zone full-visibility pass so every sea zone P–S adjacent to a GP-**owned** NW province becomes **`fullyVisible`**. Path-only seas adjacent to revealed-but-not-owned provinces stay **`fogged`**.
 
+**Current product ([DR-20261112-06](dr-20261112-06)).** The pass runs for **every
+Great Power**, not only the human. Each court's own chart (`CourtCharts`) takes
+the flood-filled shore, the water P–S adjacent to it and the shortest S–S lanes
+from that court's warp-entry zone to that water, so a rival inherits the same
+Passage the player does and can sail it (a voyage may take one blind step and no
+more). Water off the lane and off a revealed shore stays **`unknown`**; a zone
+beside a shore the court **owns** is **`fullyVisible`** through the coastal
+pass. Difficulty never widens a chart.
+
 ## Fixed technology lists
 
 Same unlocked set for every Great Power. Discovery techs are set directly (synthetic NW exploration). Prerequisites must be satisfied within each list.
