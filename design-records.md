@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261112-11](dr-20261112-11) | A run that takes two turns | Production: multi-turn recipes, the workshop between phases | accepted |
 | [DR-20261112-10](dr-20261112-10) | The crown names the colours that bled | Naming: citations, the decoration ladder and a regiment's despatch | accepted |
 | [DR-20261112-09](dr-20261112-09) | A docket is read, not published | Rival fog: each court reads another's garrisons and hulls through its own chart | accepted |
 | [DR-20261112-08](dr-20261112-08) | A rival's surgeons march too | Land tempo: rival courts pitch field hospital trains from their own ledger | accepted |

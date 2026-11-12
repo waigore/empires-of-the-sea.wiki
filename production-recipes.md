@@ -15,7 +15,11 @@ Each **production recipe** has:
 - **Output:** One commodity, quantity per run (e.g. 1).
 - **Inputs:** Map of commodity id → quantity consumed per output unit.
 - **Labour:** Labour points required per output unit (e.g. 2 timber → 1 lumber = 2 labour). Production consumes labour from the player's WorkerPool.
-- **Turns per unit:** Optional; default 1 turn per output unit. **current product:** All recipes behave as 1 turn per output unit; multi-turn recipes (e.g. >1 turn per unit) are out of scope for current product and deferred.
+- **Turns per unit:** Optional; default 1 turn per output unit. A run pays its
+  inputs and labour when it starts and lands its output after that many
+  Production phases, the phase it started in counting as the first. The
+  unfinished batch is carried between turns and in the save
+  ([DR-20261112-11](dr-20261112-11)).
 
 Industry consumes inputs and labour from stockpile and WorkerPool; produces output into stockpile. When available inputs or labour do not allow all theoretically possible runs for a recipe, the System executes the recipe as many whole times as possible (maximum complete runs) and scales inputs and outputs accordingly; production-phase ordering and stockpile updates follow [stockpiles-and-production](stockpiles-and-production) and economy-models _(CT program spec; out of wiki scope)_.
 
@@ -25,18 +29,22 @@ Industry consumes inputs and labour from stockpile and WorkerPool; produces outp
 
 The following recipes are defined for current product:
 
-| Recipe | Output | Inputs | Labour |
-|--------|--------|--------|--------|
-| Lumber | lumber (1) | timber ×2 | 2 |
-| Fabric (wool) | fabric (1) | wool ×2 | 2 |
-| Fabric (cotton) | fabric (1) | cotton ×2 | 2 |
-| Cast Iron | castIron (1) | iron ×2 | 2 |
-| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 |
-| Cigars | cigars (1) | tobacco ×2 | 2 |
-| Fur Hats | furHats (1) | furs ×2 | 2 |
-| Steel | steel (1) | iron ×1, coal ×1 | 2 |
-| Paper | paper (1) | timber ×2 | 2 |
-| Bronze | bronze (1) | copper ×1, tin ×1 | 3 |
+| Recipe | Output | Inputs | Labour | Turns |
+|--------|--------|--------|--------|-------|
+| Lumber | lumber (1) | timber ×2 | 2 | 1 |
+| Fabric (wool) | fabric (1) | wool ×2 | 2 | 1 |
+| Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 |
+| Cast Iron | castIron (1) | iron ×2 | 2 | 1 |
+| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 |
+| Cigars | cigars (1) | tobacco ×2 | 2 | 1 |
+| Fur Hats | furHats (1) | furs ×2 | 2 | 1 |
+| Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 |
+| Paper | paper (1) | timber ×2 | 2 | 1 |
+| Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 |
+
+The two alloy rows take two turns: each combines two inputs, and the workshop
+holds the batch while it serves. Every other row lands its output in the phase
+it runs.
 
 ---
 
@@ -70,7 +78,11 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
 
 ## Scope (current product vs deferred)
 
-- **current product:** One turn per output unit only; recipe config may omit turns-per-unit (default 1). Multi-turn recipes are not implemented and are **deferred**.
+- **current product:** one or more turns per output unit; a row that omits
+  turns-per-unit defaults to 1. The unfinished batch rides the save
+  ([DR-20261112-11](dr-20261112-11)).
+- **deferred:** staggered per-unit completion inside one batch; recipes gated on
+  a building or a worker tier; further multi-turn rows beyond steel and bronze.
 
 ---
 
@@ -113,3 +125,23 @@ Testable conditions for "done": recipe structure (output commodity + quantity, i
 - Given an AI-controlled player whose `techUnlocked` set does not contain `cotton_weaving` mapped to `true`  
   When the AI economy planner scores and allocates production recipes for that player  
   Then the AI economy planner does not score, assign labour to, or suggest `fabric_from_cotton`.
+
+- Given a recipe declares `turns` greater than 1 and a player's stockpile and idle labour allow at least one complete run  
+  When the System executes the Production phase for that player  
+  Then the System consumes the run's inputs and labour in that phase, adds no output to the stockpile in that phase, and records the batch with the turns it still has to serve.
+
+- Given a batch of a multi-turn recipe is serving its turns  
+  When the System executes the next Production phase for that player  
+  Then the System decrements the batch's remaining turns without consuming further inputs or labour, and adds the batch's full output to the stockpile in the phase its remaining turns reach zero.
+
+- Given a batch of a multi-turn recipe is serving its turns and the player clears that recipe's assignment  
+  When the System executes the next Production phase  
+  Then the System starts no new run of that recipe and still lands the batch already paid for.
+
+- Given a player's economy is saved while a multi-turn batch is serving its turns  
+  When the System loads that save  
+  Then the batch's units and remaining turns are restored, and a batch naming an unknown recipe or holding no units is dropped.
+
+- Given a player's economy holds a multi-turn batch that lands this turn  
+  When the UI requests the per-commodity stockpile delta preview  
+  Then the preview includes the batch's output, computed by the same routine as live turn resolution.
