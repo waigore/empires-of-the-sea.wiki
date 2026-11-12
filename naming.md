@@ -141,6 +141,29 @@ still read the type and the instance id, so no rule outcome changes.
   Musketeers`), the muster and single-regiment detach despatches, and the
   battle aftermath's Mauled line, which names mauled survivors by title.
 
+**The crown names its colours ([DR-20261113-05](dr-20261113-05)).** A crown may
+give one of its own regiments a name of its own, from the dossier where its
+other orders live.
+
+- **When it is given.** The roster row carries **Name** beside Detach for an own
+  army on land; the field opens prefilled with the title borne and is kept or
+  cancelled. The name replaces the christened title in the same store, and it
+  costs nothing: no march, no ducats, no phase, no general, no chevron.
+- **What a title may hold.** 1–28 characters, with trailing and repeated spaces
+  tidied and line breaks read as spaces. An empty name, an over-long name, or a
+  name another colour of the **same army** already wears (compared without case)
+  is refused with its reason and the colours keep the name they had. A name worn
+  by a regiment of another army is no bar: titles stay unique per army.
+- **What it does not touch.** Display and identity only, as the christening rule
+  already says: strength, rank, casualties, chevrons, rest, upkeep, price,
+  muster and every AI decision keep reading the type and the instance id.
+- **Where it prints.** Everywhere the christened title printed, because each
+  reads the army: the roster row, the muster and single-regiment detach
+  despatches, and the aftermath's Mauled line.
+- **What carries it.** A split, a merge and the save, exactly as the christened
+  title travelled. A rival's colours carry no order, and an embarked army's
+  dossier offers no orders, so a name is given on land.
+
 ## Regiment records
 
 **Current product ([DR-20261111-18](dr-20261111-18)).** Every regiment keeps a
@@ -295,6 +318,10 @@ still read the id, so no rule outcome changes.
 - Given a regiment carries a title and a record  
   When the campaign is saved and loaded, the regiment is detached into a new army, or its army is merged into another  
   Then it keeps that title and that record; and when a save written before regiment titles existed is loaded, every regiment is christened by the same rule and its record starts at zero.
+
+- Given a regiment carries a title its crown may change  
+  When the crown keeps a new name from the dossier's roster  
+  Then the name is tidied and replaces the title borne (1–28 characters); an empty, over-long or same-army duplicate name is refused with its reason and changes nothing; no strength, rank, casualty, chevron, upkeep or AI rule reads the name; and a split, a merge and a save carry it as the christened title travelled.
 
 - Given a regiment survives an engagement  
   When the aftermath resolves in auto-resolve or Quick Battle  
