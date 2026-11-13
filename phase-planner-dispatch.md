@@ -15,7 +15,7 @@ Dispatch is the **routing table** from phase-plan slots to concrete planner invo
 
 **Argument pairing:** planners receive only the context slices they need (player id, budgets, weight vector, colonial targets, seed).
 
-**Suppression matrix:** slots can force empty/default outcomes for domains (e.g. no speculative builds while lock-recovering). Default outcome constants keep merges total.
+**Suppression matrix:** slots can force empty/default outcomes for domains (e.g. no speculative builds while lock-recovering). Default outcome constants keep merges total. The live money goal suppresses the deferrable domains by name — research funding, market bids, civilian hires and new war declarations — while its income planners and the court's defence stay on (DR-20261113-19).
 
 **Adapters:** thin helpers translate planner results into order lists and trace records.
 

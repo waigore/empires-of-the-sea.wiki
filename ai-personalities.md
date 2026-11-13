@@ -35,6 +35,11 @@ Personality is read-only config supplied into the AI order-generation path as pa
 
 CT seed note: personality tables historically lived in game-data AI personality config; ruleset JSON overlays were deferred.
 
+**Money outranks the archetype (current product):** a personality biases which orders a
+court prefers, never whether it can afford them. A court that cannot pay for the muster it
+is saving for reads the money goal before any weight vector and stops spending — studies,
+imports, hires and new wars — whatever its archetype or hidden agenda (DR-20261113-19).
+
 ## Related
 
 - [AI architecture](ai-architecture)

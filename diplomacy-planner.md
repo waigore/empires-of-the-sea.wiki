@@ -23,6 +23,12 @@ Full AI scores and emits **diplomatic orders**: overtures, alliances, breaks, wa
 
 **Candidates:** enumerate legal orders only; treasury-side costs consulted so diplo spend does not bankrupt parallel trade/build plans.
 
+**Money first (current product):** a court that cannot pay for the muster it is saving for
+declares no new war, whatever its war desire says — a war it cannot fund only costs it
+armies. The gate reads the same goal as every other spender (`AiIncome`, DR-20261113-19)
+and blocks declarations only, never peace, treaties or offers. A caller that publishes no
+order of battle for the court leaves the published rules unchanged.
+
 Trace should expose top candidates and the winner per slot for debugging ([turn trace interpretation](turn-trace-interpretation)).
 
 ## Related
