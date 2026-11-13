@@ -23,7 +23,7 @@ desktop and mobile with no hover-only UX.
 `tools/art/regiment_miniatures.py` on one palette, one key light, one ink edge
 and one scale (a gun draws lower than a man, a rider taller):
 
-![the 29 regiment miniatures](images/issue-427-miniatures.png)
+![the 29 regiment miniatures](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-427-miniatures.png)
 
 ### The line stands in type blocks and is named under itself
 
@@ -32,25 +32,25 @@ Simulator plate, tall (532×600): the attacker's line reads
 "2 Bowmen · Field Artillery / 2 Halberdiers · Hussars / Siege Guns" — in the
 order the blocks stand, so each block answers a named type.
 
-![simulator plate with named lines](images/issue-427-plate-sim.png)
+![simulator plate with named lines](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-427-plate-sim.png)
 
 The same field in the live Quick Battle overlay (1280×720, aftermath): the
 attacker keeps "Guards · Musketeers", the garrison "Culverin · Musketeers",
 each on a dark nameplate that reads over grass, haze and sunlit stone.
 
-![quick battle overlay](images/issue-427-quick-battle.png)
+![quick battle overlay](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-427-quick-battle.png)
 
 Live simulator screen (Town streets, stone fort): the garrison's named line on
 the wall, the attacker's in the field.
 
-![battle simulator screen](images/issue-427-simulator.png)
+![battle simulator screen](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-427-simulator.png)
 
 ### Mobile plate
 
 Phone-width plate (390×240): both nameplates stay inside the frame, wrap
 instead of running into each other, and stay legible with no hover.
 
-![phone-width plate](images/issue-427-phone.png)
+![phone-width plate](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-427-phone.png)
 
 ### Logs
 
