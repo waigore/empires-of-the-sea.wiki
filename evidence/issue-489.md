@@ -1,8 +1,8 @@
 # Evidence — issue #489
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/489
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/549 (open, survey kept on
-  `earn`); https://github.com/waigore/empires-of-the-sea/pull/538 (merged, works
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/549 (merged, survey kept
+  on `earn`); https://github.com/waigore/empires-of-the-sea/pull/538 (merged, works
   purse); https://github.com/waigore/empires-of-the-sea/pull/537 (merged,
   lock-recovery)
 - Platform(s) exercised: macOS arm64, headless Godot 4.7.2. AI-only.
