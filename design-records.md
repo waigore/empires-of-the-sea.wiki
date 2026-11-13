@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261114-03](dr-20261114-03) | The expedition comes home, and a small squadron lands what it can carry | AI naval policy: a colonisation squadron returns once its colonist is ashore, and an overseas invasion carries the force its hulls can hold | accepted |
 | [DR-20261114-02](dr-20261114-02) | A colony is bought, not stormed | AI diplomacy: a charted Tribe is drawn into the empire by the envoy chain, and is not a war target while that chain stands | accepted |
 | [DR-20261114-01](dr-20261114-01) | A colonial war leaves a memory too | AI diplomacy: weariness and the truce read a Minor Nation or Tribe pair | accepted |
 | [DR-20261113-26](dr-20261113-26) | The expedition is a ledger claim | AI objective ledger: the voyage is one parent with funded children, and a parent is only as ready as they are | accepted |

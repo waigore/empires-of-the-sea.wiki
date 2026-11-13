@@ -138,7 +138,11 @@ border — or with one, when the court is on **earn** and cannot pay for its nex
 regiment — a court with a lawful far shore — a declared enemy's coast, or a
 Tribe's, which needs no declaration — detaches as many of the Home Army's weakest
 regiments as an idle squadron can carry (one keeps the seat, and a host already
-standing on the court's own land is never detached), docks the squadron
+standing on the court's own land is never detached) — and a **field** army too
+large for the only idle squadron is cut down to the hulls, one hull carrying one
+regiment, so a court with two hulls lands a two-regiment beachhead instead of
+keeping the whole host at home; the boarding step takes the biggest force that
+fits the largest idle squadron — docks the squadron
 at the army's harbour, boards it, sails to the Passage, crosses, and marks a
 **Beachhead** on the best coast the army can storm
 (`military.attack_margin_pct` over the walls and defenders, then province score,
@@ -174,7 +178,11 @@ voyage. One colonist of each kind is abroad at a time, and with no colonist
 abroad the Explorer resumes its chart. Explorers may land anywhere; Builders
 need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own every
 gate, and the ordinary civilian planner prospects or improves once the colonist
-is ashore. See [DR-20261109-22](dr-20261109-22), [DR-20261111-05](dr-20261111-05).
+is ashore. With the colonist ashore the empty squadron crosses home one legal
+step a turn, so the court's hulls are not stranded across the water; a squadron
+carrying a colonist or an army, and any squadron in the home region, is left to
+the naval policy. See [DR-20261109-22](dr-20261109-22),
+[DR-20261111-05](dr-20261111-05), [DR-20261114-03](dr-20261114-03).
 
 **Builder estate valuation (Empires of the Sea).** An idle Builder prices an
 estate from the same `ImprovementLedger` rows the player's ESTATES ledger
