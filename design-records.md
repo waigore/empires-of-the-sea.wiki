@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-19](dr-20261113-19) | Money first: the court earns before it spends | AI priority: income outranks every want but the victory | accepted |
 | [DR-20261113-18](dr-20261113-18) | Each crown's leader marks a different trade | Leaders: one historical primary bonus per Great Power | accepted |
 | [DR-20261113-17](dr-20261113-17) | The sea's battles are read on the water | Presentation: a resolved sea fight told on a plate, hull types and all | accepted |
 | [DR-20261113-16](dr-20261113-16) | The crown reads its own muster | Presentation: one ledger for every army and squadron the crown holds | accepted |

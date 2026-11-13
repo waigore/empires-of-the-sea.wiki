@@ -7,7 +7,12 @@
 
 ## Design intent
 
-Shapes early/mid AI development as a **priority vector**: worker growth, infrastructure, resource production, then military—so new empires boom before they bloated-armies.
+Shapes early/mid AI development as a **priority vector**: income, then worker growth,
+infrastructure and resource production, then military — so new empires boom before they
+bloated-armies. Money is the first rung and not merely one of the others: a court reads
+its money goal before its planners run, and a court that cannot pay for its next regiment
+spends on nothing it can defer (DR-20261113-19, [ai-architecture](ai-architecture)
+§ Money first).
 
 ## Architecture / implementation
 

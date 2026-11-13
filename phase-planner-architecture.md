@@ -28,7 +28,18 @@ Determinism: phase inputs are pure functions of state + seeds; same plan ⇒ sam
 
 ### Playable slice (Empires of the Sea)
 
-A court reads **one war footing a turn** before its planners run
+A court reads **one money goal and one war footing a turn** before its planners
+run, and the goal comes first (DR-20261113-19). `AiIncome` reads the purse against the
+reserve the court must hold — the muster it is saving for while under
+`army.regiment_target`, else `economy.min_treasury` — and publishes **earn** below it,
+**spend** at or above it. On `earn` the income planners lead (voyages, sales, extraction
+works, prizes) and the deferrable spenders stand down: research funds nothing, the market
+bids only surplus above the reserve, no civilian is hired and no new war is declared;
+defence is untouched, and a court on `earn` may open a Passage voyage even on a war
+footing. The goal is a priority, never a legality gate.
+
+The war footing is read next (DR-20261113-15). A court reads **one war footing a turn**
+before its planners run
 (`AiPhasePlanner`), highest first: **`fronts`** — at war with
 `phase.overstretch_fronts` (registry key, min 1, max 6, default **2**) or more
 Great Powers; **`war`** — at war with one Great Power; **`peace`** — no Great
@@ -38,7 +49,8 @@ diplomacy state reads **unknown** and plays the published rules unchanged. The
 footing is a pure function of the relations, so a replay never drifts.
 
 Two dispatch slots are live, each a planner's own choice rather than a legality
-gate. A court on a **war footing** opens **no new colonisation voyage** — no
+gate (and the money goal reopens the voyage for a court that cannot pay its way). A
+court on a **war footing** opens **no new colonisation voyage** — no
 muster, board or dock step for a new expedition — while an expedition **already
 afloat** keeps sailing, crossing and landing, so a footing never strands a
 voyage. An **overstretched** court **takes any white peace** it is offered

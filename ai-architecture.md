@@ -17,6 +17,21 @@ Design principles:
 - Personality + hidden agenda bias goals and scores; they do not bypass legality.
 - Separated concerns: **strategic goals** → **domain planners** → **orders**.
 
+**Current product: money first (DR-20261113-19).** A court's wants are ordered, not
+equal: **the victory**, then **income**, then everything it can defer. Income comes
+first because the victory cannot be bought without it — a court that cannot pay for its
+next regiment cannot take a province, and a court that cannot take a province never
+reaches the bar. Before its planners run, each court reads one goal from its own ledger
+(`AiIncome`): the reserve it must hold is the muster it is saving for while it stands
+under `army.regiment_target` (plus `army.war_extra` at war), else its
+`economy.min_treasury` floor. Below that reserve the court reads **earn**: its income
+planners lead (Passage voyages, market sales, extraction works, prizes) and every
+spender that can wait stands down — no studies, no hires, no imports, no new war — while
+defence is untouched (a hostile host on its own land keeps the Home Army home). At or
+above the reserve it reads **spend** and plays as published. The goal is a priority, not
+a legality gate: every order still passes its own rules check, and the observer prints
+`earning` / `spending` beside the war footing.
+
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
 own court's chart. An overseas voyage lands on a charted coast and sails charted
 water, taking one blind step into an uncharted adjacent zone when no charted
@@ -90,9 +105,11 @@ reads in the observer panel as `field hospitals`. See
 **Naval policy (Empires of the Sea).** A court at war sails each sea‑going squadron that can still move onto the weakest hostile squadron it can reach in one zone — a sortie out of an adjacent port, or a pursuit from an adjacent sea zone — so the contested zone is fought in the same turn's naval combat, but only in water its own chart holds: a hull in uncharted water is neither seen nor hunted, and a blockade is posted only on a charted coast (DR-20261110-23). A squadron **holds station** when no reachable hostile squadron sits within its caution margin (`naval.caution_margin_pct`, default 120% of its own side strength): that is the [ships-and-naval](ships-and-naval) § Fleet missions **Defend** behaviour. When no reachable squadron can be fought, a **warship-bearing** squadron instead works the enemy's trade: it sails one legal step toward the nearest charted hostile coast — a coast whose seat holds a laden merchant home fleet first — and takes a **blockade** there, so the raid skims cargo and may sink one merchant hull ([DR-20261111-17](dr-20261111-17)); the prize is landed in that rival's own ledger, so a war between two crowns bites on both sides ([DR-20261111-20](dr-20261111-20)). A squadron with neither a fight nor a trade coast to work — a merchant-only squadron included — sails home. A sunk merchant hull lowers the rival's holds; `AiCargoPlanner` sees the shortfall and lays down a replacement when its purse allows. A court **at peace** has no station to keep: every unengaged squadron sails home one legal step a turn and docks at its own harbour — its seat when the seat still has a harbour, otherwise the lowest-id harbour it holds — and a squadron reaching the seat merges into the home squadron, hulls and holds preserved. A squadron holding a station (patrol, blockade, beachhead) or carrying an army or civilians keeps its post. Rival movement obeys the same `NavalMovement` legality as the player's, never reveals fog **to the human**, charts the zone it enters for its own court, and earns a sighting report only in a sea zone the human already charts. See [DR-20261110-30](dr-20261110-30).
 
 **Overseas invasions (Empires of the Sea).** With no hostile province on its own
-border, a court with a lawful far shore — a declared enemy's coast, or a Tribe's,
-which needs no declaration — detaches as many of the Home Army's weakest
-regiments as an idle squadron can carry (one keeps the seat), docks the squadron
+border — or with one, when the court is on **earn** and cannot pay for its next
+regiment — a court with a lawful far shore — a declared enemy's coast, or a
+Tribe's, which needs no declaration — detaches as many of the Home Army's weakest
+regiments as an idle squadron can carry (one keeps the seat, and a host already
+standing on the court's own land is never detached), docks the squadron
 at the army's harbour, boards it, sails to the Passage, crosses, and marks a
 **Beachhead** on the best coast the army can storm
 (`military.attack_margin_pct` over the walls and defenders, then province score,

@@ -9,6 +9,18 @@
 
 The treasury planner turns economic posture into **world-market trade orders** and cash discipline: what to bid/offer, how much, and when to enter **lock-recovery** or speculative modes so the AI stays solvent and fed.
 
+## Priority (current product)
+
+Cash is the court's first want after the victory itself: the victory cannot be bought
+without an army, and the army cannot be bought without income (DR-20261113-19). `AiIncome`
+reads the purse against the reserve the court must hold — the muster it is saving for
+while under `army.regiment_target`, else `economy.min_treasury` — and every deferrable
+spend keeps that reserve back: research steps its funding preset down to what the purse
+carries above the reserve, the auction bids only the surplus above it, and no civilian is
+hired while the court is on **earn**. The income planners lead instead: Passage voyages,
+market sales of stock above the reserve, extraction works, and prizes. A court at or above
+its reserve reads **spend** and trades as published.
+
 ## Architecture / implementation
 
 **Core loop:**
