@@ -68,6 +68,17 @@ A court may **shed** force instead of feeding it forever (see [DR-20261109-01](d
 - **Confirmation once:** a dismiss order is destructive, so the panel **asks once** — first tap arms and relabels the button, second tap orders; an unarmed or expired arm does nothing. Muster, detach, and combine stay one tap.
 - **Docket (public standing):** per faction the game publishes **regiments**, **ships**, **land strength** (Σ FPN + FPM, medal multiplier excluded) and **ship strength** (Σ FRP over hulls). These are the order-of-battle numbers the declared-winner scorer and feeding coverage use, and the player's own court is listed first. The docket is what the game **prints**: the court panel and the declared-winner scorer read it whole, while a rival court reads another crown's **garrison and hull** terms only across its own chart ([DR-20261112-09](dr-20261112-09), [fog-and-exploration](fog-and-exploration) § Explorer vs Spy). Province counts are never fogged.
 
+## The muster roll
+
+The docket says what a crown **has**; the **muster roll** says **where each piece stands** ([DR-20261113-16](dr-20261113-16)).
+
+- **One ledger, both charts.** The cartouche's **MUSTER** seal (`O`) opens the crown's own forces — every **Home Army**, **field army** and **squadron**, Old World and New World — one row each. The Ships and Troops plaques keep cycling one piece at a time; the muster roll shows them all.
+- **Where it stands.** An army names the province it holds; the Home Army reads that it musters at the seat; an **embarked** army holds no province of its own, so it names the squadron that carries it and that squadron's station. A squadron names its port (`In port at Cádiz`) or its water (`At sea — Mar Caribe`).
+- **What it carries.** An army's line is its regiments and strength; a squadron's line is its hulls, its **holds** and its strength. Both strengths are the resolver's own aggregation, so a ledger figure is never one a battle would not use (see § Combat, [ships-and-naval](ships-and-naval)).
+- **Its standing this turn.** Home Army at the seat; a field army marched or held; an embarked army fights where it lands. A squadron prints its station — patrol, blockade, hold, beachhead — and whether it carries an army or civilians, or reads *Awaiting orders*.
+- **Filters and Visit.** Chips narrow the view by chart and by kind, and every option stays listed at zero so a filter never hides its way back. A row's **Visit** (or a tap) opens that force's chart and dossier; an embarked army's Visit opens the squadron that carries it. Back sets the ledger aside first.
+- **What it never does.** The muster roll is a **reading**. It marches nothing, musters nothing, docks nothing, spends nothing and adds no save field; opening it does not change the turn.
+
 ## Acceptance criteria
 
 - Given a Great Power at game setup with a capital province, when the System initializes land forces, then the System ensures exactly one Home Army exists for that player, stationed at the capital province, and every land military regiment (if any) belongs to exactly one army.
@@ -83,3 +94,9 @@ A court may **shed** force instead of feeding it forever (see [DR-20261109-01](d
 - Given a land battle in province P where the defender’s armies are eliminated with no regiments remaining in P for that defender, when combat resolution completes, then the System applies province flip (if attacker wins) only after army elimination is fully applied for that engagement chain.
 
 - Given multiple defending armies of the same faction in P before battle resolution, when the System selects the primary defending army for general medal purposes, then the System chooses the army with the greatest regiment count, breaking ties by smallest army id string.
+
+- Given a Great Power holds armies in both charts and at least one squadron, when the player opens the muster roll (the **MUSTER** seal or `O`), then the System lists every own army and squadron in both regions with its standing, its composition and its strength read from the resolver's own aggregation, and places an embarked army under the squadron that carries it rather than under a province.
+
+- Given the muster roll is open, when the player picks a chart chip and a kind chip, then the System shows only forces answering both filters, keeps every chip listed even at zero, and counts what is shown against the whole muster.
+
+- Given the muster roll is open, when the player Visits a row, then the System opens that force's region, selects the force (the carrying squadron for an embarked army) and sets the ledger aside; opening the ledger changes no army, squadron, treasury or turn state.

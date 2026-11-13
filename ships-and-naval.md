@@ -23,7 +23,7 @@ Topology provides P↔S (province–sea zone) and S↔S edges; see [map-topology
 
 ## Missions and Movement
 
-Each fleet can either **move** or perform **one mission** per turn, never both:
+Each fleet can either **move** or perform **one mission** per turn, never both. A squadron's station, its cargo and its strength read in the crown's **muster roll** ([military-armies](military-armies) § The muster roll, [DR-20261113-16](dr-20261113-16)):
 
 - **Move:** For a fleet **at sea:** S↔S or move to a port (dock at an **owned** province adjacent to current sea zone). For a fleet **in port:** move to an adjacent sea zone (undock). Resolves in the Movement phase.
 - **Patrol:** Fleet **at sea** remains in its current sea zone and attempts to **intercept hostile fleets** moving through that sea zone (including enemy patrols/blockaders).
