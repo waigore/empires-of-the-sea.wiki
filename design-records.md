@@ -41,7 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
-| [DR-20261113-15](dr-20261113-15) | The court reads its posture before it picks a fight | AI phase plan: three postures and the two dispatches they open | accepted |
+| [DR-20261113-15](dr-20261113-15) | The court reads its war footing before it picks a fight | AI phase plan: the war footing and the two dispatches it opens | accepted |
 | [DR-20261113-14](dr-20261113-14) | The sale waits for the crew | Economy planner: the market reserves what the crews' works will spend | accepted |
 | [DR-20261113-13](dr-20261113-13) | Spices are riches, never traded | World market: spices follow Imperialism II riches rules | accepted |
 | [DR-20261113-12](dr-20261113-12) | English is the only supported language | Localization: English-only product scope | accepted |

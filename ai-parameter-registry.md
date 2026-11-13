@@ -25,7 +25,7 @@ Lookup at runtime: profile override → registry default. Invalid keys/values re
 
 | Key | Category | Bounds | Default | Reads |
 |-----|----------|--------|---------|-------|
-| `phase.recover_treasury` | phase | 0–50 000 | 1 000 | a court at peace under this purse is **recovering** (`AiPhasePlanner`) |
+| `phase.overstretch_fronts` | phase | 1–6 | 2 | Great Power wars at which a court is **overstretched** (`AiPhasePlanner`) |
 
 The posture group lives in its own module (`AiParameterPhase`) so the registry
 stays under the architecture size cap. See

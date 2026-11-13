@@ -44,13 +44,14 @@ the same factor and their ratio is the published one ([DR-20261111-23](dr-202611
 
 **Notable strategic policies (seed):** victory-aware military pressure; colonial expansion paths; observer/full-AI goal phases for long campaigns. Details of phase gating and colonial pressure live in [phase planner architecture](phase-planner-architecture) and [dispatch](phase-planner-dispatch).
 
-**Current product — posture (DR-20261113-15).** Before its planners run, each
-court reads one posture for the turn: `war` (at war with another Great Power),
-`recover` (at peace with its purse under `phase.recover_treasury`, 1 000) or
-`expand`. Two dispatch slots follow from it: a recovering court opens no new
-war, and a court at war opens no new colonisation voyage (an expedition already
-afloat keeps sailing). The soft priority weight vector, domain gating beyond
-those two slots and victory-aware pressure stay seed; see
+**Current product — war footing (DR-20261113-15).** Before its planners run,
+each court reads one footing for the turn: `fronts` (at war with two or more
+Great Powers), `war` (one) or `peace`. Two dispatch slots follow from it: a court
+on a war footing opens no new colonisation voyage (an expedition already afloat
+keeps sailing), and an overstretched court takes any white peace it is offered
+instead of refusing it. A war on a Minor or Tribe is colonial business and leaves
+the court at peace. The soft priority weight vector, the treasury-recovery
+reweighting and victory-aware pressure stay seed; see
 [phase planner architecture](phase-planner-architecture) § Playable slice.
 
 Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
