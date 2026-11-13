@@ -21,6 +21,17 @@ Players experience this as different AI “feels” when a profile is selected a
 
 Lookup at runtime: profile override → registry default. Invalid keys/values rejected at load.
 
+## Posture (current product)
+
+| Key | Category | Bounds | Default | Reads |
+|-----|----------|--------|---------|-------|
+| `phase.recover_treasury` | phase | 0–50 000 | 1 000 | a court at peace under this purse is **recovering** (`AiPhasePlanner`) |
+
+The posture group lives in its own module (`AiParameterPhase`) so the registry
+stays under the architecture size cap. See
+[phase planner architecture](phase-planner-architecture) § Playable slice and
+[DR-20261113-15](dr-20261113-15).
+
 ## Related
 
 - [AI profile overrides](ai-profile-overrides)

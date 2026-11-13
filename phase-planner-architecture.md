@@ -26,6 +26,31 @@ Full AI does not dump every domain every time. A **phase plan** chooses which do
 
 Determinism: phase inputs are pure functions of state + seeds; same plan ⇒ same planner outputs.
 
+### Playable slice (Empires of the Sea)
+
+A court reads **one posture a turn** before its planners run
+(`AiPhasePlanner`), highest first: **`war`** — at war with another Great Power
+(a war on a Minor Nation or a Tribe is colonial business and leaves the court
+at peace); **`recover`** — at peace with its purse under
+`phase.recover_treasury` (registry key, min 0, max 50 000, default **1 000**);
+**`expand`** — at peace and solvent, the published behaviour. A caller that
+supplies no ledger reads **unknown** and plays the published rules unchanged.
+Posture is a pure function of the relations and the purse handed in, so a replay
+never drifts.
+
+Two dispatch slots are live, each a planner's own choice rather than a legality
+gate. A **recovering** court emits **no new declaration** that turn — peace
+offers, overtures, trade acts and the war it is already in are untouched, and the
+blocked candidate says `the court is recovering`. A court on a **war footing**
+opens **no new colonisation voyage** — no muster, board or dock step for a new
+expedition — while an expedition **already afloat** keeps sailing, crossing and
+landing, so a posture never strands a voyage. The posture and the readings behind
+it (`great_power_wars`, `treasury`, `recover_treasury`) ride the diplomacy turn
+trace, and the [full-AI observer](ai-architecture) prints `at war` /
+`recovering` / `expanding` per crown. The soft priority weight vector, domain
+gating beyond these two slots and victory-aware pressure stay seed. See
+[DR-20261113-15](dr-20261113-15).
+
 ## Related
 
 - [Phase planner dispatch](phase-planner-dispatch)
