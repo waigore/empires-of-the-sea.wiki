@@ -73,8 +73,11 @@ Total 1 · Passed 1 · Failed 0
 $ python tools/lint_arch.py
 arch-lint OK (RUB-P3-01…05).
 
+$ gd-tools test tests/test_mobile_layout.gd      (on merged main, phone sheets)
+Total 39 · Passed 39 · Failed 0
+
 $ python tools/lint_docs_words.py
-OK
+All 36 docs ≤ 500 words.
 ```
 
 ## Notes
@@ -92,6 +95,6 @@ OK
 - Wiki follow-up from the issue is done: the rule is published in both pages
   above and in DR-20261113-20, and `docs/fleets.md` carries the player-facing
   wording.
-- Not covered here: the manual touch pass (desktop and phone sheets share the
-  one marker and dossier code; the phone sheet was checked in #473's own
-  screenshots).
+- Mobile: the phone sheet mounts the same `FleetPanel`/`Ship` code; the layout
+  suite (39 cases, incl. the fleet dossier dock and selection) passes on the
+  merged main. A manual touch pass on a device was not run in this environment.
