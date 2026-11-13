@@ -13,11 +13,12 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #456 | ready for review | [evidence/issue-456](evidence/issue-456) |
 | #450 | ready for review | [evidence/issue-450](evidence/issue-450) |
 | #452 | ready for review | [evidence/issue-452](evidence/issue-452) |
-| #474 | in progress | [evidence/issue-474](evidence/issue-474) |
+| #474 | ready for review | [evidence/issue-474](evidence/issue-474) |
 | #475 | ready for review | [evidence/issue-475](evidence/issue-475) |
 | #485 | ready for review | [evidence/issue-485](evidence/issue-485) |
-| #489 | in progress | [evidence/issue-489](evidence/issue-489) |
+| #489 | ready for review | [evidence/issue-489](evidence/issue-489) |
 | #490 | ready for review | [evidence/issue-490](evidence/issue-490) |
+| #491 | review | [evidence/issue-491](evidence/issue-491) |
 | #491 | ready for review | [evidence/issue-491](evidence/issue-491) |
 | #496 | ready for review | [evidence/issue-496](evidence/issue-496) |
 | #497 | ready for review | [evidence/issue-497](evidence/issue-497) |
