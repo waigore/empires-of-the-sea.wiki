@@ -303,6 +303,8 @@ The beaten side loses **every hull** in the zone (sunk, captured or scattered), 
 
 **Report.** Each engagement carries the zone id, attacker and defender faction ids, both sides' strength and hull counts before the battle, the hull ids lost per side, and the outcome. Interception sets the attacker when a patrol or blockade wins its roll; a beaten side with safe adjacent water may retreat instead of losing every hull. The Beachhead marker is carried by `FleetState` but does not change combat strength.
 
+**The report is read on the water (current product, [DR-20261113-17](dr-20261113-17)).** An engagement the crown fought opens a **despatch plate**: both colours' hulls stand on a painted sea as their own medallions (one per type, with the number that flew), the bars carry the strength each side struck with and then the hulls it carried out, and four beats tell the meeting, the maths (`share > 53` breaks the other side), the hulls lost by name and what the sea decided. The record therefore also carries each side's hull **types** (`attacker_hulls` / `defender_hulls`, read before the first shot). Presentation only: the plate recomputes no rule, is skippable on one tap, and a rival's battle keeps its despatch line alone.
+
 ## Trade and Transport Interception
 
 Only **home fleet** ships (in port at the capital province) carry a faction's transport and trade cargo. During Extraction/Trade, hostile naval forces **at sea** can **raid** overseas deliveries:
