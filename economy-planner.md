@@ -21,7 +21,7 @@ AI economy decisions cover **worker allocation** (what to produce), **cargo capa
 2. Prioritize extraction/improvement of feedstock tiles that supply those inputs.
 3. When domestic supply cannot close the gap, signal acquisition targets (EXPAND / diplomacy / conquest biases) rather than cheating resources.
 
-**Reservations:** co-availability rules avoid spending the same feedstock twice across build, work, and trade planners. The trade planner reserves, in one pass, this turn's production inputs, the court's rations and the whole input row of the regiment the court is next raising — a shortfall in that row is bid for before any other build input — so a court never sells the cloth its muster needs ([growth stage planner](growth-stage-planner) § Playable slice, [DR-20261113-08](dr-20261113-08)). Integration order with [treasury planner](treasury-planner) and civilian planners is fixed so budgets compose.
+**Reservations:** co-availability rules avoid spending the same feedstock twice across build, work, and trade planners. The trade planner reserves, in one pass, this turn's production inputs, the court's rations and the whole input row of the regiment the court is next raising — a shortfall in that row is bid for before any other build input — so a court never sells the cloth its muster needs ([growth-stage planner](growth-stage-planner) § Playable slice, [DR-20261113-08](dr-20261113-08)). It also reserves every material the crews' **planned works** will spend: the civilian pass is planned before the sale is staged and the sale keeps those rows back, so a court never sells the timber its own Builder is about to raise an estate with ([DR-20261113-14](dr-20261113-14)). Integration order with [treasury planner](treasury-planner) and civilian planners is fixed so budgets compose.
 
 Edge cases: zero workers, locked world-market, missing tech gates—all must yield deterministic no-ops or legal fallbacks.
 
@@ -39,7 +39,8 @@ see [DR-20261109-14](dr-20261109-14) and, for the score arithmetic and
 tie-breaks, [DR-20261109-19](dr-20261109-19). The research planner fills rival
 slots each turn ([DR-20261109-20](dr-20261109-20)); the market planner sells
 above the reserve and bids short build inputs
-([DR-20261109-22](dr-20261109-22)). Cargo transport is now planned
+([DR-20261109-22](dr-20261109-22)), keeping back the rows the crews' planned
+works will spend ([DR-20261113-14](dr-20261113-14)). Cargo transport is now planned
 too: `AiCargoPlanner` sizes the need as tonnage shipped plus tonnage left ashore
 plus a trade allowance (`cargo.trade_holds`), walks idle merchant squadrons one
 legal move toward the seat (docking when its harbour borders their zone), and

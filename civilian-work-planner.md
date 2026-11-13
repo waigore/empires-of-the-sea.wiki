@@ -51,6 +51,14 @@ with an embassy, no war and a prospected mineral
 ([DR-20261110-31](dr-20261110-31)). See [DR-20261109-14](dr-20261109-14);
 scoring and ties: [DR-20261109-19](dr-20261109-19).
 
+**Plan, then spend.** The pass is split: `MapPlayCivilianAi.plan_all` decides
+what every region's crews will do, priced on a ledger the economy turn hands in,
+and `apply` carries those plans out through the same `CivilianWork` rules the
+human's orders use. The economy turn plans the regions *before* it stages a
+sale, so the materials the works will spend are kept back from the market
+([economy planner](economy-planner) § Reservations,
+[DR-20261113-14](dr-20261113-14)).
+
 ## Related
 
 - [Civilian build planner](civilian-build-planner)

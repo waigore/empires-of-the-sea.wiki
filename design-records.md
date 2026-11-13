@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-14](dr-20261113-14) | The sale waits for the crew | Economy planner: the market reserves what the crews' works will spend | accepted |
 | [DR-20261113-13](dr-20261113-13) | Spices are riches, never traded | World market: spices follow Imperialism II riches rules | accepted |
 | [DR-20261113-12](dr-20261113-12) | English is the only supported language | Localization: English-only product scope | accepted |
 | [DR-20261113-11](dr-20261113-11) | The Dutch court ships | Dialogue: the third tongue, and what a dropped file buys without code | superseded by DR-20261113-12 |
