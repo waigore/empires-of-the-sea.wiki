@@ -21,7 +21,7 @@ Canonical leaders / archetypes:
 | Frederick | defender | Medium | Forts, elite army |
 | Gustavus | tactician | Medium | Combined arms, artillery, navy |
 
-Domain weight vectors (economy / military / diplomacy / research) differ by archetype. Behavioral thresholds also shift: war likelihood, peace tendency, alliance tendency, research category preference. Effects **combine with** [hidden agendas](hidden-agendas): the leader's weights order research and set its funding step, and the agenda's own traits (peace bar, treaty and trade prices, the grudge it keeps, its catch-up step) ride on top ([hidden-agendas](hidden-agendas) § Scoring hooks, [DR-20261111-27](dr-20261111-27)).
+Domain weight vectors (economy / military / diplomacy / research) differ by archetype. Behavioral thresholds also shift: war likelihood, peace tendency, alliance tendency, research category preference. Effects **combine with** [hidden agendas](hidden-agendas): the leader's weights order research and set its funding step, and the agenda's own traits (peace bar, treaty and trade prices, the grudge it keeps, its catch-up step) ride on top ([hidden-agendas](hidden-agendas) § Scoring hooks, [DR-20261111-27](dr-20261111-27)). Personality weights **do not** replace player-facing [leader bonuses](leader-bonuses) ([DR-20261113-18](dr-20261113-18)) — bonuses are rules effects; personalities only bias AI planning.
 
 **Difficulty does not change personality or AI algorithm**—only starting resources and ruleset modifiers. No planner, score or tie-break reads the level; in battle every rival shares one factor and the human has none, so a rival-versus-rival ratio never moves ([DR-20261111-23](dr-20261111-23)).
 

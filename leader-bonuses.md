@@ -6,6 +6,12 @@
 >
 > See [[Home]] for the full index.
 
+**Current product ([DR-20261113-18](dr-20261113-18)).** Each Great Power fields
+one leader with **one primary bonus** keyed by historical flavour. Land melee is
+no longer the only domain: charting, Tribe first contact, naval strength, and
+research funding may apply when the table says so. The combat-only seed
+(Napoleon / Frederick melee only; no naval or economy) is superseded.
+
 ---
 
 ## Leader Selection
@@ -13,52 +19,86 @@
 - Each **Great Power** has one **leader** for the game, chosen at **game start** (capital-choice or setup phase).
 - **Human players:** Select leader via UI (or accept default). **AI GPs:** Leader assigned from config (e.g. default variant per GP).
 - Leader is stored as **leaderKey** on the Player; serialized with the game. No mid-game change.
+- Default fielded keys ([naming](naming) § Naming Model; `LeaderCatalog`): `isabella` (Spain), `victoria` (England), `napoleon` (France), `henry` (Portugal), `de_ruyter` (United Provinces), `gustavus` (Sweden). `frederick` remains in the bonus table for substring / future variants; it is not a default crown today.
+
+---
+
+## Design notes
+
+Normative balance for authors and implementers ([DR-20261113-18](dr-20261113-18)):
+
+1. **One primary bonus** per `leaderKey` — never stack a second domain on the same key.
+2. **Napoleon is the land apex** (+25%); no other leader publishes a land % at that tier.
+3. **Gustavus vs Frederick:** attack-only vs defence-only land % so two captains do not read as twins.
+4. **Naval exception:** only keys that publish a naval row (`de_ruyter`) modify naval strength; other keys do not.
+5. **Isabella vs Henry:** Spain = Tribe diplomacy lean; Portugal = sea charting lean — no double fog.
+6. **Victoria:** funding RP efficiency only — no free techs, no extra research slots.
+7. **AI personalities** ([ai-personalities](ai-personalities)) are planner weights; they do not replace or double these bonuses.
+8. Magnitudes stay in the **~10–25%**, **+1 ring**, or **+10 relation** band so a leader is noticeable but not a solo win condition.
+
+---
+
+## Bonus Table
+
+Leaders are identified by **leaderKey** (string). Each key maps to **exactly one** primary effect:
+
+| leaderKey | Display (default crown) | Effect |
+|-----------|-------------------------|--------|
+| `napoleon` | Napoleon (France) | **+25% land combat strength** (attacker and defender) |
+| `gustavus` | Gustavus Adolphus (Sweden) | **+15% land combat strength when attacking** |
+| `frederick` | Frederick *(table / future variant)* | **+15% land combat strength when defending** |
+| `isabella` | Isabella I (Spain) | **GP–Tribe first contact** opens at relation **60.0** (not 50.0) |
+| `henry` | Henry the Navigator (Portugal) | On ship reveal of a sea zone, the coastal land ring grows by **one further orthogonal step**, those tiles `fullyVisible` |
+| `de_ruyter` | Michiel de Ruyter (United Provinces) | **+15% naval combat strength** |
+| `victoria` | Victoria (England) | Research funding RP × **1.15** (applied to base funding RP, before spy boost) |
+| `reserve` / unknown | Reserve | No bonus |
+
+**Land strength** multipliers apply in land auto-resolve and Quick Battle via the side multiplier ([combat](combat), `ArmyModifiers`): e.g. Napoleon `1.25`, Gustavus attack `1.15`, Frederick defence `1.15`. A side that is not attacking (Gustavus) or not defending (Frederick) uses `1.0` from that leader.
+
+**Naval strength** (`de_ruyter` only): multiply that side's published naval strength by `1.15` before the engagement compare ([ships-and-naval](ships-and-naval)). Other leaders contribute `1.0`.
+
+**Isabella:** when [diplomacy](diplomacy) § GP–Tribe first contact persists `AT_PEACE` for this crown, set score **60.0** (Neutral standing unchanged unless another rule says otherwise). Later decay and events use the normal rules from that score.
+
+**Henry:** after the published ship coastal ring is applied ([fog-and-exploration](fog-and-exploration)), promote one further orthogonal land ring from those newly revealed coastal tiles to `fullyVisible` for that player. Water tiles and inland tiles beyond that extra ring are unchanged by this bonus.
+
+**Victoria:** `researchRP = fundingBaseRP × 1.15`, then apply spy boosts on that product as today ([research-state](research-state)).
+
+**LeaderKey format and matching:** Exact key in the table first; if no exact match, case-insensitive substring for known keys (e.g. `france_napoleon_leader` → `napoleon`). Unknown keys receive no bonus.
+
+**Where defined:** This table is the design source of truth. Implementation maps the rows in rules code (`LeaderCatalog` and domain resolvers); a ruleset-driven loader remains deferred ([ruleset-config](ruleset-config)).
 
 ---
 
 ## When Bonuses Apply
 
-Leader bonuses apply to **land combat only** (not naval):
+| Domain | Who | When |
+|--------|-----|------|
+| Land combat | `napoleon`, `gustavus` (attack), `frederick` (defence) | Land auto-resolve and Quick Battle; defender uses province owner's GP leader; each attacker side uses that side's GP leader |
+| Naval combat | `de_ruyter` only | Contested sea-zone resolution; same owner lookup per side |
+| Tribe first contact | `isabella` | When this crown's GP–Tribe relation is first persisted |
+| Ship fog reveal | `henry` | When this crown's squadron reveals a sea zone (Movement / fog resolution) |
+| Research | `victoria` | Research phase RP from funding |
 
-- **Auto-resolve combat** (main game turn resolution): when resolving a land BattleContext, the combat resolver reads the defender’s and each attacker’s GP, looks up each player’s leaderKey, and applies the corresponding bonus to that side’s strength (or modifiers) before resolving the engagement.
-- **Quick Battle** (dev tools or in-game quick battle): same rule; both sides get their GP’s leader bonus.
-
-Naval combat is resolved per [ships-and-naval](ships-and-naval) and naval-combat-resolution _(CT program spec; out of wiki scope)_; leader bonuses are **not** applied there (medal and tech modifiers only).
-
-Bonuses are **combat-only** (no economy or research bonus from leader).
-
----
-
-## Bonus Table (ColonizeThis-Specific)
-
-Leaders are identified by **leaderKey** (string). Each key maps to a **combat modifier**:
-
-| leaderKey (example) | Effect |
-|--------------------|--------|
-| `napoleon` | +25% melee strength (attacker and defender side) |
-| `frederick` | +15% melee strength |
-| `reserve` / default | No bonus (0%) |
-
-Modifiers are applied as multipliers to the side’s effective strength (e.g. 1.25 for +25% melee) before the combat formula. If a leaderKey is unknown, treat as no bonus.
-
-**LeaderKey format and matching:** The value stored on the Player may be an exact key (`napoleon`, `frederick`, `reserve`) or a variant id (e.g. `france_napoleon_leader`, `prussia_frederick_leader`). Lookup is: (1) exact key in the table first; (2) if no exact match, case-insensitive substring: key containing `napoleon` → +25%, containing `frederick` → +15%. Any other or unknown key receives no bonus (multiplier 1.0).
-
-**Where defined (current product):** The leaderKey → melee multiplier table above is the **source of truth** for design defaults. In the current (current product) implementation, the program does **not** read this table from the ruleset. The mapping is implemented as **code constants** in `CT/`logic`` (e.g. `leader_bonuses.dart`: `_leaderMeleeBonus` or equivalent). Ruleset-driven override for the leader bonus table is **deferred**. When added, the key path and loader contract will be specified in this document and in [ruleset-config](ruleset-config); program loading: ruleset-config _(CT program spec; out of wiki scope)_.
+Leaders **without** a row in a domain do not modify that domain. Medals, terrain, feeding, difficulty, and tech modifiers still apply beside leader effects where those systems already do.
 
 ---
 
-## Application Rule
+## Application Rule (land)
 
-- **Defender:** Use defender faction’s GP player (province owner); apply that player’s leader bonus to defender strength. Province owner lookup uses prefixed province ids and region-scoped lookup; see [world-model-identity](world-model-identity).
-- **Attacker:** For each attacking side, use that side’s GP player; apply that player’s leader bonus to that attacker’s strength.
-- Bonuses are symmetric (same multiplier type for attacker and defender); only the owning player's leader matters for each side.
+- **Defender:** Province owner's GP player leader → land bonus if that key publishes defender (or both-sides) land strength.
+- **Attacker:** Each attacking side's GP player leader → land bonus if that key publishes attacker (or both-sides) land strength.
+- Province owner lookup uses prefixed province ids and region-scoped lookup; see [world-model-identity](world-model-identity).
 
 ---
 
 ## Acceptance criteria
 
 - **Leader selection:** Each Great Power has exactly one leader for the game, chosen at game start (human via UI or default; AI from config). Leader is stored as leaderKey on the Player and serialized; no mid-game change.
-- **Combat-only (land):** Leader bonuses apply only in land auto-resolve combat and Quick Battle; they do not apply to naval combat. No economy or research effect.
-- **Bonus table:** The leaderKey → modifier mapping (e.g. napoleon +25%, frederick +15%, reserve/default 0%) is the source of truth. Unknown leaderKey is treated as no bonus. Variant ids (e.g. france_napoleon_leader) are matched per § LeaderKey format and matching (exact first, then case-insensitive substring).
-- **Application:** Defender uses province owner's GP leader (province lookup prefixed and region-scoped per [world-model-identity](world-model-identity)); each attacker side uses that side's GP leader. Bonuses are applied as multipliers to effective strength before resolution.
-- **Implementation:** Combat resolver and quick battle apply leader bonuses per combat-resolution _(CT program spec; out of wiki scope)_ and quick-battle-resolution _(CT program spec; out of wiki scope)_.
+- **One primary bonus:** Each known key implements exactly the effect in § Bonus Table; `reserve` / unknown → none.
+- **Land:** Napoleon +25% both sides; Gustavus +15% attack only; Frederick +15% defence only; applied as multipliers before resolution in land auto-resolve and Quick Battle.
+- **Naval:** Only `de_ruyter` applies +15% naval strength; other keys do not alter naval combat via leader.
+- **Isabella:** First GP–Tribe contact for that crown opens at relation 60.0.
+- **Henry:** Ship coastal reveal includes one extra orthogonal land ring at `fullyVisible`.
+- **Victoria:** Funding RP × 1.15 before spy boost.
+- **UI:** Setup and any bonus label copy name the published effect (not a generic “no land-combat bonus” for keys that have non-land effects).
+- **Matching:** Exact key first, then case-insensitive substring; unknown → no bonus.

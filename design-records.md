@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-18](dr-20261113-18) | Each crown's leader marks a different trade | Leaders: one historical primary bonus per Great Power | accepted |
 | [DR-20261113-17](dr-20261113-17) | The sea's battles are read on the water | Presentation: a resolved sea fight told on a plate, hull types and all | accepted |
 | [DR-20261113-16](dr-20261113-16) | The crown reads its own muster | Presentation: one ledger for every army and squadron the crown holds | accepted |
 | [DR-20261113-15](dr-20261113-15) | The court reads its war footing before it picks a fight | AI phase plan: the war footing and the two dispatches it opens | accepted |

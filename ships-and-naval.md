@@ -128,8 +128,8 @@ Province identity for visibility updates must use **full** province id (`regionI
 
 **Acceptance (strict coastal ring on first entry into destination sea zone S in region R):**
 
-- Given fleet owner P and successful naval movement that ends in sea zone S in region R, when the System applies ship reveal for that entry, then the System sets `revealed` on P’s visibility map only for land tile keys that share a cell-grid orthogonal neighbor with at least one water tile key stored under `tileKeysByRegionAndProvince[R][L]`, where `L` is the **local** sea zone id for S (strip a leading `R|` prefix from S’s topology node id when present).
-- Given the same entry, when a land tile in a province adjacent to S in topology is not orthogonally adjacent to any water cell of S on the grid, then the System leaves that land tile’s visibility for P unchanged (typically `unknown` in the New World on first contact).
+- Given fleet owner P and successful naval movement that ends in sea zone S in region R, when the System applies ship reveal for that entry, then the System sets `revealed` / `fullyVisible` on P’s visibility map for land tile keys that share a cell-grid orthogonal neighbor with at least one water tile key stored under `tileKeysByRegionAndProvince[R][L]`, where `L` is the **local** sea zone id for S (strip a leading `R|` prefix from S’s topology node id when present).
+- Given the same entry, when a land tile in a province adjacent to S in topology is not orthogonally adjacent to any water cell of S on the grid, then the System leaves that land tile’s visibility for P unchanged (typically `unknown` in the New World on first contact) — **unless** P’s leader is `henry`, in which case land tiles orthogonally adjacent to the published coastal ring (one further step inland) are also set `fullyVisible` ([leader-bonuses](leader-bonuses), [DR-20261113-18](dr-20261113-18)).
 - Given a naval move into S that is rejected or not executed, when movement resolution finishes, then the System does not apply ship reveal from that failed order for P.
 
 ---
@@ -288,6 +288,11 @@ Empires of the Sea resolves one engagement per defending faction whenever fleets
 
 Both aggregate over the side's hulls.
 
+*Leader.* After hull aggregation (and rations), multiply the side's strength by
+its GP leader's naval multiplier when published — `de_ruyter` → `1.15`, other
+keys → `1.0` ([leader-bonuses](leader-bonuses) § Bonus Table,
+[DR-20261113-18](dr-20261113-18)).
+
 *Difficulty.* At any level other than `normal`, a rival side's strength is
 multiplied by the level's percentage when it meets the human crown, after its
 rations and before the share ([ruleset-config](ruleset-config) § Difficulty;
@@ -369,7 +374,7 @@ current product contract: trade/transport interception uses hardcoded constants 
 
 - Given two opposing fleets **at sea** with known ship stats (FRP, RNG, ARM, HULL, MV) and medals occupy the same sea zone and a naval battle is triggered  
   When the System computes naval combat strength and resolves the battle  
-  Then the System uses the aggregation and durability formulas in this document (including RNG weighting and HULL × (1 + ARM/10)), applies tech modifiers as specified in related specs (leader bonuses do not apply to naval combat; see [leader-bonuses](leader-bonuses) § When Bonuses Apply), and produces deterministic outcomes (winner, casualties, and possible retreats) for identical inputs across multiple runs. Fleets in port do not participate in naval combat.
+  Then the System uses the aggregation and durability formulas in this document (including RNG weighting and HULL × (1 + ARM/10)), applies tech modifiers as specified in related specs, and applies a leader naval multiplier only when that side's `leaderKey` publishes one ([leader-bonuses](leader-bonuses) § Bonus Table — `de_ruyter` ×1.15; other keys ×1.0), and produces deterministic outcomes (winner, casualties, and possible retreats) for identical inputs across multiple runs. Fleets in port do not participate in naval combat.
 
 - Given a naval engagement after movement where only faction **A** moved a fleet into the contested sea zone and faction **B** is not on Patrol or Blockade there  
   When the System builds the battle context for resolution per naval-combat-resolution _(CT program spec; out of wiki scope)_  
