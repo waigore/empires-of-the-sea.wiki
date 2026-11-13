@@ -1,8 +1,10 @@
 # Evidence — issue #489
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/489
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/538 (merged, works purse);
-  https://github.com/waigore/empires-of-the-sea/pull/537 (merged, lock-recovery)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/549 (open, survey kept on
+  `earn`); https://github.com/waigore/empires-of-the-sea/pull/538 (merged, works
+  purse); https://github.com/waigore/empires-of-the-sea/pull/537 (merged,
+  lock-recovery)
 - Platform(s) exercised: macOS arm64, headless Godot 4.7.2. AI-only.
 
 ## Expected
@@ -74,3 +76,85 @@ can feed its army or its workers, not both. That is the same cargo gate
 [#530](https://github.com/waigore/empires-of-the-sea/issues/530) describes.
 Acceptance clause 1 (a peaceful court musters within a few turns of peace) is
 still unproven.
+
+## The income chain, measured end to end (e5f1148 + #549)
+
+The cargo gate [#530](https://github.com/waigore/empires-of-the-sea/issues/530)
+is closed on today's `main`: `TradeCargo.capacity` is positive on 175-200 of
+200 turns for Portugal, the United Provinces, England, France and Spain (Sweden
+holds no hull at all). The starvation that remains is upstream of cargo.
+
+### 1. Nothing is ever prospected, so no mine is ever built
+
+Seed 1500 / Standard / 200 turns, `--ai=full`, `main` at `e5f1148`. Prospected
+tiles on owned land and riches mines, every sampled turn:
+
+```text
+                    t20  t40  t80  t120      riches mines (all turns)
+  Spain               0    0    0     0      0
+  England             0    0    0     0      0
+  France              0    0    0     0      0
+  Portugal            0    0    0     0      0
+  United Provinces    0    0    0     0      0
+  Sweden              2    2    2     2      0
+```
+
+`MapPlayCivilianAi._keep_extraction` (the `earn` filter shipped in #538) kept
+only orders whose tile names a resource. A `prospect` order never names one —
+the deposit is hidden until the Explorer digs — so the order was dropped after
+the plan was made and the Explorer stood on the same tile for the campaign.
+`AiCivilianPlanner` reported the order; `apply` never saw it.
+
+**#549** keeps `prospect` in that filter, with the extraction the works purse
+funds. Same seed and run:
+
+```text
+  prospected tiles, t120    before -> after
+  Spain                        0 -> 1
+  England                      0 -> 0
+  France                       0 -> 0
+  Portugal                     0 -> 93
+  United Provinces             0 -> 89
+  Sweden                       2 -> 5
+  ai-bench (200 turns)        3,862.21 both sides, funded 69.73
+```
+
+### 2. Why England and France stay at zero
+
+Their one Explorer lands on a coast it has **not charted** (the voyage's own
+"one blind step into the unknown"). `AiExplorerWork._goal` walks only toward an
+unsurveyed tile on the court's own land or toward a **known** province with
+unknown ground; for a court that owns no New World land and whose landing
+province is unknown, both branches answer `(-1, -1)` and the unit takes no order.
+
+```text
+England  Explorer unit 4  tile (29, 30)  tile-owner 4  province known false  goal (-1, -1)
+France   Explorer unit 8  tile (60, 47)  tile-owner 14 province known false  goal (-1, -1)
+Spain    Explorer unit 1  tile (44, 13)  tile-owner 17 province known false  goal (-1, -1)
+```
+
+That is the next defect on this chain and is not fixed here.
+
+### 3. Riches are New World-only ground, and no court holds any
+
+`MapCatalog.resource_table()` scopes every treasury commodity to the New World
+(`gold`, `silver`, `gems`, `diamonds`, `spices`: `"scope": "nw"`), so the Old
+World pays no mine at all — a court's home income is **sales only**. Measured
+owned riches tiles at turn 41 (after conquests):
+
+```text
+  Old World: Spain 0, England 0, France 0, Portugal 0, United Provinces 0, Sweden 0
+  New World: Portugal 0 (232 tiles), United Provinces 1 silver (113 tiles)
+```
+
+So even a perfect survey pays almost nothing on seed 1500: there is one riches
+tile in the world and it sits in a colony nobody digs. Raising rival income
+beyond sales still needs the rules decision the earlier comments describe
+(per-province tax, a cheaper merchant hull, or guaranteed riches on owned land).
+
+### Where that leaves acceptance clause 1
+
+A peaceful court still does not muster: Portugal and the United Provinces are at
+peace from t2, hold 8 and 7 regiments, and settle at 27-290 ducats against the
+500 cash floor that opens the hire and muster purses. The silence and the ledger
+freeze the issue was filed for are fixed; the muster is blocked on section 3.
