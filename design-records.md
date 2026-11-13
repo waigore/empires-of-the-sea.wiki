@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-23](dr-20261113-23) | The home squadron puts to sea for the trade war | Rival naval policy: the seat's squadron sorties to work an enemy coast, and keeps the harbour while a hostile is beside it | accepted |
 | [DR-20261113-22](dr-20261113-22) | Money first at war, growth at peace | AI priority: the war chest is held at war; a court at peace keeps earning its own | accepted |
 | [DR-20261113-21](dr-20261113-21) | A delivered order is news | Gazette: the crown's own Build/work deliveries print the turn they land | accepted |
 | [DR-20261113-20](dr-20261113-20) | A rival's weight waits for the watch to close | Intel: a sighted rival's strength is earned by watching her across a turn | accepted |
