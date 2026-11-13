@@ -36,7 +36,7 @@ publishes **earn** below it, **spend** at or above it. On `earn` the income plan
 (voyages, sales, extraction works, prizes), research funds only the surplus and the market
 bids only the surplus; defence is untouched, and a court on `earn` may open a Passage
 voyage even on a war footing, never detaching an army already fighting on its own soil and
-always keeping one regiment at the seat. Hires and new wars are not deferred
+always keeping one regiment at the seat. Hires and new wars are not deferred by the goal
 (DR-20261113-22). The goal is a priority, never a legality gate.
 
 The war footing is read next (DR-20261113-15). A court reads **one war footing a turn**

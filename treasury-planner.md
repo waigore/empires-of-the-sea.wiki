@@ -20,9 +20,9 @@ spend keeps that reserve back: research steps its funding preset down to what th
 carries above the reserve, and the auction bids only the surplus above it. The income
 planners lead instead: Passage voyages, market sales of stock above the reserve, extraction
 works, and prizes. A court at or above its reserve reads **spend** and trades as published.
-Hiring and new wars are not deferred: a peaceful court that cannot hire its merchants and
-builders loses the deeds and works that pay it, and the proxy measured that at 882 against
-3,135 (DR-20261113-22).
+Hiring and new wars are not deferred by the goal: a peaceful court that cannot hire its
+merchants and builders loses the deeds and works that pay it, and the proxy measured that
+freeze at 882 against 3,135 (DR-20261113-22).
 
 ## Architecture / implementation
 
