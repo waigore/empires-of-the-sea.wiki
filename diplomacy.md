@@ -192,6 +192,7 @@ For **Minor/Tribe targets**, add:
 - `Declare War` is selected when the order is legal, the pair is off its war-declaration cooldown, the relation score is at or below the court's **relation ceiling**, and `warDesireScore >= 51`.
 - The relation ceiling is `50` by default, shifted by personality and hidden agenda: warmonger `70`, peacemaker `30`.
 - While at war, `warDesireScore` below the court's **peace bar** — `50` shifted by the agenda's `peace_bias` (peacemaker `65`, warmonger `40`, isolationist `55`) — makes `Offer Peace` the preferred action ([DR-20261111-27](dr-20261111-27)).
+- A **peace cools the pair**: a court that concluded a white peace prices a *new* war against that court `40` desire lower for `24` turns, so a declaration is not undone at the 4-turn cooldown and repeated. The truce prices a new declaration only — a war in progress is scored as published — and it is an AI appetite reading, not a rule the human court obeys ([DR-20261113-25](dr-20261113-25)).
 - The AI never resolves a decision the human must make: peace and overture offers toward the human court wait for the court UI. Declarations may target the human.
 - War goals remain planner output; the planner emits `desiredTerritory` for trace and action scoring.
 

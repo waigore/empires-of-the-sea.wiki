@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-25](dr-20261113-25) | A peace cools the pair | AI diplomacy: a white peace leaves the pair below the declaration bar for 24 turns | accepted |
 | [DR-20261113-24](dr-20261113-24) | A court at war still studies | AI research: one standing study survives the war chest | accepted |
 | [DR-20261113-23](dr-20261113-23) | The home squadron puts to sea for the trade war | Rival naval policy: the seat's squadron sorties to work an enemy coast, and keeps the harbour while a hostile is beside it | accepted |
 | [DR-20261113-22](dr-20261113-22) | Money first at war, growth at peace | AI priority: the war chest is held at war; a court at peace keeps earning its own | accepted |

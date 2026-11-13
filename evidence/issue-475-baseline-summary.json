@@ -1,0 +1,925 @@
+{
+  "ai_live": -1,
+  "ai_mode": "full",
+  "campaign_over": false,
+  "leader": 1,
+  "resolved_turns": 200,
+  "result": "Campaign in progress.",
+  "rows": [
+    {
+      "agenda": "Warmonger",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 4,
+      "faction": 1,
+      "goal": "earn",
+      "headline": "war declared ×1 · production ×1",
+      "intent": "earning",
+      "last": {
+        "actions": {
+          "production": 1,
+          "war": 1
+        },
+        "events": [
+          "England declares war on France.",
+          "England sets 1 production runs."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 0,
+          "funded": 4,
+          "lines": [
+            "navy.sortie u93 hull 1/1 funded",
+            "defend.seat u90 regiment 1/1 funded",
+            "muster.line u85 treasury 434/2400, regiment 0/1, labour 1/1 deferred",
+            "war.press u65 orders 1/1 funded",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 0/1, civilian 1/1, orders 0/1 deferred",
+            "research.study u50 treasury 0/50 deferred",
+            "peace.window u35 orders 0/1 deferred"
+          ],
+          "ranked": 8,
+          "rows": [
+            {
+              "claim": {
+                "hull": 1
+              },
+              "cost": {
+                "hull": 1
+              },
+              "domain": "naval",
+              "id": "navy.sortie",
+              "status": "funded",
+              "utility": 93
+            },
+            {
+              "claim": {
+                "regiment": 1
+              },
+              "cost": {
+                "regiment": 1
+              },
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 0,
+                "treasury": 434
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "regiment": 1,
+                "treasury": 1966
+              },
+              "status": "deferred",
+              "utility": 85
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "status": "funded",
+              "utility": 65
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "civilian": 1,
+                "hull": 0,
+                "orders": 0
+              },
+              "cost": {
+                "civilian": 1,
+                "hull": 1,
+                "orders": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "shortfall": {
+                "hull": 1,
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "claim": {
+                "treasury": 0
+              },
+              "cost": {
+                "treasury": 50
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 50
+              },
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "claim": {
+                "orders": 0
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 35
+            }
+          ]
+        },
+        "phase": "war"
+      },
+      "leader": "Victoria",
+      "name": "England",
+      "phase": "war",
+      "plans": true,
+      "posture": "at war",
+      "power": 163,
+      "profile": "normal",
+      "progress": 0.419354838709677,
+      "provinces_new": 0,
+      "provinces_old": 13,
+      "provinces_total": 13,
+      "rank": 1,
+      "regiments": 3,
+      "reserve": 2400,
+      "ships": 3,
+      "stock": 98,
+      "strength": 18,
+      "techs": 19,
+      "treasury": 515,
+      "wars": [
+        "Carib",
+        "Denmark",
+        "Portugal",
+        "Scotland",
+        "Tlaxcala"
+      ],
+      "workers": 4
+    },
+    {
+      "agenda": "Envy",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 3,
+      "faction": 0,
+      "goal": "earn",
+      "headline": "held station, no orders",
+      "intent": "earning",
+      "last": {
+        "actions": {},
+        "events": [],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 0,
+          "funded": 4,
+          "lines": [
+            "muster.line u70 treasury 304/2400, regiment 1/1, labour 1/1 deferred",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 1/1, civilian 1/1 funded",
+            "research.study u50 treasury 0/50 deferred",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 6,
+          "rows": [
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 304
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "treasury": 2096
+              },
+              "status": "deferred",
+              "utility": 70
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "cost": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "status": "funded",
+              "utility": 50
+            },
+            {
+              "claim": {
+                "treasury": 0
+              },
+              "cost": {
+                "treasury": 50
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 50
+              },
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace"
+      },
+      "leader": "Isabella I",
+      "name": "Spain",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 143,
+      "profile": "normal",
+      "progress": 0.419354838709677,
+      "provinces_new": 0,
+      "provinces_old": 13,
+      "provinces_total": 13,
+      "rank": 2,
+      "regiments": 1,
+      "reserve": 500,
+      "ships": 2,
+      "stock": 144,
+      "strength": 3,
+      "techs": 15,
+      "treasury": 358,
+      "wars": [],
+      "workers": 10
+    },
+    {
+      "agenda": "Tech Thief",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 5,
+      "faction": 4,
+      "goal": "earn",
+      "headline": "held station, no orders",
+      "intent": "earning",
+      "last": {
+        "actions": {},
+        "events": [],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 0,
+          "funded": 5,
+          "lines": [
+            "muster.line u70 treasury 255/2400, regiment 1/1, labour 1/1 deferred",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 1/1, civilian 1/1 funded",
+            "research.study u45 funded",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 6,
+          "rows": [
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 255
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "treasury": 2145
+              },
+              "status": "deferred",
+              "utility": 70
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "cost": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "status": "funded",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 45
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace"
+      },
+      "leader": "Michiel de Ruyter",
+      "name": "United Provinces",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 136,
+      "profile": "normal",
+      "progress": 0.32258064516129,
+      "provinces_new": 0,
+      "provinces_old": 10,
+      "provinces_total": 10,
+      "rank": 3,
+      "regiments": 6,
+      "reserve": 500,
+      "ships": 2,
+      "stock": 50,
+      "strength": 26,
+      "techs": 3,
+      "treasury": 273,
+      "wars": [],
+      "workers": 10
+    },
+    {
+      "agenda": "Isolationist",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 3,
+      "faction": 2,
+      "goal": "earn",
+      "headline": "peace ×1",
+      "intent": "earning",
+      "last": {
+        "actions": {
+          "peace": 1
+        },
+        "events": [
+          "Peace is concluded with England."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 0,
+          "funded": 5,
+          "lines": [
+            "peace.window u100 orders 1/1 funded",
+            "defend.seat u90 regiment 1/1 funded",
+            "muster.line u85 treasury 254/2400, regiment 0/1, labour 1/1 deferred",
+            "navy.sortie u60 hull 1/1 funded",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 0/1, civilian 1/1, orders 0/1 deferred",
+            "research.study u45 funded",
+            "war.press u0 orders 0/1 deferred"
+          ],
+          "ranked": 8,
+          "rows": [
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {
+                "regiment": 1
+              },
+              "cost": {
+                "regiment": 1
+              },
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 0,
+                "treasury": 254
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "regiment": 1,
+                "treasury": 2146
+              },
+              "status": "deferred",
+              "utility": 85
+            },
+            {
+              "claim": {
+                "hull": 1
+              },
+              "cost": {
+                "hull": 1
+              },
+              "domain": "naval",
+              "id": "navy.sortie",
+              "status": "funded",
+              "utility": 60
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "civilian": 1,
+                "hull": 0,
+                "orders": 0
+              },
+              "cost": {
+                "civilian": 1,
+                "hull": 1,
+                "orders": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "shortfall": {
+                "hull": 1,
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 45
+            },
+            {
+              "claim": {
+                "orders": 0
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace"
+      },
+      "leader": "Napoleon",
+      "name": "France",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 113,
+      "profile": "normal",
+      "progress": 0.32258064516129,
+      "provinces_new": 0,
+      "provinces_old": 10,
+      "provinces_total": 10,
+      "rank": 4,
+      "regiments": 1,
+      "reserve": 2400,
+      "ships": 2,
+      "stock": 70,
+      "strength": 3,
+      "techs": 5,
+      "treasury": 269,
+      "wars": [
+        "Scotland"
+      ],
+      "workers": 4
+    },
+    {
+      "agenda": "Backstabber",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 5,
+      "faction": 3,
+      "goal": "earn",
+      "headline": "production ×1",
+      "intent": "earning",
+      "last": {
+        "actions": {
+          "production": 1
+        },
+        "events": [
+          "Portugal sets 1 production runs."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 0,
+          "funded": 5,
+          "lines": [
+            "navy.sortie u100 hull 1/1 funded",
+            "peace.window u100 orders 1/1 funded",
+            "defend.seat u90 regiment 1/1 funded",
+            "muster.line u85 treasury 254/2400, regiment 0/1, labour 1/1 deferred",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 0/1, civilian 1/1, orders 0/1 deferred",
+            "research.study u45 funded",
+            "war.press u0 orders 0/1 deferred"
+          ],
+          "ranked": 8,
+          "rows": [
+            {
+              "claim": {
+                "hull": 1
+              },
+              "cost": {
+                "hull": 1
+              },
+              "domain": "naval",
+              "id": "navy.sortie",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {
+                "regiment": 1
+              },
+              "cost": {
+                "regiment": 1
+              },
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 0,
+                "treasury": 254
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "regiment": 1,
+                "treasury": 2146
+              },
+              "status": "deferred",
+              "utility": 85
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "civilian": 1,
+                "hull": 0,
+                "orders": 0
+              },
+              "cost": {
+                "civilian": 1,
+                "hull": 1,
+                "orders": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "shortfall": {
+                "hull": 1,
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 45
+            },
+            {
+              "claim": {
+                "orders": 0
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "war"
+      },
+      "leader": "Henry the Navigator",
+      "name": "Portugal",
+      "phase": "war",
+      "plans": true,
+      "posture": "at war",
+      "power": 126,
+      "profile": "normal",
+      "progress": 0.290322580645161,
+      "provinces_new": 0,
+      "provinces_old": 9,
+      "provinces_total": 9,
+      "rank": 5,
+      "regiments": 6,
+      "reserve": 2400,
+      "ships": 2,
+      "stock": 118,
+      "strength": 26,
+      "techs": 9,
+      "treasury": 302,
+      "wars": [
+        "England"
+      ],
+      "workers": 10
+    },
+    {
+      "agenda": "Peacemaker",
+      "alive": false,
+      "alliances": 0,
+      "civilians": 0,
+      "faction": 5,
+      "goal": "earn",
+      "headline": "held station, no orders",
+      "intent": "earning",
+      "last": {
+        "actions": {},
+        "events": [],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 1,
+          "funded": 4,
+          "lines": [
+            "muster.line u70 treasury 256/2400, regiment 1/1, labour 1/1 deferred",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 hull 0/1, civilian 0/1 blocked (no harbour)",
+            "research.study u45 funded",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 5,
+          "rows": [
+            {
+              "claim": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 256
+              },
+              "cost": {
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "treasury": 2144
+              },
+              "status": "deferred",
+              "utility": 70
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "no harbour",
+              "claim": {},
+              "cost": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "shortfall": {
+                "civilian": 1,
+                "hull": 1
+              },
+              "status": "blocked",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 45
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace"
+      },
+      "leader": "Gustavus Adolphus",
+      "name": "Sweden",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 0,
+      "profile": "normal",
+      "progress": 0.0,
+      "provinces_new": 0,
+      "provinces_old": 0,
+      "provinces_total": 0,
+      "rank": 6,
+      "regiments": 0,
+      "reserve": 500,
+      "ships": 0,
+      "stock": 41,
+      "strength": 0,
+      "techs": 2,
+      "treasury": 256,
+      "wars": [],
+      "workers": 10
+    }
+  ],
+  "run": 0,
+  "seed": 1500,
+  "turn": 201,
+  "winner": -1,
+  "year": 1800
+}

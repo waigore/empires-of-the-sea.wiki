@@ -15,6 +15,8 @@ Full AI scores and emits **diplomatic orders**: overtures, alliances, breaks, wa
 
 **War desire:** computed score gated by agenda max-relation thresholds and target bonuses (weaker neighbor / ally for backstabber). Improve-relations desire is the peaceful counterpart. A weak target's wardens are priced in: every Great Power a declaration would call to the victim's aid — embassy holders and deed holders alike — costs −8, capped at −24 ([DR-20261110-20](dr-20261110-20)), so a Minor Nation or Tribe whose land a crown has bought is the harder war.
 
+**Truce:** a pair that just signed a peace carries one: war desire against that court runs `40` points lower for `24` turns after the peace (`AiPeaceStance.TRUCE_TURNS`), so the 4-turn declaration cooldown cannot be spent re-declaring a war the court was just white-peaced out of ([DR-20261113-25](dr-20261113-25)). The term prices a new declaration only; a war in progress reads its full desire.
+
 **Reading the chart:** the unit terms of the score are the court's own reading of the docket ([DR-20261112-09](dr-20261112-09)), and the commodity term — +5 per target commodity the attacker holds none of, capped at +15 — counts only provinces that court has charted at `fogged` or better ([DR-20261113-03](dr-20261113-03)). An unseen colony therefore adds nothing to the need. Ownership, province counts and the intervention risk stay published; difficulty never widens the reading.
 
 **Overture policies (seed):** decay-aware timing; embassy-kickback valuation; favoured-trading-partner competition.
