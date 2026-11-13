@@ -17,8 +17,8 @@ cannot be bought without an army, and the army cannot be bought without income
 reserve the court must hold — at war, the muster it is saving for while under
 `army.regiment_target`; at peace, `economy.min_treasury` alone — and every deferrable
 spend keeps that reserve back: the auction bids only the surplus above it, and research
-reads the court's own cash floor rather than the muster reserve, keeping one standing
-study at the cheapest preset when it sits at that floor ([DR-20261113-24](dr-20261113-24)).
+keeps one standing study at Low above half its cash floor when the reserve cannot pay the
+cheapest preset ([DR-20261113-24](dr-20261113-24)).
 The income planners lead instead: Passage voyages, market sales of stock above the reserve, extraction
 works, and prizes. A court at or above its reserve reads **spend** and trades as published.
 Hiring and new wars are not deferred by the goal: a peaceful court that cannot hire its

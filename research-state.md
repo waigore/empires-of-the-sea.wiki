@@ -84,16 +84,17 @@ During Research (after pre-Research spy-resolution), each rival GP with at least
 
 ## AI standing study ([DR-20261113-24](dr-20261113-24))
 
-A rival court's research policy reads its **own cash floor** (`economy.min_treasury`),
-never the money-first muster reserve: the reserve is a saving target the army planner
-enforces at muster time, and a purse parked at the 500 floor never reaches the 2,400
-muster, so a shared reading froze every war-time court on the opening tech set.
+A rival court's surplus preset still reads the **money-first reserve**, but one
+standing study is the bounded exception: a purse parked at the 500 cash floor never
+reaches the 2,400 muster, so reading only the reserve froze every war-time court on the
+opening tech set.
 
-- The published preset steps down to what the purse carries above that floor.
-- When the surplus cannot pay the cheapest preset, the first slot that already holds a
+- The published preset steps down to what the purse carries above the reserve.
+- When the reserve cannot pay the cheapest preset, the first slot that already holds a
   tech (or the first slot filled that turn) keeps one **standing study** at **Low**
   (50 gold for 100 RP); every other slot stays at `none`.
-- The standing study may dip below the cash floor but never below **half** of it.
+- The standing study may dip below the court's `economy.min_treasury` but never below
+  **half** of it.
 
 Presets, gold and RP rates, the research phase's own treasury floor and every player
 rule are unchanged; only the AI's purse reading moves.
