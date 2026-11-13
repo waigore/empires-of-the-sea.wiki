@@ -80,9 +80,28 @@ through the same `ArmyTraining.recruit` the human drill yard uses, paying the
 same treasury, material inputs and one peasant. The muster is throttled by the
 growth stage: a court musters only while under `army.regiment_target` (8)
 regiments, plus `army.war_extra` (4) at war, and only if it still holds
-`army.min_treasury` (1,000 ducats) and `army.min_peasants` (3) peasants after
+`army.min_treasury` (400 ducats) and `army.min_peasants` (3) peasants after
 paying. A court at war arms up past its peace target; a poor court builds its
-economy first. The pool it draws on is thinned by rival worker training, which
+economy first.
+
+*Provisioning.* A court under its target holds the material row of the line it
+is **saving for** — the strongest pattern its purse could pay for today, else the
+cheapest line its techs and fields open — even while the muster itself is still
+illegal, so a war chest one levy short still keeps the fabric that levy needs.
+The same war chest is read as a floor by every discretionary spend (worker
+training, civilian training, deeds, the auction and the study), not just the
+auction, so a court saving for a muster cannot spend itself one ducat short of
+it. The war chest is only kept once the purse already holds the cheapest line's
+own price: a poorer court keeps its ordinary cash floor and grows — research and
+works first — instead of freezing every spend behind a muster it cannot reach.
+
+*The seat.* The Home Army always stands in the court's capital
+([military-armies](military-armies) § Home Army). When a lost capital
+reassigns the court, the Home Army moves with it; a court whose Home Army died
+with the old seat reforms an empty one at the new, because the standard is
+never deleted. Either way the muster can land again at once.
+
+The pool it draws on is thinned by rival worker training, which
 keeps one peasant in the fields exactly so this muster can continue
 ([DR-20261111-06](dr-20261111-06), [workers-and-population](workers-and-population)
 § Rival training throttle). A rival with no resolved ledger musters nothing, the human court
