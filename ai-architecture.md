@@ -35,8 +35,8 @@ regiment keeps the seat. Defence is untouched (a hostile host on its own land ke
 Home Army home). At or above the reserve the court reads **spend** and plays as
 published. The goal is a priority, not a legality gate: every order still passes its own
 rules check, and the observer prints `earning` / `spending` beside the war footing.
-Hiring and new wars are **not** deferred: the proxy measured that freeze at 882 against
-3,135 (DR-20261113-22).
+Hiring and new wars are **not** deferred by the goal: the proxy measured a peace-time
+freeze at 882 against 3,135 (DR-20261113-22).
 
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
 own court's chart. An overseas voyage lands on a charted coast and sails charted
