@@ -159,7 +159,7 @@ production — and no holds for an overseas voyage either (the #476/#497 chain).
 
 Spain is the exception (two hulls that never leave the seat) and still never
 musters: its income is ~15 gold a turn, so capacity is a necessary but not
-sufficient condition.
+sufficient condition. Filed as [#530](https://github.com/waigore/empires-of-the-sea/issues/530).
 
 ## Diagnosis
 
