@@ -24,8 +24,8 @@ For the **current product ruleset**, all trained-worker luxury consumption is mo
 | **Raw materials** | timber, iron, wool, cotton, coal, copper, tin, sugarCane, tobacco, furs, horses |
 | **Manufactured** | lumber, castIron, fabric, refinedSugar, cigars, furHats, steel, paper, bronze |
 | **Luxury** | _None in current product (reserved tag); luxuries are represented by manufactured refinedSugar, cigars, furHats consumed per [workers-and-population](workers-and-population)._ |
-| **Riches** | gold, silver, gems, diamonds |
-| **Advanced** | spices |
+| **Riches** | gold, silver, gems, diamonds, spices |
+| **Advanced** | _None in current product (reserved tag); spices is a rich per [DR-20261113-13](dr-20261113-13)._ |
 
 Ids are stable strings or enum values (e.g. `grain`, `castIron`). Implementation uses a single canonical list so logic and UI share the same set.
 
@@ -33,9 +33,9 @@ Ids are stable strings or enum values (e.g. `grain`, `castIron`). Implementation
 
 ## Riches and treasury
 
-Riches (gold, silver, gems, diamonds) convert to treasury each turn in a dedicated phase after extraction. Per-unit base price: other riches have base price inversely related to scarcity (spawn weight). Spawn weights and base prices are defined in ruleset config; riches-to-treasury phase applies them.
+Riches (gold, silver, gems, diamonds, spices) convert to treasury each turn in a dedicated phase after extraction. They are **not traded** on the world market ([world-market](world-market) § Tradeable commodities; Imperialism II; [DR-20261113-13](dr-20261113-13)). Per-unit base price: mineral riches have base price inversely related to scarcity (spawn weight). Spawn weights and base prices are defined in ruleset config; riches-to-treasury phase applies them.
 
-**Spices is an advanced good ([DR-20261110-09](dr-20261110-09)).** `spices` sits in the **Advanced** category, not the riches set: it prices at a fixed **50** and also clears with the riches in the treasury phase, but it **trades** on the world market like any other good ([world-market](world-market) § Tradeable commodities). A crown that grows spices may sell it, and its stockpile never falls into a wallet nothing can reach.
+**Spices** is the lowest-valued rich at a fixed **50** per unit (visible spice orchards; no prospecting). It clears only through the riches-to-treasury phase — never as a Market bid or offer.
 
 ---
 
@@ -104,6 +104,6 @@ By **permanent game design**, each player’s **central stockpile** is **unbound
 - Given the same ruleset and the System queries `defaultMarketPriceForCommodityId(commodityId)` for any id that is neither a raw-resource id (i.e. an entry on the `Resource` enum) nor a manufactured-commodity id enumerated under § Manufactured base prices (for example `'gold'` or `'not_a_commodity'`)  
   When the call evaluates the catalog  
   Then the System returns `null` (no catalog-published default price) and does not raise — riches are intentionally excluded from the trade-side catalog default because they convert to treasury in a dedicated phase rather than clearing on the world market
-- Given the System queries the base price of `'spices'` ([DR-20261110-09](dr-20261110-09))  
+- Given the System queries the base price of `'spices'` ([DR-20261113-13](dr-20261113-13))  
   When the call evaluates the catalog  
-  Then the System returns the fixed **50** and `spices` is admitted as a tradeable advanced commodity (not a rich)
+  Then the System returns the fixed **50**, `spices` is categorised as a rich, and trade orders for it are rejected (`trade_order_riches_excluded`)

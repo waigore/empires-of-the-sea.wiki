@@ -1,5 +1,10 @@
 # Design Changelog
 
+## DR-20261113-13 — Spices are riches, never traded
+- **Change:** `spices` returns to the **riches** set with gold, silver, gems and diamonds — **not traded** on the world market; clears to treasury at the fixed **50** only (Imperialism II). Advanced is empty/reserved. Supersedes the spices clause of [DR-20261110-09](dr-20261110-09).
+- **Impact:** [commodity-catalog](commodity-catalog) § Categories, § Riches and treasury; [world-market](world-market) § Tradeable commodities, acceptance; `CommodityCatalog`, market seed/sell tests.
+- **Record:** [DR-20261113-13](dr-20261113-13)
+
 ## DR-20261113-12 — English is the only supported language
 - **Change:** **English is the only supported language.** The shipped game — UI, court dialogue, consent prompts, and despatch copy — is English; other locales are out of scope. Stable content keys remain; `DialogueLocale` always returns the authored English. Shipped `.po` files, OS-tongue follow, and the tongue picker are removed. Wiki [Home](Home) carries a prominent language callout. Supersedes the multi-tongue shipping path in [DR-20261113-06](dr-20261113-06)–[11](dr-20261113-11) (prompt *keys* from [DR-20261113-10](dr-20261113-10) remain).
 - **Impact:** [Home](Home); [dialogue-content-and-yarn](dialogue-content-and-yarn) § Localization; [dialogue-and-mood](dialogue-and-mood); code PR [#421](https://github.com/waigore/empires-of-the-sea/pull/421); `docs/{dialogue,deferred}.md`.

@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-13](dr-20261113-13) | Spices are riches, never traded | World market: spices follow Imperialism II riches rules | accepted |
 | [DR-20261113-12](dr-20261113-12) | English is the only supported language | Localization: English-only product scope | accepted |
 | [DR-20261113-11](dr-20261113-11) | The Dutch court ships | Dialogue: the third tongue, and what a dropped file buys without code | superseded by DR-20261113-12 |
 | [DR-20261113-10](dr-20261113-10) | The prompt answers in the reader's tongue | Dialogue: the consent prompts' words, keyed like the court's lines | superseded by DR-20261113-12 (keys remain) |
@@ -117,7 +118,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 | [DR-20261110-12](dr-20261110-12) | The difficulty layer: rival stores and the rival's edge in the field | Ruleset difficulty layer | accepted |
 | [DR-20261110-11](dr-20261110-11) | Siege lanes in Quick Battle: the wall, the sortie and the gun | Siege wall lanes and gun loss | accepted |
 | [DR-20261110-10](dr-20261110-10) | Trade words on the world price: pacts, boycotts, subsidy steps | Trade diplomacy against the shop-counter market | accepted |
-| [DR-20261110-09](dr-20261110-09) | Deeds yet to run and spices in the crown's hand | Purchased-land deeds and crown-held spices | accepted |
+| [DR-20261110-09](dr-20261110-09) | Deeds yet to run and spices in the crown's hand | Purchased-land deeds and crown-held spices | deed arm superseded by DR-20261110-29; spices by DR-20261113-13 |
 | [DR-20261110-08](dr-20261110-08) | The courts sell direct: Minor and Tribe market offers | Minor/Tribe market offers | accepted |
 | [DR-20261110-07](dr-20261110-07) | The spy's despatch: what a shadowed court reveals | Spy court reports | accepted |
 | [DR-20261110-06](dr-20261110-06) | The chart opens mid-age: advanced starts in this product | Advanced start presets | accepted |
