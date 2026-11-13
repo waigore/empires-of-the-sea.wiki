@@ -1,0 +1,59 @@
+ai_vs_ai --turns=200 --seed=1500 --size=1 --ai=full  (Godot 4.7.2 headless, macOS arm64)
+wall clock 216.65 s for 200 resolved turns, six planning courts (1.08 s/turn)
+
+== turn 3, Spain (at war: war.press + peace.window in the ledger) ==
+turn 3  Spain  goal=spend reserve=2400 treasury=2556
+    defend.seat u90 regiment 1/1 funded
+    muster.line u85 treasury 1100/2400, regiment 0/1, labour 1/1 deferred
+    war.press u65 orders 1/1 funded
+    navy.sortie u60 hull 1/1 funded
+    economy.production u55 labour 1/1 funded
+    colonise.new_world u50 deferred (peace.window)
+    expedition.voyage u75 funded
+    expedition.explorer u60 civilian 1/1 funded
+    expedition.hull u60 hull 1/1 funded
+    research.study u45 funded
+    peace.window u35 orders 0/1 deferred
+
+== turn 20, France (Napoleon, military weight 3) vs England (Victoria) ==
+turn 20  France  goal=earn reserve=2400 treasury=276
+    defend.seat u90 regiment 1/1 funded
+    peace.window u100 orders 1/1 funded
+    muster.line u85 treasury 261/2400, regiment 0/1, labour 1/1 deferred
+    navy.sortie u60 hull 1/1 funded
+    economy.production u55 labour 1/1 funded
+    colonise.new_world u50 deferred (expedition.hull (hull 0/1))
+    expedition.voyage u75 funded
+    expedition.hull u60 hull 0/1 deferred
+    expedition.explorer u60 civilian 1/1 funded
+    research.study u45 funded
+    war.press u0 orders 0/1 deferred
+
+turn 20  England  goal=earn reserve=2400 treasury=1034
+    peace.window u100 orders 1/1 funded
+    defend.seat u90 regiment 1/1 funded
+    navy.build u90 hull 1/1 funded
+    muster.line u85 treasury 839/2400, regiment 0/1, labour 1/1 deferred
+    economy.production u55 labour 1/1 funded
+    colonise.new_world u50 deferred (expedition.hull (hull 0/1))
+    expedition.voyage u75 funded
+    expedition.explorer u60 civilian 1/1 funded
+    expedition.hull u60 hull 0/1 deferred
+    research.study u45 funded
+    war.press u0 orders 0/1 deferred
+
+== colonise.new_world ranked on every court-turn (never absent) ==
+  Spain     funded  81  deferred 119
+  England   funded   0  deferred 200
+  France    funded   3  deferred 197
+  Portugal  funded 182  deferred  18
+  UP        funded  63  deferred 137
+  Sweden    funded   0  deferred 200
+
+== funded share of top-level objectives (expedition children and peace.window excluded) ==
+  Spain     845/1324 = 64%
+  England   641/1400 = 46%
+  France    932/1397 = 67%
+  Portugal  882/1214 = 73%
+  UP        856/1333 = 64%
+  Sweden    787/1210 = 65%
