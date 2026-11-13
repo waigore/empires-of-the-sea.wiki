@@ -113,6 +113,17 @@ deferred**.
   and comparable named ledger events)
 - Raids the crown suffered or took as prize ([ships-and-naval](ships-and-naval)
   § Trade and Transport Interception)
+- Every Build/work delivery of the crown's own orders, printed on the turn the
+  order **resolves** — not the turn it was placed: a worker whose training
+  finished, a civilian engaged at the capital, a regiment mustered into the
+  Home Army, a hull launched onto the home fleet
+  ([workers-and-population](workers-and-population) § Phase placement). One
+  thick-voice line per delivery names the tier or unit (and the capital, for a
+  civilian, regiment or hull); a hull keeps the name it was christened with. An
+  order the turn could not keep is spoken to the court in the moment, never
+  printed here ([military-armies](military-armies) § Home Army,
+  [civilian-units](civilian-units) § Training,
+  [ships-and-naval](ships-and-naval) § Ship muster and the breaker's yard)
 
 ### Courts of interest
 

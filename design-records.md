@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-21](dr-20261113-21) | A delivered order is news | Gazette: the crown's own Build/work deliveries print the turn they land | accepted |
 | [DR-20261113-20](dr-20261113-20) | A rival's weight waits for the watch to close | Intel: a sighted rival's strength is earned by watching her across a turn | accepted |
 | [DR-20261113-19](dr-20261113-19) | Money first: the court earns before it spends | AI priority: income outranks every want but the victory | accepted |
 | [DR-20261113-18](dr-20261113-18) | Each crown's leader marks a different trade | Leaders: one historical primary bonus per Great Power | accepted |

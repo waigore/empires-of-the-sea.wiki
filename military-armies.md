@@ -28,6 +28,8 @@ Each Great Power has exactly one **Home Army**, analogous to the **Home Fleet**:
 
 - **Rivals muster ([DR-20261111-04](dr-20261111-04)).** A rival Great Power raises one line regiment a turn into its Home Army from its own ledger, at the same price as the human muster and under a growth-stage throttle — see [ai-architecture](ai-architecture) § Land reinforcement.
 
+- **A muster is a `BuildUnitOrder`.** A drill-yard order is queued in the Orders phase, paid and mustered into the Home Army in the Build/work pass at the turn's close (under the title the naming table gives it, [DR-20261111-18](dr-20261111-18)), and the standard marches with the next Orders phase. The crown's [Gazette](the-gazette) § Item catalog announces the muster the turn it lands; an order the turn cannot keep is refused at resolution and never printed ([workers-and-population](workers-and-population) § Phase placement).
+
 **Minors / Tribes / AI:** Use the same army container model in `WorldState`; composition and split/combine UI may be human-only. Until AI specs define army handling, non-human factions **may** use a deterministic implicit army layout (e.g. one army per province containing that faction’s regiments) implemented in logic — must not leave regiments without an army.
 
 ---

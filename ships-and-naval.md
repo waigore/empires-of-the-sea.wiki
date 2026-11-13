@@ -77,6 +77,7 @@ Every `ship_type_id` that appears in any `shipUnlockIds` entry in the global tec
 See [DR-20261109-01](dr-20261109-01).
 
 - **Launching a hull:** each ship takes **one peasant** from the pool at launch besides its build cost row above ([workers-and-population](workers-and-population) § Peasant reservation).
+- **Launch completion:** a launch is a `BuildUnitOrder` — queued in the Orders phase, paid and delivered at the capital slip in the Build/work pass at the turn's close, and she sails with the next Orders phase. The crown's [Gazette](the-gazette) § Item catalog announces the launch the turn it lands; an order the turn cannot keep is refused at resolution and never printed.
 - **Breaker's yard (Orders phase):** the owner may break up **one hull** of a fleet, in port or at sea. The hull is removed and **one peasant** returns to the pool; no materials or treasury are refunded. An emptied squadron retires (its marker leaves the map). Own colours only; refused once the campaign is decided or halted.
 - **Confirmation once:** breaking up a hull **asks once** — first tap arms and relabels, second tap scraps; an expired arm does nothing ([military-armies](military-armies) § Dismissing regiments).
 - **Public ship strength:** the ship term of the court docket is Σ FRP over the faction's hulls, the same public number shown beside land strength.
