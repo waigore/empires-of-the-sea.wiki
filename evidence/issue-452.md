@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/452
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/473 (merged — numeric
   strength, fogged `*`, `???`, observation clock + save), https://github.com/waigore/empires-of-the-sea/pull/478
-  (dossier no longer names an unread rival's hulls)
+  (merged — the dossier no longer names an unread rival's hulls)
 - Platform(s) exercised: Linux x86_64, Godot 4.7.2 — shared map/dossier code, no
   platform branch touched. Frames captured at desktop size (1280×720, camera
   ×1.4) from the same `MapScreen` the phone layout mounts.
