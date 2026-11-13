@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/497
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/513 (merged — the
   expedition package: parent/child claims and the muster gate);
-  https://github.com/waigore/empires-of-the-sea/pull/520 (open — a colonist
+  https://github.com/waigore/empires-of-the-sea/pull/520 (merged — a colonist
   ashore counts as the voyage under way, plus the ai-bench re-bind)
 - Design record: [DR-20261113-26](dr-20261113-26)
 - Platform(s) exercised: macOS arm64, headless Godot 4.7.2. AI-only.
@@ -73,16 +73,34 @@ ai-bench-gate OK: score 3808.69 ≥ baseline 3135.05, surface sha256:4589505fc6c
 Trace-only: a pre-change and post-change 200-turn run (same seed/size) diffed
 per court per turn — 0 action diffs across 200 turns.
 
-## Still open
+## Re-measured 2026-11-14 (after #520, #524)
 
-No New World **province** is owned at turn 200. The province comes from the
-Tribe colony chain (first contact → overtures → Join Empire), which the AI never
-completes; tracked on #476, not in T2's mechanism.
+200-turn full-AI, seed 1500 / Standard, `tools/ai_vs_ai.gd --ai=full`:
 
-Measured at turn 12 of the same run: five crowns have one colonist ashore in the
-New World and every crown owns 0 provinces there; by turn 201 the standings are
-unchanged (Portugal, at peace for all 200 turns, ends 7 Old World / 0 New
-World). A landing puts a civilian ashore; it does not found a province — New
-World foundation is not playable ([DR-20261109-04](dr-20261109-04)), and a
-purchased deed moves a tile, not a province owner. Acceptance clause 2 therefore
-stays open on #476.
+```text
+turn 201, resolved 200, no campaign winner
+United Provinces  old 19  new 0   Spain  old 14  new 0   France  old 11  new 0
+Portugal          old 10  new 0   England old 1  new 0   Sweden old  0  new 0
+action mix: production 355, work 153, peace 189, pursue 68, war 66, cargo 55,
+            attack 43, treaty 34, recruit 31, march 24, split 9, train 2
+            (no embark / cross / land / invade in 200 turns)
+```
+
+England and France each spend 71 / 43 court-turns at war with a New World Tribe
+(Tlaxcala, Carib, Maya, Taíno), so the war leg exists; no court ever boards an
+army for the far coast. The expedition itself is funded and sails (the
+`expedition.voyage` row appears in 994 court-turns of the earlier run), but a
+landing puts a civilian ashore — it does not found a province.
+
+## Re-scoped: the province arm is #476
+
+Acceptance clause 2 (≥1 New World province) is **re-scoped to #476**, as the
+issue's own comment proposed. The province is reachable only by conquest or a
+purchased deed: New World foundation is not playable
+([DR-20261109-04](dr-20261109-04)), a purchased deed moves a tile rather than a
+province owner, and a Tribe Join Empire makes a **colony** (provinces are not
+transferred, [diplomacy](diplomacy) § GP–Tribe). The missing leg is an overseas
+invasion hull/army claim — the reservation work in T3 (#498) and the naval build
+policy in T5 (#500) — not T2's expedition mechanism. T2's own acceptance
+(scripted voyage within 10 turns of peace; a starved expedition names its
+shortfall) is met and tested.
