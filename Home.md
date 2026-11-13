@@ -1,5 +1,8 @@
 # Empires of the Sea — Design Wiki
 
+> **Language support: English only.**  
+> The shipped game — UI, court dialogue, consent prompts, and despatch copy — is English. Other locales are out of scope ([DR-20261113-12](dr-20261113-12)).
+
 Seed design docs for Empires of the Sea (colonization / Imperialism II–style), adapted from Colonize This v3.
 
 ## How to read this wiki

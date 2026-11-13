@@ -29,7 +29,7 @@ Variables (names, stage, province, era) personalize text. No asset paths in the 
 
 **Game start intro:** archaic “age of imperialism” challenge; single dismiss option before play.
 
-Content keys must be stable so authored scripts and localization stay aligned. Province variables use prefixed ids ([world-model identity](world-model-identity)).
+Content keys must be stable so authored scripts stay aligned. **English is the only supported language** ([DR-20261113-12](dr-20261113-12)). Province variables use prefixed ids ([world-model identity](world-model-identity)).
 
 ## Playable slice (Empires of the Sea code)
 
@@ -39,8 +39,8 @@ Content keys must be stable so authored scripts and localization stay aligned. P
 | Authorship | GDScript catalogue, plus a Yarn runtime for the standing word | `YarnScript` parses `title:`/`tags:`/`---`/`===` nodes, `YarnExpr` reads conditions and `YarnRunner` runs a node beat by beat; the five `reactive/standing_*` points are authored as Yarn nodes titled with their content key, and `DialogueCatalog` merges both tables ([DR-20261113-01](dr-20261113-01)) |
 | Variables | `{speaker}`, `{other}`, `{$variable}` | Names arrive already masked; a Yarn line may also fill a `$variable` the game set. No asset paths, no ids |
 | Options | Accept / Reject / Intervene / Protest / Stand aside / Join / Refuse | Bound to the shipped consent prompts, not Yarn commands; a `->` option and its `<<command>>` are read by the runtime and await an authored scene ([DR-20261113-01](dr-20261113-01)). The prompts' own words — caption, stakes, terms, the envoy's face, every answer — are one keyed catalogue, `ConsentCopy` (`Prompt/<subject>/<line>`), shared by the court banner and the map despatch ([DR-20261113-10](dr-20261113-10)) |
-| Localization | A locale key per variant and per prompt line, three tongues, and the picker | `DialoguePoint/<point>/<variant>` through `TranslationServer`; an untranslated key falls back to the authored English. `assets/locales/fr.po`, `es.po` and `nl.po` answer every authored variant (130 today) — the key is the `msgid`, the English a `#.` comment — and `SHIPPED_DIR` is scanned for `.po` files, so a file dropped beside them is a tongue the build knows; `load_shipped()` registers them on the first line a court speaks. The device's OS tongue decides (`fr`, `fr_FR` and `fr_CA` all read French; `nl` reads Dutch) unless the reader picks one: the title page and the pause menu open `TonguePage` (device, then every shipped tongue by its own name), the pick applies at once and is kept in `user://tongue.cfg` ([DR-20261113-01](dr-20261113-01), [DR-20261113-06](dr-20261113-06), [DR-20261113-09](dr-20261113-09), [DR-20261113-11](dr-20261113-11)) |
-| Prompt words | `ConsentCopy.catalogue()` — 36 lines | `Prompt/declaration`, `Prompt/call/*`, `Prompt/intervention/*`, `Prompt/proposal/*`, `Prompt/button/*`, `Prompt/mood/*`; a line is filled **after** the tongue is read, so a translation orders the courts and rates itself; no rule reads the words ([DR-20261113-10](dr-20261113-10)) |
+| Localization | **English only** | Stable keys remain (`DialoguePoint/<point>/<variant>`, `Prompt/…`); `DialogueLocale` always returns the authored English. Shipped `.po` files, OS-tongue follow, and the tongue picker are removed ([DR-20261113-12](dr-20261113-12); supersedes [DR-20261113-06](dr-20261113-06)–[11](dr-20261113-11)) |
+| Prompt words | `ConsentCopy.catalogue()` — 36 lines | `Prompt/declaration`, `Prompt/call/*`, `Prompt/intervention/*`, `Prompt/proposal/*`, `Prompt/button/*`, `Prompt/mood/*`; English catalogue shared by the court banner and the map despatch; no rule reads the words ([DR-20261113-10](dr-20261113-10), [DR-20261113-12](dr-20261113-12)) |
 | Intro | Yes (the crown's charge) | `intro/opening` in `CampaignIntro` — the one point the reader's own court speaks, so it stays out of the court-to-court catalogue ([DR-20261110-35](dr-20261110-35)) |
 
 ## Related

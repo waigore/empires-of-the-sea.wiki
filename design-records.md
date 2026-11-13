@@ -41,12 +41,13 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
-| [DR-20261113-11](dr-20261113-11) | The Dutch court ships | Dialogue: the third tongue, and what a dropped file buys without code | accepted |
-| [DR-20261113-10](dr-20261113-10) | The prompt answers in the reader's tongue | Dialogue: the consent prompts' words, keyed like the court's lines | accepted |
-| [DR-20261113-09](dr-20261113-09) | The reader picks the tongue, and Spanish ships | Dialogue: the picker, its record and the second tongue | accepted |
+| [DR-20261113-12](dr-20261113-12) | English is the only supported language | Localization: English-only product scope | accepted |
+| [DR-20261113-11](dr-20261113-11) | The Dutch court ships | Dialogue: the third tongue, and what a dropped file buys without code | superseded by DR-20261113-12 |
+| [DR-20261113-10](dr-20261113-10) | The prompt answers in the reader's tongue | Dialogue: the consent prompts' words, keyed like the court's lines | superseded by DR-20261113-12 (keys remain) |
+| [DR-20261113-09](dr-20261113-09) | The reader picks the tongue, and Spanish ships | Dialogue: the picker, its record and the second tongue | superseded by DR-20261113-12 |
 | [DR-20261113-08](dr-20261113-08) | A court keeps the cloth for the regiment it is raising | Growth stage: the military fabric reservation and the bid that feeds it | accepted |
 | [DR-20261113-07](dr-20261113-07) | A sea zone is named for the water it lies on | Naming: the chart's waters answer to their geography | accepted |
-| [DR-20261113-06](dr-20261113-06) | The court speaks French | Dialogue: the French words behind every authored line, keyed and guarded | accepted |
+| [DR-20261113-06](dr-20261113-06) | The court speaks French | Dialogue: the French words behind every authored line, keyed and guarded | superseded by DR-20261113-12 |
 | [DR-20261113-05](dr-20261113-05) | The crown names its colours | Naming: a player-given title for one of his regiments | accepted |
 | [DR-20261113-04](dr-20261113-04) | A citation is half a chevron, a laurel a whole one | Land combat: what the colours' stand buys in the line | accepted |
 | [DR-20261113-03](dr-20261113-03) | A court treats only with land it has charted | Rival fog: the diplomacy planner's commodity need and envoy-chain nudge read its own chart | accepted |

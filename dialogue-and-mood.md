@@ -55,8 +55,8 @@ episodes in `dialogue_episodes.gd` and the six veiled agenda points in
 `dialogue_events.gd`. The five standing points are authored as a Yarn script in
 `dialogue_yarn.gd` and read by the `yarn_*` runtime, and every variant answers to
 a locale key through `dialogue_locale.gd`: the runtime, the script authorship and
-the keys ship ([DR-20261113-01](dr-20261113-01)), while the translation words
-stay deferred content. A jump loop is bounded, so a script can never hang a
+the keys ship ([DR-20261113-01](dr-20261113-01)); **English is the only supported
+language** — lookups always return the authored English ([DR-20261113-12](dr-20261113-12)). A jump loop is bounded, so a script can never hang a
 refresh.
 
 ## Related
