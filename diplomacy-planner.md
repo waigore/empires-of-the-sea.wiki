@@ -21,7 +21,7 @@ Full AI scores and emits **diplomatic orders**: overtures, alliances, breaks, wa
 
 **Overture policies (seed):** decay-aware timing; embassy-kickback valuation; favoured-trading-partner competition.
 
-**Colony awareness:** overseas profit and purchase-land opportunities bias economic diplomacy; war/conquest targets can inherit feedstock-acquisition biases from the economy planner. The deed nudge behind an overture reads charted land only, so a court opens an envoy chain where it has seen a resource worth buying, not across an uncharted sea ([DR-20261113-03](dr-20261113-03)).
+**Colony awareness:** overseas profit and purchase-land opportunities bias economic diplomacy; war/conquest targets can inherit feedstock-acquisition biases from the economy planner. The deed nudge behind an overture reads charted land only, so a court opens an envoy chain where it has seen a resource worth buying, not across an uncharted sea ([DR-20261113-03](dr-20261113-03)). **A Tribe it can buy is preferred to one it can storm** ([DR-20261114-02](dr-20261114-02)): a charted Tribe at peace, nobody's colony, whose next envoy stage the purse covers, lifts that step by `20` (`35` for `Join Empire`) even below `improve_min_desire`, and the court declares no war on a Tribe while the ambition stands or a chain is already held — a declaration would clear what the court has paid for, and a Tribe's provinces never count toward victory ([factions](factions) § Tribe).
 
 **Candidates:** enumerate legal orders only; treasury-side costs consulted so diplo spend does not bankrupt parallel trade/build plans.
 
