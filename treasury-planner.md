@@ -16,9 +16,10 @@ cannot be bought without an army, and the army cannot be bought without income
 (DR-20261113-19, narrowed by DR-20261113-22). `AiIncome` reads the purse against the
 reserve the court must hold — at war, the muster it is saving for while under
 `army.regiment_target`; at peace, `economy.min_treasury` alone — and every deferrable
-spend keeps that reserve back: research steps its funding preset down to what the purse
-carries above the reserve, and the auction bids only the surplus above it. The income
-planners lead instead: Passage voyages, market sales of stock above the reserve, extraction
+spend keeps that reserve back: the auction bids only the surplus above it, and research
+reads the court's own cash floor rather than the muster reserve, keeping one standing
+study at the cheapest preset when it sits at that floor ([DR-20261113-24](dr-20261113-24)).
+The income planners lead instead: Passage voyages, market sales of stock above the reserve, extraction
 works, and prizes. A court at or above its reserve reads **spend** and trades as published.
 Hiring and new wars are not deferred by the goal: a peaceful court that cannot hire its
 merchants and builders loses the deeds and works that pay it, and the proxy measured that

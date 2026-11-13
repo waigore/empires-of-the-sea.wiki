@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-24](dr-20261113-24) | A court at war still studies | AI research: the study reads the court's own cash floor, and one standing study survives the war chest | accepted |
 | [DR-20261113-23](dr-20261113-23) | The home squadron puts to sea for the trade war | Rival naval policy: the seat's squadron sorties to work an enemy coast, and keeps the harbour while a hostile is beside it | accepted |
 | [DR-20261113-22](dr-20261113-22) | Money first at war, growth at peace | AI priority: the war chest is held at war; a court at peace keeps earning its own | accepted |
 | [DR-20261113-21](dr-20261113-21) | A delivered order is news | Gazette: the crown's own Build/work deliveries print the turn they land | accepted |

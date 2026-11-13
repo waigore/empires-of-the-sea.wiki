@@ -82,6 +82,28 @@ During Research (after pre-Research spy-resolution), each rival GP with at least
 - **Given** a player with a Spy in rival GP A's province researching tech T which GP A has unlocked and funding ≥ Low, **when** research resolution runs, **then** RP applied for tech T is `baseRP × 1.15` (or `baseRP × 1.15 × 1.15` when that crown's leader is `victoria`).
 - **Given** spies in rival GPs A and B both having tech T unlocked, **when** research resolution runs, **then** RP for tech T is `baseRP × 1.30` (or `baseRP × 1.15 × 1.30` for `victoria`).
 
+## AI standing study ([DR-20261113-24](dr-20261113-24))
+
+A rival court's research policy reads its **own cash floor** (`economy.min_treasury`),
+never the money-first muster reserve: the reserve is a saving target the army planner
+enforces at muster time, and a purse parked at the 500 floor never reaches the 2,400
+muster, so a shared reading froze every war-time court on the opening tech set.
+
+- The published preset steps down to what the purse carries above that floor.
+- When the surplus cannot pay the cheapest preset, the first slot that already holds a
+  tech (or the first slot filled that turn) keeps one **standing study** at **Low**
+  (50 gold for 100 RP); every other slot stays at `none`.
+- The standing study may dip below the cash floor but never below **half** of it.
+
+Presets, gold and RP rates, the research phase's own treasury floor and every player
+rule are unchanged; only the AI's purse reading moves.
+
+- **Given** a rival court at war holding 500 ducats with an empty research roster and a
+  500-ducat cash floor, **when** its economy pass plans research, **then** its first slot
+  is funded at `low` and the rest at `none`.
+- **Given** the same court holding 300 ducats, **when** it plans research, **then** the
+  standing study is paid; at 299 it is not, because the court keeps half the floor.
+
 ## Acceptance Criteria
 
 - **State on Player:** `techUnlocked` (map tech id → true) and `researchProgressByTechId` (map tech id → progress RP) exist; `researchSlots` (int, default 3) is defined.

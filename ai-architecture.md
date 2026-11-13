@@ -28,10 +28,15 @@ the muster it is saving for while it stands under `army.regiment_target` (plus
 floor alone**, so a court that is not fighting still funds studies, buys short inputs and
 hires the builders, engineers and merchants whose works and deeds pay for the army it
 will need. Below the reserve the court reads **earn**: its income planners lead (Passage
-voyages, market sales, extraction works, prizes), research funds only the surplus above
-the reserve, the auction bids only that surplus, and a Passage voyage may open even on a
+voyages, market sales, extraction works, prizes), the auction bids only the surplus above
+the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
-regiment keeps the seat. Defence is untouched (a hostile host on its own land keeps the
+regiment keeps the seat. Research is the exception: its study reads the court's **own
+cash floor**, not the reserve (the reserve is the army's saving target, and a purse parked
+at the 500 floor never reaches the 2,400 muster, so a shared reading froze every war-time
+court on the opening tech set), and a court at that floor still keeps one **standing
+study** at the cheapest preset ([DR-20261113-24](dr-20261113-24)). Defence is untouched
+(a hostile host on its own land keeps the
 Home Army home). At or above the reserve the court reads **spend** and plays as
 published. The goal is a priority, not a legality gate: every order still passes its own
 rules check, and the observer prints `earning` / `spending` beside the war footing.
@@ -75,7 +80,7 @@ the court at peace. The soft priority weight vector, the treasury-recovery
 reweighting and victory-aware pressure stay seed; see
 [phase planner architecture](phase-planner-architecture) § Playable slice.
 
-Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
+Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. The preset steps down to what the purse carries above the court's cash floor, and a court at that floor keeps one **standing study** at the cheapest preset (never below half the floor) so a war-time court still learns ([DR-20261113-24](dr-20261113-24)); the muster reserve is the army planner's, not research's. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
 **Land reinforcement (Empires of the Sea).** Rival Great Powers keep their order
 of battle alive from their own ledgers. At the open of each end-of-turn land
