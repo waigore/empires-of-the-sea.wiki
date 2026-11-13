@@ -32,6 +32,21 @@ stays under the architecture size cap. See
 [phase planner architecture](phase-planner-architecture) § Playable slice and
 [DR-20261113-15](dr-20261113-15).
 
+## War memory (current product)
+
+| Key | Category | Bounds | Default | Reads |
+|-----|----------|--------|---------|-------|
+| `diplomacy.war_weariness` | diplomacy | 0–10 | 1 | desire a turn lost at war past the grace (`AiWarMemory.weariness`) |
+| `diplomacy.war_weariness_grace` | diplomacy | 0–40 | 12 | turns a war runs free before it tires the court |
+| `diplomacy.truce_turns` | diplomacy | 0–60 | 30 | turns a peace holds the pair below its declaration bar |
+| `diplomacy.truce_fought_turns` | diplomacy | 0–40 | 6 | war length under which a peace counts as **unfought** |
+| `diplomacy.truce_penalty` | diplomacy | 0–100 | 40 | desire a truce takes off a new declaration |
+
+The war-memory group lives in its own module (`AiParameterDiplomacy`) so the
+registry stays under the architecture size cap. See [diplomacy](diplomacy)
+§ Planner selection, [diplomacy-planner](diplomacy-planner) § War desire and
+[DR-20261113-25](dr-20261113-25).
+
 ## Related
 
 - [AI profile overrides](ai-profile-overrides)
