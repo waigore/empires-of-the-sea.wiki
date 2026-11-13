@@ -1,8 +1,7 @@
 # Evidence — issue #489
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/489
-- PRs: none (no code change has passed the ai-bench gate; see
-  § The fix the wiki prescribes, measured)
+- PRs: [#537](https://github.com/waigore/empires-of-the-sea/pull/537) (lock-recovery, open)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2, headless
   (`tools/ai_vs_ai.gd`), `main` @ `a4e46c5` and `14407ab`.
 
@@ -180,6 +179,49 @@ an input after t4. Second: a rival's manufactures are never sold
 (`market.sell_reserve` 20 is above every stock it holds) and the overseas gold
 chain (#476/#497) is the only published treasury source. Any change here is
 judged by the same ai-bench gate and must beat 3,808.7.
+
+
+## Lock-recovery pass (2026-11-14, PR #537)
+
+`main` @ `5836634`. The court trace above is confirmed and sharpened: at t20
+Spain held `wool 22, timber 32, horses 22, fabric 11, paper 11, bronze 9,
+steel 8` (~3,000 ducats of stock) while offering **2 timber, 1 horse, 1 wool**
+a turn and bidding for nothing, with `strikers: 4` and `idle_labour: 0` from
+t8 on. `market.sell_reserve` (20) held every commodity back and the bid budget
+was `treasury - max(500, muster floor)` = 0, so the court could neither sell
+its hoard nor buy the food that would end the strike.
+
+PR #537 implements the wiki's **lock-recovery** mode
+([treasury-planner](treasury-planner) § Modes): a court short of rations stops
+holding a comfort reserve on stock it is not about to spend, and bids the
+missing food ahead of every build input out of the whole purse, in full rather
+than in the five-unit trade lot. Food keeps its reserve; a court never sells
+its own dinner.
+
+```text
+ai-bench 200 turns (seed 1500 / Standard)
+  before   score 3,808.7   funded 70.7   live crown wins t75
+  after    score 3,881.8   funded 71.7   live crown wins t36
+
+full-AI 200 turns (seed 1500 / Standard)
+  idle court-turns   UP 169 -> 101      Sweden 6 -> 0
+  France provinces   13 -> 16
+  province changes after t50   0 -> 2 (Spain), 2 (France)
+  final standing     Spain 13 / England 13 / France 16 / Portugal 7 / UP 7 / Sweden 1
+```
+
+`reports/ai-bench/latest.json` is re-scored and signed against the tree
+(`hills eval . -H ai-bench --force`); `tools/check_ai_bench_report.py` passes
+(score 3,881.8 vs baseline 3,135.0, funded 71.75 vs floor 60).
+
+### Still open
+
+The campaign does not resolve. A court with 13 provinces extracts ~10 grain a
+turn and can import at most four units (its holds) against a ration of 20, so
+it can feed its army or its workers, not both. The hold cap is
+[#530](https://github.com/waigore/empires-of-the-sea/issues/530); the food
+deficit is the next lever after it. Acceptance clause 1 (a peaceful court
+musters within a few turns of peace) is still unproven.
 
 ## Notes
 
