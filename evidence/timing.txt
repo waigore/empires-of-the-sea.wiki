@@ -1,0 +1,3 @@
+200-turn full-AI wall time (same host, back to back)
+  430f776 (parent of #502): 3m24.44s
+  b7c3cd1 (main after #496): 3m23.41s

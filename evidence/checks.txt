@@ -1,0 +1,15 @@
+$ python tools/lint_arch.py --require-rules-tests
+arch-lint OK (RUB-P3-01…05).
+
+$ python tools/lint_docs_words.py
+docs/ai-objectives.md    220  ok
+docs/ai-observer.md      304  ok
+docs/ai.md               498  ok
+
+$ gd-tools test tests/test_ai_objective_rules.gd tests/test_ai_rules.gd tests/test_ai_observer.gd tests/test_ai_campaign_rules.gd tests/test_ai_planner_rules.gd
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+│   347 │    347 │      0 │       0 │   10.29s │
+[OK] All 347 test(s) passed.
+
+$ godot --headless --path . --script res://tools/e2e_smoke.gd
+e2e_smoke: all asserts passed

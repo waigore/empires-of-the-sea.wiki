@@ -1,0 +1,9 @@
+Per-turn order diff: 430f776 (parent of #502) vs b7c3cd1 (main after #496)
+run: --turns=200 --seed=1500 --size=1 --runs=1 --ai=full  (tools/ai_vs_ai.gd)
+
+turns compared: 200 (2..201)
+turns whose per-court `actions` differ: 0
+
+The snapshot files differ only by the new trace fields the ledger adds to
+`last` (`phase`, `goal`, `objectives`); every `actions` map is byte-equal.
+RESULT: order diff empty for all 200 turns.
