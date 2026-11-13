@@ -30,5 +30,5 @@
 ## Coverage gaps / next targets
 
 - **No army reaches the New World** while a border war stands: no income, no rebuild.
-- **A court at war never studies:** the war chest holds until peace.
+- **War and study compete:** a court at war keeps its war chest; peace releases research.
 - Banking's -1,000 floor (both techs)
