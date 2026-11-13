@@ -133,6 +133,34 @@ rejected experiment from the #474 climb. The CI `ai-bench-report` gate fails, so
 the change cannot land: the sentence above is aspirational and its
 implementation loses the proxy.
 
+## A second blocker: no court keeps a home squadron
+
+`TradeCargo.capacity` counts only a court's squadrons **in port at its seat**.
+Per-turn reading of all six courts (temporary probe, 200 turns, same seed):
+
+```text
+turns with cargo capacity > 0 / 190
+  Spain              190   (2 hulls never leave port)
+  England              2   (t2-t3 only)
+  France               2   (t2-t3 only)
+  Portugal             2   (t2-t3 only)
+  United Provinces     2   (t2-t3 only)
+  Sweden               0   (no hulls)
+```
+
+From t4 England, France, Portugal and the United Provinces keep every hull at
+sea for the rest of the campaign (`Fra cap=0 hulls=2 (port 0 sea 2)` at t200).
+The mechanism: the naval pass posts a BLOCKADE on any at-sea squadron in a
+charted zone beside a hostile coast (`MapPlayFleetAi._station_orders`), and
+`AiNavalPlanner._stationed` then refuses the home order for a squadron on a
+station, so a blockade is permanent. With capacity 0 the market budget is
+`min(deficit, holds)` = 0, so no imports — no wool, lumber or cast iron for
+production — and no holds for an overseas voyage either (the #476/#497 chain).
+
+Spain is the exception (two hulls that never leave the seat) and still never
+musters: its income is ~15 gold a turn, so capacity is a necessary but not
+sufficient condition.
+
 ## Diagnosis
 
 No rival has a recurring treasury income. Old World extraction is food; the only
@@ -146,7 +174,9 @@ blocks the bids (measured above: 3,808.7 → 1,723.9).
 
 ## Next step
 
-The income path, not the reserve. A rival's manufactures are never sold
+The income path, not the reserve, and the cargo gate is the first lever: a
+squadron on a blockade never comes home, so four of six courts can never import
+an input after t4. Second: a rival's manufactures are never sold
 (`market.sell_reserve` 20 is above every stock it holds) and the overseas gold
 chain (#476/#497) is the only published treasury source. Any change here is
 judged by the same ai-bench gate and must beat 3,808.7.
