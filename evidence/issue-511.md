@@ -45,6 +45,15 @@ Tests: `test_ai_war_memory` — the colonial truce and its expiry, the colonial
 weariness, the truce that bars a Tribe re-declaration, the court that outmatches
 a Tribe and still tires, and the empty guards on each reading.
 
+### Re-measured after the merge
+
+Independent run on the merged tree (`origin/main` `69f456e`, PR #522), same
+harness and seed: **66 declarations**, France → Maya **8**, France → Scotland
+**9**, France → Denmark 6, and every crown pair unchanged (England → United
+Provinces 3, France → United Provinces 3, Spain → United Provinces 3). The
+carousel pairs now re-declare only when the 30-turn truce expires, not at the
+4-turn cooldown.
+
 ## Still open
 
 `#476`: courts land in the New World but still complete no Tribe chain (first
