@@ -9,10 +9,13 @@
 
 Shapes early/mid AI development as a **priority vector**: income, then worker growth,
 infrastructure and resource production, then military — so new empires boom before they
-bloated-armies. Money is the first rung and not merely one of the others: a court reads
-its money goal before its planners run, and a court that cannot pay for its next regiment
-spends on nothing it can defer (DR-20261113-19, [ai-architecture](ai-architecture)
-§ Money first).
+bloated-armies. Money is the first rung and not merely one of the others while a court
+fights: it reads its money goal before its planners run, and a court at war that cannot pay
+for its next regiment keeps its coin back (DR-20261113-19, narrowed by DR-20261113-22,
+[ai-architecture](ai-architecture) § Money first). At peace the court still spends on the
+economy — studies, inputs and the civilians whose works and deeds are its income — because
+holding a war chest a peaceful court does not need cost the proxy 23 provinces
+(DR-20261113-22).
 
 ## Architecture / implementation
 

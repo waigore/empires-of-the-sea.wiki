@@ -17,20 +17,26 @@ Design principles:
 - Personality + hidden agenda bias goals and scores; they do not bypass legality.
 - Separated concerns: **strategic goals** → **domain planners** → **orders**.
 
-**Current product: money first (DR-20261113-19).** A court's wants are ordered, not
-equal: **the victory**, then **income**, then everything it can defer. Income comes
-first because the victory cannot be bought without it — a court that cannot pay for its
-next regiment cannot take a province, and a court that cannot take a province never
-reaches the bar. Before its planners run, each court reads one goal from its own ledger
-(`AiIncome`): the reserve it must hold is the muster it is saving for while it stands
-under `army.regiment_target` (plus `army.war_extra` at war), else its
-`economy.min_treasury` floor. Below that reserve the court reads **earn**: its income
-planners lead (Passage voyages, market sales, extraction works, prizes) and every
-spender that can wait stands down — no studies, no hires, no imports, no new war — while
-defence is untouched (a hostile host on its own land keeps the Home Army home). At or
-above the reserve it reads **spend** and plays as published. The goal is a priority, not
-a legality gate: every order still passes its own rules check, and the observer prints
-`earning` / `spending` beside the war footing.
+**Current product: money first at war (DR-20261113-19, narrowed by DR-20261113-22).** A
+court's wants are ordered, not equal: **the victory**, then **income** while it fights,
+then everything it can defer. Income comes first because the victory cannot be bought
+without it — a court that cannot pay for its next regiment cannot take a province, and a
+court that cannot take a province never reaches the bar. Before its planners run, each
+court reads one goal from its own ledger (`AiIncome`): at war the reserve it must hold is
+the muster it is saving for while it stands under `army.regiment_target` (plus
+`army.war_extra`), else its `economy.min_treasury` floor; **at peace the reserve is that
+floor alone**, so a court that is not fighting still funds studies, buys short inputs and
+hires the builders, engineers and merchants whose works and deeds pay for the army it
+will need. Below the reserve the court reads **earn**: its income planners lead (Passage
+voyages, market sales, extraction works, prizes), research funds only the surplus above
+the reserve, the auction bids only that surplus, and a Passage voyage may open even on a
+war footing — an army already fighting on its own soil is never detached and one
+regiment keeps the seat. Defence is untouched (a hostile host on its own land keeps the
+Home Army home). At or above the reserve the court reads **spend** and plays as
+published. The goal is a priority, not a legality gate: every order still passes its own
+rules check, and the observer prints `earning` / `spending` beside the war footing.
+Hiring and new wars are **not** deferred: the proxy measured that freeze at 882 against
+3,135 (DR-20261113-22).
 
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
 own court's chart. An overseas voyage lands on a charted coast and sails charted

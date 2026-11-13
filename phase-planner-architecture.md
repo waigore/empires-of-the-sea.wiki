@@ -29,14 +29,15 @@ Determinism: phase inputs are pure functions of state + seeds; same plan ⇒ sam
 ### Playable slice (Empires of the Sea)
 
 A court reads **one money goal and one war footing a turn** before its planners
-run, and the goal comes first (DR-20261113-19). `AiIncome` reads the purse against the
-reserve the court must hold — the muster it is saving for while under
-`army.regiment_target`, else `economy.min_treasury` — and publishes **earn** below it,
-**spend** at or above it. On `earn` the income planners lead (voyages, sales, extraction
-works, prizes) and the deferrable spenders stand down: research funds nothing, the market
-bids only surplus above the reserve, no civilian is hired and no new war is declared;
-defence is untouched, and a court on `earn` may open a Passage voyage even on a war
-footing. The goal is a priority, never a legality gate.
+run, and the goal comes first (DR-20261113-19, narrowed by DR-20261113-22). `AiIncome`
+reads the purse against the reserve the court must hold — at war, the muster it is saving
+for while under `army.regiment_target`; at peace, `economy.min_treasury` alone — and
+publishes **earn** below it, **spend** at or above it. On `earn` the income planners lead
+(voyages, sales, extraction works, prizes), research funds only the surplus and the market
+bids only the surplus; defence is untouched, and a court on `earn` may open a Passage
+voyage even on a war footing, never detaching an army already fighting on its own soil and
+always keeping one regiment at the seat. Hires and new wars are not deferred
+(DR-20261113-22). The goal is a priority, never a legality gate.
 
 The war footing is read next (DR-20261113-15). A court reads **one war footing a turn**
 before its planners run
