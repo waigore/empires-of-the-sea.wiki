@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261113-11](dr-20261113-11) | The Dutch court ships | Dialogue: the third tongue, and what a dropped file buys without code | accepted |
 | [DR-20261113-10](dr-20261113-10) | The prompt answers in the reader's tongue | Dialogue: the consent prompts' words, keyed like the court's lines | accepted |
 | [DR-20261113-09](dr-20261113-09) | The reader picks the tongue, and Spanish ships | Dialogue: the picker, its record and the second tongue | accepted |
 | [DR-20261113-08](dr-20261113-08) | A court keeps the cloth for the regiment it is raising | Growth stage: the military fabric reservation and the bid that feeds it | accepted |
