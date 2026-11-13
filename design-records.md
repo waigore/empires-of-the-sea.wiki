@@ -41,7 +41,8 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
-| [DR-20261113-25](dr-20261113-25) | A war leaves a memory | AI diplomacy: weariness ends an unprofitable war, and an unfought one leaves a 30-turn truce | accepted |
+| [DR-20261114-01](dr-20261114-01) | A colonial war leaves a memory too | AI diplomacy: weariness and the truce read a Minor Nation or Tribe pair | accepted |
+| [DR-20261113-25](dr-20261113-25) | A war leaves a memory | AI diplomacy: weariness ends an unprofitable war, and an unfought one leaves a 30-turn truce | accepted (crown-only scope superseded by DR-20261114-01) |
 | [DR-20261113-24](dr-20261113-24) | A court at war still studies | AI research: one standing study survives the war chest | accepted |
 | [DR-20261113-23](dr-20261113-23) | The home squadron puts to sea for the trade war | Rival naval policy: the seat's squadron sorties to work an enemy coast, and keeps the harbour while a hostile is beside it | accepted |
 | [DR-20261113-22](dr-20261113-22) | Money first at war, growth at peace | AI priority: the war chest is held at war; a court at peace keeps earning its own | accepted |
