@@ -51,10 +51,12 @@ Measured on `e246d44` + #542, seed 1500 / Standard / 200 resolved turns,
                bronze 12, steel 8, horses 21, meat 3 }
   ```
 
-  Fabric 0 and wool 0 for all 200 turns, 0 hulls, 2 provinces. Every line
-  pattern needs `fabric 1` (`RegimentEconomy.CATEGORY_INPUTS`), fabric needs
-  wool to produce and a cargo hold to import, and a court with no hull has
-  `TradeCargo.capacity` 0. The plan now returns `missing fabric 1` beside
+  Wool 0 for all 200 turns, 0 hulls, 2 provinces. Fabric is 4 at t80 and 3 at
+  t100 — on those turns the muster is blocked by the purse (2,302 and 2,103
+  against 2,400) — and 0 from t120 to t200, when the row is the blocker. Every
+  line pattern needs `fabric 1` (`RegimentEconomy.CATEGORY_INPUTS`), fabric
+  needs wool to produce and a cargo hold to import, and a court with no hull
+  has `TradeCargo.capacity` 0. The plan now returns `missing fabric 1` beside
   `nothing payable`, so the deadlock is legible without an instrumented run.
 
 - Tests: `test_a_court_one_payment_short_of_its_muster_keeps_that_payment`,
