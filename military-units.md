@@ -47,6 +47,8 @@ Stats are configurable per [ruleset-config](ruleset-config). Experience (chevron
 
 ## Regiment Table (Imperialism II)
 
+Every type in this table also has its own battle miniature on the Quick Battle plate, painted in one period style and stood on one scale — see [quick-battle](quick-battle) § Regiment miniatures and the named line.
+
 | Regiment | FPN | FPM | RNG | DEF | MVR | Category | Era |
 |----------|-----|-----|-----|-----|-----|----------|-----|
 | Peasant Levies | 0 | 3 | 1 | 3 | 3 | Light Infantry | 1 |

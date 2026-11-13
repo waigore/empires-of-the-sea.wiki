@@ -88,6 +88,24 @@ The aftermath names the worst-hit survivors and the chevrons the winning
 survivors won. These are read from the battle record; the plate never recomputes
 a result.
 
+**Regiment miniatures and the named line:** every land regiment type in
+[military-units](military-units) § Regiment Table stands on the plate as its
+own painted miniature — a file of musketeers, a block of pikes, a rider on his
+own horse, a gun of its own weight — so a formation reads as the composition it
+is rather than as a row of identical figures. The set is painted on one scale
+(a gun draws lower than a man, a horseman taller) and one period style, and the
+faction colour is a tint over it, so both sides stay distinguishable.
+
+The line is grouped by type, and the composition the record carries is printed
+under each side's line as a nameplate, in the order its blocks stand
+("2 Musketeers · Pikemen · Culverin"), so a block can be read by pointing at it.
+The caption wraps to the room the plate has — fewer rows on the map overlay,
+more in the tall Battle Simulator — and elides rather than run into the other
+side's caption. Types, counts and condition all come from the battle record the
+resolver produced (`attacker_health` / `defender_health` entries carry their
+regiment type); the plate names what was fielded and never recomputes an
+outcome ([combat](combat) § Strength).
+
 
 ## Turn structure and actions
 
