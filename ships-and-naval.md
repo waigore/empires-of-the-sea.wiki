@@ -241,6 +241,18 @@ This defines how ship stats (FRP, RNG, ARM, HULL, MV) combine into combat streng
 
 Durability is defined as `HULL × (1 + ARM/10)`
 
+## Sighted strength (current product, [DR-20261113-20](dr-20261113-20))
+
+The aggregation above is what the **resolver** fights with. What the **crown** may read of it is a separate rule:
+
+- A crown's **own squadrons** always print their weighted strength and hull count: the map marker carries the number on a parchment plate (whole at fit zoom, one decimal at the closer chart), and the fleet dossier prints the arithmetic.
+- A **rival squadron under the crown's fog** is drawn (the crown can see her sails) but her weight is not read: the marker flies `*` in place of the number and drops the hull badge, and the dossier prints `??? strength — the fog has not yet given up her weight.` with no hull pool, no zone odds and no share.
+- **The watch:** a first sighting reads nothing. When the squadron is still in view at the opening of the **next** turn (sighted on turn N, still under the same eye on turn N+1), her strength is read for good. Dropping out of view **clears the read and restarts the clock**; a squadron that returns must be watched afresh.
+- **Zone odds** weigh only squadrons the crown has read. While an unread rival shares the water the dossier says `This zone: <ours> of ours against a strength not yet read.` and gives no verdict.
+- The watch (`seen` by fleet id and turn, plus `revealed` ids) is saved with the campaign; a save from before this rule resumes with every rival unread.
+
+Nothing here changes a battle: the resolver still aggregates every hull in the zone, read or not. Only the crown's reading is gated ([fog-and-exploration](fog-and-exploration) § Naval strength intel).
+
 ## Naval Retreat Formula
 
 This defines when a fleet can retreat from naval combat. Refer to the following pseudo-code:

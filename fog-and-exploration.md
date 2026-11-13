@@ -77,6 +77,10 @@ While a fleet **enters** S during Movement, that player’s water tiles in S are
 
 **Map UI (display-only):** While the human player has a **draft naval move** pending for a fleet shown on the region map, the map renderer may paint terrain within **Chebyshev distance ≤ 2** of that fleet’s marker tile as if **fully visible**. This affects **drawing only** and does not change stored visibility or turn rules.
 
+### Naval strength intel
+
+Seeing a rival squadron is not reading it. Inside the crown's `fullyVisible` water a rival marker is drawn, but her fighting weight (the [naval strength aggregation](ships-and-naval) figure), her hull count and the zone's odds stay unknown — `*` on the marker, `???` in the dossier — until the squadron has been under the crown's eye **across a turn boundary**: sighted on turn N and still in view when turn N+1 opens. Leaving the crown's view clears the read and restarts the watch. The crown's own squadrons are always read. Full rule: [ships-and-naval](ships-and-naval) § Sighted strength ([DR-20261113-20](dr-20261113-20)).
+
 ### Initial Visibility
 
 - **Old World:** Starts fogged (own provinces fully visible); coastal sea zones adjacent to owned provinces are set to fully visible during Game Setup.
