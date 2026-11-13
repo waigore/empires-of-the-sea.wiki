@@ -60,9 +60,16 @@ at one front keeps its published stance, and no footing ever *offers* peace. The
 footing and the readings behind it (`great_power_wars`, `overstretch_fronts`)
 ride the diplomacy turn trace, and the [full-AI observer](ai-architecture)
 prints `at war` / `overstretched` / `at peace` per crown. The soft priority
-weight vector, the treasury-recovery reweighting, domain gating beyond the
-voyage and victory-aware pressure stay seed. See
-[DR-20261113-15](dr-20261113-15).
+weight vector, the treasury-recovery reweighting and domain gating beyond the
+voyage stay seed. See [DR-20261113-15](dr-20261113-15).
+
+**Victory pressure (DR-20261114-04).** The third reading of the same family: a
+court within `victory.pressure_start` per-mille of the bar it must clear arms up
+for the finish — its muster target rises by `victory.pressure_regiments` — and
+weights its military, naval and expansion aims `victory.pressure_boost`
+per-mille higher in the ledger. The stage (`far` / `near` / `at_bar`), the
+holdings and the extra regiments ride the turn trace and the observer card. See
+[ai-architecture](ai-architecture) § Victory pressure.
 
 ## Related
 

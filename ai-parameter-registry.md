@@ -32,6 +32,18 @@ stays under the architecture size cap. See
 [phase planner architecture](phase-planner-architecture) § Playable slice and
 [DR-20261113-15](dr-20261113-15).
 
+## Victory pressure (current product)
+
+| Key | Category | Bounds | Default | Reads |
+|-----|----------|--------|---------|-------|
+| `victory.pressure_start` | victory | 0–1000 | 500 | per-mille of the bar at which a court starts pressing (`AiVictoryPressure`) |
+| `victory.pressure_regiments` | victory | 0–6 | 2 | extra muster target while it presses |
+| `victory.pressure_boost` | victory | 1000–2000 | 1250 | per-mille weight on the military, naval and expansion aims |
+
+The victory group lives in its own module (`AiParameterVictory`) so the registry
+stays under the architecture size cap. See [ai-architecture](ai-architecture)
+§ Victory pressure and [DR-20261114-04](dr-20261114-04).
+
 ## War memory (current product)
 
 | Key | Category | Bounds | Default | Reads |

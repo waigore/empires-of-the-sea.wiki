@@ -75,9 +75,22 @@ Great Powers), `war` (one) or `peace`. Two dispatch slots follow from it: a cour
 on a war footing opens no new colonisation voyage (an expedition already afloat
 keeps sailing), and an overstretched court takes any white peace it is offered
 instead of refusing it. A war on a Minor or Tribe is colonial business and leaves
-the court at peace. The soft priority weight vector, the treasury-recovery
-reweighting and victory-aware pressure stay seed; see
-[phase planner architecture](phase-planner-architecture) § Playable slice.
+the court at peace. The soft priority weight vector and the treasury-recovery
+reweighting stay seed; see [phase planner architecture](phase-planner-architecture)
+§ Playable slice.
+
+**Current product — victory pressure (DR-20261114-04).** A court that can see the
+bar presses for it. `AiVictoryPressure` reads the court's Old World holdings
+against the bar that crown must clear (`VictoryRules.threshold_for`, so the human
+crown's level still moves its own bar) and names a stage: `far`, `near` from
+`victory.pressure_start` per-mille of the bar, or `at_bar`. A court that is
+`near` or `at_bar` arms up for the finish — its muster target rises by
+`victory.pressure_regiments`, so it keeps raising line regiments past the
+published target — and its military, naval and expansion aims carry
+`victory.pressure_boost` per-mille more weight in the objective ledger. The
+reading rides the turn trace and the observer card (`pressing` beside the
+standing). No rule moves: the muster still spends through `ArmyTraining` at the
+published price, and the extra target is the registry's own knob.
 
 Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. The preset steps down to what the purse carries above the reserve, and when the reserve cannot fund the cheapest preset the first slot keeps one **standing study** at Low above half the court's cash floor, so a war-time court still learns ([DR-20261113-24](dr-20261113-24)). Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
