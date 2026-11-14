@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-03](dr-20261115-03) | The boycott bars the deal, not only the price | Trade diplomacy: the world-market matcher bars a boycotted court from trading with the issuer's colony Tribes, both orders carrying | accepted |
 | [DR-20261115-02](dr-20261115-02) | The rival plan reads the bench | AI economy: the production plan and the filler court read `ProductionWorkshop.room`, so no rival asks for a run the phase refuses | accepted |
 | [DR-20261115-01](dr-20261115-01) | A refusal is information: the peace wait doubles | AI diplomacy: each refused white peace doubles the pair's peace-offer wait up to `peace_refusal_cap`, and the refusal book rides the save | accepted |
 | [DR-20261114-14](dr-20261114-14) | One arbiter for the aims a court cannot reach | The deferred-aim escalation: one stall tracker, one reserve re-route, honest blocked rows, and the standing study priced on its own budget | accepted |
