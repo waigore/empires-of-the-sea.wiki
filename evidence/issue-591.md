@@ -1,7 +1,7 @@
 # Evidence — issue #591
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/591
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/598 (open, squash)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/598 (merged, squash)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2 headless — `tools/ai_vs_ai.gd
   --ai=full` and a pure ledger probe; no UI surface changed, so desktop and
   mobile share the same headless AI.
