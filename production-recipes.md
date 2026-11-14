@@ -111,7 +111,10 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
   turns-per-unit defaults to 1. The unfinished batch rides the save
   ([DR-20261112-11](dr-20261112-11)) and lands one unit a Production phase
   ([DR-20261113-02](dr-20261113-02)). Cigars and fur hats are gated on a trained
-  hand ([DR-20261114-07](dr-20261114-07)).
+  hand ([DR-20261114-07](dr-20261114-07)). Each Production phase records the
+  recipes it ran and the units each turned out (`productionByRecipe`); the
+  record rides the save, and the PRODUCTION ledger names a row's last output
+  ("made 3") and totals the workshop's phase on the MANUFACTURED heading.
 - **deferred:** recipes gated on a building; further multi-turn
   rows beyond steel and bronze; a workshop queue cap.
 
