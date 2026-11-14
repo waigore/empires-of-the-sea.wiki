@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-15 — The campaign's end: the deciding turn whose sheet was never written
+
+- **Rules:** [Victory](victory) § Victory Check, § Victory Screen, § Calendar campaign end, § Persistence; [Turn-time-mapping](turn-time-mapping) § Campaign calendar cap; [The Gazette](the-gazette) § When it appears
+- **Method:** `forge_playtest` still cannot drive this map, so a headless drive: `playtests/playtest_campaign_end.gd` (new; seed 1500, Spain). It seats the two states no play ever arrives at — the turn number (200, 201) and the holdings (bar − 3, the bar) — then closes real turns through `MapPlayTurn`, reading the Gazette's age tab, the sheet's foot, the turn's despatches, the campaign-end plate and the end-turn seal; then saves and reloads the halted campaign and runs an Endless campaign past the cap.
+- **Found:** (1) the turn that decides the age filed no sheet at all: `_finish_turn` returned into `close_victory`/`close_calendar` before `MapPlayGazette.close_turn` ran, so the campaign's most dramatic turn ("England has taken Savona from Genoa at the point of the bayonet.") reached the crown as a toast and then vanished — the archive stopped one turn short of the end in both endings, and a rival's military victory on turn 1 left the Gazette with no sheets at all; (2) the winning turn's three-province race warning would also have fired on a decided turn. Working as written: the warning lands at the turn's close ("Your crown stands 3 provinces from the age (28 of 31 Old World)."); the age tab prints every crown's holdings against its own bar, marks the reader and the leader, says "the calendar closes this turn" at the cap and "no calendar closes this age" in Endless; the complete plate reads "CAMPAIGN COMPLETE / PORTUGAL / 1800 · Turn 201 / Portugal holds the age."; the seal reads CAMPAIGN ENDED and a further press says "Campaign complete — the age has run its course"; an Endless cap turn advances to 1801 with the seal open; the halted save re-mounts the plate with the seal shut and turns still shut.
+- **Fixed:** PR — the deciding turn files its sheet under its own turn (the calendar has not advanced) and leaves the plate unraised, so the campaign-end plate keeps the screen and the final turn's news is read from the Gazette once it steps aside. Regressions in `tests/test_campaign_end.gd`.
+- **Harness:** `playtests/playtest_campaign_end.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-15 — Rival overseas invasion: the beachhead that lapsed and the landing the rules refused
 
 - **Rules:** [Ships and naval](ships-and-naval) § Missions and Movement (Beachhead), § Naval transport; [AI architecture](ai-architecture) § Naval policy
