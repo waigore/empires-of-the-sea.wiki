@@ -132,3 +132,29 @@ then banks on conquest; England stays at three peasants, so `army.min_peasants`
 decisions recorded on #489; I have not made them unilaterally. Sweden holds the
 price from t140 with fabric 0, no fibre tile and no hull, so no AI policy weaves
 a fourth levy — #530 restores holds for a court that still has hulls.
+
+### Pass of 2026-11-15 — the escalation unblocks the reserve family (PR #616)
+
+The container's central fix ([#603](https://github.com/waigore/empires-of-the-sea/issues/603),
+PR #616, [DR-20261114-14](DR-20261114-14)) removes the freeze side of this
+issue's deadlock family:
+
+- A war chest the court has stalled on **re-routes** (`AiDeferral` + the
+  `AiIncome.reserve` stall reading): the auction, studies, hires and worker
+  training the chest held shut lead again while the shortfall stands still;
+  the shortfall shrinking resumes the chest. No aim holds an unchanged
+  shortfall for 50+ turns in a 200-turn run (measured: max 41, bounded by the
+  escalation's own blocked bar at 40).
+- At peace, a court whose purse already holds the cheapest line's own price
+  keeps the chest — the last payment is banked, not auctioned the turn peace
+  opens — so a court in reach musters within a turn or two of peace
+  (measured gaps 0-1 turn on seed 1500).
+- The former human slot in the whole-game observer charts the New World like
+  any rival (it was routed to the screen's region table, which no pass grows):
+  it founds 7 New World provinces in a 200-turn run where it founded none, and
+  its Explorer works its own colonies.
+
+Clause 1's `reinforce` rows and the famine residue stay as recorded above —
+the trace now names the stalls honestly (`muster out of reach N turns`); the
+income decision belongs to #489. Clause 2's material row and clause 3's
+recall are unchanged and still proven.

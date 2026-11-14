@@ -264,3 +264,37 @@ load average of 14-17 on four cores and the hill's 1800 s watchdog killed two
 evaluator runs. The PR carries no report until a quiet window re-scores it. The
 campaign delta for PR #578 is likewise unmeasured for the same reason — the
 follow-up pass owns both numbers.
+
+### Pass of 2026-11-15 — the escalation unblocks the reserve family (PR #616)
+
+The container's central fix ([#603](https://github.com/waigore/empires-of-the-sea/issues/603),
+PR #616, [DR-20261114-14](DR-20261114-14)) lands the one change this issue kept
+asking for instead of a seventh per-planner patch:
+
+- The reserve is a spend floor in every planner, and a court that cannot reach
+  it saved forever and stood down in every other domain. Now the objective
+  ledger tracks each aim's stall (deferred turns without a shrinking
+  shortfall, `AiDeferral`, riding the save) and a stalled war chest
+  **re-routes** out of `AiIncome.reserve`: the auction, studies, hires and
+  worker training the chest held shut lead again while the shortfall stands
+  still, and the shortfall shrinking resumes the chest. Measured on seed 1500
+  / Standard / 200 turns: no aim holds an unchanged shortfall for 50+ turns
+  (was 123-185 for `muster.line` alone).
+- At peace, a court whose purse already holds the cheapest line's own price
+  keeps the chest and musters within a turn or two of peace (measured gaps
+  0-1 turn) instead of auctioning the last payment away the turn peace opens.
+- The whole-game observer's former human slot now charts the New World like
+  any rival (it was routed to the screen's own region table, which no pass
+  grows — its Explorer stranded abroad and closed colonisation for the whole
+  campaign): it founds 7 New World provinces in a 200-turn run where it
+  founded none.
+- Honest trace: a muster stalled 40+ turns reads `muster out of reach N
+  turns`; an unpayable study reads `blocked (purse under half the cash
+  floor)` instead of a 0-gold `funded` row (#590).
+
+**Still open, unchanged:** the famine/income deadlock this issue documents (the
+opening ration outruns the yield; the world market has no external supply) is a
+rules decision, not an AI-surface one — a destitute court's muster stays
+`blocked` with the stall named until income exists to reach it. ai-bench on
+the PR tree: 1,973.37 against the 1,852.78 baseline, `funded_pct` 72.23
+against the 69.87 baseline (report committed).

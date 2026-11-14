@@ -27,14 +27,19 @@ the muster it is saving for while it stands under `army.regiment_target` (plus
 `army.war_extra`), else its `economy.min_treasury` floor; **at peace the reserve is that
 floor alone**, so a court that is not fighting still funds studies, buys short inputs and
 hires the builders, engineers and merchants whose works and deeds pay for the army it
-will need. Below the reserve the court reads **earn**: its income planners lead (Passage
+will need — except that a peaceful court whose purse already holds the cheapest line's
+own price keeps the war chest it sits on, so the regiment it is one payment short of
+actually rises instead of being auctioned away the turn peace opens
+([DR-20261114-14](dr-20261114-14)). Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
 regiment keeps the seat. Research is the one bounded exception: when the reserve cannot
 pay the cheapest preset, the first slot keeps a **standing study** at Low while the court
 can pay it above half its own cash floor, so a court saving for a regiment still learns
-([DR-20261113-24](dr-20261113-24)). Defence is untouched
+([DR-20261113-24](dr-20261113-24)); the ledger prices that study on its own one-slot
+budget, never as a 0-gold `funded` row, and a study the purse cannot fund at all reads
+`blocked` with the bar it failed (issue #590). Defence is untouched
 (a hostile host on its own land keeps the
 Home Army home). At or above the reserve the court reads **spend** and plays as
 published. The goal is a priority, not a legality gate: every order still passes its own
@@ -52,8 +57,27 @@ from the sale and bid for the way the next regiment's cloth is, so the chest a
 court saves for a sloop is not refused at the slip for want of its timber and
 cloth ([DR-20261114-09](dr-20261114-09)).
 
+**Current product: the deferred-aim escalation (DR-20261114-14).** The reserve
+is a spend floor in every planner, so an aim the court cannot reach froze ten
+planners one after another (#490 → #578 → #594 → #598). The objective ledger now
+tracks one thing per aim — how many turns it has been **deferred without its
+shortfall shrinking** (`AiDeferral`; the records ride the save) — and when that
+stall passes `ledger.escalate_turns` the escalation answers instead of another
+per-planner patch. The acting lever is the money goal's **re-route**: a war
+chest the court has stalled on drops out of the reserve (the cash floor and the
+reachable hull chest remain), so the studies, imports, hires and worker
+training it was holding shut lead again; the moment the shortfall starts
+shrinking the chest resumes and the court banks for its regiment as published.
+A stall that passes `ledger.blocked_turns` names itself in the trace — a
+`blocked` row with its reason (`muster out of reach N turns`, `purse under half
+the cash floor`, `the court presses its war`) — instead of another silent
+deferred line. One rule, read once, everywhere the reserve is read.
+
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
-own court's chart. An overseas voyage lands on a charted coast and sails charted
+own court's chart — in the whole-game observer the former human slot included,
+which charts like any rival rather than reading the screen's own region table,
+so its New World expeditions can actually grow their chart
+([DR-20261114-14](dr-20261114-14)). An overseas voyage lands on a charted coast and sails charted
 water, taking one blind step into an uncharted adjacent zone when no charted
 route exists; an invasion needs a charted hostile or Tribe coast; an idle
 Explorer first
