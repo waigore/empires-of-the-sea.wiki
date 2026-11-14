@@ -206,6 +206,7 @@ types follow.
 | Extraction | Connected improvements yield per extraction formula | `min(improvement, tech cap, transport, town)`; mineral prospecting required |
 | Presence | Explorer or Spy in a province keeps its charted tiles fully visible | Never promotes `unknown`; prevents end-of-turn re-fog |
 | Spy tradecraft | +15% RP per shadowed rival Great Power | Once per court, funding ≥ Low, added to Industrial Funding before one floor ([DR-20261110-03](dr-20261110-03)) |
+| Empire roster | Every civilian in both worlds, filtered by world, craft and **orders** | `All / Idle / At work`, each chip counting what the other filters leave; the idle reading is the turn's chore ([DR-20261115-07](dr-20261115-07)) |
 | Estates ledger | Whole-realm improvement view | Yield, blockers, filters, Build / Cancel / Map actions |
 
 **Engaging a civilian is a `BuildUnitOrder`.** A hire is queued in the Orders phase, paid and mustered at the capital in the Build/work pass at the turn's close, and the unit takes orders with the next turn. Its completion prints on the crown's [Gazette](the-gazette) § Item catalog that turn; an order the turn cannot keep is refused at resolution and never printed ([workers-and-population](workers-and-population) § Phase placement).
