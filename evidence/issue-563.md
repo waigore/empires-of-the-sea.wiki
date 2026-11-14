@@ -1,7 +1,9 @@
 # Evidence — issue #563
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/563
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/569 (merged)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/569 (merged — the
+  mount-path suite case), https://github.com/waigore/empires-of-the-sea/pull/572
+  (the paint guards)
 - Platform(s) exercised: Linux x86_64, Godot 4.7.2, real application flow
   (`scenes/main.tscn`: title → setup → capital chart → crown's charge → map)
   rendered under Xvfb (Mesa llvmpipe, GL compatibility), plus the headless
@@ -63,10 +65,19 @@ zero-size control (empty coast/border caches), or a solid near-black fill
 
 ## Notes
 
-- No code change was needed: `refresh_region_hud` still builds the inset on
-  every region mount and the frame only ever shows alongside its child, so the
-  "black box" could only come from a build that was skipped, sized to nothing,
-  or painted black — all four now have a failing test.
+- `refresh_region_hud` still builds the inset on every region mount and the
+  frame only ever shows alongside its child, so the "black box" could only come
+  from a build that was skipped, sized to nothing, or painted black — all four
+  now have a failing test.
+- PR #572 closes the one path that can still produce it in play: `Minimap`
+  bakes the chart on the next frame when a model is set but no texture exists,
+  refuses a region with no tiles instead of minting a zero-sized texture, and
+  draws bare parchment (with the cartouche frame) until the bake lands — so a
+  missed mount paints a chart on the following frame rather than the frame's
+  dark panel for the campaign. `tests/test_map_view_rules.gd`
+  (`test_a_chart_that_never_baked_heals_on_the_next_frame`) pins the heal.
 - Acceptance mapping: checkbox 1 (chart after campaign start) — the two
   screenshots and the measured readings above; checkbox 2 (suite regression on
-  the mount path) — the new case in `tests/test_map_screen.gd`.
+  the mount path) — `test_the_minimap_inset_paints_the_chart_on_mount` in
+  `tests/test_map_screen.gd` (#569), plus the self-heal case in
+  `tests/test_map_view_rules.gd` (#572).
