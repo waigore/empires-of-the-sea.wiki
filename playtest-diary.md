@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-15 — Rival overseas invasion: the beachhead that lapsed and the landing the rules refused
+
+- **Rules:** [Ships and naval](ships-and-naval) § Missions and Movement (Beachhead), § Naval transport; [AI architecture](ai-architecture) § Naval policy
+- **Method:** `forge_playtest` still cannot drive this map, so a headless read: `tools/ai_vs_ai.gd --turns=100 --seed=1500 --size=1` (no human slot) plus a new drive, `playtests/playtest_overseas_invasion.gd` (all-AI campaign, 40 turns), which prints every squadron carrying troops with the step the planner would give it and the landing gate's own verdict. The learnings gap "no army reaches the New World while a border war stands" is read: five expeditions crossed and five armies came ashore in 100 turns (France, England, United Provinces), and France stormed New World provinces from t14.
+- **Found:** (1) a rival expedition lost a turn every time its marked coast changed hands: England marked Cumaná on t15, United Provinces took it on t16, so the site was no longer an enemy's shore — the planner ordered the landing anyway (it read only the clock), the rules refused it, the marker expired, and England had to mark a fresh coast, so the landing came a turn later than it should; (2) the refusal named a wait that never comes: "The beachhead at Cumaná opens next turn." The site was open by the clock and dead by the shore, so a court waiting on that line waited forever (the dossier already said "has lapsed"; the rules line did not). Working as written: a site opens the turn after it is marked, a hostile landing consumes it, an unused site expires after its one full turn, and a rival's landing still brings the province into the campaign (England stormed Quiahuiztlán on t33).
+- **Fixed:** [PR #619](https://github.com/waigore/empires-of-the-sea/pull/619) — the planner reads the landing gate (`NavalTransport.beachhead_allows`) and marks a fresh coast in the same turn when the marked site has lapsed; `can_disembark` names the loss instead of the wait. Regressions in `tests/test_ai_campaign_rules.gd`, `tests/test_naval_rules.gd`. Same seed and seats: England's landing moves from turn 19 to turn 18; the other four landings and the final standing are unchanged.
+- **Harness:** `playtests/playtest_overseas_invasion.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-14 — Trade terms: the receipt that did not add up, and the favoured fill the Deal Book does name
 
 - **Rules:** [World market](world-market) § Favoured trading partner, § Trade orders; [Diplomacy](diplomacy) § Favoured trading partner, § GP–Tribe — Boycott
