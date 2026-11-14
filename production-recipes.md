@@ -31,18 +31,18 @@ Industry consumes inputs and labour from stockpile and WorkerPool; produces outp
 
 The following recipes are defined for current product:
 
-| Recipe | Output | Inputs | Labour | Turns |
-|--------|--------|--------|--------|-------|
-| Lumber | lumber (1) | timber ×2 | 2 | 1 |
-| Fabric (wool) | fabric (1) | wool ×2 | 2 | 1 |
-| Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 |
-| Cast Iron | castIron (1) | iron ×2 | 2 | 1 |
-| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 |
-| Cigars | cigars (1) | tobacco ×2 | 2 | 1 |
-| Fur Hats | furHats (1) | furs ×2 | 2 | 1 |
-| Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 |
-| Paper | paper (1) | timber ×2 | 2 | 1 |
-| Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 |
+| Recipe | Output | Inputs | Labour | Turns | Hand |
+|--------|--------|--------|--------|-------|------|
+| Lumber | lumber (1) | timber ×2 | 2 | 1 | any |
+| Fabric (wool) | fabric (1) | wool ×2 | 2 | 1 | any |
+| Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 | any |
+| Cast Iron | castIron (1) | iron ×2 | 2 | 1 | any |
+| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 | any |
+| Cigars | cigars (1) | tobacco ×2 | 2 | 1 | apprentice |
+| Fur Hats | furHats (1) | furs ×2 | 2 | 1 | journeyman |
+| Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 | any |
+| Paper | paper (1) | timber ×2 | 2 | 1 | any |
+| Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 | any |
 
 The two alloy rows take two turns: each combines two inputs, and the workshop
 holds the batch while it serves. Every other row lands its output in the phase
@@ -61,6 +61,31 @@ Most recipes are always available. A recipe MAY declare a **required technology 
 - A recipe with no required technology id is always available to every player.
 
 The gate is enforced wherever recipe availability is evaluated for a player: production assignment/feasibility, order projections and suggestions, and the AI economy planner's recipe candidate selection. A player that has not unlocked the required technology never has a tech-gated recipe assigned, suggested, or scored. The recipe definition stays in the program-level catalog; availability is computed from the player's `techUnlocked` set, not by removing the recipe from the catalog.
+
+---
+
+## Worker-tier gates
+
+A recipe MAY also declare the **lowest worker tier whose presence opens it**
+(`min_tier`). The gate is a **presence test, not a headcount**: one worker at
+that tier **or above** opens the row for the whole workshop, and a court that
+holds no worker of the tier cannot run the row at all
+([DR-20261114-07](dr-20261114-07)).
+
+- **Cigars** (`cigars`) need an **apprentice** — any trained hand.
+- **Fur Hats** (`furHats`) need a **journeyman** — a master satisfies it.
+- **Refined Sugar** stays open to any hand: it is the apprentice's own luxury,
+  and gating it on the tier that eats it would have the pool eat its own tail.
+- **Every other row** declares no gate and runs on inputs and labour alone
+  ([DR-20261112-11](dr-20261112-11)).
+
+The gate is enforced wherever a row is offered or run — the Production phase,
+the ledger's per-row ceiling and the AI's candidates — so no caller can start a
+row the court has no hand for. A **batch already on the anvil still lands**:
+its inputs and labour were paid when it started, and losing the last trained
+hand only stops new runs ([DR-20261112-11](dr-20261112-11)). The PRODUCTION
+ledger names the hand a gated row waits for **on the row itself**, not only in a
+hover hint (touch parity, `REQ-P5-07`).
 
 ---
 
@@ -85,8 +110,9 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
 - **current product:** one or more turns per output unit; a row that omits
   turns-per-unit defaults to 1. The unfinished batch rides the save
   ([DR-20261112-11](dr-20261112-11)) and lands one unit a Production phase
-  ([DR-20261113-02](dr-20261113-02)).
-- **deferred:** recipes gated on a building or a worker tier; further multi-turn
+  ([DR-20261113-02](dr-20261113-02)). Cigars and fur hats are gated on a trained
+  hand ([DR-20261114-07](dr-20261114-07)).
+- **deferred:** recipes gated on a building; further multi-turn
   rows beyond steel and bronze; a workshop queue cap.
 
 ---
