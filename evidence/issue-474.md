@@ -110,22 +110,25 @@ labour and inputs last, so every short build input gets its turn.
 - 710 impacted tests pass (one `test_ai_observer` timeout on the loaded box
   re-ran green alone); patch coverage 100 %; e2e smoke passes.
 
-**Two blockers remain, both outside this fix.**
+**The campaign resolves.** Full-AI, seed 1500 / Standard, `--ai=full`:
 
-1. **Famine — the economy decision on #489.** Every court that holds wool on
-   this seed is also striking for food (grain 0-1, no production labour), so the
-   allocator fix cannot reach it early. Spain only becomes fed once attrition
-   takes its army to three regiments — then it weaves 21 cloth. That balance
-   call (opening ration vs grain yield, no external market supply) is the one
-   #489 asks the maintainer to make.
-2. **No wool and no hull.** Sweden holds the levy's price from t140 with fabric
-   0, no fibre tile and no hull at all, so no AI policy can weave a fourth levy.
-   #530 gives a court its holds back; a court with no hull still needs to buy or
-   take a fibre tile.
+| | `7e86a1f` (before) | PR #559 (after) |
+|---|---|---|
+| winner | none at 200 turns | **Spain, military victory t155, 31 provinces** |
+| Spain provinces | 11 | 31 |
+| England provinces | 13 | 20 |
+| Spain fabric / purse at t150 | 0 / 53 | 21 / 1,196 |
+| `reinforce` 41-160 (Spain / England) | 0 / 0 | 0 / 0 (Sweden 1) |
+| `attack` 41-160 (Spain / England) | 102 / 0 | 29 / 9 |
 
-Also measured, and separate: a full-AI observer campaign now halts at t155 on a
-**pending offer**. `DiplomacyProposals.pending_for(state, human)` returns the
-first offer whose `from != human`, so when the human slot is empty
-(`human == NO_ID`, observer mode) *every* rival-to-rival proposal reads as
-pending for the human and the calendar suspends for good. Worth its own issue;
-it truncates every full-AI measurement at a random turn.
+The cloth is what let Spain's economy run: with fabric woven, its works and
+harvest held, its regiments ate, and it took the Old World bar.
+
+**Still open.** Clauses 1's `reinforce` rows are still 0 for Spain and England:
+neither ever holds the levy's 2,000 while under target. Spain hovers at 60-100
+ducats until t120 (every court on this seed starts by eating its own ration),
+then banks on conquest; England stays at three peasants, so `army.min_peasants`
+(3) blocks a muster even when it can pay. Those are the famine and peasant-decay
+decisions recorded on #489; I have not made them unilaterally. Sweden holds the
+price from t140 with fabric 0, no fibre tile and no hull, so no AI policy weaves
+a fourth levy — #530 restores holds for a court that still has hulls.
