@@ -17,7 +17,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #475 | ready for review | [evidence/issue-475](evidence/issue-475) |
 | #485 | ready for review | [evidence/issue-485](evidence/issue-485) |
 | #489 | in progress | [evidence/issue-489](evidence/issue-489) |
-| #484 | in progress | [evidence/issue-484](evidence/issue-484) |
+| #484 | ready for review | [evidence/issue-484](evidence/issue-484) |
 | #490 | ready for review | [evidence/issue-490](evidence/issue-490) |
 | #491 | review | [evidence/issue-491](evidence/issue-491) |
 | #496 | ready for review | [evidence/issue-496](evidence/issue-496) |
