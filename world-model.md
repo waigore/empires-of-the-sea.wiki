@@ -24,6 +24,20 @@ Topology is **per region**: each region has its own graph. Nodes = provinces (P)
 
 Each province **contains** terrain tiles (terrain type, optional resource, improvements). Effective extraction = min(improvement level, owner's tech cap). Tiles in 2D grid per region; tile map produced by map generation. See [tile-map-and-generation](tile-map-and-generation).
 
+### The crown's provinces
+
+The province dossier says what one province **is**; the **province ledger** says what the crown **holds** ([DR-20261115-09](dr-20261115-09)).
+
+- **One ledger, both charts.** The province dossier's foot carries **Realm** (`T`), opening every province the crown holds — Old World and New World — one row each. It is the muster roll's sibling ([military-armies](military-armies) § The muster roll): its own modal layer, the same sheet chrome, the same pause-door park. No cartouche seal is added; the measured bar row is already at its width.
+- **What a row reads.** The place is the harbour's own water (`Harbour — Mar Caribe`) or `Inland`; the built line is town level, fort, hospital and the estates with their yield a turn; the held line is the crown's regiments there with their strength, then the crown link — `Roads to the seat`, `Harbour blockaded`, `Cut off — n road tiles to lay`, or `Cut off — no road route`.
+- **The chip names the worst thing first:** `SEAT`, then `CUT OFF`, `UNGARRISONED`, `WORKS`, else `HELD`.
+- **Filters.** One chip row narrows the chart (both / Old World / New World) and one narrows the reading (all / cut off / ungarrisoned / works); every option stays on the page at zero and carries its own tally.
+- **Visit.** A row's Visit action (or a tap on the row) swaps the chart when needed, frames the province and opens the dossier a tap would have opened. Back closes the ledger before the dossiers.
+- **What it never does.** The ledger is a **reading**. It orders no work, marches nothing, spends nothing and adds no save field; opening it does not change the turn.
+- **Whose numbers.** No figure is recomputed: the yield is the estates ledger's own `output`, the garrison is `ArmyForce.side_strength`, and the link is `LandConnectivity.province_link` — the reading the province dossier prints.
+
+- Given a Great Power holds provinces in both charts, when the player opens the province ledger (the dossier's **Realm** door or `T`), then the System lists every own province in both regions with its place, its buildings, its estates and yield, its garrison and its crown link, and marks the seat first.
+
 ---
 
 ## Core Entities
