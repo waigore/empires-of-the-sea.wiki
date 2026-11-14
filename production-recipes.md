@@ -114,6 +114,10 @@ turns of iron and coal into a trickle no faster than drip-feeding it
 - **The row says so on itself:** a full bench's tag reads `3/3→2t` (three of
   three, next landing) and the "+" says why no run starts, on desktop and touch
   alike.
+- **The rival's plan reads the same room:** `AiEconomyPlanner` spends each run
+  against the room left, and the bench's filler court draws only from rows that
+  can start, so no court plans a run the phase refuses
+  ([DR-20261115-02](dr-20261115-02)).
 
 ---
 

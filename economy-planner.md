@@ -57,6 +57,16 @@ its deficit never fell and it won every tie: a rival with 21 wool in store and
 chest (issue #474). Cycling the ranked list gives every short build input its
 turn — the cloth a regiment needs is woven beside the timber the works need.
 
+**Why the plan reads the bench.** A run the workshop refuses is a run the plan
+paid for and never got: the phase caps a slow row at the room its bench has left
+([production-recipes](production-recipes) § Workshop queue), so the planner reads
+`ProductionWorkshop.room` once per plan and draws it down as it assigns, and the
+bench's filler court draws only from rows that can start. The plan is applied
+after the phase resolves, so the room it reads is the one the phase will cap
+with; the labour a phantom run ate goes to the rows that do run, and the market
+stops keeping back iron and coal for a run that never begins
+([DR-20261115-02](dr-20261115-02)).
+
 ## Related
 
 - [Growth stage planner](growth-stage-planner)
