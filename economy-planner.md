@@ -30,8 +30,9 @@ Edge cases: zero workers, locked world-market, missing tech gates—all must yie
 Each Great Power holds a `PlayerEconomy` ledger and runs the four phases every
 turn on the shared market. `AiEconomyPlanner` scores available recipes by
 `max(economy.reserve_target − stock[output], 0) × economy.recipe_weight` (build
-inputs add one weight), allocates whole runs greedily under labour and inputs,
-and trains the highest affordable worker tier up to `economy.worker_target`;
+inputs add one weight), allocates whole runs in rank order **one run at a time,
+cycling while labour and inputs last**, and trains the highest affordable worker
+tier up to `economy.worker_target`;
 it keeps one peasant in the fields and `economy.min_treasury` (500) in the
 purse while a training it could repeat next turn still waits
 ([DR-20261111-06](dr-20261111-06));
@@ -48,6 +49,13 @@ lays down at most one merchant hull when the projected berths still fall
 `cargo.min_launch_shortfall` short, keeping `cargo.min_treasury` in the purse;
 `MapPlayCargoAi` applies it through `NavalMovement` and `FleetYard`
 ([DR-20261110-26](dr-20261110-26)).
+
+**Why one run at a time.** A purely greedy pass let the highest-scoring input
+take the court's whole labour. Cast iron is spent by every work each turn, so
+its deficit never fell and it won every tie: a rival with 21 wool in store and
+10 workers wove **no cloth at all**, and its muster starved with a full war
+chest (issue #474). Cycling the ranked list gives every short build input its
+turn — the cloth a regiment needs is woven beside the timber the works need.
 
 ## Related
 

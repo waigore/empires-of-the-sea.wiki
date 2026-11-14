@@ -77,3 +77,55 @@ Measured on `e246d44` + #542, seed 1500 / Standard / 200 resolved turns,
   court keeps a home squadron), which is itself blocked on income (#489).
 - The purse deadlock — a court holding ~300 ducats against a 2,400 muster with
   no income while it saves — is #489; see `evidence/issue-489`.
+
+## 2026-11-14 — the cloth the muster needs (PR #559)
+
+Re-measured on `7e86a1f` (the tree after #552). The muster gate, the
+provisioning row and the seat recall all still behave; the material row does
+**not**, and the reason is the production allocator.
+
+**The allocator starved the cloth.** `AiEconomyPlanner.production_orders` gave
+the whole labour budget to the first recipe in rank order. Every empty store
+scores the same (`deficit × weight + weight`), and cast iron is spent by every
+work each turn, so its deficit never fell and it won the tie on every turn. On a
+live ledger with **wool 21, iron 20, timber 20 and 10 workers** the plan was
+`castIron ×5` and nothing else — no cloth, with the wool sitting in the store.
+
+In the campaign that reads: Portugal holds **wool 21, fabric 0** at t25-40 with
+10 workers; the United Provinces print `missing fabric 1` with fabric 0; Spain
+never has cloth. A court with no wool tile of its own (Sweden) spends its
+opening six units of cloth — six musters — and then cannot raise another.
+
+**What shipped (PR #559).** One run at a time in rank order, cycling while
+labour and inputs last, so every short build input gets its turn.
+
+| | before | after |
+|---|---|---|
+| live ledger plan | `castIron ×5` | `castIron ×2, fabric ×1, lumber ×1, paper ×1` |
+| Spain t150 (full-AI) | fabric 0, wool 1, purse 53 | **fabric 21, wool 22, purse 1,196** |
+
+- ai-bench 200 turns seed 1500: **3,974.78**, provinces 31, forces 4, funded
+  69.2 % — identical to the committed baseline (the bench crown holds no wool);
+  funded floor 60, `hills verify` OK.
+- 710 impacted tests pass (one `test_ai_observer` timeout on the loaded box
+  re-ran green alone); patch coverage 100 %; e2e smoke passes.
+
+**Two blockers remain, both outside this fix.**
+
+1. **Famine — the economy decision on #489.** Every court that holds wool on
+   this seed is also striking for food (grain 0-1, no production labour), so the
+   allocator fix cannot reach it early. Spain only becomes fed once attrition
+   takes its army to three regiments — then it weaves 21 cloth. That balance
+   call (opening ration vs grain yield, no external market supply) is the one
+   #489 asks the maintainer to make.
+2. **No wool and no hull.** Sweden holds the levy's price from t140 with fabric
+   0, no fibre tile and no hull at all, so no AI policy can weave a fourth levy.
+   #530 gives a court its holds back; a court with no hull still needs to buy or
+   take a fibre tile.
+
+Also measured, and separate: a full-AI observer campaign now halts at t155 on a
+**pending offer**. `DiplomacyProposals.pending_for(state, human)` returns the
+first offer whose `from != human`, so when the human slot is empty
+(`human == NO_ID`, observer mode) *every* rival-to-rival proposal reads as
+pending for the human and the calendar suspends for good. Worth its own issue;
+it truncates every full-AI measurement at a random turn.
