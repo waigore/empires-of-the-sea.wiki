@@ -15,7 +15,9 @@ Cash is the court's first want after the victory itself while it fights: the vic
 cannot be bought without an army, and the army cannot be bought without income
 (DR-20261113-19, narrowed by DR-20261113-22). `AiIncome` reads the purse against the
 reserve the court must hold — at war, the muster it is saving for while under
-`army.regiment_target`; at peace, `economy.min_treasury` alone — and every deferrable
+`army.regiment_target`, or the hull it means to lay when it has no fighting hull, or fewer
+than the courts it fights ([DR-20261114-06](dr-20261114-06)); at peace,
+`economy.min_treasury` alone — and every deferrable
 spend keeps that reserve back: the auction bids only the surplus above it, and research
 keeps one standing study at Low above half its cash floor when the reserve cannot pay the
 cheapest preset ([DR-20261113-24](dr-20261113-24)).

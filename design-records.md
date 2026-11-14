@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261114-06](dr-20261114-06) | A court saves for the hull it means to lay | AI money goal: the yard's price is a chest like the next muster's, so a rival that lost — or never had — a fleet can rebuild it | accepted |
 | [DR-20261114-05](dr-20261114-05) | A court studies the door its own chain needs | AI research: the study that opens the next link of a Tribe envoy chain is taken first | accepted |
 | [DR-20261114-04](dr-20261114-04) | A court that can see the bar presses for it | AI phase plan: victory-aware military pressure — a court within two-thirds of the bar storms at a thinner margin and ranks its war aims higher | accepted |
 | [DR-20261114-03](dr-20261114-03) | The expedition comes home, and a small squadron lands what it can carry | AI naval policy: a colonisation squadron returns once its colonist is ashore, and an overseas invasion carries the force its hulls can hold | accepted |
