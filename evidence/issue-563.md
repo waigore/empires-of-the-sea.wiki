@@ -71,11 +71,11 @@ zero-size control (empty coast/border caches), or a solid near-black fill
   now have a failing test.
 - PR #572 closes the one path that can still produce it in play: `Minimap`
   bakes the chart on the next frame when a model is set but no texture exists,
-  refuses a region with no tiles instead of minting a zero-sized texture, and
-  draws bare parchment (with the cartouche frame) until the bake lands — so a
-  missed mount paints a chart on the following frame rather than the frame's
-  dark panel for the campaign. `tests/test_map_view_rules.gd`
-  (`test_a_chart_that_never_baked_heals_on_the_next_frame`) pins the heal.
+  so a mount whose paint missed the inset heals instead of leaving the frame's
+  dark panel showing for the campaign; a chartless inset still stays empty.
+  `tests/test_map_view_rules.gd` pins both readings
+  (`test_a_chart_that_never_baked_heals_on_the_next_frame`,
+  `test_an_inset_with_no_chart_bakes_nothing`).
 - Acceptance mapping: checkbox 1 (chart after campaign start) — the two
   screenshots and the measured readings above; checkbox 2 (suite regression on
   the mount path) — `test_the_minimap_inset_paints_the_chart_on_mount` in
