@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261114-08](dr-20261114-08) | A court at war keeps the holds its imports pass through | AI naval policy: the squadron carrying a court's only cargo holds sails home and gives up its station, so a rival at war can still import | accepted |
 | [DR-20261114-07](dr-20261114-07) | A luxury is a trained hand's work | Production: cigars need an apprentice, fur hats a journeyman; the row names the hand it waits for | accepted |
 | [DR-20261114-06](dr-20261114-06) | A court saves for the hull it means to lay | AI money goal: the yard's price is a chest like the next muster's, so a rival that lost — or never had — a fleet can rebuild it | accepted |
 | [DR-20261114-05](dr-20261114-05) | A court studies the door its own chain needs | AI research: the study that opens the next link of a Tribe envoy chain is taken first | accepted |
