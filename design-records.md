@@ -41,6 +41,8 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-10](dr-20261115-10) | The crown reads its own eyes | Espionage reading: the court's **EYES ›** door (or `I`) opens THE CROWN'S EYES — every spy and the duty its posting earns, every Great Power shadowed or unobserved, and whether the counter-espionage screen is up | accepted |
+| [DR-20261115-09](dr-20261115-09) | The crown reads its own land | Presentation: a whole-empire **province ledger** — every province the crown holds in both charts, one row each, with its place, works, garrison and crown link, narrowed by chart and reading, each row a **Visit** | accepted |
 | [DR-20261115-08](dr-20261115-08) | The college shows the whole tree, not only its two ends | Research ledger: a TREE tab lists every advance by branch, each row naming what still stands between the crown and it, and the chips print the road the goal walks | accepted |
 | [DR-20261115-07](dr-20261115-07) | The crown's people are read by who waits for orders | Empire roster: an ORDERS chip row (`All orders / Idle / At work`) narrows the civilians to the crews that wait, each chip counting what the other filters leave | accepted |
 | [DR-20261115-06](dr-20261115-06) | The archive is read one class at a time | History screen: the Gazette's archive gains a class filter with a tally per class, and the walk steps only through the pages that hold the class | accepted |
