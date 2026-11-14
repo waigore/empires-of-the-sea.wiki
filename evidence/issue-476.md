@@ -1,7 +1,7 @@
 # Evidence — issue #476
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/476
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/560
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/560 (merged 2026-11-14, `90bd659`)
 - Platform(s) exercised: Linux headless, Godot 4.7.2 — `tools/ai_vs_ai.gd --ai=full`,
   200 resolved turns, seed 1500, Standard map
 
