@@ -74,7 +74,9 @@ treasury-recovery reweighting and the rest of the domain dispatch stay seed. See
 court within `victory.pressure_start` per-mille of the bar it must clear arms up
 for the finish — its muster target rises by `victory.pressure_regiments` — and
 weights its military, naval and expansion aims `victory.pressure_boost`
-per-mille higher in the ledger. The stage (`far` / `near` / `at_bar`), the
+per-mille higher in the ledger, and carries `victory.pressure_war` into its war
+aim against a court holding the Old World land the bar counts
+([DR-20261115-04](dr-20261115-04)). The stage (`far` / `near` / `at_bar`), the
 holdings and the extra regiments ride the turn trace and the observer card. See
 [ai-architecture](ai-architecture) § Victory pressure.
 

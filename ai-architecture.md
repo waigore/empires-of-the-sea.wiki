@@ -123,7 +123,14 @@ crown's level still moves its own bar) and names a stage: `far`, `near` from
 `near` or `at_bar` arms up for the finish — its muster target rises by
 `victory.pressure_regiments`, so it keeps raising line regiments past the
 published target — and its military, naval and expansion aims carry
-`victory.pressure_boost` per-mille more weight in the objective ledger. The
+`victory.pressure_boost` per-mille more weight in the objective ledger. The press
+reaches the **war aim** as well (DR-20261115-04): the court's war desire against
+a court that holds at least one Old World province — the land the bar counts —
+carries `victory.pressure_war` points (30), so a crown that can see the bar opens
+the war that takes the provinces it still needs instead of standing at peace
+beside the land it has not got; the factor is named `victory_press` in the turn
+trace, a target with no Old World land earns no term, and nothing about
+declaration legality moves. The
 reading rides the turn trace and the observer card (`pressing` beside the
 standing). No rule moves: the muster still spends through `ArmyTraining` at the
 published price, and the extra target is the registry's own knob.
