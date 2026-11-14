@@ -30,3 +30,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #476 | ready for review | [evidence/issue-476](evidence/issue-476) |
 | #530 | in progress | [evidence/issue-530](evidence/issue-530) |
 | #563 | ready for review | [evidence/issue-563](evidence/issue-563) |
+| #586 | ready for review | [evidence/issue-586](evidence/issue-586) |
