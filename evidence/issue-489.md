@@ -205,3 +205,62 @@ strike cannot work its way out. Closing acceptance clause 1 needs one of the
 decisions the earlier comments name — a per-province tax, a cheaper merchant
 hull, or guaranteed riches on owned land — or a grain-yield change. Not made
 unilaterally here.
+
+## Pass 2026-11-14 — the hoard a saving court cannot use (PR #578)
+
+A fresh 200-turn full-AI campaign on `16210a2` (seed 1500 / Standard,
+`tools/ai_vs_ai.gd --ai=full`) shows how far the silence has already been
+pushed, and what is left of it:
+
+```text
+crown               idle court-turns   at peace   provinces t50 -> end
+Spain                    0/155             1        10 -> 38 (military victory t155)
+England                  0/155             1        13 -> 22
+France                  47/155            11        17 ->  9
+Portugal                 0/155           125        11 ->  0 (fallen)
+United Provinces        21/155            99        10 ->  0 (fallen)
+Sweden                  87/155            92         1 ->  0 (fallen)
+```
+
+**Acceptance clause 2 is met**: the campaign is decided (Spain, t155) and
+province counts still move well after t50 — 10 → 38 for the winner.
+
+**Acceptance clause 1 is not**: France is the live court that still falls silent.
+Its turn trace is a court planning against a reserve it cannot reach:
+
+```text
+goal earn · actions {}
+reserve.muster  u90 fabric 1/1 funded
+muster.line     u85 treasury 535/2400, regiment 0/1, labour 1/1 deferred
+research.study  u50 treasury 0/50 deferred
+```
+
+France holds **74 units of stock, frozen at 74-75 from t21 to t116**, while its
+purse swings 7–1,074 against the 2,400 muster. It is not idle for want of a
+plan; every plan is priced against a reserve it cannot reach, and the stock that
+could become that reserve is held back by `market.sell_reserve` (20 per
+commodity) — every one of its commodities sits under that line, so it offers
+nothing, turn after turn.
+
+### What shipped (PR #578)
+
+`AiMarketPlanner.plan` takes a `saving` flag, set by the economy pass when
+`AiIncome` puts the court on `earn`. A saving court enters the same
+lock-recovery reading the starving court already had
+([treasury-planner](treasury-planner) § Modes): it keeps no comfort reserve on
+anything the allocator did not claim, so the hoard becomes the purse it is
+saving for. Food keeps its reserve, and the row the next regiment is provisioned
+with is claimed before the market sees the stock.
+
+Tests: `test_a_saving_court_liquidates_the_hoard_it_cannot_use`,
+`test_a_saving_court_keeps_the_row_its_muster_needs`,
+`test_a_saving_court_never_sells_its_own_dinner`. Tier-1 suites green
+(`tests`), e2e smoke green, arch-lint and docs-lint green.
+
+### Still open
+
+The ai-bench report gate could not be re-scored this pass: the host carried a
+load average of 14-17 on four cores and the hill's 1800 s watchdog killed two
+evaluator runs. The PR carries no report until a quiet window re-scores it. The
+campaign delta for PR #578 is likewise unmeasured for the same reason — the
+follow-up pass owns both numbers.
