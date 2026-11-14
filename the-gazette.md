@@ -158,6 +158,14 @@ public map names; they never invent rules outcomes.
 - The history is **unbounded** within a campaign and **saved** with it.
 - Opening history never blocks the map; it is the same soft surface as the
   turn-start plate, opened on demand.
+- **Read by class ([DR-20261115-06](dr-20261115-06)).** The screen carries a
+  reading filter — **All news · The world · Our court · Courts of interest** —
+  each chip tallying the lines of that class the whole archive holds. `All news`
+  is the archive as filed, quiet turns included; a class filter walks only the
+  sheets that hold a line of the class and prints only those lines, in the
+  sheet's own class order and prose. The walk counts the pages it walks
+  (`<n> of <m>`), a filter that matches nothing says so, and the filter is the
+  reader's — it is not saved with the campaign.
 
 ## Not the Gazette
 
@@ -174,9 +182,10 @@ next turn's open.
 ## Current product
 
 Defined by [DR-20261110-14](dr-20261110-14), with its masking sentence resolved
-by [DR-20261110-28](dr-20261110-28). Implementation follows this page in full:
+by [DR-20261110-28](dr-20261110-28) and its archive's reading by
+[DR-20261115-06](dr-20261115-06). Implementation follows this page in full:
 soft overlay from turn 2, three classes, seed + editable watchlist, uncapped
 sheets in World → Our court → Courts of interest order, thick imperial templates,
-a persisted history screen, and the three knowledge tiers — the crown's own news
-with numbers, a watched court's battles only where its own chart reaches and
-without casualty counts, and no rival study without a spy.
+a persisted history screen read by class, and the three knowledge tiers — the
+crown's own news with numbers, a watched court's battles only where its own chart
+reaches and without casualty counts, and no rival study without a spy.

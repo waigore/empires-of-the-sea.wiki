@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-06](dr-20261115-06) | The archive is read one class at a time | History screen: the Gazette's archive gains a class filter with a tally per class, and the walk steps only through the pages that hold the class | accepted |
 | [DR-20261115-05](dr-20261115-05) | The whole race is printed, not only the crown's line | Victory reading: the Gazette's **The age** tab prints every Great Power's Old World holdings against its own bar, the leader and the crown's row, the calendar and the bar rule | accepted |
 | [DR-20261115-04](dr-20261115-04) | The press reaches the war aim | AI victory pressure: a court at the bar carries `victory.pressure_war` into its war desire against a court holding the Old World land the bar counts | accepted |
 | [DR-20261115-03](dr-20261115-03) | The boycott bars the deal, not only the price | Trade diplomacy: the world-market matcher bars a boycotted court from trading with the issuer's colony Tribes, both orders carrying | accepted |
