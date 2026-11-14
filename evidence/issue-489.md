@@ -158,3 +158,50 @@ A peaceful court still does not muster: Portugal and the United Provinces are at
 peace from t2, hold 8 and 7 regiments, and settle at 27-290 ducats against the
 500 cash floor that opens the hire and muster purses. The silence and the ledger
 freeze the issue was filed for are fixed; the muster is blocked on section 3.
+
+## Pass 2026-11-14 — the famine behind the silence (PR #552)
+
+The silence has a sharper cause than the purse: **every court starves from turn
+~8, and a struck court has no labour at all.** The consumption phase feeds the
+land army first, then the navy, then the workers
+([workers-and-population](workers-and-population) § Consumption), and the Old
+World's opening ration is larger than its grain yield. Idle labour is 0, so
+production, works and income stop for the rest of the campaign.
+
+Measured with a per-turn consumption reading on `tools/ai_vs_ai.gd --ai=full`
+(seed 1500, Standard), workers on strike / total:
+
+```text
+turn   Spain      England    France     Portugal   United Prov.  Sweden
+   2   0/5        0/5        0/5        0/6        0/6           0/6
+   8   4/4        4/4        0/4       10/10      10/10          0/7
+  30   5/5        4/4        0/4       10/10      10/10          0/6
+  60   5/5        4/4        0/4       10/10      10/10          0/5
+ 120   9/9        9/9        0/4       14/14      16/16          0/8
+```
+
+France and Sweden never strike (they do not muster); the four courts that do
+never recover. The larder is empty by t8 in every case: the opening 100 grain
+buys six turns of a 17-ration army, navy and workforce.
+
+### What shipped (PR #552)
+
+- `AiArmyReinforce.fed_slack` — the grain the larder leaves after the army, the
+  navy and the workers eat: the same reading the strike rule makes.
+- The muster gate refuses while the court is striking for food.
+- `recruitment_orders` refuses a hire the larder cannot feed. Free peasant
+  recruitment was the mouth-growth engine: an ungated court grew to 11-17
+  workers while its land fed 8.
+
+Measured: ai-bench 200 turns **3,862.2 → 3,974.8** (provinces 31, early win t36,
+funded 69.2%); full-AI 60 turns, Spain holds 5 workers at t60 instead of 11.
+
+### What is still open
+
+The strike itself is unchanged, because it is a rules question, not a policy
+one: the Old World's opening ration (army + navy + workers) exceeds its grain
+yield, the world market has no external supply to buy from, and a court at full
+strike cannot work its way out. Closing acceptance clause 1 needs one of the
+decisions the earlier comments name — a per-province tax, a cheaper merchant
+hull, or guaranteed riches on owned land — or a grain-yield change. Not made
+unilaterally here.
