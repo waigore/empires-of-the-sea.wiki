@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-01](dr-20261115-01) | A refusal is information: the peace wait doubles | AI diplomacy: each refused white peace doubles the pair's peace-offer wait up to `peace_refusal_cap`, and the refusal book rides the save | accepted |
 | [DR-20261114-14](dr-20261114-14) | One arbiter for the aims a court cannot reach | The deferred-aim escalation: one stall tracker, one reserve re-route, honest blocked rows, and the standing study priced on its own budget | accepted |
 | [DR-20261114-13](dr-20261114-13) | A crown suing for peace opens no war it cannot win | Phase plan: the footing publishes its dispatch (`opens(phase, slot)`); the declare-war slot closes on the overstretched footing against a crown the court does not outmatch | accepted |
 | [DR-20261114-12](dr-20261114-12) | The workshop holds three pieces | Production: a slow row's bench holds three units — a fourth run waits for a landing, and the ledger names the full bench | accepted |
