@@ -1,7 +1,8 @@
 # Evidence — issue #484
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/484
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/558 (merged, squash)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/558 (merged, squash);
+  https://github.com/waigore/empires-of-the-sea/pull/594 (merged, squash)
 - Platform(s) exercised: headless Linux, `tools/ai_vs_ai.gd --ai=full` (no UI
   surface changed; desktop and mobile share the headless AI)
 
@@ -62,12 +63,33 @@ hulls: England 3 → 2 (t154), Portugal 2 → 0 (t122); no court gains a hull
 The cloth-weaving fix of `#559` changes the campaign's shape (a winner by t155),
 so the fleet claim no longer has the 40 turns it needed to finish saving.
 
+### Run 4 — PR #594: the fleet claim holds the hull's material row
+
+```text
+run 0  seed 1500  turn 201  Campaign in progress.       (main at 5442574 + #594)
+Sweden  navy.build u90 treasury 5342/5500, fabric 0/1, lumber 1/1 deferred
+        reserve.navy u88 fabric 1/1, lumber 1/1 funded            (t120 .. t201)
+England navy.build u90 blocked (no warship its techs open)
+hulls  Spain 3, England 3, France 2, Portugal 2, UP 2, Sweden 0 — no gains
+```
+
+Before this PR the same tree read `navy.build u90 treasury 5500/5500 funded` on
+the turns the chest filled: the claim did not read the hull's materials, so the
+launch was funded on paper while the yard had no cloth to charge and
+`FleetYard` refused it. The claim now carries the row, the pools bound it by the
+store, `AiClaims.NAVY` reserves it against sales, and the muster yields it once
+the chest is full (the same treatment the chest already had).
+
+**No hull is laid inside 200 turns on this seed.** Sweden's chest stands at
+5,342 of 5,500 at t201 — it fills a couple of turns past the campaign cap — and
+the court owns no hull, so it still cannot buy the cloth it lacks; that leg is
+item 2 below.
+
 ## Remaining legs (recorded on the issue, not shipped here)
 
-1. **The build row.** The chest is the treasury row; the hull's materials are
-   not reserved the way the army reserves its pattern's row
-   (`AiArmyReinforce.muster_reserve`). A court that saves 5,500 ducats can still
-   be unable to lay the hull for want of one cloth.
+1. ~~**The build row.**~~ Shipped in PR #594: `AiNavy.saving_row` /
+   `due_row`, the `navy.build` claim, `AiClaims.NAVY` and the muster's
+   `held_row` hold the hull's cloth beside its chest.
 2. **A fleetless court cannot import.** Holds come from merchant hulls in port,
    so the court that most needs a first hull (`holds 0`) is the one court the
    market refuses to sell to — it can only weave or dig its own row.
