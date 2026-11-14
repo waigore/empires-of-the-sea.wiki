@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261114-12](dr-20261114-12) | The workshop holds three pieces | Production: a slow row's bench holds three units — a fourth run waits for a landing, and the ledger names the full bench | accepted |
 | [DR-20261114-11](dr-20261114-11) | A hull chest the court cannot fill waits behind the muster | AI money goal: the yard's price is a chest only once the court can fill it; until then the army it can raise comes first | accepted |
 | [DR-20261114-10](dr-20261114-10) | A luxury is slow work | Production: cigars and fur hats take two turns — a cigar ages and a fur hat cures — while refined sugar stays quick | accepted |
 | [DR-20261114-09](dr-20261114-09) | A court keeps the timber and cloth its hull is laid with | Rival economy: the hull's material row is reserved and bid for like the next regiment's, so a saved chest is not refused at the slip | accepted |

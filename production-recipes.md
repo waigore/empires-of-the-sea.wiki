@@ -83,11 +83,37 @@ holds no worker of the tier cannot run the row at all
 
 The gate is enforced wherever a row is offered or run — the Production phase,
 the ledger's per-row ceiling and the AI's candidates — so no caller can start a
-row the court has no hand for. A **batch already on the anvil still lands**:
-its inputs and labour were paid when it started, and losing the last trained
-hand only stops new runs ([DR-20261112-11](dr-20261112-11)). The PRODUCTION
-ledger names the hand a gated row waits for **on the row itself**, not only in a
-hover hint (touch parity, `REQ-P5-07`).
+row the court has no hand for. A **batch already on the anvil still lands**: its
+inputs and labour were paid when it started, and losing the last trained hand
+only stops new runs ([DR-20261112-11](dr-20261112-11)). The PRODUCTION ledger
+names the hand a gated row waits for **on the row itself**, not only in a hover
+hint (touch parity, `REQ-P5-07`).
+
+---
+
+## Workshop queue
+
+A row that takes more than one turn holds at most **three pieces** on the anvil
+at once (`ProductionWorkshop.QUEUE_CAP`). A fourth run of the same row waits for
+a landing: a multi-turn run pays all its inputs and labour when it starts
+([DR-20261112-11](dr-20261112-11)), so without the cap a court could lock ten
+turns of iron and coal into a trickle no faster than drip-feeding it
+([DR-20261114-12](dr-20261114-12)).
+
+- **The cap is the row's.** Three cigars ageing do not stop a steel run, because
+  the bench is the row's own craft.
+- **A one-turn row is never capped:** it never waits, so it never holds a place.
+- **The room is read after the phase's landings.** A unit that leaves the bench
+  this phase frees its place for the run the court set now, so a row left set
+  still starts a batch every phase and lands as many as it has batches.
+- **A paid batch keeps its place.** A save that already holds more than three
+  units keeps serving; only new runs wait.
+- **The cap is enforced wherever a row is offered or run** — `plan` starts no
+  more than the room left, and `allowance` reports the same room to the ledger's
+  "+", so no caller is offered a run the phase would refuse.
+- **The row says so on itself:** a full bench's tag reads `3/3→2t` (three of
+  three, next landing) and the "+" says why no run starts, on desktop and touch
+  alike.
 
 ---
 
@@ -114,12 +140,13 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
   ([DR-20261112-11](dr-20261112-11)) and lands one unit a Production phase
   ([DR-20261113-02](dr-20261113-02)). Cigars and fur hats are gated on a trained
   hand ([DR-20261114-07](dr-20261114-07)) and take two turns
-  ([DR-20261114-10](dr-20261114-10)). Each Production phase records the
-  recipes it ran and the units each turned out (`productionByRecipe`); the
+  ([DR-20261114-10](dr-20261114-10)); a slow row holds at most three pieces on
+  the anvil ([DR-20261114-12](dr-20261114-12)). Each Production phase records
+  the recipes it ran and the units each turned out (`productionByRecipe`); the
   record rides the save, and the PRODUCTION ledger names a row's last output
   ("made 3") and totals the workshop's phase on the MANUFACTURED heading.
 - **deferred:** recipes gated on a building; further multi-turn
-  rows beyond the alloy and luxury four; a workshop queue cap.
+  rows beyond the alloy and luxury four.
 
 ---
 
@@ -191,3 +218,19 @@ Testable conditions for "done": recipe structure (output commodity + quantity, i
 - Given a player orders N units of a multi-turn recipe in one phase and another player orders the same N runs one phase apart  
   When the runs' turns are served  
   Then both economies hold the same output and have spent the same inputs by the phase the batch's last unit lands.
+
+- Given a multi-turn row's workshop holds three units that are still serving their turns  
+  When the System executes the Production phase with that row set  
+  Then the System starts no new run of that row and consumes none of its inputs or labour, and the ledger's ceiling for the row reports zero.
+
+- Given a multi-turn row's workshop holds three units and one of them lands this phase  
+  When the System executes the Production phase  
+  Then the row may start one new run in the same phase, and the ledger's ceiling reports that room before the phase runs.
+
+- Given a save holds more than three units of a multi-turn row  
+  When the System loads it and executes the Production phase  
+  Then the batches keep serving and landing, and no new run of that row starts until the workshop holds fewer than three.
+
+- Given a one-turn row  
+  When the System evaluates its ceiling  
+  Then the workshop queue cap does not limit it, because a one-turn run never waits on the anvil.
