@@ -4,7 +4,7 @@
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/558 (merged);
   https://github.com/waigore/empires-of-the-sea/pull/594 (merged);
   https://github.com/waigore/empires-of-the-sea/pull/606 (merged);
-  https://github.com/waigore/empires-of-the-sea/pull/609 (acceptance)
+  https://github.com/waigore/empires-of-the-sea/pull/609 (merged)
 - Platform(s): headless `tools/ai_vs_ai.gd --ai=full` (shared desktop/mobile AI)
 
 ## Expected
