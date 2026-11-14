@@ -38,16 +38,18 @@ The following recipes are defined for current product:
 | Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 | any |
 | Cast Iron | castIron (1) | iron ×2 | 2 | 1 | any |
 | Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 | any |
-| Cigars | cigars (1) | tobacco ×2 | 2 | 1 | apprentice |
-| Fur Hats | furHats (1) | furs ×2 | 2 | 1 | journeyman |
+| Cigars | cigars (1) | tobacco ×2 | 2 | 2 | apprentice |
+| Fur Hats | furHats (1) | furs ×2 | 2 | 2 | journeyman |
 | Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 | any |
 | Paper | paper (1) | timber ×2 | 2 | 1 | any |
 | Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 | any |
 
-The two alloy rows take two turns: each combines two inputs, and the workshop
-holds the batch while it serves. Every other row lands its output in the phase
-it runs. A batch on the anvil gives up **one unit a Production phase**, so three
-steel ordered in one turn deliver in the three turns after it
+The two alloy rows take two turns because each combines two inputs, and the two
+luxury rows because a cigar ages and a fur hat cures — slow craft, not a quick
+run ([DR-20261114-10](dr-20261114-10)). The workshop holds the batch while it
+serves; every other row lands its output in the phase it runs. A batch on the
+anvil gives up **one unit a Production phase**, so three steel ordered in one
+turn deliver in the three turns after it
 ([DR-20261113-02](dr-20261113-02)).
 
 ---
@@ -111,12 +113,13 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
   turns-per-unit defaults to 1. The unfinished batch rides the save
   ([DR-20261112-11](dr-20261112-11)) and lands one unit a Production phase
   ([DR-20261113-02](dr-20261113-02)). Cigars and fur hats are gated on a trained
-  hand ([DR-20261114-07](dr-20261114-07)). Each Production phase records the
+  hand ([DR-20261114-07](dr-20261114-07)) and take two turns
+  ([DR-20261114-10](dr-20261114-10)). Each Production phase records the
   recipes it ran and the units each turned out (`productionByRecipe`); the
   record rides the save, and the PRODUCTION ledger names a row's last output
   ("made 3") and totals the workshop's phase on the MANUFACTURED heading.
 - **deferred:** recipes gated on a building; further multi-turn
-  rows beyond steel and bronze; a workshop queue cap.
+  rows beyond the alloy and luxury four; a workshop queue cap.
 
 ---
 
