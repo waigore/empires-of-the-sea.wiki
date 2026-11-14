@@ -1,7 +1,7 @@
 # Evidence — issue #580
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/580
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/600 (open, squash auto-merge armed)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/600 (merged 2057ab2)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2 headless — `tools/ai_vs_ai.gd
   --ai=full`; no UI surface changed, so desktop and mobile share the same
   headless AI.
