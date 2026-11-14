@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-05](dr-20261115-05) | The whole race is printed, not only the crown's line | Victory reading: the Gazette's **The age** tab prints every Great Power's Old World holdings against its own bar, the leader and the crown's row, the calendar and the bar rule | accepted |
 | [DR-20261115-04](dr-20261115-04) | The press reaches the war aim | AI victory pressure: a court at the bar carries `victory.pressure_war` into its war desire against a court holding the Old World land the bar counts | accepted |
 | [DR-20261115-03](dr-20261115-03) | The boycott bars the deal, not only the price | Trade diplomacy: the world-market matcher bars a boycotted court from trading with the issuer's colony Tribes, both orders carrying | accepted |
 | [DR-20261115-02](dr-20261115-02) | The rival plan reads the bench | AI economy: the production plan and the filler court read `ProductionWorkshop.room`, so no rival asks for a run the phase refuses | accepted |
