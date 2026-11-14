@@ -59,12 +59,19 @@ pins the purse the muster needs.
 | United Provinces | 2 turns | 3,150 |
 
 No court comes near the 50-turn bar. The run is **byte-identical to `main`**
-(same `run_00_turns.jsonl` hash, three runs across two trees): on this seed at
-`0969a9e` no court's techs open a warship inside 200 turns — every `navy.build`
-reads `blocked (no warship its techs open)` and every reserve stays at the
-2,400 muster — so the chest never fires and the fix changes nothing the bench
-can see. The issue's own run was on `68f853c`, where Sweden's techs opened a
-sloop at t120; the campaign has moved on since (research pace, #490).
+(same `run_00_turns.jsonl` hash, three runs across two trees, and again on the
+tree merged with #594): on this seed at `0969a9e` no court's techs open a
+warship inside 200 turns — every `navy.build` reads `blocked (no warship its
+techs open)` and every reserve stays at the 2,400 muster — so the chest never
+fires and the fix changes nothing the bench can see. The issue's own run was on
+`68f853c`, where Sweden's techs opened a sloop at t120; the campaign has moved
+on since (research pace, #490).
+
+## ai-bench
+
+`hills eval . -H ai-bench` on the tree merged with #594: **score 1856.29**
+(baseline 1852.78), `funded_pct` 69.99 (floor 60), `hills verify` OK —
+`reports/ai-bench/591-hull-chest-merged.json`, copied to `latest.json`.
 
 ## Gates
 
