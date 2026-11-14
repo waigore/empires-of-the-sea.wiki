@@ -1,7 +1,7 @@
 # Evidence — issue #563
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/563
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/569
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/569 (merged)
 - Platform(s) exercised: Linux x86_64, Godot 4.7.2, real application flow
   (`scenes/main.tscn`: title → setup → capital chart → crown's charge → map)
   rendered under Xvfb (Mesa llvmpipe, GL compatibility), plus the headless
