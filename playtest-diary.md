@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-14 — Trade terms: the receipt that did not add up, and the favoured fill the Deal Book does name
+
+- **Rules:** [World market](world-market) § Favoured trading partner, § Trade orders; [Diplomacy](diplomacy) § Favoured trading partner, § GP–Tribe — Boycott
+- **Method:** `forge_playtest` still cannot drive this map, so a headless drive: `playtests/playtest_trade_terms.gd` (new; seed 1500, Spain, turn-100 advanced start). It walks the colony chain on the court sheet's own buttons, bids the whole table for the colony's own good, reads the MARKET tab and LAST CLEARING after the close, boycotts England and reads England's MARKET tab as that crown reads it, then stages a sale from a commodity row.
+- **Found:** (1) a taxed sale's receipt contradicted itself: England, boycotted and reading "Trade terms: imports at 110% and exports at 90% of the world price", was told "Sold 10 Grain to the world market at 25 — 225 ducats" — 10 × 25 is 250, and the 90% its own page prints appeared nowhere on the line, so the boycott's whole cost was a number from nowhere (the same line would hide a pact's 5% and a subsidy step); (2) the favoured fill works and the Deal Book names it: "Bought 1 Furs from Mapuche at 55 — 55 ducats **as its favoured partner**" — the learnings gap is read. Working as written: the suzerain clears inside the tier while a rival's identical bid fills from another seller first; the boycotted crown's own page carries the 110/90 rate; an untaxed sale keeps a plain line that adds up. **Harness note:** answering a pending decision finishes the *suspended* turn, so a drive that then presses again closes the following turn and reads its clearing — `_end_turn` must re-check the calendar after an answer.
+- **Fixed:** PR — a sale whose receipt differs from `price × tons` names the rate that moved it (`(exports 90%)`, derived from the receipt itself, so legacy rows, pact terms and subsidy steps read too). Regressions in `tests/test_market_economy_rules.gd`.
+- **Harness:** `playtests/playtest_trade_terms.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-14 — The colony chain: the colony the court would sell twice, and the price that named no stake
 
 - **Rules:** [Diplomacy](diplomacy) § GP–Tribe Rules, § Overture chain, § Relation Model; [Factions](factions) § Tribe; [World market](world-market) § Favoured trading partner; [The Gazette](the-gazette) § Item catalog
