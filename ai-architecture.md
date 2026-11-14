@@ -43,8 +43,11 @@ Hiring and new wars are **not** deferred by the goal: the proxy measured a peace
 freeze at 882 against 3,135 (DR-20261113-22). The commitment the reserve holds back can
 be a **hull** as readily as a regiment: a court at war with no fighting hull, or fewer
 than the courts it fights, saves the cheapest warship its techs open (`AiNavy`), and the
-muster spends only what stands above that chest
-([DR-20261114-06](dr-20261114-06)). The hull's own **material row** is kept back
+muster spends only what stands above that chest — but only once the court can already
+fill it: a yard price it is still short of waits behind the army, so unlocking a
+warship never starves the line
+([DR-20261114-06](dr-20261114-06), [DR-20261114-11](dr-20261114-11)). The hull's own
+**material row** is kept back
 from the sale and bid for the way the next regiment's cloth is, so the chest a
 court saves for a sloop is not refused at the slip for want of its timber and
 cloth ([DR-20261114-09](dr-20261114-09)).

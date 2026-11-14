@@ -16,7 +16,9 @@ cannot be bought without an army, and the army cannot be bought without income
 (DR-20261113-19, narrowed by DR-20261113-22). `AiIncome` reads the purse against the
 reserve the court must hold — at war, the muster it is saving for while under
 `army.regiment_target`, or the hull it means to lay when it has no fighting hull, or fewer
-than the courts it fights ([DR-20261114-06](dr-20261114-06)); at peace,
+than the courts it fights ([DR-20261114-06](dr-20261114-06)) — and the hull's chest is
+held only once the court can already fill it, so a yard price it is still short of waits
+behind the army it can raise ([DR-20261114-11](dr-20261114-11)); at peace,
 `economy.min_treasury` alone — and every deferrable
 spend keeps that reserve back: the auction bids only the surplus above it, and research
 keeps one standing study at Low above half its cash floor when the reserve cannot pay the
