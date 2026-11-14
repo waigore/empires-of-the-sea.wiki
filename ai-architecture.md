@@ -81,13 +81,15 @@ the same factor and their ratio is the published one ([DR-20261111-23](dr-202611
 
 **Current product — war footing (DR-20261113-15).** Before its planners run,
 each court reads one footing for the turn: `fronts` (at war with two or more
-Great Powers), `war` (one) or `peace`. Two dispatch slots follow from it: a court
+Great Powers), `war` (one) or `peace`. Three dispatch slots follow from it: a court
 on a war footing opens no new colonisation voyage (an expedition already afloat
-keeps sailing), and an overstretched court takes any white peace it is offered
-instead of refusing it. A war on a Minor or Tribe is colonial business and leaves
-the court at peace. The soft priority weight vector and the treasury-recovery
-reweighting stay seed; see [phase planner architecture](phase-planner-architecture)
-§ Playable slice.
+keeps sailing), an overstretched court takes any white peace it is offered
+instead of refusing it, and that same court opens no war it cannot win — the
+declare-war slot closes against a Great Power it does not outmatch and its order
+goes to the next aim, while a crown it *does* outmatch and a war on a Minor or
+Tribe stay open. The soft priority weight vector and the
+treasury-recovery reweighting stay seed; see
+[phase planner architecture](phase-planner-architecture) § Playable slice.
 
 **Current product — victory pressure (DR-20261114-04).** A court that can see the
 bar presses for it. `AiVictoryPressure` reads the court's Old World holdings

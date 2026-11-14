@@ -15,7 +15,7 @@ Dispatch is the **routing table** from phase-plan slots to concrete planner invo
 
 **Argument pairing:** planners receive only the context slices they need (player id, budgets, weight vector, colonial targets, seed).
 
-**Suppression matrix:** slots can force empty/default outcomes for domains (e.g. no speculative builds while lock-recovering). Default outcome constants keep merges total. The live money goal suppresses the deferrable domains by name — research funding, market bids, civilian hires and new war declarations — while its income planners and the court's defence stay on (DR-20261113-19).
+**Suppression matrix:** slots can force empty/default outcomes for domains (e.g. no speculative builds while lock-recovering). Default outcome constants keep merges total. The footing publishes its dispatch as one table — `AiPhasePlanner.opens(phase, slot)` — so every slot names its outcome and an unnamed slot stays open (DR-20261114-11). Two slots are live: the **voyage** closes on a war footing (DR-20261113-15) and the **declare-war** slot closes on the overstretched footing against a Great Power the court does not outmatch — the same court that takes any white peace it is offered (DR-20261114-11). The live money goal suppresses the deferrable domains by name — research funding and market bids — while its income planners and the court's defence stay on (DR-20261113-19/22).
 
 **Adapters:** thin helpers translate planner results into order lists and trace records.
 
