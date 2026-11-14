@@ -46,6 +46,7 @@ Source of truth for worker pool changes outside of military / naval builds and c
 
 - **Peasant:** Pay `fabric` × 2 from the stockpile; add **+1 peasant** to the pool. No worker consumed.
 - **Apprentice / Journeyman / Master:** Pay the treasury + paper amounts above and consume **1 peasant** from the pool; add **+1** of the target tier. Requires the tech gate for that tier to be unlocked (see Tech gates).
+- **UI (Empires of the Sea):** the ledger's `WORKERS` tab lists every tier with `RECRUIT`, which files **one** order. A tier the crown can pay for more than once also carries one **batch press** under its row — `Recruit ×N · <whole price>` — that files **N** orders in one press, N being the tightest of the free peasants, the treasury and the paper the cost row asks per head. A batch that stops short names the limit that stopped it, and the queue reads the batch as one line. Each order in a batch is the published `RecruitWorkerOrder` and pays its own cost in Build / work, so a batch is never a discount and never a promise the crown cannot keep.
 
 ### Train (peasant → higher tier only)
 
