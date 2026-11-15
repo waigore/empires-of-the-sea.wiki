@@ -1,7 +1,7 @@
 # Evidence — issue #672
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/672
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/680
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/680 (merged, squash `45680d2`)
 - Platform(s) exercised: desktop Godot 4.7.2 under xvfb (1280×720, plate 640 pt)
   and the phone arrangement (411×860, plate 387 pt) on the same build; no touch
   hardware run.
