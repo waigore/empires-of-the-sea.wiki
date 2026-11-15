@@ -1,0 +1,24 @@
+# issue #730 clause 3 — muster census (temporary probe, uncommitted)
+# source: tools/ai_vs_ai.gd campaign loop + a transient print of
+# AiArmyReinforce.plan's `reasons` inside MapPlayArmyAi._reinforce.
+# seed 1501 / Standard / 200 turns / --ai=full / main @ 5d849d2
+# muster successes after t30: 0
+# window t41..t160: 659 court-turns, 0 muster plans granted
+
+court               turns   regs treasury    floor target  t41-160 reasons (count)
+England               120      3      322     2400      5  nothing payable 119, missing fabric 1 84, at target strength 1
+France                120      1     2755     2400      5  nothing payable 89, missing fabric 1 66, saving for a hull 29, at target strength 2
+Portugal               59      2       64     2400      9  saving for a hull 59
+Spain                 120      3      216     2400     11  saving for a hull 120
+Sweden                120      0     1222     2400      9  nothing payable 91, saving for a hull 29
+United Provinces      120      0        0     2400      9  saving for a hull 106, nothing payable 14, missing castIron 2 2
+
+# seed 1500 / Standard / 200-turn cap — campaign resolved t67 (England, military victory)
+# window t41..t67 only; reinforce rows across the whole run = 19, all in t2..t9 (AiCoverage)
+court               turns regs@t67 treasury@t67
+Spain                  28        0      298
+England                28        5       86
+France                 28        2     1872
+Portugal               28        3     7082
+United Provinces       28        0       30
+Sweden                 28        0       21

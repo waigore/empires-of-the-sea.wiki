@@ -59,12 +59,53 @@ war's end still names the residue #489 records: a conquered court's purse is
 its war's ledger, not a market price.
 
 **The `reinforce` clause (turns 41–160, ≥3 courts) is not met — gated on
-#474.** Reinforce rows read zero in both runs: the reinforce planner's own
-"nothing payable" surface ([#474](https://github.com/waigore/empires-of-the-sea/issues/474),
-open `todo`) blocks the muster once the opening purse is spent, and no
+#676 clause 4, which it restates.** Reinforce rows read zero in both runs: the
+reinforce planner's own "nothing payable" surface
+([#474](https://github.com/waigore/empires-of-the-sea/issues/474), open
+`todo`) blocks the muster once the opening purse is spent, and no
 AI-surface change is in this issue's scope. The fixed campaign also resolves
 at t67, before the window closes. The clause stays with #474's fix; the issue
 stays `todo` until it can be observed.
+
+### 3b re-measured on today's `main` (5d849d2) — the clause is #676 clause 4, not this change's
+
+Two runs, same machine, `--ai=full --size=1`:
+
+**Seed 1500 (the clause's own seed).** Campaign resolves **t67** (England,
+31-province military victory), so the 41–160 window is 41–67 and holds three
+surviving courts. Price leg re-read on the full 200-turn cap: grain peaks at
+**268** (5.4 × base) and never nears the 500 ceiling; ≤500-ducat streaks
+Spain 57 / England 61 / France 28 / Portugal 6 / United Provinces 54 /
+Sweden 56. `reinforce` = **19 rows, all in t2..t9** (`AiCoverage`:
+`aim ranked 364, funded 0`) — the opening purse, nothing after it.
+
+**Seed 1501 (a campaign that reaches the cap, so the window exists).** 200
+resolved turns, six courts: **zero musters after t30, zero in t41–160** (659
+court-turns, 0 plans granted). The gates, per court
+([census](issue-730-muster-census.txt)):
+
+| court | t41–160 reasons | purse @t160 | floor |
+|---|---|---|---|
+| England | nothing payable 119, missing fabric 1 ×84 | 322 | 2,400 |
+| France | nothing payable 89, missing fabric 1 ×66, saving for a hull 29 | 2,755 | 2,400 |
+| Portugal | saving for a hull 59 | 64 | 2,400 |
+| Spain | saving for a hull 120 | 216 | 2,400 |
+| Sweden | nothing payable 91, saving for a hull 29 | 1,222 | 2,400 |
+| United Provinces | saving for a hull 106, nothing payable 14 | 0 | 2,400 |
+
+Three distinct gates, none of them the market rule this issue changed:
+purses pinned below the 2,400 muster chest (a food/income balance — #676's
+measured chain), the fleetless court's 5,500-ducat hull chest outranking the
+muster (#484), and material rows the book cannot supply (fabric 1, castIron 2
+— #676's "the market feeds buyers"). #474's own last comment re-measured the
+same window on 1501 and reverted a reserve-ordering patch for the same reason:
+"the binding constraint is the food/income balance ... a published-economy
+decision, not an AI-surface one."
+
+So clause 3's second half is **#676 clause 4 verbatim** — same sentence, same
+numbers, same three-court bar — and #676, #474 and #489 each carry it. It
+cannot be satisfied by anything in #730's scope, and the streak half of clause
+3 (which is this change's own evidence) is met.
 
 ### 1–2. Unit tests (clauses 1–2) — met
 
