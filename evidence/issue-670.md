@@ -1,7 +1,7 @@
 # Evidence — issue #670
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/670
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/682
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/682 (merged, squash `539718f`)
 - Platform(s) exercised: headless Godot 4.7.2 test harness (desktop build of the
   shared map view; the same `MapPlayFocus` path serves touch and mouse, no
   platform-specific code touched)
