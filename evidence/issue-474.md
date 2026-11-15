@@ -168,3 +168,65 @@ sails. Measured on seed 1500 / Standard / 200 turns: staffs scale with
 holdings (England 4 → 6, United Provinces 4 → 6, Portugal 4 → 5); the income
 chain starts for courts with minerals (France 11 + 7 provinces, 8 techs).
 Clause 1's destitute-court residue still belongs to #489's income decision.
+
+### Pass of 2026-11-15 (third) — the ledger prices the cloth (PR #763)
+
+- Issue: https://github.com/waigore/empires-of-the-sea/issues/474
+- PR: https://github.com/waigore/empires-of-the-sea/pull/763 (open)
+- Platform(s) exercised: macOS arm64, headless Godot 4.7.2 (`--ai=full` observer
+  and `hills eval -H ai-bench`).
+
+**The reading was wrong, not just thin.** The ledger priced `muster.line` on the
+purse (`army.min_treasury` + the line's price), the labour hand and the train
+slot; the planner also refuses a muster short of the pattern's **material row**.
+So a court holding the 2,400 chest and no cloth read `funded` every turn — and a
+`funded` row clears the deferred-aim stall, which is what stops #603's
+escalation re-routing the chest. The court banked a war chest the muster could
+never spend, one more member of the deadlock family the escalation exists to
+end. The aim now claims the row (`AiArmyReinforce.muster_reserve`) and the pools
+bound it by the store exactly as the hull's row is (#484).
+
+Measured, `origin/main` `47222bd2` → PR #763:
+
+```text
+ai-bench (seed 1500 / Standard / 200, --ai=bench)
+  score 1813.7710843373493 -> 1813.7710843373493   (identical)
+  funded_pct 58.005194805194805 -> 58.005194805194805   (gate floor 58.0)
+
+observer (seed 1501 / Standard / 200, --ai=full)
+  standings identical: Spain 15 OW, England 17, France 12, Sweden 13,
+  Portugal and United Provinces eliminated; reinforce 15 rows, t2..t9
+  muster.line rows naming the pattern row: 0 -> 1,183
+```
+
+The trace now reads the row the planner refuses on, e.g. t2, every court:
+
+```text
+muster.line u85 treasury 2400/2400, regiment 0/1, labour 1/1, castIron 2/2, fabric 1/1 deferred
+```
+
+**Clause 1 stays open, and the two reserve re-orderings are rejected on the
+bench** (both measured on this evidence, same seed/config):
+
+| experiment | bench | Old World / New World | regiments | income/turn |
+|---|---|---|---|---|
+| ledger prices the row (this PR) | 1813.77 | 16 / 0 | 6 | 86.8 |
+| release the fleetless 5,500 yard chest once the muster has stalled | **1549.64** (−14.6 %) | 11 / 6 | 3 | 36.1 |
+| let the seat guard stop claiming the train slot (the row funds) | **1504.92** (−17.0 %) | 11 / 6 | 3 | 16.8 |
+
+Both hand the court a chest it still cannot spend: purses sit at 42–150 ducats
+against a 2,400 muster for 190 turns (Spain 42–150, t11–t201; the fleetless yard
+chest pins at 5,500 from the turn the last hull is lost), and the freed cash goes
+to colonies and hires instead of regiments. That is the famine residue #676
+clause 4 and #489 record — purses pinned at the cash floor with the muster
+chest out of reach — so clause 1 waits on that rules decision, not on another
+reserve ordering.
+
+Two ledger facts the run makes explicit, both now visible in the trace:
+
+- the muster row is starved on `regiment 0/1` at war: `defend.seat` (utility 90)
+  claims the one train slot the muster (85) asks for, so the row can only fund
+  at peace — the coverage report's `ranked but never funded: army.muster`;
+- a court that loses its last fighting hull pins its reserve at the yard's 5,500
+  for the rest of the campaign (Spain t11–t201, 190 turns), which is why the
+  army never rises even when the purse does.
