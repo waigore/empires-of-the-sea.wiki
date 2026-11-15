@@ -60,6 +60,23 @@ Plus the live-only overlays saves omit, under `live`: `observer_mode`,
 Note: a few bag values are Godot `Vector2i`s and stringify as `"(x, y)"`
 strings (the save-codec precedent) — parse them as coordinate pairs.
 
+## Android enablement
+
+The launcher alias drops the launch intent's `command_line` extra (a Godot 4.7
+template limitation its own instrumented tests assert), so Android's opt-in is
+a one-line enable file instead of the command line:
+
+```bash
+adb shell run-as com.waigore.empiresofthesea.debug sh -c 'echo 8765 > files/agent_debug.enable'
+# force-stop + relaunch the app; the boot reads and consumes the file
+```
+
+Then `adb forward tcp:8765 tcp:8765` (`forward`, not `reverse`: the listener
+lives on the device) and connect to `ws://127.0.0.1:8765` from the host.
+The debug APK carries the INTERNET permission because Android denies `socket()`
+without it; the release player export does not, and the bridge refuses to
+start on release exports anyway.
+
 ## Architecture
 
 - `scripts/debug/agent_debug_bridge.gd` — thin Node hosted by MapScreen; owns
