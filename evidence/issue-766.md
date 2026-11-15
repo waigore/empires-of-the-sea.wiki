@@ -253,6 +253,63 @@ Three runs on `origin/main` `259ee7d5` (control, cheaper-ration, +6 holds), each
 read from `run_NN_turns.jsonl` (`market`, `rows[].larder`, `rows[].holds`,
 `rows[].last`) plus the official `hills eval . -H ai-bench`.
 
+### The late famine is a court-side ward surge, not the Minor book
+
+Control on `origin/main` `5a7fa475` (200 turns, seed 1500, Standard, `--ai=full`):
+England is the one solvent court — store 33 at t20, 411 at t100, 600 at t140,
+no strikers for 120 turns — and then raises a ward in every province it owns:
+
+| turn | England store | wanted | of which wards | strikers |
+|---|---|---|---|---|
+| t130 | 571 | 11 | 0 | 0 |
+| t140 | 600 | 25 | 14 | 0 |
+| t150 | 346 | 63 | 46 | 0 |
+| t156 | 114 | 71 | 54 | 0 |
+| t160 | **1** | 69 | 54 | **10** |
+| t199 | 2 | 65 | 52 | **10** |
+
+27 hospital levels — one field hospital per owned province, raised by
+`AiHospitalWork` — against an own harvest of ~11–30 food a turn. The wards eat
+after the workers, but the store they drain is the one the workers' next ration
+comes out of, so the court strikes itself into the same signature the opening
+larder produces. Its purse holds 5,878 ducats while the store sits at 1.
+
+That is the second famine the earlier passes named and never priced: **54 of the
+69 units England wants at t160–200 are wards.**
+
+### Measured: the ward gate fixes the famine and loses the campaign
+
+Patch (`fix/766-ward-larder`, **not merged**): `AiHospitalWork` is handed the
+court's own larder slack — harvest (`overseas["extraction"]` grain + meat) minus
+every mouth `MapPlayEconomyAi._food_demand` already feeds — and raises no ward
+while that slack is under `HospitalRules.RATION_PER_LEVEL` (2). A caller that
+does not know the larder passes no key and keeps the old reading.
+
+| reading (seed 1500 / Standard / 200, `--ai=full`) | control `5a7fa475` | + ward gate |
+|---|---|---|
+| England wards, t160 / t199 | 54 / 52 | **20 / 20** |
+| England store, t160 / t180 / t199 | 1 / 2 / 2 | **372 / 282 / 229** |
+| England strikers, t160–199 | 10 | **0** |
+| England provinces, t199 | 15 | **39** |
+| campaign result | France, military victory **t199** | **no winner at t201** |
+| `reinforce` rows t41–160 | 0 | 0 |
+| ai-bench score | 1914.09 | **1905.65** |
+| ai-bench `funded_pct` | 88.83 | 88.65 |
+
+The gate does exactly what it says: a ward is a permanent two-food mouth, so a
+court stops raising them once its own harvest is spoken for. England never
+strikes again and grows from 30 to 39 provinces.
+
+Two things follow, and both are why no code shipped:
+
+1. **The base tree's t199 resolution depends on a court starving itself.** Cut
+   the self-inflicted famine and England survives as the leader (27 Old World
+   provinces, 39 total) — and then cannot close the bar, because it holds 3
+   regiments and `reinforce` has been 0 since t41 (#474 clause 1). The campaign
+   reads "Campaign in progress" at the cap.
+2. **The ward gate must land with the muster, not before it.** Alone it costs
+   8.4 bench points and the only resolved campaign on the tree.
+
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
@@ -277,3 +334,14 @@ read from `run_NN_turns.jsonl` (`market`, `rows[].larder`, `rows[].holds`,
   that must carry it (England wants 54 units of wards with a ten-worker pool at
   t160–200). That is the late-game famine on this seed, separate from the
   opening one.
+- Third pass (2026-11-16), measured and **reverted — no PR**: the ward gate
+  above. The "unmeasured" item from the second pass is now priced, and it is the
+  whole of the late-game famine on this seed: `AiHospitalWork` raises a ward in
+  every owned province with a town and no larder check at all, so a solvent
+  court spends 600 units of store on 27 hospital levels and strikes itself. The
+  gate fixes that exactly (no strikers, 39 provinces) and then the campaign
+  stops resolving, because the court that survives its famine is the one that
+  cannot rebuild its army. **The ward gate waits on #474 clause 1** — a court
+  that lives through the famine has to be able to raise a regiment before any
+  court can close the 31-province bar.
+
