@@ -184,6 +184,75 @@ claim alone leaves the court saving for a chest it cannot reach, hiring no
 workers and earning half as much. The slot correction and the chest escalation
 have to land together — reverted, no PR.
 
+### Measured and rejected: the ration bid is an artefact, curing it feeds nobody
+
+`AiMarketPlanner._food_deficits` took the **first** tradeable food row and bid the
+whole shortfall on it, so every starving crown in the world bid every ration onto
+grain and none onto meat. The price the AI paid was its own bid monoculture as
+much as a scarcity signal: on the control run grain ran 50 → **130** by t19 and
+97–186 late, while meat cleared at **13** (its floor, base 45).
+
+Prototyped the obvious correction — the deficit buys the **cheaper** of the two
+rows for the units any mouth can eat, while the grain and meat a trained tier
+must have are bid first whatever they cost. Seed 1500 / Standard / 200 turns:
+
+| reading | base | cheaper-ration bid |
+|---|---|---|
+| grain / meat, t20 → t199 | 130 / 13 → 118 / 13 | **15 / 15 → 15 / 15** (ratchet gone) |
+| England purse t160 | 1,275 | **5,906** |
+| Sweden purse t120 / t160 | 2,714 / 4,646 | **5,534 / 5,462** |
+| store vs wanted, t20 (Spain) | 1 / 25, 10 strike | **7 / 25, 10 strike** (7 holds) |
+| `reinforce` t41–160 | 0 (all six) | 0 (all six) |
+| campaign | France, military victory t199 | **no winner at 200** |
+| ai-bench | 1914.09 (income 87.09, funded 88.83) | **1867.33** (income 40.33, funded 87.81) |
+
+Every gate moved the wrong way except the price: the crown stops overpaying, and
+still cannot eat, because the units it buys are capped by **holds** (1–7) and by
+the book, not by the money. Reverted — no PR; the ratchet is a real AI artefact,
+but it is not the famine.
+
+### Measured and rejected: more cargo does not feed the court either
+
+The other reading the same trace invites is throughput: a court's larder stays
+pinned at its hold count (store 6–7 with 6–7 holds, against 19–29 wanted), so
+`TradeCargo.capacity` was prototyped `+6` holds for every crown (throwaway):
+
+| reading | base | +6 holds |
+|---|---|---|
+| holds t20 (Spain / France / England) | 7 / 6 / 1 | **13 / 12 / 7** |
+| store vs wanted t20 (Spain / France) | 1–0 / 25–24 | **1 / 0 against 25 / 27** |
+| grain t20 → t199 | 130 → 118 | **128 → 186** |
+| purse t20 (Spain / France / Sweden) | 195 / 210 / 131 | 241 / 237 / 109 |
+| campaign | France t199 | no winner at 200 |
+
+Thirteen holds and 241 ducats buy **1.8 units** at grain 128. The channel is not
+the wall and neither is the purse: the book is. The Minor/Tribe offer carries
+**24–26 units a turn against 124 wanted** across the six crowns at t20 (25 + 20 +
+14 + 27 + 21 + 17), which is the arithmetic this issue opened with, now measured
+through the price, the channel and the purse as well.
+
+That eliminates the **"cheaper merchant hull" / more-holds framing** #489 kept on
+the table: it cannot help while the offer stands at a fifth of demand.
+
+### A late famine of its own: the wards outgrow the pool
+
+England's demand climbs from 14 to **69** units by t160–200 on this seed with a
+ten-worker pool: **54 of it is hospital wards** (`larder.wanted` 69, `pool` 10).
+The court holds 5,587 ducats and one hold, and strikes. Same on the base tree —
+the hospital upkeep is a second, quieter famine on the same seed, and no pass has
+priced a ward against the larder that must carry it.
+
+### Reproduce
+
+```text
+godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
+    --turns=200 --seed=1500 --size=1 --ai=full --out=<dir>
+```
+
+Three runs on `origin/main` `259ee7d5` (control, cheaper-ration, +6 holds), each
+read from `run_NN_turns.jsonl` (`market`, `rows[].larder`, `rows[].holds`,
+`rows[].last`) plus the official `hills eval . -H ai-bench`.
+
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
@@ -198,3 +267,13 @@ have to land together — reverted, no PR.
 - The 2026-11-16 pass shipped the larder reading (#785) and reverted the
   seat-guard slot correction: it is right in the ledger and wrong on the bench
   until the chest escalation lands with it.
+- Verdict after the second 2026-11-16 pass: **bid side, price, cargo throughput
+  and purse are all eliminated** as the cause. The famine is the quantity the
+  Minor/Tribe book offers (24–26 units a turn against 124 wanted), so the
+  remaining levers are #766's option 1 (raise the offer without crashing its
+  price) and option 2 (cut the ration) — the two published rows the owner has to
+  move. Neither was shipped: no PR from this pass, tree back at `origin/main`.
+- Still open and unmeasured: a ward's ration is never priced against the larder
+  that must carry it (England wants 54 units of wards with a ten-worker pool at
+  t160–200). That is the late-game famine on this seed, separate from the
+  opening one.
