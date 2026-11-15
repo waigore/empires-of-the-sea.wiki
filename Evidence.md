@@ -39,7 +39,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #580 | ready for review | [evidence/issue-580](evidence/issue-580) |
 | Issue | Status | Page |
 |-------|--------|------|
-| #603 | in progress — gate met, residue on #489 | [evidence/issue-603](evidence/issue-603) |
+| #603 | in progress — the yard's chest now escalates like the war chest (#800, inert on today's main); the binding floor is the muster chest, #766's decision | [evidence/issue-603](evidence/issue-603) |
 | #590 | ready for review | [evidence/issue-590](evidence/issue-590) |
 | #607 | in progress | [evidence/issue-607](evidence/issue-607) |
 | #601 | ready for review | [evidence/issue-601](evidence/issue-601) |

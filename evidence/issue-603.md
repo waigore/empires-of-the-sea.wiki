@@ -1,7 +1,8 @@
 # Evidence — issue #603
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/603
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/616
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/616,
+  https://github.com/waigore/empires-of-the-sea/pull/800
 - Platform(s) exercised: macOS arm64, headless Godot 4.7.2. AI-only
   (`tools/ai_vs_ai.gd --ai=full` and the scored `ai-bench` hill).
 
@@ -226,3 +227,52 @@ namings cost ~0.4 % of score on this hill. **Reverted; no PR; tree back at
 
 Side finding, corrected on the wiki: `ai-parameter-registry` published
 `ledger.escalate_turns` default 10 while `AiParameterLedger` ships 1.
+
+## Pass 2026-11-16 (sixth) — the yard's chest had no escalation; merged, and inert on today's main
+
+The deferred-aim escalation re-routes the **war chest** (`AiIncome.reserve`,
+`muster_stall`) but never the **yard's chest**, which a fleetless court holds
+ahead of the muster (#484). On `1ed262ef` that was the binding floor:
+
+```text
+t140 England  treasury 5878  reserve 5500  regiments 3  warships 0
+  navy.build    u90 treasury 5402/5500 deferred      (98 ducats short, 169 turns)
+  muster.line   u85 blocked (castIron 2/2, fabric 1/1, treasury 2400/2400)
+```
+
+A court 98 ducats short of a sloop could not buy the 320-ducat cast-iron row of
+the regiment whose own chest was already in hand.
+
+**Shipped** (`MapPlayCourt.navy_chest`, the one hull-chest reading every pass
+shares): the yard stands down when `navy.build` has stalled past
+`ledger.escalate_turns` while a regiment is due *and its chest is already held*;
+`MapPlayEconomyCourt._plan_trade` then reserves no hull material row either.
+PR [#800](https://github.com/waigore/empires-of-the-sea/pull/800), merged
+`0643c69d`. Bench report committed (`score` 1905.65 against the 1813.77
+baseline, `funded_pct` 88.65).
+
+**On `1ed262ef` the fix changes the campaign** (seed 1500 / Standard,
+`--ai=full`, 300 turns):
+
+| reading | base | + yard re-route |
+|---|---|---|
+| England regiments t199 | 3 | **9** |
+| England `reinforce` t41–160 | 0 | **non-zero** |
+| England Old World provinces | 6 | **27** |
+| winner | France t199 (a starved England) | **England t225, 31 provinces** |
+
+**On today's `main` it is inert.** Rebased onto `e08f8e18` (after #798) the base
+and the merged tree are row-for-row identical over 300 turns — England 12 OW,
+`reinforce` 15 rows t2..t155, no winner — and ai-bench reads 1875.06 on both
+sides (`funded_pct` 88.95). The reason is the same arithmetic the famine passes
+found: no court that stalls on `navy.build` now holds the muster chest. Portugal
+is the case the gate was written for — treasury 1,834–2,164 against a 5,500 hull
+chest and a 2,400 muster — and releasing the yard still leaves it short of the
+muster, so spendable stays negative either way.
+
+**So the binding floor on current `main` is the muster chest itself**, not the
+hull chest: every court pins at 6 regiments and 130–250 ducats for 300 turns,
+`muster.line` ranked 1,177 court-turns, funded 0. That is #766's
+published-economy decision, unchanged. The yard re-route is recorded as a
+correctness gap closed (it was the floor on `1ed262ef`), not a behaviour change
+today.
