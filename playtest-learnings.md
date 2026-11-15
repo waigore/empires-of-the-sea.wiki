@@ -8,15 +8,15 @@
 - **A number from nowhere is a rule unmet:** name the wait.
 - **A receipt that does not multiply names a rate:** a taxed sale prints `(exports N%)`.
 - **An ask is a promise:** a row that keeps its published price is a turn behind.
-- **A boycott is a bar, not a price:** name the deals it stops.
-- **A barred bid never carries:** the pool offers for every bid, so the bar is words.
+- **A boycott is a bar, not a price:** name the deals it stops — a barred bid fills from the pool.
 - **A price without a stake is a trap:** Join Empire on a Tribe buys no province.
 - **A colony is bought once:** the chain must read finished.
 - **The herald's ladder is not the rule:** "Friendly" is 80; the gate is 51.
 - **State is not screen:** read the dossier, not the yard.
 - **Only a Great Power storms a crown:** a minor never attacks.
 - **Answering a consent finishes the turn:** re-read the calendar.
-- **The turn that ends the age is still a turn:** its sheet is filed.
+- **Every ending is a turn:** victory, calendar and defeat each file their own sheet.
+- **A struck record names no one:** drop a fallen crown's dealings after its last sheet.
 - Hover hints vanish on touch; a tap needs a toast.
 
 ## Harness inventory
@@ -26,9 +26,8 @@
 - wall, gates — `playtest_siege`
 - colony chain, terms, boycott bar — `playtest_colony`, `playtest_trade_terms`, `playtest_boycott_block`
 - all-AI observer — `tools/ai_vs_ai.gd`
-- expedition, endings — `playtest_overseas_invasion`, `playtest_campaign_end`
+- expedition, endings — `playtest_overseas_invasion`, `playtest_campaign_end`, `playtest_defeat`
 
 ## Coverage gaps / next targets
 
-- Banking's -1,000 floor; the defeat plate, which no drive seats.
-- A rival siege in observer mode; a boycott's 10% terms on the issuer's page.
+- Banking's -1,000 floor; a rival siege in observer mode; a boycott's 10% terms on the issuer's page.
