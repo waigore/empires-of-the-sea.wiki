@@ -381,11 +381,28 @@ The muster roll's **The crown's navy ›** door (or `N`) reads **every hull** th
 
 ---
 
+## The sea reading ([DR-20261115-17](dr-20261115-17))
+
+The chart's **sea reading** (`H`, or the bar's one lens seal) prints what stands in **every sea zone the crown has a sail under its eye in** — one parchment slip over the water, no order, no button.
+
+- **A row for the water, not the province.** The reading covers the **sea zone**: the crown's hulls and the strength they would fight with (§ Naval Strength Aggregation Formula), the **station** they hold (§ Missions and Movement), and the hostile sail sharing the water. A zone with no sail under the crown's eye prints nothing: empty water is not a reading.
+- **The band says what the water is.** *Our water* — no hostile sail (a rival under the peace is named). *A rival's sails, no war* — a rival in the zone, none hostile. *Hostile water we do not hold* — a hostile sail and no crown squadron in it, including two rivals who will fight each other there. *A battle resolves at turn end* — a hostile shares the zone with the crown's squadron, so the turn's close fights that zone (§ Naval Combat). *…and her weight unread* — the same battle with a rival the crown has not watched across a turn (§ Sighted strength).
+- **The fight is the resolver's own.** A zone reads as contested only when `contested_zones` would fight it at turn end, so the chart never names a battle the battle phase would not strike, and never names one twice. The plate carries a red rule under its pennant when it does.
+- **The fog still withholds.** A rival the crown has not sighted adds no slip, no hull and no battle to the reading; a sighted but **unread** rival adds her hulls and a `???` where her weight would be, and no figure at all — never a partial sum the court could mistake for her strength (§ Sighted strength).
+- **The words are one press away.** A hover (desktop) or a tap (touch) on the water or on a packed slip prints the zone's line: our squadrons, hulls and strength, the station, the rival court's name and hulls, and whether a battle resolves there. A phone has no cursor, so the tap is the door.
+- **What it never does.** The reading is a **reading**: it launches nothing, breaks up nothing, moves nothing, docks nothing and adds no save field. It repaints on a sail, a battle's pruning, a chart that moved or the turn's close — never per frame.
+
+---
+
 ## Acceptance Criteria
 
 - Given a fleet **at sea** moves into a sea zone during the Movement phase per [map-topology](map-topology) and that sea zone is adjacent to one or more coastal provinces  
   When the System updates fog-of-war state for the moving player per [fog-and-exploration](fog-and-exploration)  
   Then the System sets all coastal tiles of provinces adjacent to that sea zone to at least `revealed` for that player, enabling Explorer deployment into those provinces.
+
+- Given the crown holds squadrons **at sea** in a sea zone along with a hostile squadron the crown's chart carries
+  When the player raises the **sea reading** (`H`, or the bar's lens seal)
+  Then the System prints that zone's slip with the crown's hulls and strength and the station they hold, names the hostile sail with her hulls and her weight only when the crown has watched her across a turn (`???` until then), and marks the zone as a battle the turn's close resolves — and the reading changes no hull, order, station, treasury or turn state.
 
 - Given a fleet **at sea** is assigned one of the missions `Move`, `Patrol`, `Blockade`, `Beachhead`, or `Defend` for a turn and the naval movement resolver runs per naval-movement-resolution _(CT program spec; out of wiki scope)_  
   When the System processes that fleet’s orders  
