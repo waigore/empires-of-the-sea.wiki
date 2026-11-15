@@ -276,3 +276,52 @@ hull chest: every court pins at 6 regiments and 130–250 ducats for 300 turns,
 published-economy decision, unchanged. The yard re-route is recorded as a
 correctness gap closed (it was the floor on `1ed262ef`), not a behaviour change
 today.
+
+## Pass 2026-11-16 (seventh) — the campaign no longer resolves: #798 froze it
+
+Every earlier pass on this container and on #474/#489/#766 justified its
+rejections with "it loses the base tree's t199 resolution". **That premise is
+void on current `main`: the full-AI campaign does not resolve any more, and no
+court changes a province after t50.**
+
+Seed 1500 / Standard / 200 turns, `tools/ai_vs_ai.gd --ai=full`, one run per
+tree (85–90 s each).
+
+| tree | result | province changes t50→t200 | final Old World |
+|---|---|---|---|
+| `f684868b` (#797, pre-#798) | **France, military victory t199** | **48** | France 31, England 17, Spain 13 |
+| `f6bd047f` (#798) | Campaign in progress | **0** | England 12, Spain 13, France 10 |
+| `bd513d7c` (main, #805) | Campaign in progress | **0** | England 12, Spain 13, France 10 |
+
+The two bounding commits are adjacent, so the flip is #798 (*a rival's works
+open the second-stage rows it plans*). It is not a slow drift: the first
+divergence is t2, in the court's production reservation
+(`reserve.production` reads `wool 4/4` before, `fabric 4/4, wool 2/2` after,
+Portugal), i.e. the court now plans garments/rum from the opening turn.
+
+**Probe — the trigger is the town reading, not the rules.** Forcing the AI's
+`town_level` back to 0 (the pre-#798 behaviour, `map_play_economy_court.gd`
+and `ai_random_court.gd`) on today's `main`:
+
+| tree | result | province changes t50→t200 | final Old World |
+|---|---|---|---|
+| main, `town_level` forced 0 | Campaign in progress | **5** | England 27, Spain 13, France 10; Portugal and United Provinces eliminated |
+
+So the second-stage rows cost the campaign its motion and its resolution: with
+them the board is frozen, without them England is eliminated-adjacent-and-two
+courts-from-the-bar (27 of 31) but still cannot close it. Neither tree resolves,
+so the AI is not one patch away from a campaign — it is the famine again
+(#766) — but the 0-motion state is a regression of this container's own gate
+("province counts still moving after t50"), and it arrived inside a merged fix.
+
+**Candidate fix measured and withdrawn.** The yard's `navy.build` claim prices
+the bare hull (5,500) while the same turn's other lays dip into the purse, so
+Portugal reads `navy.build u90 treasury 5500/5500 funded` at t8, reaches the
+yard with 5,304, lays nothing, and the row never registers a stall. Pricing the
+claim at the yard's *reach* (price + `army.min_treasury`, the floor
+`muster_floor` already keeps) makes the row tell the truth
+(`navy.build u90 treasury 5642/5900 deferred`) — and changes nothing: the
+campaign is identical (2 of 1,200 court-turn rows differ, both treasury
+attribution between aims) because `AiIncome.hull_held` had already released the
+chest at 5,304 < 5,500. Withdrawn; no PR. The launch path is not the binding
+floor on this tree.
