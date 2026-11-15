@@ -106,6 +106,38 @@ affordability half priced shut. Closing it needs the next rules decision
 (food supply against the published price discovery) — #676's scope kept both
 the yields and the price rule as published.
 
+### The deed/FRR path the courts never walk
+
+The purchase path is published and implemented end to end — Merchant deed at
+15× base price (`LandPurchase`), Minor/Tribe estates auto-yielding with no
+roads ("every estate counts as town-connected"), the deed owner's bid filled
+at absolute top priority (`MarketMatcher._first_right`), overseas profit and
+the riches handoff — and measured **unused**: 0 deeds and 0 first-right fills
+across the 200-turn run. The dead loop, measured:
+
+```text
+t2    treas 15,040-21,070   merchants 0   embassies 0   (the affordable window, nobody staffed)
+t10   treas 64-2,435        merchants 0   embassies 0   (window shut: 750-ducat grain deed unpayable)
+t100  treas 64-838          merchants 0   embassies 0-1 (Portugal holds the only one)
+```
+
+- **No Merchant is ever trained**: `AiCivilianPlanner` targets one merchant
+  only when `AiMerchantWork.buyable_tiles` is non-empty — and a tile is
+  buyable only for a court that already holds the embassy. Training waits on
+  the embassy; the embassy waits on the merchant.
+- **The embassy's own reason is gated twice**: the diplomacy planner's
+  land-envoy bonus needs the Merchant tech unlocked *and* a known, affordable
+  deed offer (`cheapest_offer` gates on fog and purse) — courts are broke from
+  t10 and the minor lands are fogged, so it reads 0.
+- **FRR is priority, not price relief**: even a deed owner pays the ratcheted
+  market price per unit and spends a hold; only the riches handoff pays cash
+  directly, and the Old World holds no riches ground (see issue-489 § 3).
+
+So the "feed the market" clause has a third leg — the deed path — that is
+structurally unreachable for the AI as staffed. It is AI-surface policy
+(staff and envoy targets), outside the scope this issue set; it needs its own
+issue.
+
 ## Notes
 
 - Wiki / DR tasks from the issue shipped with #688:
