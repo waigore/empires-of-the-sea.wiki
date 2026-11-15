@@ -132,6 +132,12 @@ Agent free-playtest notes (not Game rules SoT).
 - [Playtest Learnings](playtest-learnings) — ≤300-word durable summary (read first)
 - [Playtest Diary](playtest-diary) — compact session log
 
+## Tooling
+
+Agent-facing tools (not Game rules).
+
+- [Agent Debug Bridge](Agent-debug-bridge) — query-only localhost WebSocket into a live session (`dump` / `observer` / `get`; desktop + Android `adb reverse`)
+
 ---
 
 ## Conventions
