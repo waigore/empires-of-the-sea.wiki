@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-11](dr-20261115-11) | The crown's commanders are read as a pool | Land command: the army dossier's **Commanders** door (or `G`) opens THE CROWN'S COMMAND — every general and his medals, what they buy in the field, the cap and the road of studies that raises it | accepted |
 | [DR-20261115-10](dr-20261115-10) | The crown reads its own eyes | Espionage reading: the court's **EYES ›** door (or `I`) opens THE CROWN'S EYES — every spy and the duty its posting earns, every Great Power shadowed or unobserved, and whether the counter-espionage screen is up | accepted |
 | [DR-20261115-09](dr-20261115-09) | The crown reads its own land | Presentation: a whole-empire **province ledger** — every province the crown holds in both charts, one row each, with its place, works, garrison and crown link, narrowed by chart and reading, each row a **Visit** | accepted |
 | [DR-20261115-08](dr-20261115-08) | The college shows the whole tree, not only its two ends | Research ledger: a TREE tab lists every advance by branch, each row naming what still stands between the crown and it, and the chips print the road the goal walks | accepted |

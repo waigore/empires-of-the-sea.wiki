@@ -66,6 +66,28 @@ Defender without an uncommitted general uses fallback medals derived from leader
 
 ---
 
+## The crown's command
+
+The pool, its cap and its medals are read in one ledger — **THE CROWN'S
+COMMAND** — opened from the army dossier's **Commanders** door (or `G`)
+([DR-20261115-11](dr-20261115-11)). It is a reading, not an order: no
+appointment, muster or medal moves.
+
+| Line | Reads |
+|------|-------|
+| Count | `2 of 3 commanders · next: Nationalism (4)`; `4 commanders (cap 1)` above cap |
+| Road | every cap rung with its study and whether it is taken |
+| Commander | the name the roster christened him with, and his medals |
+| Effects | `Line +2 · morale +10% · initiative +20` |
+| Notes | what one medal is worth; the leader's own medals when none is free |
+
+Every figure is the combat module's own — `deployment_limit`, `medal_aura`,
+`W_medal`, `cap_for` and `fallback_medals` — so the sheet cannot name a bonus
+the battle would not pay. The army dossier keeps one line naming who leads; the
+medal note lives in the ledger.
+
+---
+
 ## Regiment Economy (Training & Upkeep)
 
 Each regiment type has **training cost** and **food upkeep** defined in **program-level config**:
