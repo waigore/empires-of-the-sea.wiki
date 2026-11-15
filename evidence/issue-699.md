@@ -9,6 +9,7 @@
   - https://github.com/waigore/empires-of-the-sea/pull/738 (`user://agent_debug.enable` opt-in for Android)
   - https://github.com/waigore/empires-of-the-sea/pull/740 (skill wording: enable file)
   - https://github.com/waigore/empires-of-the-sea/pull/744 (INTERNET permission for the debug APK)
+  - https://github.com/waigore/empires-of-the-sea/pull/759 (docs/index + skill facades aligned to `adb forward`)
   - Android debug APK sync PRs into `android-debug` (#714/#715/#734/#741/#746); latest release:
     https://github.com/waigore/empires-of-the-sea/releases/tag/android-debug/2026-11-15/fa3b7b363be93b6342e86307c193fce4b93dc0e8
 - Platform(s) exercised: macOS desktop (headless drive + unit suite) and an

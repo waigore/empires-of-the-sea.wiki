@@ -15,7 +15,7 @@ godot --path . -- --agent-debug=8765     # user args come after `--`
 - Binds `127.0.0.1` only (TCP loopback). Never `0.0.0.0`; no Unix sockets in v1.
 - Bare `--agent-debug` = port 8765; malformed / out-of-range port = off.
 - Android debug builds: same in-app listener; on the host run
-  `adb reverse tcp:8765 tcp:8765` first, then connect to
+  `adb forward tcp:8765 tcp:8765` first, then connect to
   `ws://127.0.0.1:8765`.
 
 ## Protocol

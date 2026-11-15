@@ -136,7 +136,7 @@ Agent free-playtest notes (not Game rules SoT).
 
 Agent-facing tools (not Game rules).
 
-- [Agent Debug Bridge](Agent-debug-bridge) — query-only localhost WebSocket into a live session (`dump` / `observer` / `get`; desktop + Android `adb reverse`)
+- [Agent Debug Bridge](Agent-debug-bridge) — query-only localhost WebSocket into a live session (`dump` / `observer` / `get`; desktop + Android `adb forward`)
 
 ---
 
