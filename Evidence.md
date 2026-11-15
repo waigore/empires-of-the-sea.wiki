@@ -42,3 +42,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #669 | ready for review | [evidence/issue-669](evidence/issue-669) |
 | #668 | ready for review | [evidence/issue-668](evidence/issue-668) |
 | #672 | ready for review | [evidence/issue-672](evidence/issue-672) |
+| #670 | in progress — PR open | [evidence/issue-670](evidence/issue-670) |
