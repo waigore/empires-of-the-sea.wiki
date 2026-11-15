@@ -367,6 +367,20 @@ current product contract: trade/transport interception uses hardcoded constants 
 
 ---
 
+## The crown's navy ([DR-20261115-14](dr-20261115-14))
+
+The fleet dossier's **The crown's navy ›** door (or `N`) reads **every hull** the crown floats in both charts, **squadron by squadron**: the hull ledger is the muster roll's hull-by-hull sibling ([military-armies](military-armies) § The muster roll).
+
+- **One heading per squadron.** The heading names the squadron by the **flagship** she flies (`Squadron — Trinidad`), where she sails (`In port at Cádiz` / `At sea — Mar Caribe`), the **station** she holds (`Patrol`, `Blockade`, `Defend`, `Beachhead`, or *Awaiting orders*), her **holds** and her strength — the resolver's own aggregation, so the heading never prints a figure the battle would not use (§ Naval Strength Aggregation Formula). A slip with no hull yet is counted in the sheet's count line and prints no heading.
+- **One row per hull.** Her own name (§ [naming](naming) § Ship names), the chip that says what she is for — **WARSHIP** or **MERCHANT** — her class, and the catalog's own line `FRP · RNG · ARM · HULL · MV · strength` (§ Ship combat and cargo stats). A merchant row reads the holds she carries (`8 holds for the world market`); a warship reads that she carries none, because she fights in the line.
+- **The line leads.** Inside a squadron, warships read before merchantmen, the heavier class first, then the instance id, so the same fleet reads the same way every turn.
+- **Two readings.** Chips narrow the **chart** (both / Old World / New World) and the **hull** (all / warships / merchant hulls), each carrying its own tally and each option staying on the page at zero. The count line reads the view against the chart it is read in (`Showing 5 of 12 hulls in 3 squadrons in both charts — 4 warships, 8 merchant hulls · 34 holds · 46.2 strength`); a narrowed reading prints no holds or strength, because a squadron's holds belong to her merchant hulls and her strength to all of them.
+- **Visit.** A hull has no marker of her own, so **Visit** (or a tap) swaps the chart when needed, selects the **squadron** that flies her and opens her dossier. Back sets the ledger aside first.
+- **The rule sits on the sheet, not in a hover.** A merchant hull's **holds** cap what the world market sells the crown each turn (§ Cargo holds and capacity); every hull's guns, range, armour, planking and sailing stand in the strength the sea's battle fights with (§ Naval Strength Aggregation Formula).
+- **What it never does.** The ledger is a **reading**: it launches nothing, breaks up nothing, docks nothing, assigns no station and adds no save field; opening it does not change the turn.
+
+---
+
 ## Acceptance Criteria
 
 - Given a fleet **at sea** moves into a sea zone during the Movement phase per [map-topology](map-topology) and that sea zone is adjacent to one or more coastal provinces  
@@ -436,6 +450,10 @@ current product contract: trade/transport interception uses hardcoded constants 
 - Given debug console input `/spawn_ship <ship_type_id> [count]` with a canonical `ship_type_id`, `count` in `1..25`, and a valid human capital/home-fleet context  
   When the app listener applies the typed debug ship spawn event  
   Then the System appends `count` new hull instances to the home fleet using canonical ids `ship_<n>` from `WorldState.nextShipInstanceSeq`, updates `nextShipInstanceSeq` monotonically, persists, and bypasses tech/cost gates.
+
+- Given the crown opens the navy ledger from the fleet dossier's **The crown's navy ›** door or the `N` key  
+  When the sheet paints  
+  Then every hull the crown floats in both charts is printed under her squadron's heading with her own name, her **WARSHIP**/**MERCHANT** chip, her class, the catalog's `FRP · RNG · ARM · HULL · MV · strength` line and her holds, the chart and hull readings narrow the rows with their own tallies, **Visit** frames the squadron that flies her, back sets the sheet aside first, and opening the ledger changes no hull, name, hold, station, treasury or turn state.
 
 ---
 

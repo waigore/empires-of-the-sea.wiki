@@ -81,6 +81,7 @@ The docket says what a crown **has**; the **muster roll** says **where each piec
 - **Its standing this turn.** Home Army at the seat; a field army marched or held; an embarked army fights where it lands. A squadron prints its station — patrol, blockade, hold, beachhead — and whether it carries an army or civilians, or reads *Awaiting orders*.
 - **Filters and Visit.** Chips narrow the view by chart and by kind, and every option stays listed at zero so a filter never hides its way back. A row's **Visit** (or a tap) opens that force's chart and dossier; an embarked army's Visit opens the squadron that carries it. Back sets the ledger aside first.
 - **What it never does.** The muster roll is a **reading**. It marches nothing, musters nothing, docks nothing, spends nothing and adds no save field; opening it does not change the turn.
+- **The hulls behind a squadron.** A squadron's line counts her hulls; the fleet dossier's **The crown's navy ›** door (or `N`) opens the hull-by-hull reading — each hull's name, class, stat line, holds and station, squadron by squadron ([ships-and-naval](ships-and-naval) § The crown's navy, [DR-20261115-14](dr-20261115-14)).
 
 ## Acceptance criteria
 

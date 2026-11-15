@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-14](dr-20261115-14) | The crown's navy is read hull by hull | Naval reading: the fleet dossier's **The crown's navy ›** door (or `N`) opens THE CROWN'S NAVY — every hull the crown floats, squadron by squadron, with her class, the catalog's own stat line, her holds and her station, narrowed by chart and hull kind, each row a **Visit** to her squadron | accepted |
 | [DR-20261115-13](dr-20261115-13) | The crown's bids spend what its waiting orders leave | World market: the bid budget is `treasury − the turn's waiting build orders` (`MarketBudget`), the validator reads it, and the MARKET tab prints it | accepted |
 | [DR-20261115-12](dr-20261115-12) | The crown's towns are read as one sheet | Town development: the realm ledger's **Towns ›** door (or `B`) opens THE CROWN'S TOWNS — every town, its level, what the next level costs and waits on, who is free to raise it, and one **Raise** press that files the Builder's order | accepted |
 | [DR-20261115-11](dr-20261115-11) | The crown's commanders are read as a pool | Land command: the army dossier's **Commanders** door (or `G`) opens THE CROWN'S COMMAND — every general and his medals, what they buy in the field, the cap and the road of studies that raises it | accepted |
