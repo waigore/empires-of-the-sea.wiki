@@ -1,7 +1,7 @@
 # Evidence — issue #766
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/766
-- PRs: [#785](https://github.com/waigore/empires-of-the-sea/pull/785) (the larder reading; no lever merged yet)
+- PRs: [#785](https://github.com/waigore/empires-of-the-sea/pull/785) (the larder reading), [#794](https://github.com/waigore/empires-of-the-sea/pull/794) (the book's food on the trace); no lever merged yet
 - Platform(s) exercised: headless desktop (macOS arm64, Godot 4.7.2)
 
 ## Expected
@@ -387,6 +387,40 @@ godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
     --turns=200 --seed=1500 --size=1 --runs=1 --ai=full --out=<dir>
 ```
 
+## Pass 2026-11-16 (sixth) — the book's food is a reading, and the estate lever re-measured
+
+**Shipped (reading only):** PR #794 puts the famine's supply side on the turn
+trace — `minor_food` (the Minor/Tribe book's food tonnage this turn),
+`ration_demand` (every court's appetite) and `food_gap`. Clause 3 of this issue
+is now read from `run_NN_turns.jsonl` instead of a throwaway probe.
+
+| turn | book food | courts' demand | gap |
+|---|---|---|---|
+| 2 | 36 | 133 | 97 |
+| 5 | 24 | 154 | 130 |
+| 7 | 16 | 155 | 139 |
+
+**Re-measured on today's main (`e1cb0074`, seed 1500 / Standard / 200 turns,
+`--ai=full`):**
+
+| run | result | `reinforce` t41–160 | strike turns (of 199) | purses t100 → t160 |
+|---|---|---|---|---|
+| base | France, military victory t199 | 0 for all six | Spain 195, France 194, Portugal 195, UP 195, Sweden 195, England 50 | Spain 182→152, England 1,470→1,275, Sweden 2,714→4,646 |
+| option 1 at the estate (a Great Power's grain/meat estates yield 2 per level) | **no winner at t200** | 0 for all six | Spain 124, Portugal 64, Sweden 157, France 192, UP 193, England 196 | Spain 534→329, England 5,063→5,017, Portugal 901→558 |
+
+The second pass's verdict holds on today's tree: doubling the crown's own ration
+yield feeds more courts and unpins some purses, but it raises no regiment and it
+loses the base tree's t199 resolution — England, the court that survives the
+famine, cannot close the 31-province bar. The published-economy pick stays the
+owner's.
+
+### Reproduce
+
+```text
+godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
+    --turns=200 --seed=1500 --size=1 --runs=1 --ai=full --out=<dir>
+```
+
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
@@ -421,6 +455,9 @@ godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
   cannot rebuild its army. **The ward gate waits on #474 clause 1** — a court
   that lives through the famine has to be able to raise a regiment before any
   court can close the 31-province bar.
+- Sixth pass (2026-11-16): the book's food is on the trace (#794); the estate
+  lever re-measured on today's main and still rejected (no winner, 0
+  `reinforce`).
 - Fourth pass (2026-11-16), no code: the ration bid is capped at cargo holds, so
   the store pins at the hold count (Sweden 2,714 ducats / 3 holds / store 3 / 21
   wanted). Every food-supply lever — the book, the hull, the estate — has to pass
