@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== Small 84x56
+  region 0: 60 provinces, land=1523, mean=25.4, resources=445, share=0.292
+  region 1: 30 provinces, land=971, mean=32.4, resources=352, share=0.363
+  minor/tribe book: 503 offers, 503 units, 16 sellers
+    furs=100, grain=17, horses=13, meat=10, timber=353, wool=10
+== Standard 96x64
+  region 0: 60 provinces, land=2260, mean=37.7, resources=666, share=0.295
+  region 1: 30 provinces, land=1238, mean=41.3, resources=361, share=0.292
+  minor/tribe book: 485 offers, 485 units, 16 sellers
+    cotton=1, furs=114, grain=22, horses=13, meat=14, sugarCane=1, timber=305, tobacco=2, wool=13
+== Large 128x84
+  region 0: 60 provinces, land=4015, mean=66.9, resources=1205, share=0.300
+  region 1: 30 provinces, land=1767, mean=58.9, resources=599, share=0.339
+  minor/tribe book: 603 offers, 603 units, 16 sellers
+    cotton=15, furs=151, grain=17, horses=17, meat=21, sugarCane=17, timber=330, tobacco=13, wool=22
