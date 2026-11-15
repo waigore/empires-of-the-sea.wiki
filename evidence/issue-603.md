@@ -145,7 +145,10 @@ DR-20261115-18: auto-offer supply + a 10× price ceiling). Re-measured on seed
      waits behind the army): the purse releases to the 2,400 muster reserve, but
      every court then spends its income on rations and build inputs and pins at
      ~100 — `reinforce` still 0, the run 3.6× shorter (86 s against 315 s) and
-     one hull instead of two. Reverted: it moves the debt, not the blocker.
+     one hull instead of two. On seed 1500 the same variant ran the **full 201
+     turns with no winner and `navy.launch` never exercised** (aim ranked 1,081
+     times, funded 0), against the shipped tree's t67 resolution and two
+     launches. Reverted: it moves the debt, not the blocker.
 - The seat guard's `regiment` claim was also found to hold the muster's one
   per-turn slot (Spain/Sweden at u90 above the muster at u85); the muster still
   fails on the purse with that claim removed.
