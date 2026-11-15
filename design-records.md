@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261116-02](dr-20261116-02) | The crown's hospitals are read as one sheet | Hospitals: the realm ledger's **Hospitals ›** door opens THE CROWN'S HOSPITALS — every province that can carry a ward, the ward that heals there today, whether its staff ate, the next level's price, wait and study, the ration the whole staff eats and one **Raise** press that files the order | accepted |
 | [DR-20261116-01](dr-20261116-01) | The crown's walls are read as one sheet | Fortification: the realm ledger's **Walls ›** door (or `V`) opens THE CROWN'S WALLS — every province that can carry a fort, the wall that meets an attack today, the next level's price, wait and study, the Engineer at work, and one **Raise** press that files the order | accepted |
 | [DR-20261115-19](dr-20261115-19) | The pact binds, and the break opens the war | Diplomacy: a binding NAP/alliance war gate, the Break NAP order (−20/−3, −50/−10 with an alliance) with its one-turn war lock, duty joins clearing treaties, Join Empire's open offer and gated acceptance, and the rival courts that sign, lock, break, wait and declare | accepted |
 | [DR-20261115-18](dr-20261115-18) | The spread reads the whole book, and prices cap at 10 × base | World market: Minor/Tribe auto-offer quantity joins `totalOffer_new`, and the price band gains a 10 × base ceiling beside the 30 % floor | accepted |
