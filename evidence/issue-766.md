@@ -97,6 +97,36 @@ That is a claim-ordering failure, not a famine: the muster's material row is
 priced by the ledger (#763) but never funded, because the yard's unreachable
 chest is the floor the market reads.
 
+### The chest exemption, tried
+
+The one AI-surface patch the trace pointed at was prototyped too: a provisioning
+claim (the muster's pattern, a hull's) may buy its material row out of the whole
+purse above the published `market.min_treasury`, instead of the surplus above the
+reserve (`AiMarketPlanner.plan`'s new `chest_rows`). Measured on the base
+economy, 200 turns:
+
+| reading | base | chest-row exemption |
+|---|---|---|
+| result | France, military victory t199 | no winner in 200 turns |
+| `reinforce` t41–160 | 0 | 0 |
+| England t105 | treasury 1470, stock 937 | treasury 1150, stock 1024, works funded (14 cast iron + 14 lumber) |
+| England t165 | treasury 1275, stock 999 | treasury 3681, stock 2551 |
+
+The exemption fires — England buys the row and its works fund — but the muster
+then blocks on the next claim in line:
+
+```text
+muster.line u85 treasury 0/2400, regiment 0/1, labour 0/1, fabric 0/1
+                blocked (muster out of reach 40 turns)
+```
+
+`labour 0/1`: it trained its peasants into workers, so it has no hand spare for
+the regiment, and the 5,500 hull chest still owns the purse. Three different
+claims hold the same muster shut on the same turn (purse floor, labour, and the
+chest that outranks it). The patch is reverted — it moves the debt to the next
+claim and loses the campaign resolution, the same signature the earlier reserve
+orderings showed.
+
 ### The number that decides revenue levers
 
 A court's net purse movement between t100 and t160, per turn: larder run Spain
@@ -109,9 +139,9 @@ campaign to land a row in t41–160.
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
-  larder) and the two revenue/land variants do not close the gates. The binding
-  item measured here is the **floor the market reads** while the court holds its
-  muster chest — AI-surface, no published row touched.
+  larder), the two revenue/land variants and the chest-row exemption all fail
+  the gates. Every one of them moves the debt to the next claim on the muster:
+  purse floor, then labour, then the chest that outranks it.
 - The earlier pass measured two reserve orderings on the destitute tree and both
   regressed the bench (#474 comment). This run shows the ordering only matters
   once a court is solvent, which no food lever made it.
