@@ -1,7 +1,7 @@
 # Evidence — issue #668
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/668
-- PRs: #679
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/679 (merged)
 - Platform(s) exercised: Linux desktop (Godot 4.7.2, Vulkan/llvmpipe) 1280x720; phone profile 411x731 rendered from the same scene; touch parity covered by `tests/test_mobile_layout.gd`
 
 ## Expected
