@@ -190,8 +190,11 @@ Measured, `origin/main` `47222bd2` → PR #763:
 
 ```text
 ai-bench (seed 1500 / Standard / 200, --ai=bench)
-  score 1813.7710843373493 -> 1813.7710843373493   (identical)
-  funded_pct 58.005194805194805 -> 58.005194805194805   (gate floor 58.0)
+  base 47222bd2:  score 1813.7710843373493, funded_pct 58.005
+  base 47222bd2 + this change: 1813.7710843373493 (identical)
+  rebased base 7a657536 (carries #760/#762) + this change:
+      score 1914.0853658536585 against the committed 1813.7710843373493
+      funded_pct 69.705 against the 58.0 floor
 
 observer (seed 1501 / Standard / 200, --ai=full)
   standings identical: Spain 15 OW, England 17, France 12, Sweden 13,
@@ -210,7 +213,8 @@ bench** (both measured on this evidence, same seed/config):
 
 | experiment | bench | Old World / New World | regiments | income/turn |
 |---|---|---|---|---|
-| ledger prices the row (this PR) | 1813.77 | 16 / 0 | 6 | 86.8 |
+| ledger prices the row (this PR, base 47222bd2) | 1813.77 | 16 / 0 | 6 | 86.8 |
+| ledger prices the row (this PR, rebased base 7a657536) | **1914.09** | 17 / 0 | 6 | 87.1 |
 | release the fleetless 5,500 yard chest once the muster has stalled | **1549.64** (−14.6 %) | 11 / 6 | 3 | 36.1 |
 | let the seat guard stop claiming the train slot (the row funds) | **1504.92** (−17.0 %) | 11 / 6 | 3 | 16.8 |
 
