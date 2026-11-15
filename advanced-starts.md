@@ -36,7 +36,7 @@ must sail and survey for itself.
 | Field | 50-turn (`turns50`) | 100-turn (`turns100`) |
 |---|---|---|
 | Start turn | 50 | 100 |
-| Treasury (ducats) | 20,000 | 40,000 |
+| Treasury (ducats) | 40,000 | 40,000 |
 | Workforce | 16 peasants | 16 peasants + 4 apprentices |
 | Tech count | 23 | 45 |
 | NW GP provinces | 0 (turn-0 ownership) | 6 contiguous per GP |
@@ -105,7 +105,7 @@ Ordered steps (full issue #3895):
 ## Acceptance criteria (partial — foundation + units slice)
 
 - Given advanced start `none`, when init completes, then `Game.advancedStartType` is null and `turnNumber` is 0.
-- Given advanced start `turns50` on the locked profile, when init completes, then every GP has exactly 23 listed techs unlocked, 16 peasants, 20,000 treasury, tier civilian counts, 6 upgraded regiments, at least 1 Galleon in the home fleet, and `turnNumber` is 50.
+- Given advanced start `turns50` on the locked profile, when init completes, then every GP has exactly 23 listed techs unlocked, 16 peasants, 40,000 treasury, tier civilian counts, 6 upgraded regiments, at least 1 Galleon in the home fleet, and `turnNumber` is 50.
 - Given advanced start `turns50` on the locked profile, when init completes, then every GP has consulates with all OW minors, at least `kAdvancedStart50TurnNwRevealFraction` of NW provinces fully visible (contiguous from warp entry), NW sea zones on the warp-entry path to every sea zone P–S adjacent to that GP's flood-filled provinces are **`fogged`** (not `unknown`, not `fullyVisible`), ≥50% of prospect-required tiles in its **combined OW-owned pool** added to `playerProspectedTiles`, and 25% of developable tiles (including prospected minerals) at improvement level 1 in owned OW provinces with road links to town or capital.
 - Given advanced start `turns50` on the locked profile, when init completes, then NW sea zones not on the connecting path from warp entry and not P–S adjacent to a flood-filled province remain **`unknown`**.
 - Given advanced start `turns50` on the locked profile, when init completes, then 25% of developable tiles in each OW minor province are purchased by a GP (round-robin) at improvement level 1 and recorded in `purchasedTilesByTileKey`.

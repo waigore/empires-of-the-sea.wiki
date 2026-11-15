@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-16](dr-20261115-16) | The world is funded: a resource on 30% of the land, a purse that seeds the chain | World generation and the opening economy: the resource placement rate (30% of land, forest guarantee first, multi-region cap binding), the published starting purse 20,000 ducats and the turn-50 advanced start 40,000 — so a court has ground to extract, a Minor/Tribe book to buy from and cash for its income chain | accepted |
 | [DR-20261115-15](dr-20261115-15) | The college's tree is a chart, not a list | Research ledger: the college's TREE tab is replaced by a full-screen **TECH TREE** sheet — all 113 advances as nodes laid out by prerequisite depth, prerequisite edges drawn, the selected advance's ancestor road lit, and its effect text printed with the goal door | accepted |
 | [DR-20261115-14](dr-20261115-14) | The crown's navy is read hull by hull | Naval reading: the fleet dossier's **The crown's navy ›** door (or `N`) opens THE CROWN'S NAVY — every hull the crown floats, squadron by squadron, with her class, the catalog's own stat line, her holds and her station, narrowed by chart and hull kind, each row a **Visit** to her squadron | accepted |
 | [DR-20261115-13](dr-20261115-13) | The crown's bids spend what its waiting orders leave | World market: the bid budget is `treasury − the turn's waiting build orders` (`MarketBudget`), the validator reads it, and the MARKET tab prints it | accepted |

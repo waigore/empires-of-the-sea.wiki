@@ -33,6 +33,27 @@
 
 Spawn weight = 1 / default market price (higher price = rarer).
 
+## Placement rate
+
+A resource stands on **30% of a region's land tiles**
+([DR-20261115-16](dr-20261115-16)); the share is measured per region over land
+cells (ocean and coastal waters excluded) and rounds to the nearest tile.
+
+- **The forest guarantee comes first and is not charged to the share.** Every
+  hardwood and scrub cell always carries a resource (§ Forest terrain split);
+  what the forests leave of the 30% is then spread over the open ground.
+- **Each province takes a slice** of that remainder in proportion to the
+  resource-legal open tiles it holds (largest-remainder split, ties to the lower
+  province id), so a province of plains and hills carries several resource tiles
+  instead of a fixed one to three.
+- **The row is still the published weight:** a tile draws among the rows its
+  terrain and region allow with weight `1 / default market price`. Land no row
+  may stand on (an Old World desert, which has no Old World-only row) carries
+  nothing and does not count toward the share.
+- **The multi-region cap applies as the open ground is filled** (§ Multi-region
+  resource cap), so once `both`-scope rows hold their 30% a tile offering a
+  region-exclusive row takes it.
+
 **Prospect-required (per Imperialism II):** iron, copper, tin, coal, silver, gold, gems, diamonds. These minerals must be prospected by an Explorer before extraction. All others (grain, meat, wool, horses, timber, sugarCane, tobacco, cotton, furs, spices) are known from terrain when tile is revealed. See [fog-and-exploration](fog-and-exploration).
 
 ---
@@ -124,6 +145,14 @@ On each map (oldWorld and newWorld), at most 30% of placed resources may be mult
 - Given a land tile in the New World with desert terrain and no Old World-only resources that are legal on desert tiles in that region  
   When the System assigns resources to land tiles for the New World  
   Then the System may assign `diamonds` to that tile even if the multi-region cap for `both` resources has already been reached, because the cap is applied only when there is a choice between `both` and region-exclusive resources.
+
+- Given a generated region on any seed
+  When the System runs the resource placement pass
+  Then the plot carries a resource on 30% of that region's land tiles (within two
+  points either way), every hardwood and scrub cell carries a resource, no
+  resource stands on a terrain or region the table forbids, and once `both`-scope
+  rows hold 30% of the placed resources a tile that offers a region-exclusive row
+  receives that row.
 
 - Given the loaded resource–terrain rules after the forest split  
   When the System evaluates allowed terrains for `timber` and `furs`  

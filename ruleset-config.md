@@ -77,6 +77,11 @@ For the current product ruleset, each Great Power starts the game with a small, 
   - `castIron = initialImprovementSlots`
   - `wool = 4`
   - `paper = 2` (commodity id `paper`; supports civilian training costs per [civilian-units](civilian-units))
+  - `treasury = 20,000` ducats — the seed capital of the income chain: the
+    college, the explorers' surveys and the builders' first roads are all paid
+    before an estate yields ([DR-20261115-16](dr-20261115-16)). The difficulty
+    layer still scales rival stores by percentage, so the published symmetry
+    holds per level.
 
 The concrete integers `initialPeasants`, `initialGrainTurns`, `initialImprovementSlots`, the wool quantity, and the paper quantity are exposed via the ruleset/config layer (current product: program-level `StartingResourcesConfig` in `game data package`; later: Base → Difficulty → Scenario merge per this document). Scenario layers MAY override any of these starting stockpile quantities on a per-commodity basis; when a scenario overrides a commodity, its value fully replaces the base-layer value for that scenario (no implicit addition).
 
