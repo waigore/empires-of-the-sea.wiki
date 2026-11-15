@@ -22,6 +22,8 @@ Every Great Power, Minor Nation, and Tribe participates in the same single globa
 
 Great Powers submit `TradeOrder` entries alongside other orders in phase 1 (turn-resolution-phases _(CT program spec; out of wiki scope)_ § Orders; the `TradeOrder` shape is added to orders _(CT program spec; out of wiki scope)_ by issue #2989). Each order names a `commodityId`, a `type` (`bid` or `offer`), a positive integer `quantity`, and an integer `priority` (1 = highest tier; lower-priority tiers are matched only after higher tiers exhaust). Minor Nations and Tribes never submit orders themselves: their extracted commodities are emitted as system-authored offers in phase 13 (see § Minor and tribe auto-sell).
 
+**Current product.** The crown's ledger files an order at any quantity the caps below allow in one press: the holds left after the staged bids, the purse left after the waiting Build/work orders and the bids already committed, the stock left after industry reservations (Godot: `MarketBatch`). The single-unit press stands beside it, so a batch is never forced, and a row the rules leave one ton of carries no batch press.
+
 ### Validation rules
 
 - **Mutual exclusion per commodity.** A Great Power may either offer or bid for a given commodity in a turn, never both. Selling commodity A while buying commodity B in the same turn is allowed; submitting both directions for the same commodity rejects all of that GP's orders for that commodity.
