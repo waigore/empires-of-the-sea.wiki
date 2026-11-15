@@ -54,5 +54,5 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #695 | ready for review | [issue-695](issue-695) |
 | #676 | in progress — clauses 1–3 met, clause 4 residue priced shut | [evidence/issue-676](evidence/issue-676) |
 
-| #698 | in progress | [evidence/issue-698](evidence/issue-698) |
 | #699 | in progress | [evidence/issue-699](evidence/issue-699) |
+| #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
