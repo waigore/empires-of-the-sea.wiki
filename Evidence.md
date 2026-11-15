@@ -62,5 +62,5 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
 
 | #730 | in progress — price leg met on #737; the reinforce leg is #676 clause 4 (zero musters after t30) | [evidence/issue-730](evidence/issue-730) |
-| #724 | in progress — tasks 1–2 on #754; task 3 gated on #603 | [evidence/issue-724](evidence/issue-724) |
+| #724 | in progress — tasks 1–2 merged on #754; task 3 gated on #603 | [evidence/issue-724](evidence/issue-724) |
 | #605 | ready for review — container gate met | [evidence/issue-605](evidence/issue-605) |

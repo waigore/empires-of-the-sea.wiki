@@ -1,9 +1,9 @@
 # Evidence — issue #724
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/724
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (tasks 1–2, open)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash)
 - Platform(s) exercised: headless rules suites (desktop logic); ai-bench 200-turn headless
-- Status: **in progress** — tasks 1–2 shipped on #754; task 3 (the deed as a
+- Status: **in progress** — tasks 1–2 merged on #754; task 3 (the deed as a
   ledger aim escalated through #603's policy) and the full-AI gate wait on
   [#603](https://github.com/waigore/empires-of-the-sea/issues/603) (Container 1
   dispatch order).
