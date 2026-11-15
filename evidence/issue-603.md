@@ -157,3 +157,27 @@ DR-20261115-18: auto-offer supply + a 10× price ceiling). Re-measured on seed
 turn against ~50–60 of demand (measured in `evidence/issue-676`), stock
 collapsing from ~200 units at t0 to 3–27 by t20 — is a published-economy
 decision, not an AI reserve ordering. #474/#489 stay `todo` on it.
+
+### Re-measurement 2026-11-16 (main with #762/#763/#765 merged)
+
+- **The low-water stall (#765, merged)**: the escalation bar had restarted on
+  any per-turn shortfall shrink, so an oscillating chest reset it forever and
+  the re-route never answered. The stall now restarts only when the shortfall
+  falls below the best the stall has seen (the record's low water, saved with
+  the record). On the scored bench the escalation answers across the board:
+  funded share 58.0 → **88.83** (guard floor 58), score 1,813.77 →
+  **1,914.09**, provinces 16 → 17.
+- **The campaign resolves on the current tree**: France wins a military
+  victory on turn 199 (seed 1500 / Standard / `--ai=full`); workers train to
+  target on every court; `navy.launch` fires (3 builds, 2 crowns, t9–t192);
+  Sweden banks ~48 ducats a turn toward its 5,500 hull chest, builds, then
+  saves the 2,400 muster chest — the published sequence, slow but alive.
+- **The muster starvation's remaining shape is the food/income balance, not
+  the reserve family**: courts at war pin at ~100 ducats with net income ≈ 0
+  (the whole workforce strikes once the larder runs short), so no chest fills
+  and `reinforce` rows in turns 41–160 stay 0 — #676 clause 4, #474 and #489's
+  final clauses. The rules decision is filed: **#766** (the famine half —
+  Minor/Tribe food supply ~21 units a turn against ~50–60 of ration demand).
+- The arbiter itself is done for this run: stalls escalate, the re-route
+  answers, the trace names long stalls, and the bench's ledger funds its aims
+  at 88.8%.
