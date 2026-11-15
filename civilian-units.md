@@ -51,7 +51,7 @@ Spy does not have explore/prospect; Spy's garrison reveal is handled by visibili
 
 **UI:** The Civilian Units panel shows pending-turn cost previews (commodity icons + quantities or treasury for `purchase_land`) per civilian-units-panel _(CT UI spec; out of wiki scope)_; it does not restate affordability.
 
-**One press files what the realm can raise ([DR-20261116-03](dr-20261116-03)).** The towns, the walls and the hospitals sheets each carry a **Raise all ready** press under their chips: the first tap arms with the count, the second files every `READY` row the current view prints in the sheet's own reading order, and the walk stops at the first refusal the rules give (no free crew of the trade, stores short of the price). One receipt names what was raised and what still waits; each order is the same `WorkOrder` the row's own press files, so a batch never bypasses a gate.
+**One press files what the realm can raise ([DR-20261116-03](dr-20261116-03)).** The towns, the walls and the hospitals sheets each carry a **Raise all ready** press under their chips: the first tap arms with the count, the second files every `READY` row the current view prints in the sheet's own reading order, and the walk stops at the first refusal the rules give (no free crew of the trade, stores short of the price). One receipt names what was raised and what still waits; each order is the same `WorkOrder` the row's own press files, so a batch never bypasses a gate. **The estates ledger carries the same press ([DR-20261116-06](dr-20261116-06))**, over the largest chore of the four: a **Raise all ready (n)** under its chips files every estate the view prints as buildable, and a **Ready** reading beside **All** is exactly that view — the rows whose own Build gate is open — in the sheet's print order (the province the card was opened on, then the reading, then the status rank, the resource and the tile). Its rows are keyed by tile rather than by province, so the shared walk hands the order hook the whole target; the refusal, the arm-then-file and the one receipt are the raise sheets' own.
 
 ---
 
@@ -209,7 +209,7 @@ types follow.
 | Presence | Explorer or Spy in a province keeps its charted tiles fully visible | Never promotes `unknown`; prevents end-of-turn re-fog |
 | Spy tradecraft | +15% RP per shadowed rival Great Power | Once per court, funding ≥ Low, added to Industrial Funding before one floor ([DR-20261110-03](dr-20261110-03)) |
 | Empire roster | Every civilian in both worlds, filtered by world, craft and **orders** | `All / Idle / At work`, each chip counting what the other filters leave; the idle reading is the turn's chore ([DR-20261115-07](dr-20261115-07)) |
-| Estates ledger | Whole-realm improvement view | Yield, blockers, filters, Build / Cancel / Map actions |
+| Estates ledger | Whole-realm improvement view | Yield, blockers, filters, Build / Cancel / Map actions; a **Ready** reading and one **Raise all ready (n)** press ([DR-20261116-06](dr-20261116-06)) |
 
 **Engaging a civilian is a `BuildUnitOrder`.** A hire is queued in the Orders phase, paid and mustered at the capital in the Build/work pass at the turn's close, and the unit takes orders with the next turn. Its completion prints on the crown's [Gazette](the-gazette) § Item catalog that turn; an order the turn cannot keep is refused at resolution and never printed ([workers-and-population](workers-and-population) § Phase placement).
 
