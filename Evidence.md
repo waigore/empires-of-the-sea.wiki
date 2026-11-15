@@ -38,7 +38,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #603 | in progress — gate met, residue on #489 | [evidence/issue-603](evidence/issue-603) |
 | #590 | ready for review | [evidence/issue-590](evidence/issue-590) |
 | #607 | in progress | [evidence/issue-607](evidence/issue-607) |
-| #601 | in progress | [evidence/issue-601](evidence/issue-601) |
+| #601 | ready for review | [evidence/issue-601](evidence/issue-601) |
 | #665 | ready for review | [evidence/issue-665](evidence/issue-665) |
 | #669 | ready for review | [evidence/issue-669](evidence/issue-669) |
 | #668 | ready for review | [evidence/issue-668](evidence/issue-668) |
