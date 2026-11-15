@@ -1,7 +1,7 @@
 # Evidence — issue #766
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/766
-- PRs: none yet — every lever measured so far fails the issue's gates
+- PRs: [#785](https://github.com/waigore/empires-of-the-sea/pull/785) (the larder reading; no lever merged yet)
 - Platform(s) exercised: headless desktop (macOS arm64, Godot 4.7.2)
 
 ## Expected
@@ -136,6 +136,54 @@ raises gross income by 10–27 a turn and still only moves France from +0.9 to
 muster line is 2,400, so revenue alone needs ~+12 a turn sustained for the whole
 campaign to land a row in t41–160.
 
+## Pass 2026-11-16 — the larder in the trace, and the seat-guard slot
+
+### Shipped: the reading the decision needs
+
+`MapPlayObserver.row` now stamps `larder` — `LarderRead.forecast`'s dry-run of
+the next Consumption phase: store, every mouth in the phase's own order (army,
+navy, pool, wards), the shortfall and the strikers —
+[PR #785](https://github.com/waigore/empires-of-the-sea/pull/785). Seed 1501 /
+Standard / 12 resolved turns, `--ai=full`:
+
+| crown | store | wanted | army | navy | pool | strikers |
+|---|---|---|---|---|---|---|
+| Spain | 1 | 23 | 9 | 6 | 8 | 8 |
+| United Provinces | 0 | 19 | 8 | 2 | 9 | 9 |
+| France | 2 | 25 | 11 | 6 | 8 | 8 |
+| Sweden | 2 | 27 | 10 | 8 | 9 | 9 |
+| England | 2 | 29 | 9 | 10 | 10 | 10 |
+| Portugal | 6 | 27 | 9 | 8 | 10 | 10 |
+
+Every crown's whole workforce strikes from the opening on, with a 0–6 unit
+store against 19–29 units of demand — the signature this issue measures, now
+readable per turn per crown instead of through a throwaway probe.
+
+### Measured and rejected: `defend.seat` takes the muster's one slot
+
+`defend.seat` (90 at war) and `muster.line` (85) both claimed the court's single
+per-turn `regiment` slot, so the guard took it every turn and the muster read
+`regiment 0/1 ... deferred` **with its war chest in full** (`treasury
+2400/2400` at t2, Spain and United Provinces). The deferred-aim escalation
+counted that phantom stall. The one-line correction (the guard claims nothing
+while a line is due — the muster's regiment *is* the Home Army) was prototyped
+and measured on `origin/main` `f16ccddc`, seed 1501 / Standard / 200 turns:
+
+| reading | base tree | seat-guard correction |
+|---|---|---|
+| `reinforce` t41–160 | 0 (all six) | 0 (all six) |
+| land assaults t41–160 | Sweden 7, UP 1 | Spain 12, UP 2 |
+| provinces t40 → t200 | UP 12→18, Sweden 9→17, rest frozen | Spain 12→20, UP 12→26, England 9→0 |
+| longest unchanged deferral | Spain 74, Sweden 74 turns | Spain 113, UP 109 turns |
+| ai-bench score (seed 1500) | 1914.09 (workers 9, income 87.09) | **1865.43** (workers 5, income 48.33) |
+
+So the phantom claim was *also* the pressure that re-routed the muster chest: the
+escalation's stall test reads "the shortfall has not reached a new low", and a
+purse that wobbles under a 2,400 chest keeps resetting it. Removing the guard's
+claim alone leaves the court saving for a chest it cannot reach, hiring no
+workers and earning half as much. The slot correction and the chest escalation
+have to land together — reverted, no PR.
+
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
@@ -146,4 +194,7 @@ campaign to land a row in t41–160.
   regressed the bench (#474 comment). This run shows the ordering only matters
   once a court is solvent, which no food lever made it.
 - The probe is a throwaway; its 40-turn JSONL is not committed.
-- No code shipped from this pass.
+- No code shipped from the six-lever pass.
+- The 2026-11-16 pass shipped the larder reading (#785) and reverted the
+  seat-guard slot correction: it is right in the ledger and wrong on the bench
+  until the chest escalation lands with it.
