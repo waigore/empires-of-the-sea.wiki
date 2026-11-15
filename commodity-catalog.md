@@ -22,7 +22,7 @@ For the **current product ruleset**, all trained-worker luxury consumption is mo
 |----------|-------------|
 | **Food** | grain, meat |
 | **Raw materials** | timber, iron, wool, cotton, coal, copper, tin, sugarCane, tobacco, furs, horses |
-| **Manufactured** | lumber, castIron, fabric, refinedSugar, cigars, furHats, steel, paper, bronze |
+| **Manufactured** | lumber, castIron, fabric, refinedSugar, cigars, furHats, steel, paper, bronze, garments, rum |
 | **Luxury** | _None in current product (reserved tag); luxuries are represented by manufactured refinedSugar, cigars, furHats consumed per [workers-and-population](workers-and-population)._ |
 | **Riches** | gold, silver, gems, diamonds, spices |
 | **Advanced** | _None in current product (reserved tag); spices is a rich per [DR-20261113-13](dr-20261113-13)._ |
@@ -56,6 +56,15 @@ When a recipe accepts an interchangeable raw input (the two `fabric` recipes acc
 | `steel` | `iron × 1 + coal × 1` (`80 + 90 = 170`) | `170` | `170` |
 | `paper` | `timber × 2` (`30 × 2 = 60`) | `60` | `60` |
 | `bronze` | `copper × 1 + tin × 1` (`70 + 75`) | `145` | `145` |
+| `garments` | `fabric × 2` (`80 × 2`) | `160` | `160` |
+| `rum` | `refinedSugar × 2` (`70 × 2`) | `140` | `140` |
+
+The two second-stage goods are priced from their own recipe, exactly as the
+first-stage rows are: garments finish two fabric and rum two refined sugar, so
+each base price is the input subtotal of the row that makes it
+([DR-20261116-04](dr-20261116-04)). Both are **manufactured**, not `luxury`: the
+reserved luxury tag stays unused, and a trained-worker luxury is still modelled
+as a manufactured good.
 
 These prices are consumed via `ResourceRules.defaultMarketPriceForCommodityId(commodityId)` so the Trade UI, `effectiveMarketPriceForCommodityId`, the bid-validator, and the AI treasury planner all read a non-null fallback for every manufactured commodity before in-game price discovery first runs. World-market price-discovery floors continue to anchor at the **raw-resource** `defaultMarketPrice` map only — manufactured prices act as the initial market reading and are not used to recompute the per-commodity price floor.
 

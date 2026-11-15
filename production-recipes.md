@@ -31,18 +31,20 @@ Industry consumes inputs and labour from stockpile and WorkerPool; produces outp
 
 The following recipes are defined for current product:
 
-| Recipe | Output | Inputs | Labour | Turns | Hand |
-|--------|--------|--------|--------|-------|------|
-| Lumber | lumber (1) | timber ×2 | 2 | 1 | any |
-| Fabric (wool) | fabric (1) | wool ×2 | 2 | 1 | any |
-| Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 | any |
-| Cast Iron | castIron (1) | iron ×2 | 2 | 1 | any |
-| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 | any |
-| Cigars | cigars (1) | tobacco ×2 | 2 | 2 | apprentice |
-| Fur Hats | furHats (1) | furs ×2 | 2 | 2 | journeyman |
-| Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 | any |
-| Paper | paper (1) | timber ×2 | 2 | 1 | any |
-| Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 | any |
+| Recipe | Output | Inputs | Labour | Turns | Hand | Works |
+|--------|--------|--------|--------|-------|------|-------|
+| Lumber | lumber (1) | timber ×2 | 2 | 1 | any | any |
+| Fabric (wool) | fabric (1) | wool ×2 | 2 | 1 | any | any |
+| Fabric (cotton) | fabric (1) | cotton ×2 | 2 | 1 | any | any |
+| Cast Iron | castIron (1) | iron ×2 | 2 | 1 | any | any |
+| Refined Sugar | refinedSugar (1) | sugarCane ×2 | 2 | 1 | any | any |
+| Cigars | cigars (1) | tobacco ×2 | 2 | 2 | apprentice | any |
+| Fur Hats | furHats (1) | furs ×2 | 2 | 2 | journeyman | any |
+| Steel | steel (1) | iron ×1, coal ×1 | 2 | 2 | any | any |
+| Paper | paper (1) | timber ×2 | 2 | 1 | any | any |
+| Bronze | bronze (1) | copper ×1, tin ×1 | 3 | 2 | any | any |
+| Garments | garments (1) | fabric ×2 | 2 | 2 | any | town 2 |
+| Rum | rum (1) | refinedSugar ×2 | 2 | 2 | any | town 4 |
 
 The two alloy rows take two turns because each combines two inputs, and the two
 luxury rows because a cigar ages and a fur hat cures — slow craft, not a quick
@@ -88,6 +90,36 @@ inputs and labour were paid when it started, and losing the last trained hand
 only stops new runs ([DR-20261112-11](dr-20261112-11)). The PRODUCTION ledger
 names the hand a gated row waits for **on the row itself**, not only in a hover
 hint (touch parity, `REQ-P5-07`).
+
+---
+
+## Town-works gates
+
+A recipe MAY also declare the **lowest town level whose works open it**
+(`min_town`). The town is this game's manufactory: a developed town already
+turns its own raw into manufactures ([extraction-and-improvements](extraction-and-improvements)
+§ Town manufacturing bonus), so a row that finishes a good the town's own works
+must beat out waits on that works rather than on a separate building
+([DR-20261116-04](dr-20261116-04)).
+
+- **Garments** (`garments`) need a **town at level 2** — the level at which a
+  town first pays manufactures at all.
+- **Rum** (`rum`) needs a **town at level 4** — the finest works a town reaches.
+- **Every other row** declares no gate and runs on inputs and labour alone.
+
+The gate is a **presence test, not a headcount**: one town at that level in any
+province the crown owns, on any chart, opens the row for the whole workshop, and
+a court that holds no such town cannot run the row at all. It is read exactly
+where the hand gate is read — the Production phase, the ledger's per-row ceiling
+and the AI's candidates — so no caller can start a row the court's works do not
+support. A **batch already on the anvil still lands**: its inputs and labour were
+paid when it started ([DR-20261112-11](dr-20261112-11)). The PRODUCTION ledger
+names the works a gated row waits for **on the row itself** (`needs a level-2
+town`), so a phone player reads it without a hover hint (`REQ-P5-07`).
+
+Both rows are **second-stage** work — they spend a manufactured good, not a raw
+one — so they are never part of a town's Extraction bonus, and each is the
+catalogue's second two-turn craft after the alloy and luxury four.
 
 ---
 
@@ -145,12 +177,15 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
   ([DR-20261113-02](dr-20261113-02)). Cigars and fur hats are gated on a trained
   hand ([DR-20261114-07](dr-20261114-07)) and take two turns
   ([DR-20261114-10](dr-20261114-10)); a slow row holds at most three pieces on
-  the anvil ([DR-20261114-12](dr-20261114-12)). Each Production phase records
-  the recipes it ran and the units each turned out (`productionByRecipe`); the
-  record rides the save, and the PRODUCTION ledger names a row's last output
-  ("made 3") and totals the workshop's phase on the MANUFACTURED heading.
-- **deferred:** recipes gated on a building; further multi-turn
-  rows beyond the alloy and luxury four.
+  the anvil ([DR-20261114-12](dr-20261114-12)). Garments and rum are gated on
+  the town's works and take two turns each ([DR-20261116-04](dr-20261116-04)).
+  Each Production phase records the recipes it ran and the units each turned out
+  (`productionByRecipe`); the record rides the save, and the PRODUCTION ledger
+  names a row's last output ("made 3") and totals the workshop's phase on the
+  MANUFACTURED heading.
+- **deferred:** a rival court's recipe appetite for the two second-stage rows —
+  the gate itself is one rule for every court, but the AI's planner does not yet
+  choose a garment or a rum to make.
 
 ---
 
@@ -238,3 +273,23 @@ Testable conditions for "done": recipe structure (output commodity + quantity, i
 - Given a one-turn row  
   When the System evaluates its ceiling  
   Then the workshop queue cap does not limit it, because a one-turn run never waits on the anvil.
+
+- Given a recipe declares `min_town` 2 and a court holds no town at level 2 or above  
+  When the System executes the Production phase with that row set  
+  Then the System starts no run of that row, consumes none of its inputs or labour, reports a zero ceiling for it in the PRODUCTION ledger, and the row itself reads `needs a level-2 town` ([DR-20261116-04](dr-20261116-04)).
+
+- Given a recipe declares `min_town` 4 and the court holds exactly one level-4 town in a province it owns  
+  When the System executes the Production phase with that row set  
+  Then the row runs, because the gate is a presence test on the crown's best town, not a count of towns.
+
+- Given a court holds a town at the required level in another chart  
+  When the System evaluates a gated row  
+  Then the row is open: the reading is the crown's best town in any province on any chart, and a rival's town never opens it.
+
+- Given a gated row is set and the court's best town falls below the gate before the next phase  
+  When the System executes the Production phase  
+  Then no new run of that row starts, and a batch already on the anvil still lands its paid units ([DR-20261112-11](dr-20261112-11)).
+
+- Given the two second-stage rows  
+  When the System evaluates a town's Extraction bonus  
+  Then neither row is part of it, because every input of a bonus row must be a raw commodity (wiki: § Town manufacturing bonus).
