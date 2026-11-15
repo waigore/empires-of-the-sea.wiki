@@ -181,3 +181,48 @@ decision, not an AI reserve ordering. #474/#489 stay `todo` on it.
 - The arbiter itself is done for this run: stalls escalate, the re-route
   answers, the trace names long stalls, and the bench's ledger funds its aims
   at 88.8%.
+
+### Pass 2026-11-16 (fifth): the blocked-bar latch, measured and held
+
+The third arbiter defect this issue names — *the blocked-bar naming withdrawing
+the claim and latching a muster `blocked` at the one turn it could pay* — was
+implemented and measured end to end, then reverted.
+
+**What was implemented.** `AiObjective.note(reason)`: the reason without the
+withdrawal. The five escalation namings use it (`muster.line`, `navy.build`,
+`expedition.hull`, `war.press`/`peace.window`, `war.declare`); the rule blocks
+(no harbour, no warship its techs open, an unpayable study, a stranded Explorer)
+still read `blocked`. `tests/test_ai_rules.gd` 638 pass, including a new case
+that the named aim keeps its claim and funds when the pools cover it.
+
+**The campaign is row-for-row identical** (seed 1500 / Standard / 200 turns,
+`tools/ai_vs_ai.gd --ai=full`): France, military victory t199; all 21 coverage
+rows identical; `army.muster` 14 rows t2..t8; `reinforce` 0 in t41–160. The
+trace, however, turns honest: the row keeps its claim and the stall grows
+(`muster out of reach` 43 → 197 turns for Spain) instead of freezing at 40 with
+`treasury 0/2400`:
+
+```text
+t160 Spain  purse 152  muster.line u85 treasury 183/2400, regiment 0/1,
+            labour 1/1, fabric 1/1 deferred (muster out of reach 158 turns)
+```
+
+**The scored bench does not pay for it:**
+
+| reading | `origin/main` | + latch fix |
+|---|---|---|
+| score | 1914.09 | **1905.65** |
+| funded_pct | 88.83 | **50.13** (guard floor 58) |
+| income/turn (live crown) | 87.09 | 78.65 |
+| provinces / forces | 17 / 8 | 17 / 8 |
+
+The funded drop is a denominator shift, not a funding loss: `allocate` skips a
+blocked aim before it counts it, so 1,378 previously hidden rows re-enter
+`ranked` — funded aims 4,456 → 4,453 out of 5,844 → 7,222 court-turns. The
+naming fix cannot land alone: it needs the funded-share metric (and the guards
+floor bound to it) re-measured in the same change, and its hull/expedition
+namings cost ~0.4 % of score on this hill. **Reverted; no PR; tree back at
+`origin/main`** (`reports/ai-bench/791-ledger-naming.json` was discarded).
+
+Side finding, corrected on the wiki: `ai-parameter-registry` published
+`ledger.escalate_turns` default 10 while `AiParameterLedger` ships 1.

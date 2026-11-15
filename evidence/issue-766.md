@@ -427,3 +427,47 @@ godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
   through that channel and cannot. Option 1 only lands applied at the courts' own
   estate yield; option 2 (the ration rate) lands directly. See the section above.
 
+
+### Pass 2026-11-16 (fifth): option 2's arithmetic — a ration trim cannot close it
+
+The four earlier passes measured option 1 (supply) and option 3 (larder) and
+rejected both; **option 2 (the ration rate) had never been priced**. It is
+priced here from the per-turn larder rows of a 200-turn full-AI run (seed 1500 /
+Standard, `--ai=full`, `origin/main`), which carry the same appetite split the
+strike forecast reads (`LarderRead`):
+
+| crown (t22) | wanted | army | navy | workers | wards |
+|---|---|---|---|---|---|
+| Spain | 25 | 9 | 6 | 10 | 0 |
+| France | 24 | 11 | 6 | 7 | 0 |
+| Sweden | 21 | 9 | 2 | 10 | 0 |
+| United Provinces | 19 | 3 | 6 | 10 | 0 |
+| Portugal | 20 | 6 | 4 | 10 | 0 |
+| England | 14 | 8 | 0 | 6 | 0 |
+
+Against the fourth pass's ration-estate readings (grain+meat estates against
+total mouths: Spain 9/25, UP 11/19, France 16/24, England 10/14, Sweden 21/21,
+Portugal 24/20):
+
+- **The workers' own row is already at the yield of the smallest courts.**
+  Spain's pool wants 10 units against 9 connected ration estates, so a court
+  that deleted every army and navy mouth would still be short. A trim inside
+  the published one-unit peasant / two-unit trained / two-unit ship rows is
+  therefore arithmetically unable to close this gap on its own.
+- **The cuttable mouths are still most of the demand** — army + navy are 15 of
+  Spain's 25 and 17 of France's 24 — so option 2 is a large lever, just not a
+  sufficient one alone.
+- **The ratio is optimistic even where it balances.** Sweden reads 21/21 and
+  still strikes 10/10 every turn of its run with a 0–3 unit store: a court whose
+  estates merely equal its mouths has no slack before the harvest lands, so
+  "supply meets demand" has to mean *above* it.
+- **Estate yield is the one term that has ever left all six courts fed** (the
+  second pass: x2 feeding, England banks 5,558, no strikers). What stopped it
+  was not the food but the purse — the 5,500 hull chest owed it
+  (`evidence/issue-603`, fifth pass).
+
+**Recommendation to the owner:** option 1 at the *estate* (the courts' own
+grain/meat yield — never the Minor/Tribe book, whose x3 prototype crashed
+prices) with a modest ration trim, and the #474 clause-1 muster un-latch landed
+behind it. Neither shipped from this pass: the published rows are the owner's
+call, and the un-latch's cost is measured in `evidence/issue-603`.
