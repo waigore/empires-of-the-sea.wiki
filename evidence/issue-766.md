@@ -310,6 +310,83 @@ Two things follow, and both are why no code shipped:
 2. **The ward gate must land with the muster, not before it.** Alone it costs
    8.4 bench points and the only resolved campaign on the tree.
 
+## Pass 2026-11-16 (fourth) — the wall is the import channel, not the book
+
+Tree `734d6200`, seed 1500 / Standard / 200 turns, `--ai=full` (one run, 117 s),
+plus a throwaway map probe (not committed).
+
+### What the map gives the courts
+
+`generate_world(1500, 96, 64)`: the Old World carries 666 resources on 2,260 land
+tiles (29.5%) — timber 385 (57.8% of them), grain 64, meat 63, horses 60, wool 59,
+tin 23, coal 8, iron 3, copper 1; the New World 361 on 1,238 (29.2%), timber 239
+and furs 114. Every forest cell is guaranteed a resource and is not charged to
+the 30% share, so timber owns its whole terrain class while the crops share the
+plains.
+
+Ration estates (grain + meat — wool and horses do not feed a mouth):
+
+| owner | grain | meat | rations its land can grow | mouths wanted (t20) | holds (t20) |
+|---|---|---|---|---|---|
+| Spain | 4 | 5 | **9** | 25 | 7 |
+| England | 6 | 4 | **10** | 14 | 1 |
+| France | 9 | 7 | **16** | 24 | 6 |
+| Portugal | 8 | 16 | **24** | 20 | 3 |
+| United Provinces | 7 | 4 | **11** | 19 | 6 |
+| Sweden | 8 | 13 | **21** | 21 | 3 |
+| Minor/Tribe book | 22 | 14 | **36** | — | — |
+
+Three of the six grow fewer rations than they eat even with every estate worked;
+the other three sit on a zero-margin knife edge that any growth breaks.
+
+### The pin is the hold count, not the price
+
+Food is cheap for nearly the whole campaign: meat sits at its **13** floor from
+t8 to t199 and grain at **20–35** from t40 to t140 (the one ratchet is t12–t30,
+130–146). `AiMarketPlanner.plan` caps the ration bid at the court's free cargo
+holds, and the store then pins at exactly that number:
+
+| t100 | purse | holds | store | wanted | strikers |
+|---|---|---|---|---|---|
+| Sweden | **2,714** | 3 | **3** | 21 | 10 |
+| Spain | 182 | 7 | **7** | 25 | 10 |
+| France | 104 | 6 | **5** | 24 | 7 |
+| England | 1,470 | 1 | 411 | 11 | 0 |
+| Portugal | 24 | 0 | 0 | 10 | 10 |
+| United Provinces | 96 | 0 | 0 | 10 | 10 |
+
+Sweden is the proof: 2,714 ducats, grain at its 20 floor, 21 units wanted — and it
+buys **3**, its hold count, for a hundred turns. Five of the six courts strike on
+194–195 of 199 turns, `reinforce` is 0 for every court in t41–160, and the
+campaign still ends (France, military victory, t199).
+
+### What that rules out
+
+- **Option 1 applied to the book cannot land.** A supply lever reaches the buyer
+  only through the holds it has: 36 more book units against 1–7 holds move the
+  store by 0. The `+6 holds` pass read "the book is the wall" when grain stood at
+  128–186; with #739's ceiling in place the arithmetic is `store = holds`.
+- **The channel cannot be bought either.** Holds come from merchant hulls at 3
+  (carrack, 8,000) or 4 (fluyte, 6,000) for **2 food of upkeep each**, so one more
+  hull is worth +1…+2 net units. Spain's 16-unit import need is five hulls and
+  ten more food of upkeep.
+- **The navy chest the court saves for is food-negative.** `AiNavy.price` reserves
+  the cheapest **warship** — the sloop, 5,500, 0 holds, +2 food — the same 5,500
+  the trace prints as the yard chest that owns the market floor.
+
+So the gap sits in the published numbers the issue listed: a court's ration
+demand (14–25) against the rations its own land grows (9–24) plus the imports its
+hulls allow (1–7). **Option 2 (the ration rate) is the only one of the three that
+lands on the measured wall.** Option 1 can still work applied at the **estate**
+yield (the courts' own grain and meat estates), never at the book.
+
+### Reproduce
+
+```text
+godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
+    --turns=200 --seed=1500 --size=1 --runs=1 --ai=full --out=<dir>
+```
+
 ## Notes
 
 - Verdict: the issue's own levers (1 supply scale, 2 ration demand, 3 carried
@@ -344,4 +421,9 @@ Two things follow, and both are why no code shipped:
   cannot rebuild its army. **The ward gate waits on #474 clause 1** — a court
   that lives through the famine has to be able to raise a regiment before any
   court can close the 31-province bar.
+- Fourth pass (2026-11-16), no code: the ration bid is capped at cargo holds, so
+  the store pins at the hold count (Sweden 2,714 ducats / 3 holds / store 3 / 21
+  wanted). Every food-supply lever — the book, the hull, the estate — has to pass
+  through that channel and cannot. Option 1 only lands applied at the courts' own
+  estate yield; option 2 (the ration rate) lands directly. See the section above.
 
