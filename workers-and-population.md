@@ -65,6 +65,7 @@ Source of truth for worker pool changes outside of military / naval builds and c
 
 - **`RecruitWorkerOrder` resolves in Build / work (phase 12)** **before** `BuildUnitOrder` (military, naval, civilian) per turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § Build / work.
 - **Same-turn labour:** Build-phase worker actions affect **next turn** Production only (Consumption → Production already ran earlier in the turn). The phase sequence is **not** reordered to support same-turn labour from new recruits.
+- **The hand eats, the wheel waits.** The crown's Build/work pass drains before its Consumption, so a recruit hired in the Orders phase is in the pool and eats with the court at that turn's close — it simply turns no wheel until the next Production phase. The phase report names the deferral (`arriving`, `labour_next_turn`), and a hand that strikes for its ration defers nothing, because it had no labour to give.
 - **Disband** is not a queued order; it applies immediately on player action during the Orders phase. After disband, the player may queue `RecruitWorkerOrder(targetTier: …)` for the new peasant in the same Orders phase.
 - **Completion is news.** A `RecruitWorkerOrder` that resolves is announced on the crown's [Gazette](the-gazette) that turn, naming the tier trained — the same beat every `BuildUnitOrder` gets. An order the turn cannot keep is refused at resolution and never printed.
 
