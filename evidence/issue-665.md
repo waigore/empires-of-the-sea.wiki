@@ -1,7 +1,7 @@
 # Evidence — issue #665
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/665
-- PR: https://github.com/waigore/empires-of-the-sea/pull/674
+- PR: https://github.com/waigore/empires-of-the-sea/pull/674 (merged)
 - Platform(s) exercised: Linux x86_64, Godot 4.7.2 — headless chart render of the
   Old World. Presentation-only, shared desktop/mobile core (no platform code
   touched).
