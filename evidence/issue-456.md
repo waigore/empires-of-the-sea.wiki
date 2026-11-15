@@ -2,10 +2,11 @@
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/456
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/472 (merged),
-  https://github.com/waigore/empires-of-the-sea/pull/576 (merged)
-- Platform(s) exercised: Linux x86_64, Godot 4.7.2 (Vulkan / llvmpipe),
-  1280×720 window — the shared `MapRelief` bake, `SeaBackdrop` shader and
-  `Palette` sea table, no platform code touched.
+  https://github.com/waigore/empires-of-the-sea/pull/576 (merged), fix PR for the
+  third round (linked on the issue)
+- Platform(s) exercised: Linux x86_64 (rounds 1–2) and macOS arm64 (round 3),
+  Godot 4.7.2, 1280×720 window — the shared `MapRelief` bake, the chart's coast
+  ink, `MapSurf` and the `Palette` sea table; no platform code touched.
 
 ## Expected
 
@@ -15,7 +16,7 @@ that looks like barren land; the minimap and the main map agree on land/sea.
 
 ## History
 
-Two rounds, both shipped:
+Three rounds, all shipped:
 
 1. **PR #472 — the veil no longer fills a narrow basin.** `MapRelief` painted
    its shoal veil at a fixed `SHOAL_SPAN` of 1.55 tiles outside every shore, and
@@ -33,6 +34,15 @@ Two rounds, both shipped:
    `SeaBackdrop.fit` feeds to `sea.gdshader`, and the minimap paints from the
    same table — so the two views cannot disagree about which side of a coast is
    water.
+3. **Round 3 — the fill was never the shoal.** The reopen on seed `796266`
+   showed a creek two tiles across printing solid while its shoal alpha read
+   0.05–0.07: the basin was never veiled. What filled it was the *coast ink*:
+   every shore is stroked with a 15 px pale surf rim, a 6.5 px wet-sand band and
+   a 6.5 px damp edge, each centered on the shoreline and spilling most of a
+   tile into the sea, plus a line of breaking foam 2.5–10 px out. In open water
+   that is a painted beach; in a two-tile creek the rims and the foam from both
+   banks meet in the middle. Rounds 1–2 tuned the wash and the shoal tones, which
+   is why the symptom kept returning.
 
 ## Proof
 
@@ -50,6 +60,31 @@ Read at both zooms: the basin is water-coloured (the same family as the open
 Atlantic beside it), the only pale band is the shelf hugging the coast, and the
 minimap's dark sea matches the main map. No green or grey-green wash is left
 inside the gulf.
+
+### Round 3: seed 796266, the creek between Toledo and Madrid
+
+Same campaign, same camera, ×2 — `main` before the fix against the fix branch.
+The measurements below are the chart's own pixels, in-game.
+
+![Before: the creek is filled with a pale grey-green wash that reads as barren land](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-456-creek-796266-before.png)
+
+![After: the same creek is open water to its head, the shore's rim running on into it](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-456-creek-796266-after.png)
+
+![At fit zoom the basin and the minimap's dark sea agree](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/images/issue-456-creek-796266-fit-after.png)
+
+| Reading (chart render of seed 796266, 96×64) | Before | After |
+|-------|--------|-------|
+| Creek water, tile (44,51) RGB | (141, 158, 162) pale grey-teal | (61, 92, 108) sea |
+| Creek head, tile (43,51) RGB | (104, 126, 135) | (52, 83, 101) sea |
+| Open Atlantic, tile (10,20) RGB | (44, 76, 96) | (44, 76, 95) unchanged |
+| Chart pixels moved | — | 0.28 % (the narrow banks alone) |
+
+`CoastRoom` measures the water each stretch of coast has beside it — the shorter
+of the sea's east–west and north–south run through the tile, so a creek that
+curves still answers its own width — then flags every point of the inked coast.
+Narrow water (< 3 tiles) keeps the rim's cool tone at a faint weight (alpha 0.09)
+and drops the warm sands; the surf skips those banks. Open water is drawn exactly
+as before.
 
 ### Measured shoal alpha (relief bake, PR #472)
 
@@ -85,6 +120,11 @@ is warm — the property the guard test asserts.
 
 `tests/test_map_canvas.gd` (suite `chart_bake`):
 
+Round 3 adds: `test_a_narrow_gulf_takes_the_line_alone` (every coast point on a
+two-tile creek is flagged narrow), `test_open_water_keeps_the_shores_full_paint`
+(an open coast is flagged open), `test_a_narrow_gulf_carries_no_breaking_surf`
+(no dash's water-side probe lands in the creek).
+
 - `test_a_narrow_gulf_keeps_open_water_down_its_middle` — centre alpha < 0.02,
   shelf 0.10–0.45, solid land on the walls, one-tile channel open. Fails on the
   old code (centre 0.092).
@@ -109,8 +149,8 @@ Impacted suites on PR #576: `test_map_canvas`, `test_map_view_rules`,
   a tile and a half. `scripts/map/sea_backdrop.gd` feeds `Palette`'s sea table
   to the shader.
 - `tests/impact_map.toml` maps `map_relief.gd` into `chart_bake` (its only
-  consumer is `MapWash`), so tier 1 selects `test_map_canvas` +
-  `test_yarn_plates_rules`.
+  consumer is `MapWash`) and `coast_room.gd` into `chart_art` (its consumers are
+  `MapCanvas` and `MapSurf`).
 - No wiki rule change: the rules are silent on shoal presentation (the issue's
   own analysis records this), and the sea-zone data was correct all along — the
   minimap proved that.
