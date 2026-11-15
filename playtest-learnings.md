@@ -8,7 +8,7 @@
 - **A number from nowhere is a rule unmet:** name the wait.
 - **A receipt that does not multiply names a rate:** a taxed sale prints `(exports N%)`.
 - **An ask is a promise:** a row that keeps its published price is a turn behind.
-- **A batch is a promise the row must keep:** the page's context drifts, not the rules module.
+- **A batch is a promise the row must keep:** read the press at the cap and the price the clearing charges.
 - **A boycott is a bar, not a price:** name the deals it stops; a barred bid fills from the pool.
 - **A colony is bought once:** the chain reads finished; Join Empire buys no province.
 - **The herald's ladder is not the rule:** "Friendly" is 80; the gate is 51.
