@@ -64,8 +64,8 @@ reinforce planner's own "nothing payable" surface
 ([#474](https://github.com/waigore/empires-of-the-sea/issues/474), open
 `todo`) blocks the muster once the opening purse is spent, and no
 AI-surface change is in this issue's scope. The fixed campaign also resolves
-at t67, before the window closes. The clause stays with #474's fix; the issue
-stays `todo` until it can be observed.
+at t67, before the window closes. The clause is **#676 clause 4's**, not this
+change's: #730 was amended on 2026-11-15 to hold only the legs it owns (§ 3b).
 
 ### 3b re-measured on today's `main` (5d849d2) — the clause is #676 clause 4, not this change's
 
@@ -104,8 +104,10 @@ decision, not an AI-surface one."
 
 So clause 3's second half is **#676 clause 4 verbatim** — same sentence, same
 numbers, same three-court bar — and #676, #474 and #489 each carry it. It
-cannot be satisfied by anything in #730's scope, and the streak half of clause
-3 (which is this change's own evidence) is met.
+cannot be satisfied by anything in #730's scope, so on 2026-11-15 the owner
+amended clause 3: #730 holds the price leg and the streak leg (both met above),
+and the `reinforce` signature stays with #676's economy chain. Clauses 1–4 are
+all met and marked on the issue; it moves to `resolved`.
 
 ### 1–2. Unit tests (clauses 1–2) — met
 
