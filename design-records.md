@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-13](dr-20261115-13) | The crown's bids spend what its waiting orders leave | World market: the bid budget is `treasury − the turn's waiting build orders` (`MarketBudget`), the validator reads it, and the MARKET tab prints it | accepted |
 | [DR-20261115-12](dr-20261115-12) | The crown's towns are read as one sheet | Town development: the realm ledger's **Towns ›** door (or `B`) opens THE CROWN'S TOWNS — every town, its level, what the next level costs and waits on, who is free to raise it, and one **Raise** press that files the Builder's order | accepted |
 | [DR-20261115-11](dr-20261115-11) | The crown's commanders are read as a pool | Land command: the army dossier's **Commanders** door (or `G`) opens THE CROWN'S COMMAND — every general and his medals, what they buy in the field, the cap and the road of studies that raises it | accepted |
 | [DR-20261115-10](dr-20261115-10) | The crown reads its own eyes | Espionage reading: the court's **EYES ›** door (or `I`) opens THE CROWN'S EYES — every spy and the duty its posting earns, every Great Power shadowed or unobserved, and whether the counter-espionage screen is up | accepted |
