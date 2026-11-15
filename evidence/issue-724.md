@@ -2,13 +2,13 @@
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/724
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash) —
-  tasks 1–2; https://github.com/waigore/empires-of-the-sea/pull/762 (open) —
+  tasks 1–2; https://github.com/waigore/empires-of-the-sea/pull/762 (**merged** 2026-11-15, squash) —
   task 2 receded after measurement
 - Platform(s) exercised: headless rules suites (desktop logic); 200-turn
   full-AI (`--ai=full`, seed 1500/Standard); ai-bench 200-turn headless
 - Status: **in progress** — task 1 (the openable-chain staff target) merged
-  and verified; task 2 (the gate-free land-envoy reading) **receded on
-  #762** after the campaign measurement below; task 3 (the ledger aim)
+  and verified; task 2 (the gate-free land-envoy reading) **receded on the
+  merged #762** after the campaign measurement below; task 3 (the ledger aim)
   still waits on [#603](https://github.com/waigore/empires-of-the-sea/issues/603).
 
 ## Measured: the gate-free nudge closed the conquest path
