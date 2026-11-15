@@ -51,4 +51,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 
 | #693 | ready for review | [evidence/issue-693](evidence/issue-693) |
 | #692 | in progress | [evidence/issue-692](evidence/issue-692) |
-| #695 | ready for review | [evidence/issue-695](evidence/issue-695) |
+| #695 | ready for review | [issue-695](issue-695) |

@@ -25,7 +25,7 @@ run now bows ~1 px; runs that meet at a tile centre still meet exactly. Stripes
 across the rail run are sleepers, the pale line under the solid stroke is the
 underlay, and the dashed spur is a cut road.
 
-![before: straight tile chords; after: one smooth inked curve](images/issue-695-ink.png)
+![before: straight tile chords; after: one smooth inked curve](https://github.com/waigore/empires-of-the-sea/wiki/evidence/images/issue-695-ink.png)
 
 Re-rendering the same harness twice gives a byte-identical frame (0 differing
 pixels), so this pair is a true before/after of the draw code.
@@ -36,18 +36,18 @@ Madrid's roads at 2.6× zoom: rounds give way to curves, and no stroke sits
 exactly on a tile centre any more. Plaques, the link row and the estate inks are
 untouched.
 
-![roads in situ on the survey lens](images/issue-695-lens-detail.png)
+![roads in situ on the survey lens](https://github.com/waigore/empires-of-the-sea/wiki/evidence/images/issue-695-lens-detail.png)
 
 Fit zoom, whole lens: solid = linked, dashed + fainter = cut, sleepers = rail.
 
-![survey lens at fit zoom](images/issue-695-lens.png)
+![survey lens at fit zoom](https://github.com/waigore/empires-of-the-sea/wiki/evidence/images/issue-695-lens.png)
 
 ### Phone layout (720×1280)
 
 The same lens and the same strokes on a tall viewport — the key stays docked,
 nothing on the lens is hover-only.
 
-![survey lens on a phone viewport](images/issue-695-phone.png)
+![survey lens on a phone viewport](https://github.com/waigore/empires-of-the-sea/wiki/evidence/images/issue-695-phone.png)
 
 ### Logs
 
