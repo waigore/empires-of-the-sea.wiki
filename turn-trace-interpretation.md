@@ -39,12 +39,11 @@ state — `funded`, `deferred` with the shortfall it waits on, or `blocked` with
 its reason. The deferred-aim escalation adds the stall reading
 ([DR-20261114-14](dr-20261114-14)): a stall past the escalation bar re-routes
 the war chest (the record's `reserve` falls back to the cash floor), and a
-stall past the blocked bar names its reason on the row while the row keeps
-bidding — `muster out of reach N turns`, `no idle hull N turns`, `the yard is
-out of reach N turns` — so the row funds the moment the court can pay; the
-study refusals and the rule blocks (`no harbour`, `no Explorer free`, `no
-warship its techs open`) read `blocked` and claim nothing. A re-routed war
-chest shows in the same record as the reserve falling back to the cash floor.
+stall past the blocked bar turns the row itself into a named reason —
+`muster out of reach N turns`, `purse under half the cash floor`,
+`saving for its reserve`, `the court presses its war` / `the court sues for
+peace`, `no idle hull N turns`. A re-routed war chest shows in the same record
+as the reserve falling back to the cash floor.
 
 ## Related
 
