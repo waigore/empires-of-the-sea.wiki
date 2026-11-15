@@ -73,6 +73,31 @@ The escalation lives in `AiDeferral` (`scripts/ai`); its acting lever is the
 money goal's re-route. See [ai-architecture](ai-architecture) § Money first and
 [DR-20261114-14](dr-20261114-14).
 
+## Civilian staff (current product)
+
+| Key | Category | Bounds | Default | Reads |
+|-----|----------|--------|---------|-------|
+| `civilian.work_per_staff` | civilian | 2–100 | 10 | queued work turns per extra staff of a type — the desired staff is the work queue, there is no cap (`AiCivilianPlanner._staff_targets`) |
+| `civilian.explorer_target` | civilian | 0–10 | 3 | Explorers the college keeps over the work queue — one sails the voyage, the rest prospect the crown's land |
+| `civilian.engineer_target` | civilian | 0–10 | 2 | Engineers the college keeps for the province network |
+| `civilian.need_target` | civilian | 0–200 | 20 | the shortage weight a store earns (`AiBuilderWork`) |
+| `civilian.improvement_weight` | civilian | 0–1000 | 40 | base weight of an improvement site |
+| `civilian.prospect_weight` | civilian | 0–1000 | 60 | weight of a prospect order |
+| `civilian.merchant_weight` | civilian | 0–1000 | 75 | weight of a deed the court could sign |
+| `civilian.road_weight` | civilian | 0–1000 | 50 | weight of a road |
+| `civilian.port_weight` | civilian | 0–1000 | 45 | weight of a port |
+| `civilian.fort_weight` | civilian | 0–1000 | 30 | weight of a fort at war |
+| `civilian.spy_weight` | civilian | 0–1000 | 70 | weight of a spy posting |
+| `civilian.town_road_weight` | civilian | 0–1000 | 55 | weight of a town-per-province road |
+| `civilian.hospital_weight` | civilian | 0–1000 | 30 | weight of a province hospital |
+| `civilian.town_upgrade_weight` | civilian | 0–1000 | 45 | weight of a town upgrade |
+
+`civilian.max_civilians` is **removed** ([DR-20261115-01](dr-20261115-01)): the
+staff a court trains is its work queue, and the hire price is the bound. The
+civilian group lives in its own module (`AiParameterCivilian`) so the registry
+stays under the architecture size cap. See
+[civilian-work-planner](civilian-work-planner) § The staff.
+
 ## Related
 
 - [AI profile overrides](ai-profile-overrides)

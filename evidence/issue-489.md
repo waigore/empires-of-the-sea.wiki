@@ -298,3 +298,28 @@ rules decision, not an AI-surface one — a destitute court's muster stays
 `blocked` with the stall named until income exists to reach it. ai-bench on
 the PR tree: 1,973.37 against the 1,852.78 baseline, `funded_pct` 72.23
 against the 69.87 baseline (report committed).
+
+### Pass of 2026-11-15 (second) — the college trains what the land needs (PR #655)
+
+The container owner's direction — the courts should train more explorers, and
+the same for all other civilians: no cap, a desired staff that scales with the
+work it wants to do — shipped as [DR-20261115-01](DR-20261115-01)
+(PR #655, merged `cd158f6`):
+
+- `civilian.max_civilians` is removed and the hard-coded one-Explorer
+  preference with it: each region the court holds computes per-type targets
+  from its own work queue (`AiCivilianPlanner._staff_targets`) — prospecting
+  digs and uncharted own provinces for Explorers, estates whose next level
+  gathers for Builders, the province network for Engineers — plus one
+  Explorer kept free while a voyage is pending, and hires in the published
+  order until the work is covered, at the published hire price (1,000 cash +
+  2 paper, paid from the purse the money goal leaves).
+- Measured (seed 1500 / Standard / 200 turns): staffs scale with holdings and
+  keep hiring while work remains — England 4 → 6, United Provinces 4 → 6,
+  Portugal 4 → 5, each region training for its own queue; the human college
+  is untouched (it never had a cap).
+- The income chain starts for courts with minerals: France ends 11 Old World
+  + 7 New World provinces with 8 techs and a live staff of five.
+
+The destitute-court residue stays as recorded above until income exists where
+the map has none.

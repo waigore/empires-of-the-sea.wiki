@@ -43,8 +43,13 @@ capping its own province's estates is worth the estate levels it unlocks —
 raised before the estates it holds back ([DR-20261111-10](dr-20261111-10)).
 Rivals also send an idle Explorer or Builder by squadron to the other
 region ([DR-20261109-22](dr-20261109-22)). Each rival musters one Explorer,
-Builder and Engineer
-at its capital and trains up to `civilian.max_civilians`; a court with Merchant
+Builder and Engineer at its capital, and its **staff is the work it can see**
+([DR-20261115-01](dr-20261115-01)): each region it holds computes per-type
+targets from its own queue — prospecting digs and uncharted own provinces for
+Explorers, estates whose next level gathers for Builders, the province network
+for Engineers — and hires in the published order until the work is covered,
+with one Explorer kept free while a voyage is pending. There is no
+`civilian.max_civilians` cap; the hire price is the bound. A court with Merchant
 Companies and a buyable Minor or Tribe deed also trains one Merchant
 (`civilian.merchant_weight`), which walks to the deed it may sign and buys it
 with an embassy, no war and a prospected mineral

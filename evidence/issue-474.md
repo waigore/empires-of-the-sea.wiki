@@ -158,3 +158,13 @@ Clause 1's `reinforce` rows and the famine residue stay as recorded above —
 the trace now names the stalls honestly (`muster out of reach N turns`); the
 income decision belongs to #489. Clause 2's material row and clause 3's
 recall are unchanged and still proven.
+
+### Pass of 2026-11-15 (second) — the staff lever (PR #655, merged)
+
+[DR-20261115-01](DR-20261115-01) removes the one-Explorer-per-court training
+limit and the staff cap: each region trains what its work queue needs, so the
+home prospectors a muster income needs can exist while the first Explorer
+sails. Measured on seed 1500 / Standard / 200 turns: staffs scale with
+holdings (England 4 → 6, United Provinces 4 → 6, Portugal 4 → 5); the income
+chain starts for courts with minerals (France 11 + 7 provinces, 8 techs).
+Clause 1's destitute-court residue still belongs to #489's income decision.
