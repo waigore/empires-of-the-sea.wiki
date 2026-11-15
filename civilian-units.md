@@ -51,6 +51,8 @@ Spy does not have explore/prospect; Spy's garrison reveal is handled by visibili
 
 **UI:** The Civilian Units panel shows pending-turn cost previews (commodity icons + quantities or treasury for `purchase_land`) per civilian-units-panel _(CT UI spec; out of wiki scope)_; it does not restate affordability.
 
+**One press files what the realm can raise ([DR-20261116-03](dr-20261116-03)).** The towns, the walls and the hospitals sheets each carry a **Raise all ready** press under their chips: the first tap arms with the count, the second files every `READY` row the current view prints in the sheet's own reading order, and the walk stops at the first refusal the rules give (no free crew of the trade, stores short of the price). One receipt names what was raised and what still waits; each order is the same `WorkOrder` the row's own press files, so a batch never bypasses a gate.
+
 ---
 
 ## Work Types and Multi-Turn Builds
