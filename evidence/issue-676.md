@@ -135,8 +135,8 @@ t100  treas 64-838          merchants 0   embassies 0-1 (Portugal holds the only
 
 So the "feed the market" clause has a third leg — the deed path — that is
 structurally unreachable for the AI as staffed. It is AI-surface policy
-(staff and envoy targets), outside the scope this issue set; it needs its own
-issue.
+(staff and envoy targets), outside the scope this issue set; filed as
+[Container 4, #724](https://github.com/waigore/empires-of-the-sea/issues/724).
 
 ## Notes
 
