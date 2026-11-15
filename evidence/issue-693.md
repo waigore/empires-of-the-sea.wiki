@@ -77,3 +77,11 @@ Tier-1 shape on the impacted set (9 suites, 809 cases): all pass, 2m15s.
 ## Notes
 
 Rules are silent on this (UI presentation only), so no wiki rules page changed.
+
+The docked pages the bar's doors open — estates, the realm ledger's economy and
+research pages, the court — were probed the same way at 1280x720 and 914x411:
+none of them printed a collapsed label. Their prose sits in `VBoxContainer`
+columns, which stretch a child to the column width whatever its own minimum
+reports, so the collapse needs a row beside a fixed column (the courts, the
+`LedgerRow` heading in #669). The nine mounted sheets are asserted; a page that
+grows a wrapped line inside a row is covered by the same builder.
