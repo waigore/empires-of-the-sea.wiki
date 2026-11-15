@@ -56,3 +56,5 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 
 | #699 | in progress | [evidence/issue-699](evidence/issue-699) |
 | #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
+
+| #730 | in progress — price leg met on #739; reinforce leg gated on #474 | [evidence/issue-730](evidence/issue-730) |

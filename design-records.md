@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-18](dr-20261115-18) | The spread reads the whole book, and prices cap at 10 × base | World market: Minor/Tribe auto-offer quantity joins `totalOffer_new`, and the price band gains a 10 × base ceiling beside the 30 % floor | accepted |
 | [DR-20261115-17](dr-20261115-17) | The sea is read as one chart, not a dossier at a time | Naval reading: the chart's fifth reading — one slip per sea zone the crown's sail stands in, its hulls, strength and station, the hostile sail sharing the water and the battle the turn resolves there | accepted |
 | [DR-20261115-16](dr-20261115-16) | The world is funded: a resource on 30% of the land, a purse that seeds the chain | World generation and the opening economy: the resource placement rate (30% of land, forest guarantee first, multi-region cap binding), the published starting purse 20,000 ducats and the turn-50 advanced start 40,000 — so a court has ground to extract, a Minor/Tribe book to buy from and cash for its income chain | accepted |
 | [DR-20261115-15](dr-20261115-15) | The college's tree is a chart, not a list | Research ledger: the college's TREE tab is replaced by a full-screen **TECH TREE** sheet — all 113 advances as nodes laid out by prerequisite depth, prerequisite edges drawn, the selected advance's ancestor road lit, and its effect text printed with the goal door | accepted |

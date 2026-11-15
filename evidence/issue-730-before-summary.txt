@@ -1,0 +1,20 @@
+{"faction":"Spain","from_turn":17,"longest_le_500":185,"reinforce_rows_41_160":0,"t1":15730,"t_last":164}
+{"faction":"England","from_turn":9,"longest_le_500":19,"reinforce_rows_41_160":0,"t1":15040,"t_last":419}
+{"faction":"France","from_turn":8,"longest_le_500":19,"reinforce_rows_41_160":0,"t1":16010,"t_last":545}
+{"faction":"Portugal","from_turn":13,"longest_le_500":8,"reinforce_rows_41_160":0,"t1":20780,"t_last":1307}
+{"faction":"United Provinces","from_turn":14,"longest_le_500":188,"reinforce_rows_41_160":0,"t1":21070,"t_last":64}
+{"faction":"Sweden","from_turn":12,"longest_le_500":16,"reinforce_rows_41_160":0,"t1":19690,"t_last":559}
+max grain price: 1702 (base 50, ceiling 500)
+GP sales castIron: units=95 earned=13333
+GP sales grain: units=207 earned=7995
+GP sales lumber: units=435 earned=11637
+GP sales bronze: units=72 earned=8586
+GP sales fabric: units=333 earned=13520
+GP sales steel: units=69 earned=16024
+GP sales paper: units=418 earned=10667
+GP sales horses: units=3716 earned=69209
+GP sales wool: units=2122 earned=25843
+GP sales timber: units=2009 earned=18543
+GP sales tin: units=583 earned=14115
+GP sales meat: units=64 earned=1180
+GP sales ALL: units=10123 earned=210652 mean=20.81
