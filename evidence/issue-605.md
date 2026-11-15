@@ -145,7 +145,10 @@ The score sits on the re-bound floor because the **published economy** moved
 under the same AI surface: #737 (DR-20261115-18) stopped prices ratcheting to
 23× base, and the previous 1,852.78 floor was measured on the pre-change
 economy. This PR changes no AI behaviour — `AiCoverage` is called only by the
-debug harness, and the observer additions (`warships`, `market`) are reads.
+debug harness, and the observer additions (`warships`, `market`) are reads. Proven
+by measuring `origin/main` **without** this PR on the same hill: score 1,814.09,
+provinces 16, forces 8, funded 58.01 — identical to the report, so the whole
+1,852.78 → 1,814.09 move is the published economy.
 
 ## Reproduce
 
