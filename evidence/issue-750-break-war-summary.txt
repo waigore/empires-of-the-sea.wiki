@@ -1,0 +1,97 @@
+t2   Portugal | Spain accepts the Non-Aggression Pact.
+t2   Spain | Spain declares war on Venice.
+t2   France | France declares war on Venice.
+t2   Sweden | Spain accepts the Non-Aggression Pact.
+t2   United Provinces | Spain accepts the Non-Aggression Pact.
+t2   England | England declares war on Venice.
+t3   Spain | Spain declares war on Genoa.
+t3   Portugal | England accepts the Non-Aggression Pact.
+t3   France | France declares war on Genoa.
+t3   Sweden | England accepts the Non-Aggression Pact.
+t3   United Provinces | England accepts the Non-Aggression Pact.
+t3   England | England declares war on Genoa.
+t4   Spain | Spain declares war on Denmark.
+t4   Portugal | France accepts the Non-Aggression Pact.
+t4   England | England declares war on Denmark.
+t4   France | France declares war on Scotland.
+t4   Sweden | France accepts the Non-Aggression Pact.
+t4   United Provinces | France accepts the Non-Aggression Pact.
+t5   Spain | Spain declares war on Poland.
+t5   England | England declares war on Austria.
+t5   France | France declares war on Denmark.
+t5   Portugal | United Provinces accepts the Non-Aggression Pact.
+t5   Sweden | Portugal accepts the Non-Aggression Pact.
+t5   United Provinces | Sweden accepts the Non-Aggression Pact.
+t6   Spain | Spain declares war on Scotland.
+t6   France | France declares war on Austria.
+t6   England | England declares war on Scotland.
+t7   Spain | Spain declares war on Austria.
+t7   France | France declares war on Poland.
+t7   England | England declares war on Poland.
+t8   Spain | England accepts the Non-Aggression Pact.
+t8   France | France breaks its non-aggression pact with Portugal.
+t8   England | France accepts the Non-Aggression Pact.
+t8   Portugal | France accepts the Non-Aggression Pact.
+t9   Spain | Spain declares war on France.
+t9   France | France declares war on Mapuche.
+t9   United Provinces | United Provinces signs a favoured trading pact with Spain.
+t10  Spain | Spain declares war on Maya.
+t10  France | France declares war on Aztec.
+t11  Spain | Spain declares war on Inca.
+t11  France | France declares war on Taíno.
+t12  Spain | Spain declares war on Pueblo.
+t12  England | England breaks its non-aggression pact with United Provinces.
+t12  France | France breaks its non-aggression pact with Portugal.
+t12  Portugal | France declines the Non-Aggression Pact.
+t12  United Provinces | England accepts the Non-Aggression Pact.
+t13  Spain | Spain breaks its non-aggression pact with Portugal.
+t13  England | England declares war on Tlaxcala.
+t13  France | France declares war on Portugal.
+t14  Spain | Spain declares war on Portugal.
+t14  England | England breaks its non-aggression pact with United Provinces.
+t14  France | France breaks its non-aggression pact with United Provinces.
+t14  United Provinces | France accepts the Non-Aggression Pact.
+t15  Spain | Portugal accepts the Non-Aggression Pact.
+t15  France | France breaks its non-aggression pact with United Provinces.
+t15  England | England declares war on United Provinces.
+t16  Spain | Spain breaks its non-aggression pact with United Provinces.
+t16  France | France declares war on United Provinces.
+t16  England | England breaks its non-aggression pact with Portugal.
+t16  Portugal | England accepts the Non-Aggression Pact.
+t17  Spain | Spain declares war on United Provinces.
+t17  France | France breaks its non-aggression pact with Sweden.
+t17  England | England declares war on Inca.
+t17  Sweden | France accepts the Non-Aggression Pact.
+t18  Spain | United Provinces accepts the Non-Aggression Pact.
+t18  France | France breaks its non-aggression pact with Sweden.
+t18  England | England breaks its non-aggression pact with Portugal.
+t18  Sweden | France declines the Non-Aggression Pact.
+t18  Portugal | England declines the Non-Aggression Pact.
+t19  Spain | Spain breaks its non-aggression pact with Sweden.
+t19  France | France declares war on Sweden.
+t19  England | England declares war on Portugal.
+t20  Spain | Spain declares war on Sweden.
+t20  England | England breaks its non-aggression pact with France.
+t21  France | France declares war on England.
+t21  Spain | Sweden accepts the Non-Aggression Pact.
+t21  England | England declares war on Guaraní.
+t22  Spain | Spain breaks its non-aggression pact with England.
+t23  England | England declares war on Carib.
+t23  Spain | Spain declares war on England.
+t24  England | England breaks its non-aggression pact with Sweden.
+t24  Sweden | England accepts the Non-Aggression Pact.
+t25  England | England breaks its non-aggression pact with Sweden.
+t26  England | England declares war on Sweden.
+t34  France | France declares war on Aztec.
+t35  France | France declares war on Austria.
+t40  France | France declares war on Mapuche.
+t49  France | France declares war on Aztec.
+t50  France | France declares war on Austria.
+t51  Spain | Spain declares war on Austria.
+t52  Spain | Spain breaks its non-aggression pact with Sweden.
+t52  Sweden | Spain accepts the Non-Aggression Pact.
+t53  Spain | Spain breaks its non-aggression pact with Sweden.
+t53  Sweden | Spain declines the Non-Aggression Pact.
+t54  Spain | Spain declares war on Sweden.
+t59  England | England declares war on Austria.
+t59  France | France declares war on Mapuche.

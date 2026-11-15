@@ -41,6 +41,7 @@ Each `dr-YYYYMMDD-NN` page must include:
 
 | ID | Title | Theme | Status |
 |----|-------|-------|--------|
+| [DR-20261115-19](dr-20261115-19) | The pact binds, and the break opens the war | Diplomacy: a binding NAP/alliance war gate, the Break NAP order (−20/−3, −50/−10 with an alliance) with its one-turn war lock, duty joins clearing treaties, Join Empire's open offer and gated acceptance, and the rival courts that sign, lock, break, wait and declare | accepted |
 | [DR-20261115-18](dr-20261115-18) | The spread reads the whole book, and prices cap at 10 × base | World market: Minor/Tribe auto-offer quantity joins `totalOffer_new`, and the price band gains a 10 × base ceiling beside the 30 % floor | accepted |
 | [DR-20261115-17](dr-20261115-17) | The sea is read as one chart, not a dossier at a time | Naval reading: the chart's fifth reading — one slip per sea zone the crown's sail stands in, its hulls, strength and station, the hostile sail sharing the water and the battle the turn resolves there | accepted |
 | [DR-20261115-16](dr-20261115-16) | The world is funded: a resource on 30% of the land, a purse that seeds the chain | World generation and the opening economy: the resource placement rate (30% of land, forest guarantee first, multi-region cap binding), the published starting purse 20,000 ducats and the turn-50 advanced start 40,000 — so a court has ground to extract, a Minor/Tribe book to buy from and cash for its income chain | accepted |
