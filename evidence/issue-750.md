@@ -1,7 +1,7 @@
 # Evidence — issue #750
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/750
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/754 — wiki:
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/760 — wiki:
   [DR-20261115-19](../dr-20261115-19), [diplomacy](../diplomacy) § GP–GP
   Rules (Declare War, Alliances, Breaking an alliance, Breaking a pact,
   Join Empire), § Diplomatic Order Types.

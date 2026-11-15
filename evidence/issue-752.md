@@ -1,7 +1,7 @@
 # Evidence — issue #752
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/752
-  (stacked on #750 — same PR: https://github.com/waigore/empires-of-the-sea/pull/754)
+  (stacked on #750 — same PR: https://github.com/waigore/empires-of-the-sea/pull/760)
 - Wiki: [DR-20261115-19](../dr-20261115-19),
   [diplomacy](../diplomacy) § GP AI policy (war desire agenda factor,
   planner selection — "a blocked war is a break, not a stall", peaceful
