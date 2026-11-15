@@ -1,8 +1,11 @@
 # Evidence — issue #730
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/730
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/739 (the auto-offer
-  price discovery, the 10 × base ceiling, wiki, DR-20261115-18)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/737 (merged — the
+  auto-offer price discovery, the 10 × base ceiling; this run's parallel
+  implementation #739 squash-merged empty on top of it, so `main` carries
+  #737's code). Wiki: [DR-20261115-18](dr-20261115-18),
+  [world-market](world-market) § Price discovery.
 - Platform(s) exercised: macOS arm64, headless Godot 4.7.2. Two 200-turn
   full-AI runs (`tools/ai_vs_ai.gd` setup: observer, seed 1500, Standard,
   `ai=full`) read by the same per-turn market/larder probe
@@ -65,7 +68,8 @@ stays `todo` until it can be observed.
 
 ### 1–2. Unit tests (clauses 1–2) — met
 
-`tests/test_market_economy_rules.gd` on PR #739:
+`tests/test_market_economy_rules.gd` (the same cases on this run's parallel
+branch #739; `main`'s #737 carries the equivalent suite):
 
 - `test_price_is_capped_at_ten_times_base` — a deficit book at 500 (10 ×
   base) reads 500 next turn; a step from 460 lands on the ceiling; excess
