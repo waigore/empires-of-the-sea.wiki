@@ -3,7 +3,7 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/724
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash) —
   tasks 1–2; https://github.com/waigore/empires-of-the-sea/pull/762 (**merged** 2026-11-15, squash) —
-  task 2 receded after measurement; https://github.com/waigore/empires-of-the-sea/pull/803 —
+  task 2 receded after measurement; https://github.com/waigore/empires-of-the-sea/pull/803 (**merged** 2026-11-16, squash) —
   task 3 (the ledger aim)
 - Platform(s) exercised: headless rules suites (desktop logic); 200-turn
   full-AI (`--ai=full`, seed 1500/Standard); ai-bench 200-turn headless
@@ -173,7 +173,7 @@ that bars the war that takes the province. That is a design question (which
 victory path carries the campaign, or a warmth exemption for an embassy), not a
 wiring bug — no planner ordering clears it.
 
-## Pass 2026-11-16 — task 3: the deed is a ledger aim (PR #803)
+## Pass 2026-11-16 — task 3: the deed is a ledger aim (PR #803, **merged**)
 
 `AiMerchantWork.openable_deed` prices the cheapest Minor or Tribe deed the court
 could sign — charted, at peace, no boycott, with or without the embassy — and
