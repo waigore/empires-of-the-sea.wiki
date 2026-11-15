@@ -98,6 +98,21 @@ tracker's stall/progress/blocked semantics, the re-route, the peace reach
 rule, the hull chest through the re-route, the standing-study alignment and
 refusal, the save round-trip, and the observed court's chart.
 
+### Final gate (2026-11-15, latest main with PRs #616, #655, #666 merged)
+
+- **No court holds a deferred aim with an unchanged shortfall for 50+ turns** —
+  measured 0 across all courts and 200 turns on the merged tree (the last
+  class, a stalled `navy.build`, closed by PR #666's blocked reading).
+- **Funded share** at the #666 merge: 71.65 (guard floor 60, baseline 69.87);
+  bench 2,209.91 against the 1,852.78 baseline on the same tree.
+- **Peace musters (courts in reach)**: Portugal musters 0 turns after peace.
+- **Residue**: the campaign still does not resolve on seed 1500 — Spain
+  plateaus at 25 of 31 provinces with a frozen late game, and the destitute
+  courts' order rows stay thin. The recorded blocker is #489's income
+  decision (the ration/outside-supply/riches-scope rules), not the reserve
+  family this container owns: every reserve stall the container names now
+  re-routes, names itself, or funds.
+
 ## Notes
 
 - `AiDeferral` measures *no progress*, not bit-identical shortfalls: standing
