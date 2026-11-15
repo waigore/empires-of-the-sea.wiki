@@ -1,7 +1,8 @@
 # Evidence — issue #602
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/602
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/687
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/687 (merged, squash
+  `5f555d9`)
 - Platform(s) exercised: Linux x86_64, Godot 4.7.2 headless —
   `tools/ai_vs_ai.gd --ai=full` (seed 1500 / Standard) and `gd-tools` suites.
   No UI surface changed, so desktop and mobile share the same headless AI.
@@ -69,6 +70,15 @@ gd-tools test tests/test_ai_planner_rules.gd tests/test_ai_campaign_rules.gd \
              tests/test_ai_rules.gd tests/test_ai_observer.gd
 Total 597 · Passed 597 · Failed 0 · Duration 51.06s
 ```
+
+## ai-bench
+
+`hills eval . -H ai-bench` (seed 1500 / Standard / 200 turns, signed
+`reports/ai-bench/latest.json`, tree `2758870c`): score **2209.91**, provinces
+20, forces 9, `funded_pct` 69.44 (floor 60) against the committed baseline
+**1852.78** / 17 provinces / `funded_pct` 69.87. `tools/check_ai_bench_report.py`
+reports `OK` and `hills verify` passes. The bench movement is the subject's hull
+no longer held by a voyage it cannot sail; it is not a climb claim.
 
 ## Notes
 
