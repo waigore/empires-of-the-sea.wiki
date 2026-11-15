@@ -120,3 +120,37 @@ refusal, the save round-trip, and the observed court's chart.
   restarts it. The 50+-turn gate holds under that stricter reading.
 - The war-chest re-route fired in every measured run (Portugal 149 escalated
   court-turns in run f); the bench does not regress on it.
+
+### Re-measurement after DR-20261115-18 (2026-11-15, main @1ebc5e2 + #743/#748)
+
+The market decision that the container's residue waited on has landed (#737 /
+DR-20261115-18: auto-offer supply + a 10× price ceiling). Re-measured on seed
+1501 / Standard / 200 turns, `--ai=full`, with the new `AiCoverage` checklist:
+
+- **Province counts still move after t50** — met: Sweden 10 → 15, Portugal
+  7 → 4, Spain 14 → 13 → 23 (its New World push lands at t180), the campaign
+  never freezes at the opening borders.
+- **A campaign resolves** — met on seed 1500: England, military victory, t67.
+- **A court at peace under `army.regiment_target` musters within a few turns** —
+  **not met.** `muster.line` is ranked 1,101 court-turns and funded 8 (opening
+  turns only); `reinforce` rows appear on t2..t8 and never again. Purses pin at
+  49–135 ducats for every court from ~t50 to t200, stock at 3–27 units.
+- **Reserve-ordering is not the binding constraint — measured both ways.** Two
+  orderings were tested on this tree and both leave `reinforce` at zero in
+  t41–160:
+  1. *Shipped*: a fleetless court keeps its 5,500 hull chest ahead of the muster
+     (the #484 exemption). France reaches 3,000–5,000 and never musters; the
+     United Provinces lays a hull from zero at t93.
+  2. *Aligned to DR-20261114-11* (the fleetless exemption removed, so the yard
+     waits behind the army): the purse releases to the 2,400 muster reserve, but
+     every court then spends its income on rations and build inputs and pins at
+     ~100 — `reinforce` still 0, the run 3.6× shorter (86 s against 315 s) and
+     one hull instead of two. Reverted: it moves the debt, not the blocker.
+- The seat guard's `regiment` claim was also found to hold the muster's one
+  per-turn slot (Spain/Sweden at u90 above the muster at u85); the muster still
+  fails on the purse with that claim removed.
+
+**Blocker, named:** the courts' food/income balance — ~21 Minor food units a
+turn against ~50–60 of demand (measured in `evidence/issue-676`), stock
+collapsing from ~200 units at t0 to 3–27 by t20 — is a published-economy
+decision, not an AI reserve ordering. #474/#489 stay `todo` on it.
