@@ -102,9 +102,9 @@ in turns 41–160. Measured root-cause chain (trace):
 
 This is the famine/income deadlock [evidence/issue-489](evidence/issue-489)
 records, now with its market half measured reachable (clause 2) and its
-affordability half priced shut. Closing it needs the next rules decision
-(food supply against the published price discovery) — #676's scope kept both
-the yields and the price rule as published.
+affordability half priced shut. The rules decision that closes it is filed:
+[#730](https://github.com/waigore/empires-of-the-sea/issues/730) — auto-offers
+enter price discovery and prices cap at 10 × base.
 
 ### The deed/FRR path the courts never walk
 
