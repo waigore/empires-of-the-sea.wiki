@@ -68,10 +68,13 @@ chest the court has stalled on drops out of the reserve (the cash floor and the
 reachable hull chest remain), so the studies, imports, hires and worker
 training it was holding shut lead again; the moment the shortfall starts
 shrinking the chest resumes and the court banks for its regiment as published.
-A stall that passes `ledger.blocked_turns` names itself in the trace — a
-`blocked` row with its reason (`muster out of reach N turns`, `purse under half
-the cash floor`, `the court presses its war`) — instead of another silent
-deferred line. One rule, read once, everywhere the reserve is read.
+A stall that passes `ledger.blocked_turns` names itself in the trace — the row
+carries its reason (`muster out of reach N turns`, `the yard is out of reach
+N turns`, `no idle hull N turns`) while it keeps bidding, so it funds the moment
+the court can pay and the stall clears; a rule that forbids the aim outright
+(`no harbour`, `no Explorer free`, `no warship its techs open`, the study
+refusals) stays a claim-nothing `blocked` row. One rule, read once, everywhere
+the reserve is read.
 
 **Current product: court charts (DR-20261110-21).** Every planner reads only its
 own court's chart — in the whole-game observer the former human slot included,
