@@ -232,7 +232,14 @@ only in that port province, so the Explorer policy holds an idle Explorer at the
 muster port instead of marching it off to survey; a court with no port plans no
 voyage. One colonist of each kind is abroad at a time, and with no colonist
 abroad the Explorer resumes its chart. Explorers may land anywhere; Builders
-need crown land. `CivilianVoyage`, `NavalMovement` and `WarpTravel` own every
+need crown land. **A colonist ashore where the crown holds no land cannot sail
+on:** it founds nothing and cannot board again (boarding needs a squadron in
+port, docking needs a crown port), so the ledger reads `colonise.new_world`
+**blocked** with that reason (the Explorer is ashore with no crown land) and
+prices no hull and no colonist, instead of funding a voyage the planner will
+never order (#602). A Merchant ashore keeps the voyage alive: the deeds it buys
+are what founds the colony. `CivilianVoyage`, `NavalMovement` and `WarpTravel`
+own every
 gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. With the colonist ashore the empty squadron crosses home one legal
 step a turn, so the court's hulls are not stranded across the water; a squadron
