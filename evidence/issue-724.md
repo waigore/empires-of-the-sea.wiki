@@ -122,3 +122,51 @@ guards floor is untouched. #762 re-binds again at **1,814.09**.
   records the loop-opening half only.
 - No wiki follow-up listed on the issue (the path stays as published); the
   wiki's published rules are untouched.
+
+## Round 3 — the chain is gated three times before it pays, and the third gate costs the campaign (2026-11-16)
+
+- Tree: `origin/main` `cf860d58` (Standard, seed 1500, 200 turns, `tools/ai_vs_ai.gd --ai=full`)
+- Platform(s) exercised: headless desktop (macOS arm64, Godot 4.7.2)
+- PRs: none — every variant below loses the base tree's campaign resolution
+
+Baseline on this tree: France wins a military victory on **turn 199** (31 Old
+World provinces). Measured through the observer row: **0 deeds, 0 Merchants, and
+no court ever studies `merchant_companies`** (six courts, t1–t199).
+
+### The three gates, measured one at a time
+
+| # | gate | how it reads | variant that opens it |
+|---|---|---|---|
+| 1 | the study | the deed path needs a Merchant; the Merchant needs `merchant_companies` (Era 1, no prereqs), and no AI ever studies it | `AiMerchantWork.door` — the door pattern the navy and Tribe chain already use |
+| 2 | the hire | `AiCivilianPlanner._preferred_type` ranks the Merchant **last**: builders, engineers, spies, explorers, spy, then Merchant, so a court under its explorer target never reaches the merchant target task 1 sets | Merchant hired ahead of a second surveyor |
+| 3 | the purse | the deed is 750 (15 × base) and every purse is 60–600 from t10 | nothing yet; #603's deed aim is unwritten |
+
+### What each variant measured
+
+| variant | merchants | deeds | result | final Old World provinces |
+|---|---|---|---|---|
+| base | 0 | 0 | **France, military victory t199** | France 31, Spain 13, Sweden 7, England 6 |
+| door (1) only | 0 | 0 | no winner | Portugal 15, Spain 13, England 12, France 10, Sweden 7 |
+| door + nudge gated on the Merchant's price | 0 | 0 | no winner | as above |
+| door + nudge gate + Merchant hired first (1+2) | UP t3, Sweden t4, Portugal t6 | **Portugal 4** | no winner | England 12, Spain 12, France 10, Portugal 9, Sweden 7, UP 7 |
+| door + nudge **disabled** (control) | 0 | 0 | no winner | Spain 13, England 12, France 10, Portugal 8, Sweden 7, UP 7 |
+
+The one run that signs deeds is worth the note: **Portugal ends with 5,178
+ducats** (4 deeds) against 62–167 for every other court — the deed lever does
+pay, and it is the only income lever measured on this board that does not touch
+a published price.
+
+### Why it cannot land
+
+Opening the chain (all three variants) **loses the t199 resolution in every
+case**, and the control run — study door on, envoy nudge off — loses it too, so
+the loss is not the warm-relations bar #762 recorded: the campaign's 31-province
+resolution rides on the courts' tech order, and moving one Era-1 study to t2 is
+enough to break it. The bench weights Old World provinces ×100, so a variant
+that loses the resolution cannot be scored as an improvement whatever it earns.
+
+The deed path and the conquest victory therefore stand in direct conflict
+through the same minors: the embassy that prices a deed is the relation warmth
+that bars the war that takes the province. That is a design question (which
+victory path carries the campaign, or a warmth exemption for an embassy), not a
+wiring bug — no planner ordering clears it.

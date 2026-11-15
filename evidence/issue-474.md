@@ -234,3 +234,74 @@ Two ledger facts the run makes explicit, both now visible in the trace:
 - a court that loses its last fighting hull pins its reserve at the yard's 5,500
   for the rest of the campaign (Spain t11–t201, 190 turns), which is why the
   army never rises even when the purse does.
+
+## Round 9 — the hand the muster needs: measured and rejected (2026-11-16)
+
+- Trees: campaign `cf860d58`, bench baseline `3a2205b4` (Standard, seed 1500,
+  200 turns)
+- Platform(s) exercised: headless desktop (macOS arm64, Godot 4.7.2)
+- PRs: none — the lever measures worse on the bench, so nothing shipped
+
+### The defect
+
+`AiArmyReinforce.muster_floor` reads **0** the moment the pool can no longer
+spare the levy's own hand (`available_peasants() - WORKER_COST <
+army.min_peasants`), while `AiEconomyPlanner.recruitment_orders` kept only the
+court's **last** peasant — not the `army.min_peasants` (3) floor the muster needs
+beside it. So a court under its target that could already fill its war chest
+trained its spare hands into workers down to 1, and every muster was illegal from
+then on:
+
+```text
+muster.line u85 treasury 0/2400, regiment 0/1, labour 0/1, fabric 0/1
+                blocked (muster out of reach 40 turns)
+```
+
+That is the `labour 0/1` claim the chest-row exemption run on #766 hit after the
+row was finally bought — the third claim holding the same muster shut.
+
+### The lever
+
+`AiArmyReinforce.muster_hands` (with `muster_price`, the row read without the
+hand) and a `hands` argument on `recruitment_orders`: the court keeps
+`army.min_peasants` + the levy's own hand while it stands under target, is at
+war, holds the pattern row, and its purse holds the muster's price. Two tighter
+gates (the war footing alone; the row held before the hand) were measured too.
+
+### Measured
+
+| tree | score | provinces | forces | funded % |
+|---|---|---|---|---|
+| `3a2205b4` (base) | **1914.09** | 17 | 8 | 88.83 |
+| + hand reservation | **1844.14** (−3.65 %) | 17 | 8 | 89.33 |
+
+Signed bench reports on both trees; provinces and forces are unchanged, the
+funded share rises 0.5, and the score falls on the income/stock rates: four
+peasants left in the fields are labour the court no longer turns into
+apprentices (workers ×5, stock and treasury Δ/turn in the weights). Narrowing the
+gate measured identically — the bench's subject meets every condition at once.
+
+Campaign (seed 1500 / Standard / 200 turns, `--ai=full`): **row for row identical**
+to `cf860d58` — 199 turns × 6 courts, every observer field including the ledger
+rows; France still wins on t199. The gate never fires on that seed (1,194
+under-target court-turns, none below 5 free peasants), so the lever buys an
+invariant no measured campaign exercises at a measured score cost.
+
+The two unit tests written for it pass (a court at 4 peasants and 2,400 keeps the
+hand; a broke court, a court at peace, a court at target and a court short of the
+row keep none), but the code is **not shipped**.
+
+### The live blocker on today's tree
+
+In the same run a court under target that holds **2,400 ducats** reads:
+
+```text
+defend.seat u90  regiment 1/1 funded
+muster.line u85  treasury 2400/2400, regiment 0/1, labour 1/1, castIron 2/2, fabric 1/1 deferred
+```
+
+— 164 such court-turns, 55 of them past the blocked bar, because the seat guard's
+aim claims the one `regiment` slot every turn at war. Releasing that slot was
+measured twice already (bench −17 %, earlier rounds) and hands the court a chest
+the famine then eats (#766). The hand reservation belongs behind that: unblock
+the slot and the chest first, then a kept peasant actually buys a regiment.
