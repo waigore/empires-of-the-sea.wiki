@@ -160,6 +160,9 @@ Each crown holds exactly **one battle plan** as a standing order
 - **Saved:** the plan is part of the campaign snapshot
   ([campaign-persistence](campaign-persistence)); a save without the field loads
   as `balanced`.
+- **Auto mode:** while the AI holds the crown's seat ([auto-mode](auto-mode)),
+  every battle the crown is party to resolves as Quick Battle on this standing
+  plan with no plate raised — AFK play is never interrupted.
 
 ### The plan scripts
 

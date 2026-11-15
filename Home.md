@@ -35,6 +35,7 @@ AI pages use explicit **Design intent** vs **Architecture / implementation** sec
 - [Turn Time Mapping](turn-time-mapping)
 - [The Gazette](the-gazette)
 - [Campaign Persistence (Save and Load)](campaign-persistence)
+- [Auto Mode](auto-mode)
 
 ### Factions & leaders
 

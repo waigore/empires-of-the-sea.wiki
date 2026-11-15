@@ -55,10 +55,10 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #676 | in progress — clauses 1–3 met, clause 4 residue priced shut | [evidence/issue-676](evidence/issue-676) |
 
 | #699 | ready for review | [evidence/issue-699](evidence/issue-699) |
-| #725 | in progress | [evidence/issue-725](evidence/issue-725) |
-| #726 | in progress | [evidence/issue-726](evidence/issue-726) |
-| #727 | in progress | [evidence/issue-727](evidence/issue-727) |
-| #728 | in progress | [evidence/issue-728](evidence/issue-728) |
+| #725 | ready for review | [evidence/issue-725](evidence/issue-725) |
+| #726 | ready for review | [evidence/issue-726](evidence/issue-726) |
+| #727 | ready for review | [evidence/issue-727](evidence/issue-727) |
+| #728 | ready for review | [evidence/issue-728](evidence/issue-728) |
 | #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
 
 | #730 | ready for review — price leg met on #737; clause 3 amended, the reinforce signature stays with #676 | [evidence/issue-730](evidence/issue-730) |
