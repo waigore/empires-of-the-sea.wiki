@@ -126,6 +126,8 @@ When `Province.townDevelopmentLevel` is **2** or **4**, connected raw extraction
 
 **Town-tile connectivity** (distinct from capital connectivity): tile `T` in province `P` is town-connected iff `T` is in `P` and either (a) **4-adjacent** to `P.townTileKey` (capital tile aliases town in capital provinces), or (b) reachable via a path of tiles in `P` with transport level ≥ 1. Capital connectivity remains prerequisite for any extraction.
 
+**The crown reads its own towns ([DR-20261115-12](dr-20261115-12)).** The province ledger's **Towns ›** door (or `B`) opens **THE CROWN'S TOWNS**: one row per town the crown holds in both charts, reading the level as a numeral (`I`–`IV`), the province it stands in, and one chip naming what the next step waits on (`READY`, `AT WORK`, `NO BUILDER`, `LOCKED`, `DEVELOPED`). The note is the step — `Next: II · 4 lumber + 4 cast iron · 2 turns` from the improvement cost table and the target-level wait, or the crew's own record, the study the order needs, the missing Builder, or the finished town — and the sheet states where the bonus sits (levels 2 and 4 only; level 3 buys the road to 4) and that it is made from the raw the town's own estates deliver. **Raise** files the order the province dossier files, swapping the chart first when the province lies on the other one, and a row that cannot be raised carries no press.
+
 **Acceptance criteria**
 
 - Given a GP province at town development level **2** with **4 town-connected timber** extracted this turn, when the Extraction phase runs, then the System credits **+1 `lumber`** without consuming timber or labour.
