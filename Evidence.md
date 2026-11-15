@@ -67,3 +67,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #730 | ready for review — price leg met on #737; clause 3 amended, the reinforce signature stays with #676 | [evidence/issue-730](evidence/issue-730) |
 | #724 | in progress — task 1 merged; task 2 receded on merged #762 after measurement; task 3 gated on #603 | [evidence/issue-724](evidence/issue-724) |
 | #605 | ready for review — container gate met | [evidence/issue-605](evidence/issue-605) |
+| #604 | in progress — gate met, sub-issues resolved | [evidence/issue-604](evidence/issue-604) |
