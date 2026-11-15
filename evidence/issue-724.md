@@ -1,12 +1,63 @@
 # Evidence — issue #724
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/724
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash)
-- Platform(s) exercised: headless rules suites (desktop logic); ai-bench 200-turn headless
-- Status: **in progress** — tasks 1–2 merged on #754; task 3 (the deed as a
-  ledger aim escalated through #603's policy) and the full-AI gate wait on
-  [#603](https://github.com/waigore/empires-of-the-sea/issues/603) (Container 1
-  dispatch order).
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash) —
+  tasks 1–2; https://github.com/waigore/empires-of-the-sea/pull/762 (open) —
+  task 2 receded after measurement
+- Platform(s) exercised: headless rules suites (desktop logic); 200-turn
+  full-AI (`--ai=full`, seed 1500/Standard); ai-bench 200-turn headless
+- Status: **in progress** — task 1 (the openable-chain staff target) merged
+  and verified; task 2 (the gate-free land-envoy reading) **receded on
+  #762** after the campaign measurement below; task 3 (the ledger aim)
+  still waits on [#603](https://github.com/waigore/empires-of-the-sea/issues/603).
+
+## Measured: the gate-free nudge closed the conquest path
+
+200-turn full-AI, seed 1500 / Standard, `tools/ai_vs_ai.gd --ai=full`:
+
+| tree | outcome |
+|---|---|
+| pre-#754 (`9abfd83`) | **England wins a military victory on turn 67** (31 Old World provinces) |
+| #754 merged (`d67eeb1`) | no resolution by t200: England stuck at 12 provinces from t40, then 7 provinces / **0 regiments** / 14 ducats frozen for the last 140 turns |
+| #762 (task 1 kept, nudge receded) | **England wins a military victory on turn 67** — the coverage table matches the pre-#754 run row for row |
+
+The mechanism: with the Merchant-tech and purse gates lifted, every planning
+court opened a **credit envoy chain** with every charted Minor it could price a
+deed in (no tech, no deed the court could ever sign — the deed book stays
+empty), and the warmed relation crossed `diplomacy.war_relation_ceiling`, so
+every Minor conquest read `relations too warm`. Minor conquests are the road
+the campaign's 31-province resolution rides.
+
+## Proof (task 1, kept)
+
+### Tests
+
+Impacted suites pass (777 across the AI + campaign suites on #762; 1541/1541
+on the #754 merge). Task 1's cases:
+
+- `test_an_openable_chain_trains_one_merchant` — no embassy yet, priced deed
+  from a charted Minor → the staff target names one Merchant and the court
+  trains it.
+- `test_the_openable_chain_needs_peace_charting_and_an_unsigned_deed` — the
+  chain read opens at any purse and closes on an embassy, a war, or a signed
+  deed.
+
+### ai-bench
+
+`reports/ai-bench/latest.json` re-bound on #762: **1,814.09** against the
+1,813.77 floor, `funded_pct` 58.01 (floor 58.0) — the receded nudge and the
+kept staff target leave the bench subject's path unchanged.
+
+## Notes
+
+- Task 2 returns to the issue for a redesign that respects the war-ceiling
+  interaction: the envoy chain may open early only while the buyer it serves
+  exists (the Merchant tech) — a chain opened on credit warms the court past
+  the conquest bar for nothing. Task 3 (the deed as a ledger aim escalated
+  through #603's policy) and the issue's own 200-turn gate (deeds > 0 by t50,
+  FRR fills, destitute reading) remain open.
+- The issue stays `todo`.
+
 
 ## Expected
 
@@ -24,14 +75,12 @@
   (`is_frr` in the Deal Book); the destitute reading improves against
   [evidence/issue-676](evidence/issue-676).
 
-## Proof (tasks 1–2)
+## Proof of record — the #754 merge (tasks 1–2, superseded in part)
 
 ### Tests
 
 `gd-tools test` impacted suites (14): **1541/1541 pass**; patch coverage 89%
-(gate 80%). arch-lint, docs-lint clean.
-
-New cases pinning the opened loop:
+(gate 80%). arch-lint, docs-lint clean. Task 1's cases (kept through #762):
 
 - `test_an_openable_chain_trains_one_merchant` — no embassy yet, priced deed
   from a charted Minor → the staff target names one Merchant and the court
@@ -39,10 +88,13 @@ New cases pinning the opened loop:
 - `test_the_openable_chain_needs_peace_charting_and_an_unsigned_deed` — the
   chain read opens at any purse (treasury 0 still openable), and closes on an
   embassy, a war with the seller, or an already-signed deed.
-- `test_a_priced_deed_opens_the_envoy_chain_tech_or_not` (both mirrored
-  suites) — the overture utility carries `LAND_ENVOY_BONUS` with **no**
-  Merchant tech and with it; the lift disappears when the deed is already
-  signed. The tech is no longer a bar.
+
+Task 2's cases (`test_a_priced_deed_opens_the_envoy_chain_tech_or_not`, both
+mirrored suites) were **reverted on #762** to the tech-gated delta
+(`test_a_deed_on_offer_makes_the_consulate_worth_more`) — see the measured
+section above. The `priced_offer` helper survives (the openable-chain read
+uses it); the unit pair pinning it stays:
+
 - `priced_offer`/`cheapest_offer` pair — the published price (750 for the
   grain deed) is readable at an empty purse, while `cheapest_offer` still
   returns 0 there: this turn's floor still bars the signature itself.
@@ -55,11 +107,11 @@ Signed run `reports/ai-bench/724-deed-chain.json` (hills 0.12.1):
 PASSED  score=1813.77  provinces=16  forces=8  funded_pct=58.0052
 ```
 
-The opened chains spend stage costs earlier, so the bench floor moves with the
+The opened chains spend stage costs earlier, so the bench floor moved with the
 surface: score 1814.09 → 1813.77 — **income per turn only** (87.09 → 86.77);
 provinces (16), forces (8) and the funded share (58.005, floor 58.0) are
 unchanged. Re-measured on the PR branch per the #743 re-bind precedent; the
-guards floor is untouched.
+guards floor is untouched. #762 re-binds again at **1,814.09**.
 
 ## Notes
 
@@ -69,4 +121,4 @@ guards floor is untouched.
   purse can actually reach the 750-ducat deed from the ~t10 floor. This page
   records the loop-opening half only.
 - No wiki follow-up listed on the issue (the path stays as published); the
-  wiki's published rules are untouched by this PR.
+  wiki's published rules are untouched.
