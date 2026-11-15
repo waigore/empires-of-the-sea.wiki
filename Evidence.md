@@ -55,6 +55,11 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #676 | in progress — clauses 1–3 met, clause 4 residue priced shut | [evidence/issue-676](evidence/issue-676) |
 
 | #699 | in progress | [evidence/issue-699](evidence/issue-699) |
+| #725 | in progress | [evidence/issue-725](evidence/issue-725) |
+| #726 | in progress | [evidence/issue-726](evidence/issue-726) |
+| #727 | in progress | [evidence/issue-727](evidence/issue-727) |
+| #728 | in progress | [evidence/issue-728](evidence/issue-728) |
 | #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
 
 | #730 | in progress — price leg met on #737; reinforce leg gated on #474 | [evidence/issue-730](evidence/issue-730) |
+| #605 | ready for review — container gate met | [evidence/issue-605](evidence/issue-605) |
