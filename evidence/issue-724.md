@@ -3,13 +3,15 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/724
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/754 (**merged** 2026-11-15, squash) —
   tasks 1–2; https://github.com/waigore/empires-of-the-sea/pull/762 (**merged** 2026-11-15, squash) —
-  task 2 receded after measurement
+  task 2 receded after measurement; https://github.com/waigore/empires-of-the-sea/pull/803 —
+  task 3 (the ledger aim)
 - Platform(s) exercised: headless rules suites (desktop logic); 200-turn
   full-AI (`--ai=full`, seed 1500/Standard); ai-bench 200-turn headless
 - Status: **in progress** — task 1 (the openable-chain staff target) merged
   and verified; task 2 (the gate-free land-envoy reading) **receded on the
   merged #762** after the campaign measurement below; task 3 (the ledger aim)
-  still waits on [#603](https://github.com/waigore/empires-of-the-sea/issues/603).
+  **shipped in PR #803** — the aim and its escalation, with the deed's saving
+  chest withheld pending the design call.
 
 ## Measured: the gate-free nudge closed the conquest path
 
@@ -170,3 +172,43 @@ through the same minors: the embassy that prices a deed is the relation warmth
 that bars the war that takes the province. That is a design question (which
 victory path carries the campaign, or a warmth exemption for an embassy), not a
 wiring bug — no planner ordering clears it.
+
+## Pass 2026-11-16 — task 3: the deed is a ledger aim (PR #803)
+
+`AiMerchantWork.openable_deed` prices the cheapest Minor or Tribe deed the court
+could sign — charted, at peace, no boycott, with or without the embassy — and
+`chain_openable` now reads the same row (one pass instead of a per-seller
+rescan). `AiObjectivesPlan` emits `market.deed` at `W_DEED` (40) with the
+published 15 × base price as its treasury cost, ranked below every other
+treasury claim, so the aim names the intent without taking the purse the
+muster, the yard or a study is saving for. The deferred-aim escalation (#603)
+tracks it like any other aim: past `ledger.blocked_turns` the row reads
+`the deed is out of reach N turns` instead of saving in silence.
+
+### Measured — the aim is a reading, the campaign is untouched
+
+Seed 1500 / Standard / 200 turns, `tools/ai_vs_ai.gd --ai=full`, base
+(`origin/main` `37981026`) vs this tree:
+
+| reading | base | this tree |
+|---|---|---|
+| campaign | in progress, no winner | in progress, no winner |
+| `reinforce` rows | 15, t2..t155 | 15, t2..t155 |
+| `army.muster` | ranked 781, funded 0 | ranked 781, funded 0 |
+| per-turn metrics, `market.deed` rows removed | — | **row-for-row identical, 0 of 200 turns differ** |
+
+The aim on this tree: **6/6 courts** carry it — 31 `funded`, 149 `deferred`,
+454 `blocked (the deed is out of reach 40 turns)`, first named at t48. Deeds
+signed: still 0 (the gate's `deeds > 0 by t50` waits on the design call below).
+
+ai-bench: score **1875.06** (identical to `origin/main`), `funded_pct` 88.32
+against the 58.0 floor — the 0.6 pp drop is the new aim's rows in the
+denominator, not a funding loss.
+
+### What is deliberately not in the aim
+
+The deed's *saving* chest. A reserve for the deed would take the purse the
+muster is saving for, and the round-3 measurement above shows opening the deed
+path costs the campaign's resolution (the embassy that prices a deed is the
+warmth that bars the Minor conquests). So the aim is a reading and the
+escalation names its stall; the chest waits on the design call.
