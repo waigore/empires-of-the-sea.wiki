@@ -50,7 +50,7 @@ diplomacy state reads **unknown** and plays the published rules unchanged. The
 footing is a pure function of the relations, so a replay never drifts.
 
 The footing publishes its dispatch as one table — `AiPhasePlanner.opens(phase,
-slot)` — with three named slots and a documented default (a slot no footing names
+slot)` — with four named slots and a documented default (a slot no footing names
 stays open, and an unknown footing closes nothing). Each live slot is a planner's
 own choice rather than a legality gate (and the money goal reopens the voyage for
 a court that cannot pay its way). A court on a **war footing** opens **no new
@@ -64,7 +64,12 @@ a chain the court has already opened keeps its next step, because the stake it h
 paid for is not stranded either (DR-20261116-11). A closed chain is no licence to
 clear it: the war gate asks whether the court has a **claim** on that Tribe, read
 at `AiTribeColony.CLAIM_POSTURE`, so a footing never frees the court to declare on
-the Tribe whose colony it means to buy. An **overstretched** court
+the Tribe whose colony it means to buy. The same war footing opens **no new
+expansion crew**: a court at war hires no Explorer and no Merchant — the two
+crews that serve the voyage and the chain the footing has already shut — and the
+hire order answers `at war: no new crew`, while the Builders, Engineers and
+Spies the front itself needs keep hiring and a crew already hired keeps its work
+(DR-20261116-15). An **overstretched** court
 **takes any white peace** it is offered between rivals instead of refusing it
 (the shared peace rules sign it) and, on the same footing, **opens no war it
 cannot win**: against a Great Power it does not outmatch the declare slot closes,

@@ -201,7 +201,7 @@ types follow.
 | Area | Shipped | Notes |
 |------|---------|-------|
 | Roster | Explorer, Builder, Engineer, Spy; tech-gated Merchant and Rail Builder | Spy has no work order: its verbs are passive |
-| Training | Capital province, cash + paper | Every shipped type |
+| Training | Capital province, cash + paper | Every shipped type; a **rival at war hires no new Explorer or Merchant** — the crews that serve the voyage and the Tribe chain its footing has already shut (`at war: no new crew`, [DR-20261116-15](dr-20261116-15)) — while Builders, Engineers and Spies keep hiring |
 | Movement | One orthogonal land tile per turn | Builder work orders may target another owned resource tile and relocate the unit; cancel returns it; Explorer, Merchant and Spy cross any border |
 | Work | explore, prospect, build_improvement, build_road, build_port | Target = the unit's tile, or any owned resource tile for a Builder; materials paid at assign, not refunded; upgrade levels above the extraction tech cap are refused |
 | Resolution | Build/Work pass at end of turn | Improvement yields credit the stockpile after the pass |

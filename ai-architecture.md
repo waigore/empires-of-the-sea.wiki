@@ -108,7 +108,10 @@ each court reads one footing for the turn: `fronts` (at war with two or more
 Great Powers), `war` (one) or `peace`. Four dispatch slots follow from it: a court
 on a war footing opens no new colonisation voyage (an expedition already afloat
 keeps sailing) and no new Tribe envoy chain (a chain already opened keeps its next
-step, DR-20261116-11), an overstretched court takes any white peace it is offered
+step, DR-20261116-11), and it hires no new expansion crew — no Explorer and no
+Merchant, the two crews that serve those two doors, while the Builders, Engineers
+and Spies the front needs keep hiring (DR-20261116-15); an overstretched court
+takes any white peace it is offered
 instead of refusing it, and that same court opens no war it cannot win — the
 declare-war slot closes against a Great Power it does not outmatch and its order
 goes to the next aim, while a crown it *does* outmatch and a war on a Minor or
