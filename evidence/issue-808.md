@@ -66,7 +66,8 @@ suites green (`test_ai_rules` 646, `test_ai_observer` + `test_battle_rules`
 - Withdrawn: the acceptance is already met on main, and landing the gate
   would trade a measured 24 for a measured 2 while re-rolling the bench.
   The risk factor stays recorded here — if a future tree freezes at 0 again,
-  the gate (stash of this session's work) is the first lever to measure.
+  the gate (patch: [issue-808-gate.patch](issue-808-gate.patch)) is the first
+  lever to measure.
 
 ## Acceptance
 

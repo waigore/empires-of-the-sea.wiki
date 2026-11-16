@@ -1,0 +1,108 @@
+diff --git a/scripts/map/map_play_economy_court.gd b/scripts/map/map_play_economy_court.gd
+index 74717a6..c2dab04 100644
+--- a/scripts/map/map_play_economy_court.gd
++++ b/scripts/map/map_play_economy_court.gd
+@@ -46,6 +46,21 @@ var leader: String = ""
+ var town_level: int = 0
+ 
+ 
++## The works reading the planner plans against this turn. The phase and the
++## ledger keep the crown's true town — the rules gate is theirs — but the plan
++## adds the money reading on top: garments and rum are a deferrable want, so
++## while the court's purse is committed — earning, or holding a war chest —
++## they stand down with every other spender and the fabric waits for the
++## regiment's own row (wiki: treasury-planner § Priority; growth-stage-planner
++## § Recruitment modulation; DR-20261113-19 money first). A purse back at the
++## floor and free of chests plans them again (#808).
++func _finer_gate() -> int:
++	var floor: int = maxi(config.parameter("economy.min_treasury"), 0)
++	if String(income["goal"]) == AiIncome.GOAL_EARN or int(income["reserve"]) > floor:
++		return 0
++	return town_level
++
++
+ ## Opens one court's turn: its ledger, its opening civilians and its overseas
+ ## yield, in the order the pass has always run them.
+ static func open(
+@@ -87,11 +102,15 @@ func plan_turn() -> void:
+ 		# A war chest the court has stalled on re-routes (#603).
+ 		AiDeferral.stall_for(play.ai.deferrals, faction, "muster.line")
+ 	)
+-	# Skip production buys while earning for the navy chest (issue #484).
++	# Skip production buys while earning for the navy chest (issue #484). And
++	# the plan reads the works gate through `_finer_gate`: the finer works are
++	# a deferrable want, and the two second-stage rows are paid in fabric the
++	# muster's own material row needs — planning them while the court saves for
++	# its muster drained every court's cloth and froze the board (#808).
+ 	production = (
+ 		{"assignments": []}
+ 		if hull_chest > 0 and String(income["goal"]) == AiIncome.GOAL_EARN
+-		else AiBind.production_orders(kind, config, economy, town_level)
++		else AiBind.production_orders(kind, config, economy, _finer_gate())
+ 	)
+ 	floor = int(income["reserve"])
+ 	research = _plan_research()
+diff --git a/tests/test_ai_rules.gd b/tests/test_ai_rules.gd
+index d372b7f..1cc83ee 100644
+--- a/tests/test_ai_rules.gd
++++ b/tests/test_ai_rules.gd
+@@ -2345,27 +2345,54 @@ func test_map_phase_resolves_rival_economies_and_civilian_work() -> void:
+ 
+ ## The rival's court reads the crown's best town from the world and hands it to
+ ## the planner and the phase alike: a village court is offered no second-stage
+-## row, and a court whose own province grows a level-2 town beats out cloth
+-## (wiki: production-recipes § Town-works gates; DR-20261116-04; REQ-P2-03).
++## row, and a court whose own province grows a level-2 town beats out cloth —
++## unless it is saving for its muster, where the chest holds the cloth for the
++## regiment's own row (wiki: production-recipes § Town-works gates,
++## DR-20261116-04; treasury-planner § Priority; #808; REQ-P2-03).
+ func test_rival_court_runs_the_town_rows_its_works_open() -> void:
+ 	var play: PlaySession = _rival_economy_play()
+ 	var economy: PlayerEconomy = play.ai.economy_for(1)
+ 	economy.stockpile = {"grain": 200, "fabric": 20, "refinedSugar": 20}
+ 	economy.workers = WorkerPool.make(6)
++	# A purse under the cheapest line's price keeps no war chest, so the finer
++	# works are the court's to plan and the town's works alone decide them.
++	economy.treasury = 1000
+ 	var village: Dictionary = MapPlayEconomyAi.run(play)["factions"][1]
+ 	assert_eq(
+ 		_units_for(village["production"], "garments"), 0,
+ 		"a village has no works to beat out cloth"
+ 	)
++	play.civilian_layer.free()
++
+ 	# The rival's own province grows a level-2 town: the cloth row opens.
+-	var data: ProvinceState = play.world.region(0).province_data(1)
++	var grown: PlaySession = _rival_economy_play()
++	var open: PlayerEconomy = grown.ai.economy_for(1)
++	open.stockpile = {"grain": 200, "fabric": 20, "refinedSugar": 20}
++	open.workers = WorkerPool.make(6)
++	open.treasury = 1000
++	var data: ProvinceState = grown.world.region(0).province_data(1)
+ 	data.town_development = 2
+-	var town: Dictionary = MapPlayEconomyAi.run(play)["factions"][1]
++	var town: Dictionary = MapPlayEconomyAi.run(grown)["factions"][1]
+ 	assert_true(
+ 		_units_for(town["production"], "garments") > 0,
+ 		"the works open the cloth for the rival"
+ 	)
+-	play.civilian_layer.free()
++	grown.civilian_layer.free()
++
++	# The gate: the same works wait while the court saves for its muster — a
++	# chest above the cash floor keeps the fabric for the regiment's row (#808).
++	var saving_play: PlaySession = _rival_economy_play()
++	var saving: PlayerEconomy = saving_play.ai.economy_for(1)
++	saving.stockpile = {"grain": 200, "fabric": 20, "refinedSugar": 20}
++	saving.workers = WorkerPool.make(6)
++	var saved: ProvinceState = saving_play.world.region(0).province_data(1)
++	saved.town_development = 2
++	var chest: Dictionary = MapPlayEconomyAi.run(saving_play)["factions"][1]
++	assert_eq(
++		_units_for(chest["production"], "garments"), 0,
++		"a court saving for its muster plans no finer row"
++	)
++	saving_play.civilian_layer.free()
+ 
+ 
+ ## The sale is staged after the works are priced: what a crew is about to spend
