@@ -14,10 +14,11 @@
 - **Every ending is a turn:** each files a sheet.
 - **A struck record names no one:** drop a fallen crown's dealings after its sheet.
 - **An observer has no plate:** a fight the trace omits is unseen.
-- **Count the record against the feed:** 41 rows resolved, 12 printed — the war was never on screen.
+- **Count the record against the feed:** 41 rows resolved, 12 printed.
+- **Height is a target too:** 651 pixels of plate in a 360-point handset.
 - Hover hints vanish on touch; a tap needs a toast.
 - **A tech no start reaches is seated:** Banking's floor needs unlocking.
-- **A merge re-seats the troops:** a struck-off command leaves the army's pointer behind.
+- **A merge re-seats the troops:** a struck-off command leaves its pointer behind.
 
 ## Harness inventory
 
@@ -29,6 +30,5 @@
 
 ## Coverage gaps / next targets
 
-- Observer cannot inspect a province: no fort level, no sheet.
-- The feed keeps two turns; a third back reads nothing.
+- Observer gaps: no province sheet, and the feed keeps two turns.
 - A boycott's terms sit with the issuer; a debt past a turn's income.
