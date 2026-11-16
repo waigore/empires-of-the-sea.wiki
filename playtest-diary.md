@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-17 — The observer's feed: the turn a watcher never read
+
+- **Rules:** [Turn Trace Interpretation](turn-trace-interpretation) § Observer export; [AI architecture](ai-architecture) (the observatory panel reads the merged record)
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` reports PLAYABLE with "Nothing happens" again (0 events, 0 coverage cells; p50 0.067 ms), so a headless drive: `playtests/playtest_observer_feed.gd` (new; seed 1500, full-AI observer, 24 turns). It plays a real all-AI campaign forward and after every turn reads the panel's "Recent orders" feed against the merged record the same turn wrote — the rows resolved, the rows printed, the rows the turn lost — then the plate's geometry on a desktop window and a short one.
+- **Found:** a busy turn's orders were dropped where they were read: over 24 turns 417 rows resolved and 176 (42%) never reached the feed; turn 1's own 41 rows (three war declarations, the pacts that came with them, every crown's first muster and first march) printed none, because the plate printed the newest 12 rows of the two newest turns. Battles survived only because `BattleTrace` files last, and the economy rows crowded out the war; no scroll could recover the rest. Working as written: the newest row still leads the feed, a quiet turn prints whole, the cards' "Last turn" headline and the merged record/export are unchanged.
+- **Fixed:** [PR #871](https://github.com/waigore/empires-of-the-sea/pull/871) — the feed prints the two turns it keeps whole inside its own scroll (a 128-pixel window; the crowns keep their room at desktop and short-window height) and its caption counts the rows it holds. Regressions in `tests/test_ai_observer.gd`.
+- **Harness:** `playtests/playtest_observer_feed.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-17 — Split and combine: the army a combine left on a squadron no chart held
 
 - **Rules:** [Ships and naval](ships-and-naval) § Ship instances (split, combine), § Home Fleet; [Military armies](military-armies) § The muster roll
