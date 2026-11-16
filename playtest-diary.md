@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-16 — Banking's lending floor: the tab that printed a purse in debt as an empty one
+
+- **Rules:** [Tech tree — Labour and Economy](tech-tree-labour-economy) § banking, § money_lending; [World market](world-market) § Treasury budget for bids
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` again reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells; p50 4.5 ms, p95 7.5 ms), so a headless drive: `playtests/playtest_college_debt.gd` (extended; seed 1500, Spain, turn-100 advanced start). A new third pass seats Banking — era 3 behind master_artisans and trade_fairs, so no session reaches it — books every slot at Low, seats the purse one payment short of the -1,000 floor and lets real turns walk the last step; it reads the college, the chip, the despatch, the ledger, and the MARKET tab's bid budget with both Bid presses.
+- **Found:** the MARKET tab printed a purse in debt as an empty one: at -925 ducats the budget read "BIDS the whole purse — 0 ducats" (the reading clamped `max(0, treasury)` and the line called that "the whole purse"), and every dead Bid blamed "the rules leave no room for a bid this turn" instead of the debt. Working as written: Money Lending with Banking spends to -1,000 exactly and never past it (75 left after one 50-ducat payment keeps two slots unpaid); the college names the floor ("Money Lending and Banking let research spend down to -1,000 ducats"), the despatch says "2 research slots unfunded — the -1,000 lending floor is reached", the chip reads -925 crimson with "(in debt)", and a second turn at the floor leaves the same rows unpaid.
+- **Fixed:** PR — the budget reading keeps the crown's own balance (`purse`) beside the clamped spending budget, and the banner and both Bid presses name the debt ("BIDS nothing this turn — the purse is 925 ducats in debt"). Regressions in `tests/test_market_economy_rules.gd`.
+- **Harness:** `playtests/playtest_college_debt.gd` (extended with the Banking pass and the MARKET tab read; documented in `docs/testing.md`).
+
 ## 2026-11-16 — The market's whole order: the press that promised an order the rules refuse, and the ducats the purse did not hold
 
 - **Rules:** [World market](world-market) § Trade orders (per-commodity quantity cap, sellable readout), § Subsidy price adjustment, § Treasury budget for bids
