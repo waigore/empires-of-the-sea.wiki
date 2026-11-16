@@ -50,23 +50,32 @@ diplomacy state reads **unknown** and plays the published rules unchanged. The
 footing is a pure function of the relations, so a replay never drifts.
 
 The footing publishes its dispatch as one table — `AiPhasePlanner.opens(phase,
-slot)` — with two named slots and a documented default (a slot no footing names
+slot)` — with three named slots and a documented default (a slot no footing names
 stays open, and an unknown footing closes nothing). Each live slot is a planner's
 own choice rather than a legality gate (and the money goal reopens the voyage for
 a court that cannot pay its way). A court on a **war footing** opens **no new
 colonisation voyage** — no muster, board or dock step for a new expedition —
 while an expedition **already afloat** keeps sailing, crossing and landing, so a
-footing never strands a voyage. An **overstretched** court **takes any white
-peace** it is offered between rivals instead of refusing it (the shared peace
-rules sign it) and, on the same footing, **opens no war it cannot win**: against a
-Great Power it does not outmatch the declare slot closes, the candidate reads
-`overstretched: no third front`, and the court's one order goes to the next aim —
-a crown it *does* outmatch stays a cheap province next door (DR-20261114-11). A
-war on a Minor Nation or a Tribe is colonial business and stays open, a court at
-one front keeps its published stance, and no footing ever *offers* peace. The footing and the readings
-behind it (`great_power_wars`, `overstretch_fronts`) ride the diplomacy turn
-trace, and the [full-AI observer](ai-architecture) prints `at war` /
-`overstretched` / `at peace` per crown.
+footing never strands a voyage. The same footing opens **no new Tribe envoy
+chain**: a Tribe with no overture yet is not wanted (`at war: no new chain`), the
+study that would open its next link is no door the court owes, and the ledger
+prints the closed aim with that reason instead of dropping the row — while a
+a chain the court has already opened keeps its next step, because the stake it has
+paid for is not stranded either (DR-20261116-11). A closed chain is no licence to
+clear it: the war gate asks whether the court has a **claim** on that Tribe, read
+at `AiTribeColony.CLAIM_POSTURE`, so a footing never frees the court to declare on
+the Tribe whose colony it means to buy. An **overstretched** court
+**takes any white peace** it is offered between rivals instead of refusing it
+(the shared peace rules sign it) and, on the same footing, **opens no war it
+cannot win**: against a Great Power it does not outmatch the declare slot closes,
+the candidate reads `overstretched: no third front`, and the court's one order
+goes to the next aim — a crown it *does* outmatch stays a cheap province next
+door (DR-20261114-11). A war on a Minor Nation or a Tribe is colonial business
+and stays open, a court at one front keeps its published stance, and no footing
+ever *offers* peace. The footing and the readings behind it (`great_power_wars`,
+`overstretch_fronts`) ride the diplomacy turn trace beside `holds` — the slots
+the footing left shut — and the [full-AI observer](ai-architecture) prints
+`at war` / `overstretched` / `at peace` per crown.
 
 **Treasury recovery reweights the rank (DR-20261116-09).** The money goal is a
 second per-mille vector over the same domains (`AiPosture.goal_mille`), read

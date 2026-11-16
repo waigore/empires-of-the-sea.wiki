@@ -105,9 +105,10 @@ the same factor and their ratio is the published one ([DR-20261111-23](dr-202611
 
 **Current product — war footing (DR-20261113-15).** Before its planners run,
 each court reads one footing for the turn: `fronts` (at war with two or more
-Great Powers), `war` (one) or `peace`. Three dispatch slots follow from it: a court
+Great Powers), `war` (one) or `peace`. Four dispatch slots follow from it: a court
 on a war footing opens no new colonisation voyage (an expedition already afloat
-keeps sailing), an overstretched court takes any white peace it is offered
+keeps sailing) and no new Tribe envoy chain (a chain already opened keeps its next
+step, DR-20261116-11), an overstretched court takes any white peace it is offered
 instead of refusing it, and that same court opens no war it cannot win — the
 declare-war slot closes against a Great Power it does not outmatch and its order
 goes to the next aim, while a crown it *does* outmatch and a war on a Minor or
