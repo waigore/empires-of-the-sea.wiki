@@ -215,8 +215,10 @@ escalation names its stall; the chest waits on the design call.
 
 ## Pass 2026-11-16 (second) — task 2 redesigned: the chain opens on the buyer, not the purse
 
+- PR: https://github.com/waigore/empires-of-the-sea/pull/812 (**merged** 2026-11-16,
+  squash, all required checks green)
 - Tree: branch off `origin/main` `94589547` (Standard, seed 1500, 200 turns,
-  `tools/ai_vs_ai.gd --ai=full`); PR linked from the issue
+  `tools/ai_vs_ai.gd --ai=full`)
 - Platform(s) exercised: headless desktop (Linux x86_64, Godot 4.7.2) +
   ai-bench 200-turn headless (`--ai=bench`)
 - Change: `AiDiplomacyTreaties._land_envoy_bonus` keeps the Merchant-tech bar —

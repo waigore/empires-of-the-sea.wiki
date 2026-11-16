@@ -54,7 +54,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #698 | ready for review | [evidence/issue-698](evidence/issue-698) |
 | #699 | ready for review | [evidence/issue-699](evidence/issue-699) |
 | #700 | ready for review | [evidence/issue-700](evidence/issue-700) |
-| #724 | in progress — tasks 1 and 3 shipped (#754, #803); task 2 redesigned to the buyer-gated chain (tech kept, purse lifted) and merged; the 200-turn gate still waits on #807 and #808 | [evidence/issue-724](evidence/issue-724) |
+| #724 | in progress — tasks 1–3 shipped (#754, #803, #812); the 200-turn gate still waits on #807 and #808 | [evidence/issue-724](evidence/issue-724) |
 | #725 | ready for review | [evidence/issue-725](evidence/issue-725) |
 | #726 | ready for review | [evidence/issue-726](evidence/issue-726) |
 | #727 | ready for review | [evidence/issue-727](evidence/issue-727) |
