@@ -1,7 +1,7 @@
 # Evidence — issue #807
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/807
-- PRs: PR [#823](https://github.com/waigore/empires-of-the-sea/pull/823)
+- PRs: PR [#823](https://github.com/waigore/empires-of-the-sea/pull/823) (the bundle, merged), PR [#830](https://github.com/waigore/empires-of-the-sea/pull/830) (the earned-flow bench scoring, merged), PR [#834](https://github.com/waigore/empires-of-the-sea/pull/834) (the harvest provision lever)
 - Platform(s) exercised: headless desktop (the family's harness), Godot 4.7.2
 
 ## Status
@@ -102,6 +102,24 @@ equally to the crown; the ward gate, the slot un-latch and the hand
 reservation are AI-surface only (`scripts/ai/**`, the rival passes). The
 human drill yard, the civilian dossier and the ledger read the same
 `Extraction.estate_yield_per_level` the phase pays.
+
+## Pass 2026-11-16 (second) — the owner's decisions, measured
+
+Two owner decisions turned the family's corner:
+
+1. **The bench scores the earned flow** (PR #830, merged): `income_per_turn` counts the growth of the war chest the court is saving for, so the un-latched muster's own saving is no longer scored as an income loss. Baseline re-recorded on main's AI surface: **1904.52** (was 1875.06).
+2. **The harvest provision lever** (PR #834): the growth gates read the harvest (the fallback trim's failure mechanism — the store-runway overshoot), and a muster-due court with slack at or under zero leads its Builders to the ration estates.
+
+Measured on seed 1500 / Standard / 200 turns, `--ai=full`:
+
+| reading | bundle tree (merged #823) | lever tree (PR #834) |
+|---|---|---|
+| strike turns after t20 (of 181) | Spain 35, England 99, France 16, Portugal 156, UP 181, Sweden 12 | **Spain 0**, England 99, **France 7**, Portugal 160, UP 181, **Sweden 0** |
+| `reinforce` rows | 24 across 3/6, t2..t186 | 20 across 3/6, t2..t45 (Spain stands at its war target) |
+| winner | none (France 25 OW) | none (France 25 OW) |
+| bench | — | **2153.73 vs baseline 1904.52 (+13 %)**, funded 86.36, regiments 9, workers 8 |
+
+The signed report ships on PR #834's tree; the `ai-bench-report` gate reads above baseline for the first time in the family's record ([DR-20261116-14](../dr-20261116-14)).
 
 ## Reproduce
 

@@ -63,5 +63,5 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #750 | ready for review | [evidence/issue-750](evidence/issue-750) |
 | #752 | ready for review | [evidence/issue-752](evidence/issue-752) |
 | #766 | closed as superseded by #807 — the owner's pick is filed; the ten measured levers and their rejections stay here | [evidence/issue-766](evidence/issue-766) |
-| #807 | worked — the bundle landed as one measured whole (PR #823); the campaign's frozen gates are open again, the bench and winner gates are not met, the fallback dial was turned and measured off; issue stays `todo` | [evidence/issue-807](evidence/issue-807) |
+| #807 | in review — the bundle merged (PR #823), the earned-flow scoring merged (PR #830), and the harvest provision lever is up (PR #834: Spain and Sweden never strike after t20, bench **2153.73 vs 1904.52**); the strike residue (England/Portugal/UP) and the winner gate stay open | [evidence/issue-807](evidence/issue-807) |
 | #808 | resolved — the motion gate reads 24 on current main (#806 lifted the board; the #798 0-change signature is gone); the garments-wait gate candidate is measured-and-withdrawn here | [evidence/issue-808](evidence/issue-808) |
