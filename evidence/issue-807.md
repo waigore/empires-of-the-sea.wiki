@@ -1,7 +1,7 @@
 # Evidence — issue #807
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/807
-- PRs: the bundle PR (branch `feat/807-feed-the-courts`; link added on open)
+- PRs: PR [#823](https://github.com/waigore/empires-of-the-sea/pull/823)
 - Platform(s) exercised: headless desktop (the family's harness), Godot 4.7.2
 
 ## Status
