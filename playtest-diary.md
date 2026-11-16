@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-16 — A rival's siege in the observer: the wall that fell in silence
+
+- **Rules:** [Turn Trace Interpretation](turn-trace-interpretation) § Observer export; [Siege Mechanics](siege-mechanics) § Wall Protection, § Emplaced Artillery; [Game Setup](game-setup) § Human/AI slot assignment
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells) again, so a headless drive: `playtests/playtest_observer_siege.gd` (new; seed 1500, full-AI observer, no human seat). It seats a Stone wall with a garrison on a rival's town and a besieging train with two guns next door, runs the observer's own diplomacy phase and finish, then reads the panel's orders feed, both cards, the merged turn record and the province the rules left.
+- **Found:** (1) the observer's only narration — the panel's "Recent orders" feed and the per-turn trace — filed no Combat row at all: the rules resolved "United Provinces and Portugal stand off at Guimarães — 5 regiments mauled — 2 of 2 emplaced guns silenced, and the Stone fort falls to Wood", while the feed showed only civilian and production lines and both cards' armies fell and the fort dropped a level with nothing naming the fight; (2) the headless export wrote the standing alone, so `run_NN_turns.jsonl` never carried the merged trace the wiki's offline replay reads. Working as written: the siege resolves in the observer's own Combat pass (auto-resolve, no plate), the train's guns answer the battery, and the fort drops a level even when the attack is repelled.
+- **Fixed:** [PR #832](https://github.com/waigore/empires-of-the-sea/pull/832) — `AiBattleLog` files every resolved land and sea battle into the merged turn record after the economy rows (so the panel's 12-line feed leads with the fight), both crowns count it in their headline ("battles ×1"), and the exporter writes the turn's trace on each line. Regressions in `tests/test_ai_observer.gd`.
+- **Harness:** `playtests/playtest_observer_siege.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-16 — Banking's lending floor: the tab that printed a purse in debt as an empty one
 
 - **Rules:** [Tech tree — Labour and Economy](tech-tree-labour-economy) § banking, § money_lending; [World market](world-market) § Treasury budget for bids
