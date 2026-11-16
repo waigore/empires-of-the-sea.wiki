@@ -53,6 +53,15 @@ Every order the pass actually resolved is a line in the **Auto action log**
 turn is never a silent end-of-turn dump. Granularity is one pass per tick: a
 court that marches three armies records three lines in one tick.
 
+The plate under the cartouche prints the newest lines only — seven on the atlas
+layout, four on a phone. A busy turn raises more than that, so the **LOG** seal
+beside the pace opens the whole kept log: every line the session still holds,
+oldest first, each turn under its own heading. The seal's caption counts what
+the plate does not print (`LOG +12`), and the sheet **holds the clock** while it
+is open, so the lines do not move under the reader; the seat resumes at its pace
+when the sheet closes. The log keeps the last 40 lines, so a turn's first orders
+are read after the plate has moved on.
+
 ## Drawing on the same planners
 
 The seat runs the *published* planners, not a copy: `MapPlayCourt`'s planner
@@ -109,7 +118,9 @@ session state and are never written to a slot
 | Module | Owns |
 |--------|------|
 | `MapPlayAuto` | The seat's lifecycle, pace, log, consent policy and the staged passes |
-| `AutoBar` | The AUTO seal, badge, speed control, action log and the pacing tick |
+| `AutoBar` | The AUTO seal, badge, speed control, the LOG seal and the pacing tick |
+| `AutoLogPlate` | The action-log plate and the whole-log sheet it opens |
+| `AutoLogSheet` | Every kept log line, oldest first, turn by turn |
 | `MapPlayTurn.auto_turn` | The driver's turn: consent answered, then the seat staged |
 | `MapPlayTurnFinish.run / finish` | The turn opens on the seat and resumes after it |
 | `MapPlayCourt.planning_factions` | Which courts a pass may plan (`ai_stage_faction`) |
