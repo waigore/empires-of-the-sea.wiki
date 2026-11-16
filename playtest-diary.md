@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-17 — Split and combine: the army a combine left on a squadron no chart held
+
+- **Rules:** [Ships and naval](ships-and-naval) § Ship instances (split, combine), § Home Fleet; [Military armies](military-armies) § The muster roll
+- **Method:** `forge_playtest target=godot policy=explorer duration=60 seed=1500` reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells) again, so a headless drive: `playtests/playtest_fleet_split_combine.gd` (new; seed 1500, Spain, turn 0). It folds the opening's two single-hull commands in the Mar de Cerdeña into one squadron, seats the troops a boarding leaves aboard, reads the split the troops hold back, lands them, detaches a named hull, folds her back, and follows the army a combine carries from the dossier to the muster roll's own Visit press; then the refusals (beachhead, two armies, army and colonists, another station), both ledgers, and a split command saved and loaded.
+- **Found:** a combine that carries an army left the army's own seat on the squadron it struck off the roster: the dossier read "carrying 1 regiment" and the landing worked (the gate reads the squadron's roster), but the muster roll's row read "Field army — Aboard a squadron" with no water, and its own Visit press returned false — a listed row that does nothing. Working as written: the crown opens with three single-hull squadrons, so the split is gated behind a combine; a squadron of one hull offers no split and says so; troops aboard hold the split back with the rule printed on the sheet; a detached hull keeps her name, type and readiness and takes no station; the emptied command leaves the roster and her marker; the beachhead, two-army, army-and-colonist and another-station gates each name their own reason; a split command round-trips a save with her name, station and readiness.
+- **Fixed:** PR — `ArmyTransport.seat_carried` re-seats the carried army on the squadron that now holds her hulls, called by the combine (the home merge and a fleet move already did this by hand and now share the helper). Regressions in `tests/test_fleet_orders.gd`.
+- **Harness:** `playtests/playtest_fleet_split_combine.gd` (new; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-16 — A rival's siege in the observer: the wall that fell in silence
 
 - **Rules:** [Turn Trace Interpretation](turn-trace-interpretation) § Observer export; [Siege Mechanics](siege-mechanics) § Wall Protection, § Emplaced Artillery; [Game Setup](game-setup) § Human/AI slot assignment
