@@ -173,6 +173,24 @@ Each **Great Power** player with a non-null **`capitalTile`** receives a fixed q
   When the System runs `computeExtraction` for that game state  
   Then that player's **land** extraction totals include **B** additional units of commodity id `grain`, even when that player's connected tile set is empty.
 
+### Ration estates (Great Powers, [DR-20261116-10](dr-20261116-10))
+
+A Great Power's **ration estates** — the estates whose commodity is `grain` or `meat` — yield **double per effective level**: a connected estate whose § Extraction formula yield is `Y` pays `2 × Y`. The multiplier applies after the whole § Extraction formula (improvement level, tech cap, terrain hard cap, transport caps, town-development cap) and joins the same totals the § Flow to Stockpile step sums. Every other commodity keeps its published yield, and **Minor Nation and Tribe tiles keep the single-unit yield**: the non-GP extraction totals below (the auto-offer book in [world-market](world-market) § Minor and tribe auto-sell) are unchanged, so the doubling never reaches the market's supply side. The reading surfaces agree — the map lens and the estates ledger print the doubled per-level yield the phase pays.
+
+**Acceptance criteria**
+
+- Given a Great Power owns a connected grain (or meat) estate whose § Extraction formula yield is `Y`  
+  When the Extraction phase resolves  
+  Then the estate contributes exactly `2 × Y` to that commodity's stockpile total.
+
+- Given a Great Power owns a connected estate of any non-food commodity (timber, wool, horses, iron, …)  
+  When the Extraction phase resolves  
+  Then the estate contributes exactly its formula yield — no doubling.
+
+- Given a Minor Nation or Tribe owns a connected estate  
+  When non-GP extraction runs  
+  Then the estate contributes exactly its § Non-Great-Power extraction yield — the ration-estate doubling never applies to the auto-offer book.
+
 ### Non-Great-Power extraction (Minor Nations and Tribes)
 
 Minor Nations and Tribes are **not** `Game.players` (they do not hold a `Player` stockpile and never submit orders per [factions](factions)). Their extraction is computed by a parallel function on the same per-tile formula, with three differences from Great Power extraction:

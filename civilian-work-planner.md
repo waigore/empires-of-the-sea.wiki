@@ -35,7 +35,13 @@ Engineers first link each province town to the capital
 network and then build resource roads, a province port, (at war) a capital
 fort, or a province hospital — the seat first, then the best-developed towns,
 and at war that triage build outranks the town sweep (`civilian.hospital_weight`,
-[DR-20261111-16](dr-20261111-16)); Explorers prospect and walk toward minerals,
+[DR-20261111-16](dr-20261111-16)). **A ward is priced against the larder that
+must carry it** ([DR-20261116-10](dr-20261116-10)): the court's harvest, less every mouth
+the consumption phase already feeds, must still cover one ward's ration (2 food
+a turn per level) before the Engineer raises another ward — a court whose slack
+is under that raises none, because the wards it already keeps would strike its
+own workforce into famine ([combat](combat) § Regiment condition).
+Explorers prospect and walk toward minerals,
 and Rail Builders upgrade roads. A Builder's candidates come from the estates
 ledger (`ImprovementLedger`) the player reads, so a level the town, road or
 technology cap will not pay earns no shortage premium, and a town that is

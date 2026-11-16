@@ -84,7 +84,7 @@ See [DR-20261109-01](dr-20261109-01).
 
 ### Ship food upkeep (canonical)
 
-**Source of truth:** Per turn, each ship consumes **2 food units** (grain/meat, same stockpile abstraction as land military upkeep). Values are stored on `ShipEconomyEntry.foodUpkeep` in game data package (currently **2** for every row). Consumption phase order and invalid-id behavior: [workers-and-population](workers-and-population) § Consumption and Production.
+**Source of truth:** Per turn, each ship consumes **2 food units** (grain/meat, same stockpile abstraction as land military upkeep). Values are stored on `ShipEconomyEntry.foodUpkeep` in game data package (currently **2** for every row). A ration trim was prototyped and **measured a regression** — the trim stays off ([DR-20261116-10](dr-20261116-10)). Consumption phase order and invalid-id behavior: [workers-and-population](workers-and-population) § Consumption and Production.
 
 ### Ship combat and cargo stats (canonical)
 

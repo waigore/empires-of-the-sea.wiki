@@ -161,6 +161,15 @@ it. The war chest is only kept once the purse already holds the cheapest line's
 own price: a poorer court keeps its ordinary cash floor and grows — research and
 works first — instead of freezing every spend behind a muster it cannot reach.
 
+*The slot and the hand ([DR-20261116-10](dr-20261116-10)).* While a line is due
+the seat guard claims **no** per-turn regiment slot — the muster's regiment *is*
+the Home Army — so the muster's own claim prices the seat's garrison and the
+deferred-aim escalation reads a true stall instead of a phantom one. Behind that
+un-latch, a court at war under its target with the line's material row in store
+and the war chest in hand keeps `army.min_peasants` (3) **plus the levy's own
+hand** in the fields, so worker training never makes the muster illegal; a court
+that is not arming trains freely under the published last-peasant throttle.
+
 *The seat.* The Home Army always stands in the court's capital
 ([military-armies](military-armies) § Home Army). When a lost capital
 reassigns the court, the Home Army moves with it; a court whose Home Army died
