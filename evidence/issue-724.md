@@ -212,3 +212,70 @@ muster is saving for, and the round-3 measurement above shows opening the deed
 path costs the campaign's resolution (the embassy that prices a deed is the
 warmth that bars the Minor conquests). So the aim is a reading and the
 escalation names its stall; the chest waits on the design call.
+
+## Pass 2026-11-16 (second) — task 2 redesigned: the chain opens on the buyer, not the purse
+
+- Tree: branch off `origin/main` `94589547` (Standard, seed 1500, 200 turns,
+  `tools/ai_vs_ai.gd --ai=full`); PR linked from the issue
+- Platform(s) exercised: headless desktop (Linux x86_64, Godot 4.7.2) +
+  ai-bench 200-turn headless (`--ai=bench`)
+- Change: `AiDiplomacyTreaties._land_envoy_bonus` keeps the Merchant-tech bar —
+  the buyer the chain serves, which #762 measured as the bar that must stay —
+  and stops reading this turn's purse. A charted Minor or Tribe deed now opens
+  the envoy chain whenever the Consulate itself is payable
+  (`DiplomacyCatalog.CONSULATE_COST` 500 < the 750-ducat grain deed), so the
+  chain can be walked while the deed is merely openable. The rules are not
+  touched: the published price, the embassy requirement, first-right priority
+  and the war ceiling all stand.
+
+### Tests
+
+`gd-tools test tests/test_ai_rules.gd`: **647/647 pass**. The new case
+`test_the_envoy_chain_prices_the_buyer_not_the_purse` pins both halves: a
+priced deed lifts the Consulate at a purse that covers the stage alone, and a
+court without Merchant Companies gets no nudge at any purse (the #762 bar).
+Patch coverage **1/1 (100%)** against the 80% gate; arch-lint and docs-lint
+clean.
+
+### The campaign is untouched, measured
+
+Seed 1500 / Standard / 200 turns / `--ai=full`, `origin/main` `94589547` vs this
+tree: **row-for-row identical — 0 of 200 turns differ** in the per-turn
+`run_NN_turns.jsonl` record, and the coverage checklist matches line for line.
+That is the expected result and the point of keeping the tech bar: on this board
+no court studies `merchant_companies` (round 3 above), so no court can open the
+chain the change enables, and the #762 regression — chains opened on credit
+warming the minors past the war ceiling — cannot come back.
+
+### The issue's gate is still open, and why
+
+The same run measured on today's `main`:
+
+| reading | value |
+|---|---|
+| campaign | in progress, no winner; Portugal eliminated (~t120) |
+| province changes t50→t200 | 13 (England +9, France +2, Spain +2, Portugal −9) |
+| deeds signed by t50 | **0** |
+| purses at t50 | 64–717; at t199 93–6,095 |
+| `army.muster` | 16 rows, 3/6 crowns, ranked 726, **funded 0** |
+| never exercised | `navy.sortie`, `navy.launch` |
+
+So `deeds > 0 by t50` and the first-right fill are still not claimable: the
+study door that would give a court a Merchant is the link round 3 measured as
+costing the campaign's resolution, and that is the owner's design call. The
+destitute reading (`reinforce` in t41–160, pinned purses) is #807's bundle, and
+the motion half is #808 — whose filed reading (0 province changes after t50) no
+longer reproduces exactly on today's main (13), though the campaign still
+resolves for nobody.
+
+### ai-bench
+
+Signed run `reports/ai-bench/724-envoy-buyer.json` (hills 0.12.1):
+
+```text
+score=1875.06  provinces=17  forces=8  funded_pct=87.56
+```
+
+Score, provinces, forces, income per turn and workforce are identical to
+`main`'s committed report; `funded_pct` moves 88.32 → 87.56 — 29.6 pp above the
+58.0 floor, and the only metric that moved.
