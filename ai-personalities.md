@@ -32,6 +32,7 @@ Personality is read-only config supplied into the AI order-generation path as pa
 - Resolve display/combat `leaderKey` → **canonical leader id** (victoria, napoleon, …) for lookups.
 - Active key: `personalityId` if it names a known archetype; else canonical `leaderId`; else neutral defaults.
 - Domain weights, goal weights, and thresholds come from that lookup; exact numbers live in data config, not in this page.
+- **Civilian weights** (`staff`): the archetype's relative preference per civilian type, the one crew it keeps beyond the region's work — a type weighted 3 is the court's own crew, missing reads the published hire order. The civilian build planner reads it ([civilian-build-planner](civilian-build-planner), [DR-20261117-04](dr-20261117-04)).
 
 CT seed note: personality tables historically lived in game-data AI personality config; ruleset JSON overlays were deferred.
 
