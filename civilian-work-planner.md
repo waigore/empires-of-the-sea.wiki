@@ -40,8 +40,11 @@ must carry it** ([DR-20261116-10](dr-20261116-10)): the court's harvest, less ev
 the consumption phase already feeds, must still cover one ward's ration (2 food
 a turn per level) before the Engineer raises another ward — a court whose slack
 is under that raises none, because the wards it already keeps would strike its
-own workforce into famine ([combat](combat) § Regiment condition).
-Explorers prospect and walk toward minerals,
+own workforce into famine ([combat](combat) § Regiment condition). **The same
+slack provisions the army the court desires**
+([DR-20261116-14](dr-20261116-14)): a muster-due court whose slack is at or
+under zero leads its Builders to the ration estates, so the food income for the
+larger army is grown before that army is raised. Explorers prospect and walk toward minerals,
 and Rail Builders upgrade roads. A Builder's candidates come from the estates
 ledger (`ImprovementLedger`) the player reads, so a level the town, road or
 technology cap will not pay earns no shortage premium, and a town that is
