@@ -1,0 +1,1150 @@
+{
+  "ai_baselines": [],
+  "ai_live": 0,
+  "ai_mode": "full",
+  "campaign_over": false,
+  "leader": 2,
+  "market": {
+    "food_gap": 145,
+    "grain": 15,
+    "iron": 80,
+    "meat": 13,
+    "minor_food": 5,
+    "minor_offers": 18,
+    "ration_demand": 150,
+    "timber": 9,
+    "wool": 12
+  },
+  "resolved_turns": 200,
+  "result": "Campaign in progress.",
+  "rows": [
+    {
+      "agenda": "Isolationist",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 5,
+      "court_kind": "subject",
+      "faction": 2,
+      "goal": "earn",
+      "headline": "work orders ×1",
+      "holds": 6,
+      "intent": "earning",
+      "larder": {
+        "army": 10,
+        "navy": 6,
+        "pool": 10,
+        "short": 0,
+        "store": 351,
+        "strikers": 0,
+        "wanted": 60,
+        "wards": 34
+      },
+      "last": {
+        "actions": {
+          "work": 1
+        },
+        "claims": [
+          "reserve.rations u95 meat 60/60 funded",
+          "reserve.muster u90 fabric 1/1 funded",
+          "reserve.works u80 fabric 2/2, lumber 3/3 funded"
+        ],
+        "events": [
+          "France's civilians take 1 work orders."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 1,
+          "funded": 4,
+          "lines": [
+            "peace.window u100 orders 1/1 funded",
+            "defend.seat u90 funded",
+            "muster.line u85 treasury 1402/2400, regiment 1/1, labour 1/1, fabric 1/1 deferred",
+            "navy.sortie u60 hull 1/1 funded",
+            "economy.production u55 labour 1/1 funded",
+            "research.study u55 treasury 0/450 deferred",
+            "war.press u0 orders 0/1 blocked (the court sues for peace (40 turns))"
+          ],
+          "ranked": 6,
+          "rows": [
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 1402
+              },
+              "cost": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "treasury": 998
+              },
+              "status": "deferred",
+              "utility": 85
+            },
+            {
+              "claim": {
+                "hull": 1
+              },
+              "cost": {
+                "hull": 1
+              },
+              "domain": "naval",
+              "id": "navy.sortie",
+              "status": "funded",
+              "utility": 60
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "claim": {
+                "treasury": 0
+              },
+              "cost": {
+                "treasury": 450
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 450
+              },
+              "status": "deferred",
+              "utility": 55
+            },
+            {
+              "blocked": "the court sues for peace (40 turns)",
+              "claim": {},
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "blocked",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1250,
+          "extra_regiments": 2,
+          "holdings": 25,
+          "need": 6,
+          "share_mille": 806,
+          "stage": "near",
+          "start_mille": 500,
+          "war_press": 30
+        }
+      },
+      "leader": "Napoleon",
+      "name": "France",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 369,
+      "pressure": "pressing for the bar",
+      "pressure_need": 6,
+      "pressure_regiments": 2,
+      "pressure_stage": "near",
+      "profile": "normal",
+      "progress": 0.806451612903226,
+      "provinces_new": 5,
+      "provinces_old": 25,
+      "provinces_total": 30,
+      "rank": 1,
+      "regiments": 6,
+      "reserve": 2400,
+      "ships": 3,
+      "stock": 1927,
+      "strength": 54,
+      "techs": 43,
+      "treasury": 935,
+      "wars": [
+        "Austria"
+      ],
+      "warships": 1,
+      "workers": 10
+    },
+    {
+      "agenda": "Envy",
+      "alive": true,
+      "alliances": 1,
+      "civilians": 11,
+      "court_kind": "subject",
+      "faction": 0,
+      "goal": "spend",
+      "headline": "production ×1 · workers ×1",
+      "holds": 7,
+      "intent": "spending",
+      "larder": {
+        "army": 12,
+        "navy": 4,
+        "pool": 6,
+        "short": 0,
+        "store": 45,
+        "strikers": 0,
+        "wanted": 26,
+        "wards": 4
+      },
+      "last": {
+        "actions": {
+          "production": 1,
+          "recruit": 1
+        },
+        "claims": [
+          "reserve.rations u95 grain 5/5, meat 20/20 funded",
+          "reserve.navy u88 fabric 1/1, lumber 1/1 funded",
+          "reserve.production u70 fabric 2/2, timber 2/2 funded"
+        ],
+        "events": [
+          "Spain sets 2 production runs.",
+          "Spain trains 1 workers."
+        ],
+        "goal": "spend",
+        "objectives": {
+          "blocked": 2,
+          "funded": 3,
+          "lines": [
+            "peace.window u100 orders 1/1 funded",
+            "defend.seat u90 regiment 1/1 funded",
+            "navy.build u90 treasury 0/5500 blocked (the yard is out of reach 40 turns)",
+            "economy.production u55 labour 1/1 funded",
+            "research.study u45 treasury 0/50 blocked (saving for its reserve)",
+            "war.press u0 orders 0/1 deferred"
+          ],
+          "ranked": 4,
+          "rows": [
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {
+                "regiment": 1
+              },
+              "cost": {
+                "regiment": 1
+              },
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "blocked": "the yard is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 5500
+              },
+              "domain": "naval",
+              "id": "navy.build",
+              "shortfall": {
+                "treasury": 5500
+              },
+              "status": "blocked",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "saving for its reserve",
+              "claim": {},
+              "cost": {
+                "treasury": 50
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 50
+              },
+              "status": "blocked",
+              "utility": 45
+            },
+            {
+              "claim": {
+                "orders": 0
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "deferred",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1000,
+          "extra_regiments": 0,
+          "holdings": 13,
+          "need": 18,
+          "share_mille": 419,
+          "stage": "far",
+          "start_mille": 500,
+          "war_press": 0
+        }
+      },
+      "leader": "Isabella I",
+      "name": "Spain",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 257,
+      "pressure": "far from the bar",
+      "pressure_need": 18,
+      "pressure_regiments": 0,
+      "pressure_stage": "far",
+      "profile": "normal",
+      "progress": 0.419354838709677,
+      "provinces_new": 8,
+      "provinces_old": 13,
+      "provinces_total": 21,
+      "rank": 2,
+      "regiments": 9,
+      "reserve": 5500,
+      "ships": 2,
+      "stock": 63,
+      "strength": 37,
+      "techs": 14,
+      "treasury": 5659,
+      "wars": [
+        "Austria"
+      ],
+      "warships": 0,
+      "workers": 6
+    },
+    {
+      "agenda": "Warmonger",
+      "alive": true,
+      "alliances": 0,
+      "civilians": 6,
+      "court_kind": "subject",
+      "faction": 1,
+      "goal": "spend",
+      "headline": "production ×1",
+      "holds": 1,
+      "intent": "spending",
+      "larder": {
+        "army": 14,
+        "navy": 2,
+        "pool": 10,
+        "short": 25,
+        "store": 1,
+        "strikers": 10,
+        "wanted": 26,
+        "wards": 0
+      },
+      "last": {
+        "actions": {
+          "production": 1
+        },
+        "claims": [
+          "reserve.rations u95 grain 1/1 funded",
+          "reserve.kept u85 fabric 2/2, timber 6/6 funded",
+          "reserve.production u70 fabric 2/2, timber 8/8 funded"
+        ],
+        "events": [
+          "England sets 3 production runs."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 2,
+          "funded": 5,
+          "lines": [
+            "peace.window u100 orders 1/1 funded",
+            "defend.seat u90 regiment 1/1 funded",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 blocked (the Explorer is ashore with no crown land)",
+            "navy.sortie u60 hull 1/1 funded",
+            "research.study u50 standing 1/1 funded",
+            "war.press u0 orders 0/1 blocked (the court sues for peace (40 turns))"
+          ],
+          "ranked": 5,
+          "rows": [
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "peace.window",
+              "status": "funded",
+              "utility": 100
+            },
+            {
+              "claim": {
+                "regiment": 1
+              },
+              "cost": {
+                "regiment": 1
+              },
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "the Explorer is ashore with no crown land",
+              "claim": {},
+              "cost": {},
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "status": "blocked",
+              "utility": 50
+            },
+            {
+              "claim": {
+                "hull": 1
+              },
+              "cost": {
+                "hull": 1
+              },
+              "domain": "naval",
+              "id": "navy.sortie",
+              "status": "funded",
+              "utility": 60
+            },
+            {
+              "claim": {
+                "standing": 1
+              },
+              "cost": {
+                "standing": 1
+              },
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 50
+            },
+            {
+              "blocked": "the court sues for peace (40 turns)",
+              "claim": {},
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.press",
+              "shortfall": {
+                "orders": 1
+              },
+              "status": "blocked",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1000,
+          "extra_regiments": 0,
+          "holdings": 12,
+          "need": 19,
+          "share_mille": 387,
+          "stage": "far",
+          "start_mille": 500,
+          "war_press": 0
+        }
+      },
+      "leader": "Victoria",
+      "name": "England",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 171,
+      "pressure": "far from the bar",
+      "pressure_need": 19,
+      "pressure_regiments": 0,
+      "pressure_stage": "far",
+      "profile": "normal",
+      "progress": 0.387096774193548,
+      "provinces_new": 0,
+      "provinces_old": 12,
+      "provinces_total": 12,
+      "rank": 3,
+      "regiments": 9,
+      "reserve": 500,
+      "ships": 1,
+      "stock": 16,
+      "strength": 46,
+      "techs": 14,
+      "treasury": 505,
+      "wars": [
+        "Austria",
+        "Carib",
+        "Guaraní"
+      ],
+      "warships": 1,
+      "workers": 10
+    },
+    {
+      "agenda": "Peacemaker",
+      "alive": true,
+      "alliances": 1,
+      "civilians": 8,
+      "court_kind": "subject",
+      "faction": 5,
+      "goal": "earn",
+      "headline": "production ×1",
+      "holds": 1,
+      "intent": "earning",
+      "larder": {
+        "army": 9,
+        "navy": 2,
+        "pool": 10,
+        "short": 0,
+        "store": 41,
+        "strikers": 0,
+        "wanted": 21,
+        "wards": 0
+      },
+      "last": {
+        "actions": {
+          "production": 1
+        },
+        "claims": [
+          "reserve.rations u95 grain 1/1, meat 20/20 funded",
+          "reserve.kept u85 fabric 4/4, wool 6/6 funded",
+          "reserve.production u70 fabric 4/4, wool 6/6 funded"
+        ],
+        "events": [
+          "Sweden sets 2 production runs."
+        ],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 1,
+          "funded": 4,
+          "lines": [
+            "economy.production u55 labour 1/1 funded",
+            "market.deed u40 treasury 0/750 blocked (the deed is out of reach 40 turns)",
+            "research.study u50 standing 1/1 funded",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 4,
+          "rows": [
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "the deed is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 750
+              },
+              "domain": "economy",
+              "id": "market.deed",
+              "shortfall": {
+                "treasury": 750
+              },
+              "status": "blocked",
+              "utility": 40
+            },
+            {
+              "claim": {
+                "standing": 1
+              },
+              "cost": {
+                "standing": 1
+              },
+              "domain": "research",
+              "id": "research.study",
+              "status": "funded",
+              "utility": 50
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1000,
+          "extra_regiments": 0,
+          "holdings": 7,
+          "need": 24,
+          "share_mille": 225,
+          "stage": "far",
+          "start_mille": 500,
+          "war_press": 0
+        }
+      },
+      "leader": "Gustavus Adolphus",
+      "name": "Sweden",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 117,
+      "pressure": "far from the bar",
+      "pressure_need": 24,
+      "pressure_regiments": 0,
+      "pressure_stage": "far",
+      "profile": "normal",
+      "progress": 0.225806451612903,
+      "provinces_new": 2,
+      "provinces_old": 7,
+      "provinces_total": 9,
+      "rank": 4,
+      "regiments": 5,
+      "reserve": 500,
+      "ships": 1,
+      "stock": 60,
+      "strength": 22,
+      "techs": 29,
+      "treasury": 489,
+      "wars": [],
+      "warships": 1,
+      "workers": 10
+    },
+    {
+      "agenda": "Backstabber",
+      "alive": false,
+      "alliances": 0,
+      "civilians": 0,
+      "court_kind": "subject",
+      "faction": 3,
+      "goal": "earn",
+      "headline": "held station, no orders",
+      "holds": 0,
+      "intent": "earning",
+      "larder": {
+        "army": 0,
+        "navy": 0,
+        "pool": 10,
+        "short": 10,
+        "store": 0,
+        "strikers": 10,
+        "wanted": 10,
+        "wards": 0
+      },
+      "last": {
+        "actions": {},
+        "claims": [
+          "reserve.muster u90 fabric 1/1 funded",
+          "reserve.navy u88 fabric 1/1, lumber 1/1 funded"
+        ],
+        "events": [],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 6,
+          "funded": 3,
+          "lines": [
+            "navy.build u90 treasury 0/5500 blocked (the yard is out of reach 40 turns)",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 deferred (expedition.explorer (civilian 0/1))",
+            "expedition.explorer u60 civilian 0/1 blocked (no Explorer free)",
+            "expedition.hull u60 hull 0/1 blocked (no harbour)",
+            "muster.line u70 treasury 0/2400, regiment 0/1, labour 0/1, fabric 0/1 blocked (muster out of reach 40 turns)",
+            "market.deed u40 treasury 0/750 blocked (the deed is out of reach 40 turns)",
+            "research.study u45 treasury 0/50 blocked (purse under half the cash floor)",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 4,
+          "rows": [
+            {
+              "blocked": "the yard is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 5500
+              },
+              "domain": "naval",
+              "id": "navy.build",
+              "shortfall": {
+                "treasury": 5500
+              },
+              "status": "blocked",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "expedition.explorer (civilian 0/1)",
+              "children": [
+                {
+                  "blocked": "no Explorer free",
+                  "claim": {},
+                  "cost": {
+                    "civilian": 1
+                  },
+                  "domain": "civilian",
+                  "id": "expedition.explorer",
+                  "shortfall": {
+                    "civilian": 1
+                  },
+                  "status": "blocked",
+                  "utility": 60
+                },
+                {
+                  "blocked": "no harbour",
+                  "claim": {},
+                  "cost": {
+                    "hull": 1
+                  },
+                  "domain": "naval",
+                  "id": "expedition.hull",
+                  "shortfall": {
+                    "hull": 1
+                  },
+                  "status": "blocked",
+                  "utility": 60
+                }
+              ],
+              "claim": {},
+              "cost": {},
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "blocked": "muster out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "status": "blocked",
+              "utility": 70
+            },
+            {
+              "blocked": "the deed is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 750
+              },
+              "domain": "economy",
+              "id": "market.deed",
+              "shortfall": {
+                "treasury": 750
+              },
+              "status": "blocked",
+              "utility": 40
+            },
+            {
+              "blocked": "purse under half the cash floor",
+              "claim": {},
+              "cost": {
+                "treasury": 50
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 50
+              },
+              "status": "blocked",
+              "utility": 45
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1000,
+          "extra_regiments": 0,
+          "holdings": 0,
+          "need": 31,
+          "share_mille": 0,
+          "stage": "far",
+          "start_mille": 500,
+          "war_press": 0
+        }
+      },
+      "leader": "Henry the Navigator",
+      "name": "Portugal",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 0,
+      "pressure": "far from the bar",
+      "pressure_need": 31,
+      "pressure_regiments": 0,
+      "pressure_stage": "far",
+      "profile": "normal",
+      "progress": 0.0,
+      "provinces_new": 0,
+      "provinces_old": 0,
+      "provinces_total": 0,
+      "rank": 5,
+      "regiments": 0,
+      "reserve": 5500,
+      "ships": 0,
+      "stock": 2,
+      "strength": 0,
+      "techs": 7,
+      "treasury": 35,
+      "wars": [],
+      "warships": 0,
+      "workers": 10
+    },
+    {
+      "agenda": "Tech Thief",
+      "alive": false,
+      "alliances": 0,
+      "civilians": 0,
+      "court_kind": "subject",
+      "faction": 4,
+      "goal": "earn",
+      "headline": "held station, no orders",
+      "holds": 0,
+      "intent": "earning",
+      "larder": {
+        "army": 0,
+        "navy": 0,
+        "pool": 7,
+        "short": 7,
+        "store": 0,
+        "strikers": 7,
+        "wanted": 7,
+        "wards": 0
+      },
+      "last": {
+        "actions": {},
+        "claims": [
+          "reserve.muster u90 fabric 1/1 funded",
+          "reserve.navy u88 fabric 1/1, lumber 1/1 funded"
+        ],
+        "events": [],
+        "goal": "earn",
+        "objectives": {
+          "blocked": 6,
+          "funded": 3,
+          "lines": [
+            "navy.build u90 treasury 0/5500 blocked (the yard is out of reach 40 turns)",
+            "economy.production u55 labour 1/1 funded",
+            "colonise.new_world u50 deferred (expedition.explorer (civilian 0/1))",
+            "expedition.explorer u60 civilian 0/1 blocked (no Explorer free)",
+            "expedition.hull u60 hull 0/1 blocked (no harbour)",
+            "muster.line u70 treasury 0/2400, regiment 0/1, labour 0/1, fabric 0/1 blocked (muster out of reach 40 turns)",
+            "market.deed u40 treasury 0/750 blocked (the deed is out of reach 40 turns)",
+            "research.study u45 treasury 0/50 blocked (purse under half the cash floor)",
+            "defend.seat u25 funded",
+            "war.declare u0 orders 1/1 funded"
+          ],
+          "ranked": 4,
+          "rows": [
+            {
+              "blocked": "the yard is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 5500
+              },
+              "domain": "naval",
+              "id": "navy.build",
+              "shortfall": {
+                "treasury": 5500
+              },
+              "status": "blocked",
+              "utility": 90
+            },
+            {
+              "claim": {
+                "labour": 1
+              },
+              "cost": {
+                "labour": 1
+              },
+              "domain": "economy",
+              "id": "economy.production",
+              "status": "funded",
+              "utility": 55
+            },
+            {
+              "blocked": "expedition.explorer (civilian 0/1)",
+              "children": [
+                {
+                  "blocked": "no Explorer free",
+                  "claim": {},
+                  "cost": {
+                    "civilian": 1
+                  },
+                  "domain": "civilian",
+                  "id": "expedition.explorer",
+                  "shortfall": {
+                    "civilian": 1
+                  },
+                  "status": "blocked",
+                  "utility": 60
+                },
+                {
+                  "blocked": "no harbour",
+                  "claim": {},
+                  "cost": {
+                    "hull": 1
+                  },
+                  "domain": "naval",
+                  "id": "expedition.hull",
+                  "shortfall": {
+                    "hull": 1
+                  },
+                  "status": "blocked",
+                  "utility": 60
+                }
+              ],
+              "claim": {},
+              "cost": {},
+              "domain": "expansion",
+              "id": "colonise.new_world",
+              "status": "deferred",
+              "utility": 50
+            },
+            {
+              "blocked": "muster out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "domain": "military",
+              "id": "muster.line",
+              "shortfall": {
+                "fabric": 1,
+                "labour": 1,
+                "regiment": 1,
+                "treasury": 2400
+              },
+              "status": "blocked",
+              "utility": 70
+            },
+            {
+              "blocked": "the deed is out of reach 40 turns",
+              "claim": {},
+              "cost": {
+                "treasury": 750
+              },
+              "domain": "economy",
+              "id": "market.deed",
+              "shortfall": {
+                "treasury": 750
+              },
+              "status": "blocked",
+              "utility": 40
+            },
+            {
+              "blocked": "purse under half the cash floor",
+              "claim": {},
+              "cost": {
+                "treasury": 50
+              },
+              "domain": "research",
+              "id": "research.study",
+              "shortfall": {
+                "treasury": 50
+              },
+              "status": "blocked",
+              "utility": 45
+            },
+            {
+              "claim": {},
+              "cost": {},
+              "domain": "military",
+              "id": "defend.seat",
+              "status": "funded",
+              "utility": 25
+            },
+            {
+              "claim": {
+                "orders": 1
+              },
+              "cost": {
+                "orders": 1
+              },
+              "domain": "diplomacy",
+              "id": "war.declare",
+              "status": "funded",
+              "utility": 0
+            }
+          ]
+        },
+        "phase": "peace",
+        "pressure": {
+          "bar": 31,
+          "boost_mille": 1000,
+          "extra_regiments": 0,
+          "holdings": 0,
+          "need": 31,
+          "share_mille": 0,
+          "stage": "far",
+          "start_mille": 500,
+          "war_press": 0
+        }
+      },
+      "leader": "Michiel de Ruyter",
+      "name": "United Provinces",
+      "phase": "peace",
+      "plans": true,
+      "posture": "at peace",
+      "power": 0,
+      "pressure": "far from the bar",
+      "pressure_need": 31,
+      "pressure_regiments": 0,
+      "pressure_stage": "far",
+      "profile": "normal",
+      "progress": 0.0,
+      "provinces_new": 0,
+      "provinces_old": 0,
+      "provinces_total": 0,
+      "rank": 6,
+      "regiments": 0,
+      "reserve": 5500,
+      "ships": 0,
+      "stock": 0,
+      "strength": 0,
+      "techs": 3,
+      "treasury": 118,
+      "wars": [],
+      "warships": 0,
+      "workers": 7
+    }
+  ],
+  "run": 0,
+  "seed": 1500,
+  "turn": 201,
+  "winner": -1,
+  "year": 1800
+}

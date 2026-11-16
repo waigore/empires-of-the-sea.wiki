@@ -119,6 +119,20 @@ Tribe stay open. The soft priority weight vector and the
 treasury-recovery reweighting stay seed; see
 [phase planner architecture](phase-planner-architecture) § Playable slice.
 
+**Current product — the deed partner (DR-20261116-17).** A court warms one Minor
+and no more. `AiMerchantWork.deed_seller` names the court's **cheapest** priced
+deed across every region it has charted (no war, no boycott, no signed deed),
+once per court per turn, and the land-envoy nudge prices an overture to that
+Minor alone: warmth is the same scale that bars a declaration, so warming every
+charted Minor closed the conquest path outright (#724 round 3) and the owner's
+call on #840 is one targeted partner per court. While the court holds the tech,
+has a named seller, holds no embassy with it and the chain has a legal rung, the
+chain takes the court's **one** diplomacy order ahead of a **Minor or Tribe**
+war (`AiDiplomacyPlanner._opens_deed_chain`) — a Great Power front is never
+deferred, and the chain's own embassy ends the preference. The turn trace names
+the court's `deed_seller`, the observer row prints its `deeds`, and the market
+reading counts `frr_fills`, so the deed gate is read off the run.
+
 **Current product — victory pressure (DR-20261114-04).** A court that can see the
 bar presses for it. `AiVictoryPressure` reads the court's Old World holdings
 against the bar that crown must clear (`VictoryRules.threshold_for`, so the human
@@ -139,7 +153,7 @@ reading rides the turn trace and the observer card (`pressing` beside the
 standing). No rule moves: the muster still spends through `ArmyTraining` at the
 published price, and the extra target is the registry's own knob.
 
-Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. **The door the court walked up to is taken first** ([DR-20261114-05](dr-20261114-05)): a chain with a charted Tribe is only as open as its next stage, so the study that stage needs (`DiplomacyCatalog.tech_needed` — Diplomatic Expertise for a Minor/Tribe embassy) is moved to the front of the candidate list from the turn the chain opens, and the rest of the ranking is untouched. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. The preset steps down to what the purse carries above the reserve, and when the reserve cannot fund the cheapest preset the first slot keeps one **standing study** at Low above half the court's cash floor, so a war-time court still learns ([DR-20261113-24](dr-20261113-24)). Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
+Research planner picks tech slots using personality research weights and economy/military needs. A rival fills every empty `ResearchState` slot after its economy resolves: candidates score `10 × weight(domain(category)) + research weight + need_weight × shortfall + war_bonus` (military/naval only, at war), where shortfall is the stock deficit on the commodities the tech caps (capped at 10); higher score wins, then earlier era, then tech id. **The door the court walked up to is taken first** ([DR-20261114-05](dr-20261114-05)): a chain with a charted Tribe is only as open as its next stage, so the study that stage needs (`DiplomacyCatalog.tech_needed` — Diplomatic Expertise for a Minor/Tribe embassy) is moved to the front of the candidate list from the turn the chain opens, and the rest of the ranking is untouched. `research.funding_index` sets the base preset, shifted by the court's research weight; dead caps are skipped, and the shared `ResearchTurn` charges the rival's own treasury. The preset steps down to what the purse carries above the reserve, and when the reserve cannot fund the cheapest preset the first slot keeps one **standing study** at Low above half the court's cash floor, so a war-time court still learns ([DR-20261113-24](dr-20261113-24)). **The deed door is buyer-gated** ([DR-20261116-17](dr-20261116-17)): a court that does not hold Merchant Companies and has a charted Minor or Tribe offering a deed at the published price studies that tech as a **door** — after the navy and Tribe doors, which keep their precedence — so the Merchant the chain serves is hired instead of the study sitting unchosen forever. A court with nothing to buy spends no slot on it. Discovery techs stay gated until rivals have a reveal source they do not yet have. See [DR-20261109-20](dr-20261109-20).
 
 **Land reinforcement (Empires of the Sea).** Rival Great Powers keep their order
 of battle alive from their own ledgers. At the open of each end-of-turn land
