@@ -66,9 +66,21 @@ war on a Minor Nation or a Tribe is colonial business and stays open, a court at
 one front keeps its published stance, and no footing ever *offers* peace. The footing and the readings
 behind it (`great_power_wars`, `overstretch_fronts`) ride the diplomacy turn
 trace, and the [full-AI observer](ai-architecture) prints `at war` /
-`overstretched` / `at peace` per crown. The soft priority weight vector, the
-treasury-recovery reweighting and the rest of the domain dispatch stay seed. See
-[DR-20261113-15](dr-20261113-15), [DR-20261114-11](dr-20261114-11).
+`overstretched` / `at peace` per crown.
+
+**Treasury recovery reweights the rank (DR-20261116-09).** The money goal is a
+second per-mille vector over the same domains (`AiPosture.goal_mille`), read
+beside the footing: a court on **`earn`** leads with the domains that raise coin
+(`economy`, `expansion` — `posture.earn_income`, 1200) and lets the studies and
+crews it can defer fall behind them (`research`, `civilian` —
+`posture.earn_defer`, 800), while the army, the fleet and the court keep their
+weights and no domain is zeroed. The two readings multiply, so a court at war
+that cannot pay reads the footing's damped voyage *times* the goal's income lead
+— still dearer than never sailing, which is the published rule that a court on
+`earn` may open a Passage voyage even on a war footing (DR-20261113-22). The
+rest of the domain dispatch stays seed. See
+[DR-20261113-15](dr-20261113-15), [DR-20261114-11](dr-20261114-11),
+[DR-20261116-09](dr-20261116-09).
 
 **Victory pressure (DR-20261114-04).** The third reading of the same family: a
 court within `victory.pressure_start` per-mille of the bar it must clear arms up

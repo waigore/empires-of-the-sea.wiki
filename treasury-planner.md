@@ -29,6 +29,13 @@ Hiring and new wars are not deferred by the goal: a peaceful court that cannot h
 merchants and builders loses the deeds and works that pay it, and the proxy measured that
 freeze at 882 against 3,135 (DR-20261113-22).
 
+The goal also **reweights the rank** the court funds its aims by (DR-20261116-09): on
+`earn` the domains that raise coin — extraction works, sales, the Passage voyage — lead
+(`posture.earn_income`, 1200) and the studies and crews it can defer fall behind them
+(`posture.earn_defer`, 800), while the army, the fleet and the court keep their weights. A
+scaled aim is never dropped: the posture floor still applies, and every order the court does
+issue passes the same rules.
+
 ## Architecture / implementation
 
 **Core loop:**

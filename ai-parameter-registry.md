@@ -26,11 +26,18 @@ Lookup at runtime: profile override → registry default. Invalid keys/values re
 | Key | Category | Bounds | Default | Reads |
 |-----|----------|--------|---------|-------|
 | `phase.overstretch_fronts` | phase | 1–6 | 2 | Great Power wars at which a court is **overstretched** (`AiPhasePlanner`) |
+| `posture.war_boost` | posture | 500–3000 | 1500 | per-mille on the military and naval aims on a war footing (`AiPosture`) |
+| `posture.war_expansion` | posture | 100–1500 | 600 | per-mille on the expansion aims at one front |
+| `posture.fronts_expansion` | posture | 100–1500 | 400 | per-mille on the expansion aims when overstretched |
+| `posture.weight_step` | posture | 0–500 | 150 | per-mille per step of the leader's domain weight away from 2 |
+| `posture.floor` | posture | 100–1000 | 200 | the floor no domain is scaled below |
+| `posture.earn_income` | posture | 1000–2000 | 1200 | per-mille on the domains that raise coin (`economy`, `expansion`) while the court is on `earn` |
+| `posture.earn_defer` | posture | 100–1000 | 800 | per-mille on the domains it can defer (`research`, `civilian`) while it is on `earn` |
 
-The posture group lives in its own module (`AiParameterPhase`) so the registry
+The posture group lives in its own module (`AiParameterPosture`) so the registry
 stays under the architecture size cap. See
 [phase planner architecture](phase-planner-architecture) § Playable slice and
-[DR-20261113-15](dr-20261113-15).
+[DR-20261113-15](dr-20261113-15), [DR-20261116-09](dr-20261116-09).
 
 ## Victory pressure (current product)
 
