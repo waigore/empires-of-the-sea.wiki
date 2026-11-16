@@ -162,6 +162,13 @@ it. The war chest is only kept once the purse already holds the cheapest line's
 own price: a poorer court keeps its ordinary cash floor and grows — research and
 works first — instead of freezing every spend behind a muster it cannot reach.
 
+*The harvest the muster plans with ([DR-20261116-14](dr-20261116-14)).* The growth gate
+reads the **harvest**, not the pantry: a court whose own ration harvest cannot
+carry one more ration arms no further while its Builders lead the ration
+estates (the provision premium), so the army it desires is provisioned before
+it is raised; the muster trace names the gate (`the harvest cannot carry one
+more ration`), and no reading keeps the published store gate.
+
 *The slot and the hand ([DR-20261116-10](dr-20261116-10)).* While a line is due
 the seat guard claims **no** per-turn regiment slot — the muster's regiment *is*
 the Home Army — so the muster's own claim prices the seat's garrison and the
