@@ -28,6 +28,17 @@ The stockpile is an **in-game abstraction** of a nation’s **strategic resource
 
 For UI preview of upcoming stockpile changes in the production panel, the same four-phase order above is used by a dry-run projection API; preview must not use allocation-only recipe arithmetic.
 
+**Current product — the one press (DR-20261116-08).** A crown sets its runs on
+the PRODUCTION tab's per-row steppers, each capped by the allowance the rules
+report from the post-Consumption store and idle labour. The tab carries one
+press under its MANUFACTURED heading: **Queue all ready (n)** sets **one run on
+every ready row**, in the page's own order, each capped by the allowance the
+rows before it leave — a row at its ceiling, or one whose hand or town's works
+is missing, is skipped rather than offered. It arms on the first tap and files
+on the second, is filed as one order, and prints one receipt. One run per row,
+never a fill to the ceiling: the press cannot spend the labour or the inputs the
+crown meant to keep.
+
 ### Capacity
 By design, the central stockpile is **permanently unbounded**: no per-commodity cap, no aggregate cap, and no ruleset-defined storage limits. Only per-turn **cargo** limits apply to **overseas delivery** (throughput), not to how much can be held once delivered (auto-transport _(CT program spec; out of wiki scope)_). This matches the strategic-abstraction model above: there is no warehouse simulation to cap the aggregate.
 
