@@ -19,7 +19,7 @@ Decides how Full AI **recruits and replaces civilians** (Explorer, Builder, Engi
 
 **Archetype weights (live, [DR-20261117-04](dr-20261117-04)):** each leader's archetype carries a relative weight per civilian type — missing reads the published order (1); a type weighted **3** is the court's own crew, **one more** than the region's own work asks. Defaults follow the archetypes: the explorer and navigator courts keep an extra Explorer, the fortifier and defender an extra Engineer, the industrial trader an extra Builder, the merchant an extra Merchant (only while a deed door is open — a merchant with nowhere to walk is no appetite), the tactician an extra Spy. Once its first Builder and Engineer stand, a court takes its own crew **ahead of** the published queue; before that it musters exactly as published. A weight of 2 names a lean the court does not hire for. The taste never prices, gates or pays anything the published order would not: the footing still shuts the expansion crews at war, and the turn trace names the crew it raised (`Spain musters an Explorer.`, and `(the court's taste)` when the archetype asked).
 
-Deferred seed item (does not block core): fine-grained per-tile previews of what a crew would do next.
+Deferred seed item (partly live): fine-grained per-tile previews of what a crew would do next. The estates ledger prices its raise from the Extraction formula ([DR-20261117-03](dr-20261117-03), #866), and the walls, hospitals and transport orders name the level they buy ([DR-20261117-05](dr-20261117-05)); what a *court's crew* would do next — the planner's own pick, on the chart — remains the seed.
 
 ## Related
 
