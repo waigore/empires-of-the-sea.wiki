@@ -1,7 +1,7 @@
 # Evidence — issue #894
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/894
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/915
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/915 (merged: the muster and the voyage crew), https://github.com/waigore/empires-of-the-sea/pull/925 (the hire margin)
 - Platform(s) exercised: headless full-AI observer (`tools/ai_vs_ai.gd --ai=full`, seed 1500, Standard), headless per-turn probe of the rival roster and court chart, ai-bench (`hills eval . -H ai-bench`), unit suites, e2e smoke
 
 ## Expected
@@ -76,16 +76,25 @@ on (the opening's 15 is crossed at t3, well inside the t50 box):
 
 ### The hire margin versus the food bid (acceptance 3)
 
-Not reproduced on the base, so not changed here. Over a 40-turn probe no planned
-hire was lost to the market (`wanted` always equalled `hired`), and Portugal kept
-two Builders and rehired Explorers normally. The clause stays open on the issue
-with this reading.
+The campaign probe did not lose a planned hire on seed 1500 in 40 turns
+(`wanted` always equalled `hired`, and Portugal kept two Builders), but the
+arithmetic was open: the bids could spend the cash the hire needs. A court at
+its cash floor bids its purse — and in lock-recovery its whole treasury on food
+— so the 1,000 a replacement Builder costs was never banked (PR #925).
+
+```text
+plan(treasury 1200, margin 0)     -> 3 bids       (the margin is spent)
+plan(treasury 1200, margin 1000)  -> 0 bids       (the crew's price is held back)
+plan(treasury 250, food_short 6, margin 0)    -> grain x5   (lock-recovery bids the purse)
+plan(treasury 250, food_short 6, margin 100)  -> grain x3   (only what the margin leaves)
+```
 
 ### ai-bench
 
 `reports/ai-bench/latest.json` (signed, bound to the PR's AI surface):
-**score 2068.00** vs baseline 1904.52, provinces 20 vs 17, funded_pct 70.57
-(floor 58.00). A first cut that stood the voyage down instead scored 1574.65
+**score 2057.00** vs baseline 1904.52, provinces 20 vs 17, funded_pct 88.66
+(floor 58.00) on the #925 surface; the #915 surface scored 2068.00 with
+funded_pct 70.57. A first cut that stood the voyage down instead scored 1574.65
 (provinces 11) — the reason the lever is the hire order, not the sailing order.
 
 ### Tests
@@ -95,6 +104,8 @@ with this reading.
 - `test_a_court_takes_the_voyage_crew_before_the_estate_queue` — the reading
   holds with one Explorer and unsurveyed hills, clears with two, and the hire
   order takes the Explorer ahead of the Builder the estate queue wants.
+- `test_the_hire_margin_survives_the_food_bid` — the bids leave the next crew's
+  price in the purse, in both the ordinary and the lock-recovery market.
 - Impacted suites green locally (2336 tests across `test_ai_rules`,
   `test_ai_observer`, `test_civilian_turn_rules`, `test_battle_rules`,
   `test_generated_world_rules`, `test_map_view_rules`,
@@ -110,7 +121,8 @@ with this reading.
 - [x] **A landed expedition's ground is charted for its own court the same
   turn** — verified on the base (`note_landing`, `is_province_known` true on the
   landing turn).
-- [ ] **A court at its cash floor with unbuilt affordable levels and no Builder
-  can rehire one** — not reproduced on the base; left open.
+- [x] **A court at its cash floor with unbuilt affordable levels and no Builder
+  can rehire one** — the bids keep the next crew's price back, in the ordinary
+  purse and in lock-recovery (PR #925, `test_the_hire_margin_survives_the_food_bid`).
 - [x] **On seed 1500, Sweden's ration harvest crosses the opening's 15 by t50**
   — crosses at t3.
