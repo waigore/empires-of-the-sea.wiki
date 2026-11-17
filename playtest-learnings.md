@@ -31,6 +31,5 @@ Under `playtests/`: treasury and market (`treasury`, `college_debt`,
 ## Coverage gaps / next targets
 
 - Observer: the feed's window is a row budget (DR-17-12).
-- The shipyard's one press names a count, not a sum (19,500 of 20,000 at the opening).
 - Simulator and plate read at handset size ([DR-20261117-14](dr-20261117-14)).
 - The sandbox's Seed dial is inert unless initiative ties on horse or medals.
