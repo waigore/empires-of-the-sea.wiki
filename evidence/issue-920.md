@@ -5,8 +5,8 @@
 - Platform(s) exercised: asset pipeline (`tools/art/app_icon.py`) + headless
   Godot asset suite; the same PNGs feed the macOS dock icon and the Android
   launcher / adaptive layers
-- Status: **ready for review** — code and assets are on the PR; this page
-  flips to `resolved` semantics when #923 merges.
+- Status: **ready for review** — #923 merged into `main` on 2026-11-17; proof is
+  the merged assets.
 
 ## Expected (from the issue)
 
