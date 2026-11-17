@@ -3,8 +3,8 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/887
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/895 (merged — wired the
   mark and the launcher layers) · https://github.com/waigore/empires-of-the-sea/pull/911
-  (the painted carrack that replaced the flat mark)
-- Platform(s) exercised: Linux desktop (Godot 4.7.2 SVG/image import and the app
+  (the painted carrack that replaced the flat mark — **merged**)
+- Platform(s) exercised: Linux desktop (Godot 4.7.2 image import and the app
   icon pipeline). **No physical Android device or display server was available
   to this run**, so the launcher layers were verified as rendered assets and
   against the safe-zone geometry, not on a device.
