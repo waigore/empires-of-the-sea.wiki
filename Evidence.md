@@ -72,3 +72,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #887 | ready for review — the painted carrack replaces the flat first-pass mark (PR #911 merged; the wiring landed in #895) | [evidence/issue-887](evidence/issue-887) |
 | #894 | resolved — the muster holds only the crew the voyage boards, the second Explorer is hired ahead of the estate queue (PR #915), and the market keeps the next crew's price back from its bids (PR #925); bench 2057.00 vs 1904.52; the landing-chart and t50-harvest boxes were already met on the base | [evidence/issue-894](evidence/issue-894) |
 | #920 | ready for review — transparent app/launcher icons merged (PR #923); the adaptive background plate stays by platform rule | [evidence/issue-920](evidence/issue-920) |
+| #919 | in progress — Old World capitals open at Wood and a Great Power's fort study lifts its own once (PR #926) | [evidence/issue-919](evidence/issue-919) |

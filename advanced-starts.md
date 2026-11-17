@@ -20,7 +20,9 @@ regiment totals, cargo hulls and court overtures; reveals the human court's New
 World chart; grows up to six contiguous Tribe provinces per Great Power in
 rotation (a Tribe keeps at least one province and its capital; on a crowded New
 World some crowns hold fewer); and raises prospecting,
-level-1 estates with roads, and the Minor Nation deeds of the tier. Rival fog
+level-1 estates with roads, and the Minor Nation deeds of the tier. Every Old
+World capital opens behind a Wood wall on either preset — the free Great Power
+fort step is a research unlock's moment, never an inherited tech ([siege-mechanics](siege-mechanics) § Fort Levels — Starting walls). Rival fog
 exploration is live (DR-20261110-21): the inherited New World chart is the
 human court's alone — every rival still starts from the standard baseline and
 must sail and survey for itself.

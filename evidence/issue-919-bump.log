@@ -1,0 +1,7 @@
+start: turn 1  capital Madrid  fort 1  Wood fort · 1 emplaced gun
+assign mine_engineering -> Mine Engineering enters the scholars' study.
+progress 1500 / 1800 (funding medium, 300 rp this turn)
+after turn 2: researched=true  fort 2  Stone fort · 2 emplaced guns
+siege takes the last gun: fort 0
+after turn 3: fort 0  No fort
+rival England capital London fort 1

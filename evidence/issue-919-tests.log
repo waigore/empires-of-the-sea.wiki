@@ -1,0 +1,10 @@
+                  Test Results                  
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+│     9 │      9 │      0 │       0 │    0.10s │
+└───────┴────────┴────────┴─────────┴──────────┘
+Run artifacts: 
+/Users/waigore/Documents/GitHub/eots_all/1/.gd-tools/artifacts/e8b8f3c9d8bc45de9
+7d949fcc8854374/artifacts.json
+[OK] All 9 test(s) passed.
