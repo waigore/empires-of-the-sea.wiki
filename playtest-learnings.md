@@ -7,28 +7,31 @@
 - **State is not screen:** read the dossier, not the yard.
 - **A number from nowhere is a rule unmet:** name the wait.
 - **A purse in debt is not empty:** print the balance.
-- **A receipt that does not multiply names its rate; an ask can lag a turn.**
+- **A receipt that does not multiply names its rate.**
 - **A boycott is a bar, not a price:** name the barred deal.
 - **The herald's ladder is not the rule:** "Friendly" is 80, the gate 51.
 - **Answering a consent ends the turn:** re-read the calendar.
 - **Every ending is a turn:** each files a sheet.
-- **A struck record names no one:** drop a fallen crown's dealings after its sheet.
+- **A struck record names no one:** drop a fallen crown's dealings.
 - **An observer has no plate:** a fight the trace omits is unseen.
-- **Count the record against the feed:** 41 rows resolved, 12 printed.
-- **Height is a target too:** 651 pixels of plate in a 360-point handset.
-- Hover hints vanish on touch; a tap needs a toast.
-- **A tech no start reaches is seated:** Banking's floor needs unlocking.
-- **A merge re-seats the troops:** a struck-off command leaves its pointer behind.
+- **Count the record against the feed:** 41 resolved, 12 printed.
+- Hover hints vanish on touch: a tap needs a toast.
+- **A pick that names no ground is advice for a tile you cannot find:** name it.
+- **A sheet over a list of refusals says nothing:** say the wait.
 
 ## Harness inventory
 
-- treasury, receipts, batch — `playtest_treasury`, `playtest_college_debt`, `playtest_market_receipt`, `playtest_market_batch`
-- train, port, seat, save, wall — `playtest_field_train`, `playtest_naval*`, `playtest_capital_move`, `playtest_persistence*`, `playtest_siege`
-- colony, terms, boycott — `playtest_colony`, `playtest_trade_terms`, `playtest_boycott_block`
-- observer, expedition, endings — `tools/ai_vs_ai.gd`, `playtest_observer_siege`, `playtest_observer_feed`, `playtest_overseas_invasion`, `playtest_campaign_end`, `playtest_defeat`
-- split, combine, troops — `playtest_fleet_split_combine`
+Under `playtests/`:
+
+- treasury, receipts, batch — `treasury`, `college_debt`, `market_receipt`, `market_batch`
+- train, port, seat, save, wall — `field_train`, `naval*`, `capital_move`, `persistence*`, `siege`
+- colony, terms, boycott — `colony`, `trade_terms`, `boycott_block`
+- observer, expedition, endings — `tools/ai_vs_ai.gd`, `observer_siege`, `observer_feed`, `overseas_invasion`, `campaign_end`, `defeat`
+- split, combine, troops — `fleet_split_combine`
+- crews, estates, marches — `civilian_pick`
 
 ## Coverage gaps / next targets
 
 - Observer gaps: no province sheet, and the feed keeps two turns.
 - A boycott's terms sit with the issuer; a debt past a turn's income.
+- Next: one press that follows the pick (`ESTATES` for an estate, the province door for a road).

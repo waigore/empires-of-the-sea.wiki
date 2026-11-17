@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-17 — The court's pick: the ground a waiting crew was never told about
+
+- **Rules:** [civilian-units](civilian-units) § Work Order Summary; [civilian-build-planner](civilian-build-planner) § Deferred seed item; DR-20261117-06/-07
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` timed out at 420 s (this map is one it cannot drive), so headless: a probe over both crowns at turn 1 and the turn-100 advanced start, then `playtests/playtest_civilian_pick.gd` (new; England, seed 1500, turn 100).
+- **Found:** (1) every work pick named a tile the crew was not standing on — 12 of 12 at turn 100, 2 of 2 at turn 1, both crowns — and the line named no ground at all, while the sheet's own button of the same verb presses the crew's own tile: refused for a Builder ("Improvements need a tile with a resource"), a different road for an Engineer. (2) four of sixteen idle crews (Explorers at the capital, every start) had no pick and no legal order, and the sheet still said "Idle — choose an order below." over a list where every row was refused. Working as written: every pick's order is legal at the tile it names (no dead arrows in 4 marches), the chart rings that tile, and the estate the line names is raised from the estates ledger.
+- **Fixed:** PR #888 — the line names the place and coordinates when the work is not underfoot; a crew with no order it can take says so. Regressions in `test_ai_rules`, `test_panel_parts_rules`.
+- **Harness:** `playtests/playtest_civilian_pick.gd` (new; opt-in, in `docs/testing.md`).
+
 ## 2026-11-17 — The observer's feed: the turn a watcher never read
 
 - **Rules:** [Turn Trace Interpretation](turn-trace-interpretation) § Observer export; [AI architecture](ai-architecture) (the observatory panel reads the merged record)
