@@ -1,7 +1,7 @@
 # Evidence — issue #919
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/919
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/926
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/926 (merged as `eabd06a9`)
 - Platform(s) exercised: desktop (macOS, `tests/map_shot.gd` render of the
   capital dossier), headless turn-close probe on the real turn kernel, new unit
   suite, gd-tools impacted suites + patch coverage, `arch-lint`, `docs-lint`.
