@@ -66,7 +66,7 @@ In tactical/quick battle, damage to defenders on or behind the wall is reduced b
 
 Quick Battle resolves regiment counts, not placed figures, so the two positions above are derived from the defending side ([DR-20261110-11](dr-20261110-11)):
 
-- **Lanes:** infantry (`is_infantry`) man the wall; cavalry and artillery wait behind it. The split is read when the battle opens and reported with the battle record.
+- **Lanes:** infantry (`is_infantry`) man the wall; cavalry and artillery wait behind it. The split is read when the battle opens and reported with the battle record. A garrison has no wings: the two lanes are its whole line, while the besieging line is dealt into wings like any line in the open ([quick-battle](quick-battle) § Wings and collapse, DR-20261117-08).
 - **Ground:** the province's dominant land sets one contested lane's terrain — hills/mountains → `hill`, hardwood/scrub forest → `woods`, swamp → `marsh`, and `town` where a fort rings open ground (DR-20261110-27). Volleys and assaults are weaker into broken ground; an entrenchment is surer there. The province-level defender multiplier still applies on top (see [quick-battle](quick-battle) § Terrain).
 - **Reaching the wall:** only regiments with RNG ≥ 2 (firearms, bows, artillery) can strike it. A besieger with RNG 1 regiments only is turned aside entirely — no casualties, no gun loss — and must bring firearms or guns.
 - **The wall's reduction:** one blow is scaled by `1 − damage reduction` (0.75 / 0.55 / 0.40) before wall-lane casualties are drawn. This mirrors the auto-resolve casualty scaling; the battery is not sheltered.

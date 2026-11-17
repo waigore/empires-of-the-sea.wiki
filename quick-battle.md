@@ -16,23 +16,32 @@ Current implementation scope (owner-confirmed decisions):
 - Maximum 3 rounds.
 - 2-3 Command Points (CP) per side each round.
 - Initiative ordering uses the combat initiative formula.
-- Terrain is one contested lane, mapped from the province's ground
-  (HILL/WOODS/TOWN/MARSH); full multi-lane terrain is deferred.
+- Terrain is the ground the battle is fought over, mapped from the province's
+  (HILL/WOODS/TOWN/MARSH; § Terrain).
 - Effective strength aggregates each deployed regiment's `FPN + FPM`,
   chevrons and health (DR-20261110-24).
 - Regiment health and chevrons are tracked and shown on the plate
   (DR-20261110-19).
-- Multi-lane tactical deployment and full collapse model are deferred.
+- A line fighting in the open stands on three **wings** — left, centre and
+  right — and a wing that falls opens the flank beside it (§ Wings and
+  collapse, DR-20261117-08).
 
 ## Battlefield layout
 
-Quick Battle data model supports lanes/lines, but current deployment is intentionally simplified:
+Quick Battle resolves regiment counts, not placed figures, so the wings are
+**derived from the side's own line** when the battle opens:
 
-- Attacker groups: `CENTER + FRONT` only.
-- Defender groups: `CENTER + FRONT` only.
+- **The deal.** The deployed slice ([combat](combat) § The line and the
+  reserve) is dealt between three wings: the **horse** takes the flanks,
+  strongest first, alternating left then right, and the **foot and guns** hold
+  the centre. A crown that fields no horse has open flanks and no wing there.
+- **The reserve is dealt nowhere.** Regiments behind the deployment limit are
+  not on a wing, take no casualties and add no strength, exactly as published.
+- **Both sides** are dealt. In a **siege** the garrison is the exception: it
+  stands on a wall, not in the open, and keeps the wall/behind split of
+  [siege-mechanics](siege-mechanics) § Quick Battle lanes instead (§ Wings and
+  collapse).
 - Initial cohesion: 3 for both sides.
-
-Future expansion may enable `LEFT/RIGHT/RESERVE` and richer line management.
 
 ## Terrain
 
@@ -54,6 +63,31 @@ The battle is fought over one lane whose terrain is read when it opens
   (`town`) or 0.8 (`marsh`), and the defending side alone takes the bonus.
 - The province-level terrain defender multiplier in [combat](combat) still
   applies on top of these lane effects.
+
+## Wings and collapse (DR-20261117-08)
+
+A blow is never spread over a whole line: it falls on **one wing** of it.
+
+- **Aiming.** **Volley fire** falls on the **fullest** wing (the mass of the
+  enemy line); an **assault** or a **sortie** falls on the **thinnest** (the
+  point a charge breaks). Entrench, manoeuvre and fall back strike nobody and
+  name no wing. Ties fall left, then centre, then right.
+- **Casualties.** The blow breaks regiments on the aimed wing alone,
+  weakest-first within it, and never the reserve. A wing cannot bleed more than
+  it holds: what the blow does not reach is spared with the rest of the line.
+- **Break.** A wing that loses its **last regiment** has **broken**. The break
+  is named once, on the blow that did it.
+- **The turned flank.** The wing beside a broken one is taken in flank: a blow
+  into it is **×1.2** heavier, and **×1.35** when both its neighbours are
+  broken. A wing never refills from the reserve.
+- **The wall is not a wing.** A siege garrison keeps its wall/behind split
+  ([siege-mechanics](siege-mechanics) § Quick Battle lanes); only the besieging
+  line, standing in the open, is dealt into wings, so a garrison's fire falls
+  on one of them.
+- **Outcome.** Wings decide **where casualties land**, never who wins: the
+  outcome test still reads the surviving lines and their effective strength
+  (§ Outcome and integration). A side whose wings have all broken has already
+  lost its line, and says so through casualties.
 
 ## Emplaced fort artillery (virtual units)
 
@@ -105,6 +139,11 @@ side's caption. Types, counts and condition all come from the battle record the
 resolver produced (`attacker_health` / `defender_health` entries carry their
 regiment type); the plate names what was fielded and never recomputes an
 outcome ([combat](combat) § Strength).
+
+**The wings on the plate.** Three small chips stand over each line — left,
+centre, right — inked in the side's colour, dimmed when the wing is empty and
+struck through when it has broken, so a collapse is read at a glance while the
+despatch says it in words (§ Wings and collapse).
 
 
 ## Turn structure and actions
@@ -189,7 +228,8 @@ human does not command.
 
 ## Outcome and integration
 
-Current phase outcome does not use full lane-collapse rules. After up to 3 rounds:
+The outcome reads the surviving lines, not the wings (§ Wings and collapse).
+After up to 3 rounds:
 
 - If defender has no surviving units, winner is attacker and `provinceFlips = true`.
 - If attacker has no surviving units, winner is defender and `provinceFlips = false`.
@@ -208,11 +248,23 @@ The game then applies casualties and province ownership changes using the same w
 
 - Given one Quick Battle battle context with one attacker side and one defender side  
   When the System builds Quick Battle input  
-  Then the System places all attacker units in `CENTER/FRONT`, all defender units in `CENTER/FRONT`, and sets each created group cohesion to integer `3`.
+  Then the System deals each side's deployed slice into the wings `LEFT`, `CENTER` and `RIGHT` — horse on the flanks strongest first, foot and guns in the centre, reserves in none — and sets each side's cohesion to integer `3`.
 
 - Given Quick Battle input built in a province whose dominant ground is hills, forest, swamp, or open plains (with or without a fort)
-  When the System sets the contested lane's terrain
-  Then it reads `hill`, `woods`, `marsh` or `town`/`open` respectively, once when the battle opens, and both sides fight over that one lane; it does not place LEFT/RIGHT/RESERVE groups.
+  When the System sets the contested ground's terrain
+  Then it reads `hill`, `woods`, `marsh` or `town`/`open` respectively, once when the battle opens, and both sides fight over that one ground.
+
+- Given a side whose line holds horse and foot
+  When the System resolves a blow against it
+  Then the blow falls on one wing only — the fullest for a volley, the thinnest for an assault or a sortie — and every regiment on the other wings is untouched.
+
+- Given a wing that has lost its last regiment
+  When the battle's record is written
+  Then the wing is named broken once, and every later blow into a wing beside it is multiplied by `1.2` (`1.35` with both neighbours broken).
+
+- Given a siege Quick Battle (`fortLevel` ≥ 1)
+  When the System builds the garrison's input
+  Then the garrison holds no wings — its lanes are the wall and behind it — while the besieging line is dealt into wings like any line in the open.
 
 - Given a Quick Battle round with attacker cavalry share `A`, defender cavalry share `D`, attacker general medals `GA`, defender general medals `GD`, and config weights `W_cav`, `W_medal`  
   When the System determines acting order  
