@@ -27,8 +27,14 @@ crown that waits for orders carries the work this pass would give it next, in th
 crown's gold under its sheet's order status — `The court would raise the lumber
 camp — L2 pays 2 timber / turn (+1).` — priced by the ledger that sells the work,
 a march named the same way where no work is legal on its ground, and nothing
-ordered by the line ([DR-20261117-06](dr-20261117-06)). What remains of the seed
-is the map mark: the pick is read on the crew's sheet, not drawn on the chart.
+ordered by the line ([DR-20261117-06](dr-20261117-06)). **The pick is drawn on
+the chart too** ([DR-20261117-07](dr-20261117-07)): with the survey reading open,
+the ground each pick names wears a dashed gold ring with a plotted point at its
+centre, one ring per ground however many crews are picked onto it, and a pick off
+the crew's own tile draws a dotted step from the crew to that ground. Ground the
+crown has not charted, a crew at work and a crew this chart does not hold are
+never marked, and the mark orders nothing — it is the same reading the sheet
+prints, baked with the reading and never per frame. The seed is closed.
 
 ## Related
 
