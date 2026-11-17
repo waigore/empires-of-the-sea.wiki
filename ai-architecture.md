@@ -264,6 +264,14 @@ opens the observer's **province sheet** — the court that holds it, the ground,
 the town, the estates, the wall, the ward and the host standing there, each in
 the dossier's own words — and it is a reading only: the observatory has no seat,
 so no tap orders a march, a muster or a work ([DR-20261117-11](dr-20261117-11)).
+The dashboard's **order feed** prints every row of the newest whole turns,
+newest first, and scrolls — it never picks which orders a watcher may read. Its
+window is a **row budget**: whole turns back from the newest, capped at 120 rows
+with a two-turn floor, so a lean turn buys more history than a crowded one and a
+turn busier than the budget still prints whole; the caption names the span
+(`T12–T17`) and the rows held. The window takes a share of a tall screen and
+keeps its 128-point minimum on a landscape handset
+([DR-20261117-12](dr-20261117-12)).
 
 **Colonisation voyages (Empires of the Sea).** A rival with no civilian in the
 other region musters its colonist at its **own harbour** — the seat when the

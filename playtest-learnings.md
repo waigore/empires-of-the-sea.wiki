@@ -30,7 +30,8 @@ Under `playtests/`:
 
 ## Coverage gaps / next targets
 
-- Observer: no province sheet; the feed keeps two turns.
+- Observer: the feed's window is a row budget (DR-17-12); battle plates stay
+  the trace's.
 - A boycott's terms sit with the issuer; a debt past a turn's income.
 - Battle Simulator shares `QuickBattleCopy` and has no drive of its own.
 - Pick family closed ([DR-20261117-10](dr-20261117-10)); next: the simulator's
