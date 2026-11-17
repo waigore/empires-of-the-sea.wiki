@@ -67,3 +67,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #808 | resolved — the motion gate reads 24 on current main (#806 lifted the board; the #798 0-change signature is gone); the garments-wait gate candidate is measured-and-withdrawn here | [evidence/issue-808](evidence/issue-808) |
 | #841 | in progress — the deed path is open and measured (PR #846: deeds from t37, 20 first-right fills, England's t179 victory) | [evidence/issue-841](evidence/issue-841) |
 | #842 | in progress — 4 of 5 gates met on main after #841 (England wins t179; reinforce rows in 4 courts); the whole-workforce-strike gate is the purse-versus-larder call the issue asks the owner to make | [evidence/issue-842](evidence/issue-842) |
+| #886 | ready for review — the opening parchment can no longer outlive the opening (PR #889 merged) | [evidence/issue-886](evidence/issue-886) |
