@@ -1,0 +1,5 @@
+icon.png: mode RGBA 1024x1024 corner alphas=[0, 0, 0, 0] transparent_px=223119 centre_alpha=255
+assets/art/branding/launcher_main_192.png: mode RGBA 192x192 corner alphas=[0, 0, 0, 0] transparent_px=6031 centre_alpha=255
+assets/art/branding/launcher_foreground_432.png: mode RGBA 432x432 corner alphas=[0, 0, 0, 0] transparent_px=121922 centre_alpha=255
+assets/art/branding/launcher_background_432.png: mode RGBA 432x432 corner alphas=[255, 255, 255, 255] transparent_px=0 centre_alpha=255
+icon.png: opaque samples outside the 505 px medallion radius = 0 of 3867
