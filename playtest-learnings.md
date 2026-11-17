@@ -34,4 +34,7 @@ Under `playtests/`:
 
 - Observer gaps: no province sheet, and the feed keeps two turns.
 - A boycott's terms sit with the issuer; a debt past a turn's income.
-- Next: one press that follows the pick (`ESTATES` for an estate, the province door for a road).
+- The pick's door is live ([DR-20261117-09](dr-20261117-09)): a pick naming
+  ground away from the crew carries one `Follow` press to the estates ledger or
+  the province dossier. Next: a door for the railroad, whose pick names ground
+  no surface can press.

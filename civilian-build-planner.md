@@ -34,7 +34,14 @@ centre, one ring per ground however many crews are picked onto it, and a pick of
 the crew's own tile draws a dotted step from the crew to that ground. Ground the
 crown has not charted, a crew at work and a crew this chart does not hold are
 never marked, and the mark orders nothing — it is the same reading the sheet
-prints, baked with the reading and never per frame. The seed is closed.
+prints, baked with the reading and never per frame. **The pick carries the door
+that can press it** ([DR-20261117-09](dr-20261117-09)): a work pick naming
+ground away from the crew — an estate anywhere on crown land, a road ahead of
+the Engineer — prints one `Follow` press beside the gold line, which frames that
+ground on the chart it names and opens the surface that can press it (the
+estates ledger for an estate, the province dossier for a road). The press opens,
+it never orders; a pick underfoot, a march and every order the crew's own sheet
+presses carry no door. The seed is closed.
 
 ## Related
 
