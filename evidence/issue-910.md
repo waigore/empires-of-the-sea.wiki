@@ -39,13 +39,7 @@ cooldown.
 | `reinforce` rows | 3 courts muster inside the run (Spain, France, England) | pass |
 | muster legality identical on the human path | no rules file touched; every order still flows through the shared gates | pass |
 
-United Provinces' residue is the purse-versus-ladder class the issue reserves
-for the owner: its purse (36 ducats) is under the grain price, its five
-regiments eat before its workers, and the published rules offer no disband for
-regiments. The five AI-side levers were measured and rejected on
-[evidence/issue-842](evidence/842); the three owner candidates (cheaper
-Merchant, ration yield on a deed estate, larger Minor/Tribe food supply) are
-[#910's](https://github.com/waigore/empires-of-the-sea/issues/910) own list.
+The strike and winner readings above are **retired by [DR-20261118-10](dr-20261118-10)** (owner decision, 2026-11-18): the full-AI campaign is observation — its courts compete, some lose, and that is the game working. United Provinces' famine closes as expected play; **no published-number lever is taken**, and future AI changes are judged by the bench scorer only. The death-spiral bugs the PR fixes (courts starving while money existed because the margin zeroed the food bid) were real defects and stay fixed.
 
 ## Task 3 — the climb
 
