@@ -140,10 +140,19 @@ resolver produced (`attacker_health` / `defender_health` entries carry their
 regiment type); the plate names what was fielded and never recomputes an
 outcome ([combat](combat) § Strength).
 
-**The wings on the plate.** Three small chips stand over each line — left,
-centre, right — inked in the side's colour, dimmed when the wing is empty and
-struck through when it has broken, so a collapse is read at a glance while the
-despatch says it in words (§ Wings and collapse).
+**The wings on the plate.** Three chips stand over each line — left, centre,
+right — inked in the side's colour, dimmed when the wing is empty and struck
+through when it has broken, so a collapse is read at a glance while the despatch
+says it in words (§ Wings and collapse). The chips are drawn at a size the
+plate can carry: a tall plate keeps their published size, and a short one (a
+handset's) draws them up to half again as large, so three still read beside a
+line whose miniatures are already at their floor ([DR-20261117-14](dr-20261117-14)).
+
+**The plate fits the screen.** The plate is a soft overlay a court dismisses
+with one tap, so the screen it is handed outranks its own furniture: the painted
+field gives way on a short screen (never under a 96-point floor) rather than the
+Skip and Continue doors running past the bottom edge, and a tall screen keeps
+the published field unchanged ([DR-20261117-14](dr-20261117-14)).
 
 
 ## Turn structure and actions
