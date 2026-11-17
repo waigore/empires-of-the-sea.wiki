@@ -68,3 +68,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #841 | in progress — the deed path is open and measured (PR #846: deeds from t37, 20 first-right fills, England's t179 victory) | [evidence/issue-841](evidence/issue-841) |
 | #842 | in progress — 4 of 5 gates met on main after #841 (England wins t179; reinforce rows in 4 courts); the whole-workforce-strike gate is the purse-versus-larder call the issue asks the owner to make | [evidence/issue-842](evidence/issue-842) |
 | #886 | ready for review — the opening parchment can no longer outlive the opening (PR #889 merged) | [evidence/issue-886](evidence/issue-886) |
+| #878 | ready for review — the estate programme reinvests (PR #893: the H8 feedstock bootstrap, the works purse, the yard-chest re-route; bench **2124.60 vs 1904.52**); the t50 harvest crossing rides the prospecting/colony-chart follow-up | [evidence/issue-878](evidence/issue-878) |
