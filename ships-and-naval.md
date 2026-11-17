@@ -70,6 +70,8 @@ Tech unlocks per [tech-tree-naval](tech-tree-naval). Cargo holds determine trans
 
 Every `ship_type_id` that appears in any `shipUnlockIds` entry in the global tech catalog MUST have exactly one row in this table. `carrack` MUST NOT appear in `shipUnlockIds` (no unlocking tech).
 
+**Buildability ([tech-tree](tech-tree) § Ship buildability).** A hull is launchable when she has no unlocking tech, when that tech is in the court's `techUnlocked`, or when the court already flies — or has flown — her type: a hull once in the crown's own water may be replaced without her study, so a court that starts with a Sloop is never left with no fighting hull to lay by losing her (issue #484). The crown's yard and a rival's yard read one gate, so neither court can launch a hull the other cannot.
+
 **UI display labels:** Player-facing ship type names for lists use `shipTypeDisplayName` in `game data package/lib/src/ship_type_display_name.dart`, aligned with this roster. New ship types must appear in `NavalStatsCatalog.byId` and that map (tests enforce coverage).
 
 ### Ship muster and the breaker's yard

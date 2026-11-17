@@ -47,7 +47,7 @@ Each tech has: **id** (slug), **display name**, **era**, **category**, **prerequ
 | Military (Infantry, Cavalry, Artillery) | [tech-tree-military](tech-tree-military) |
 | New World Resources | [tech-tree-new-world](tech-tree-new-world) |
 
-**Regiment buildability:** A regiment is buildable iff the unlocking tech is in `techUnlocked`. **Ship buildability:** A ship type is buildable iff it has no unlocking tech or that tech is in `techUnlocked`. See [tech-tree-naval](tech-tree-naval), [ships-and-naval](ships-and-naval). **Extraction cap** per resource = max level from any researched tech (see [tech-and-extraction-cap](tech-and-extraction-cap)).
+**Regiment buildability:** A regiment is buildable iff the unlocking tech is in `techUnlocked`. **Ship buildability:** A ship type is buildable iff it has no unlocking tech, that tech is in `techUnlocked`, or the court already flies (or has flown) that type — a hull once in its yard may be replaced without its study, so a court that starts with a Sloop is never locked out of a fighting hull by losing her (issue #484). See [tech-tree-naval](tech-tree-naval), [ships-and-naval](ships-and-naval). **Extraction cap** per resource = max level from any researched tech (see [tech-and-extraction-cap](tech-and-extraction-cap)).
 
 The global tech catalog must contain exactly **113** technologies, matching the Imperialism II 08-technology Technology Chart (all categories). Every tech in the catalog must be **reachable** from the set of techs with no prerequisites (the "starting" techs): there must exist a path in the prerequisite DAG from some root to every node.
 
