@@ -36,6 +36,22 @@ An in-progress tech keeps occupying the slot it was assigned to until that tech 
 - **Load/resolver layer (catalog-aware):** Entries whose `techId` is absent from the tech catalog, or whose slot index is `>= researchSlots`, are dropped during catalog-aware load/resolution reconciliation (defined in research-resolution _(CT program spec; out of wiki scope)_); the model layer does not depend on the catalog.
 - **Progress pruning:** `researchProgressByTechId` entries are retained while the tech occupies a persisted slot; they are pruned only on tech completion (progress ≥ cost → unlock) or slot cancellation. Detailed resolution and pruning rules are in research-resolution _(CT program spec; out of wiki scope)_.
 
+## The ledger's rows (current product)
+
+Every **AVAILABLE** row of the college ledger prints what the study opens under
+its era and RP, in the catalog's fixed effect phrases
+([tech-tree-gathering](tech-tree-gathering) § Acceptance criteria): the
+extraction cap it lifts (`Improves: extraction cap Timber 2.`), the orders it
+unlocks (`Unlocks: Lancers regiment.`), or — for an advance that only opens the
+road — the advances it leads to (`Unlocks: research paths to Animal Husbandry,
+Recruit Steppe Horsemen, Sheep Ranching.`). The line is `TechCatalog.payoff_text`
+and is printed on the row, never only in a tooltip, so a touch crown reads it
+before the press. A **KNOWN** row carries no line: it has already been paid for.
+The chart's reading keeps the whole effect text, payoff and road alike
+([DR-20261115-15](dr-20261115-15)).
+
+Decision record: [DR-20261118-04](dr-20261118-04).
+
 ## Ledger goal (current product)
 
 The college ledger's goal is the tech whose prerequisite path the AVAILABLE queue
