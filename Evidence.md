@@ -69,3 +69,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #842 | closed as superseded by #910 — 4 of 5 gates met on main (England wins t179; reinforce rows in 4 courts; bench 2068.00 vs 1904.52); the strike re-measure and the purse-versus-larder owner call move to #910 | [evidence/issue-842](evidence/issue-842) |
 | #886 | ready for review — the opening parchment can no longer outlive the opening (PR #889 merged) | [evidence/issue-886](evidence/issue-886) |
 | #878 | resolved — the estate programme reinvests (PR #893 merged: the H8 feedstock bootstrap, the works purse, the yard-chest re-route; bench **2068.00 vs 1904.52** on the merged surface); the t50 harvest crossing rides #894 (tracked in #910 task 1) | [evidence/issue-878](evidence/issue-878) |
+| #887 | in review — the painted carrack replaces the flat first-pass mark (PR #911; the wiring landed in #895) | [evidence/issue-887](evidence/issue-887) |
