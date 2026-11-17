@@ -259,7 +259,11 @@ observer's `--historical` flag opts into the calendar cap;
 [DR-20261111-02](dr-20261111-02)). One merged trace per resolved turn drives a live
 dashboard and a headless JSON export; the per-crown metrics contract (provinces
 and victory progress, power and rank, forces, ledger, wars and last-turn orders)
-is fixed by [DR-20261109-21](dr-20261109-21).
+is fixed by [DR-20261109-21](dr-20261109-21). A tap on a charted province
+opens the observer's **province sheet** — the court that holds it, the ground,
+the town, the estates, the wall, the ward and the host standing there, each in
+the dossier's own words — and it is a reading only: the observatory has no seat,
+so no tap orders a march, a muster or a work ([DR-20261117-11](dr-20261117-11)).
 
 **Colonisation voyages (Empires of the Sea).** A rival with no civilian in the
 other region musters its colonist at its **own harbour** — the seat when the
