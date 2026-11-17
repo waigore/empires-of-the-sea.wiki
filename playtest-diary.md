@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-17 — Quick Battle's wings: the break that named no line, and the flank nobody was told about
+
+- **Rules:** [Quick Battle](quick-battle) § Wings and collapse, § Turn structure and actions (Sortie), § Outcome and integration; [Siege mechanics](siege-mechanics) § Gates and Sortie; DR-20261117-08
+- **Method:** `forge_playtest` cannot drive this map (every recorded run reports "Nothing happens"; learnings), so a headless drive: `playtests/playtest_quick_battle.gd` (extended; seed 1500, Spain, war on England). A new horse-and-foot pass seats 4 guards + knights + squires against pikemen, musketeers, lancers and cossacks — the older passes seat guards alone, so every blow there fell on a centre and the wings never showed — and reads the wings each round leaves, the plate's own chips and wings line, and every despatch; then the siege, the defence and the collapse.
+- **Found:** (1) a break named no line: one action appended the enemy's broken wing and the actor's own into a single clause, so a sally that broke its own flank read "Spain — Assault · 1 lost · 1 of its own · 4 mauled · into the left · the left and right breaks" — no reader could tell whose wing fell — and a line that lost all three read "right and left and centre broken"; (2) the turned flank (×1.2, ×1.35) was spent in the maths and named nowhere: the same fire cost a fifth more with no word saying why; (3) a line with no regiments left still spent its points and fired into a wing that held only the fallen ("England — Volley fire · into the centre", no losses); (4) the sally hid its own published cost — the garrison's Sortie printed "1 lost · 1 of its own" with no word that the wall stood open. Working as written: fire falls on the fullest wing and a charge on the thinnest, casualties break the aimed wing alone, a wall holds no wings and the fort's guns answer without them, and the outcome still reads the surviving lines.
+- **Fixed:** PR — each break names its line (`own_broken` beside `wing_broken`), a blow names the flank it turned, an emptied line fights no more, and a sally says the wall stands open. Regressions in `tests/test_battle_rules.gd` (8 new).
+- **Harness:** `playtests/playtest_quick_battle.gd` (extended with the wings pass; opt-in, documented in `docs/testing.md`).
+
 ## 2026-11-17 — The court's pick: the ground a waiting crew was never told about
 
 - **Rules:** [civilian-units](civilian-units) § Work Order Summary; [civilian-build-planner](civilian-build-planner) § Deferred seed item; DR-20261117-06/-07
