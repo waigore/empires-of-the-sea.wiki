@@ -12,27 +12,25 @@
 - **A struck record names no one:** drop a fallen crown's dealings.
 - **An observer has no plate:** a fight the trace omits is unseen.
 - **A sheet over a list of refusals says nothing:** say the wait.
-- **A break names the line it broke:** the enemy's wing, or its own.
 - **A line with no men fights no more:** an emptied side spends no points.
-- **A harness that seats one type reads one wing:** seat horse and foot.
-- **A sandbox that invents its army, or prints fewer lines than the game,
-  hides its subject.**
+- **A harness that seats one type reads one wing:** seat horse and foot, and the sibling sheet.
+- **An armed confirm dies with the face it named:** a redraw forgets the arm.
+- **A yard with no fleet has no dossier to redraw:** re-read its own rows.
 
 ## Harness inventory
 
-Under `playtests/`:
-
-- treasury, receipts, batch — `treasury`, `college_debt`, `market_receipt`, `market_batch`
-- train, port, seat, save, wall — `field_train`, `naval*`, `capital_move`, `persistence*`, `siege`
-- colony, terms, boycott — `colony`, `trade_terms`, `boycott_block`
-- observer, endings — `tools/ai_vs_ai.gd`, `observer_siege`, `observer_feed`, `overseas_invasion`, `campaign_end`, `defeat`
-- fleets, crews — `fleet_split_combine`, `civilian_pick`
-- battles — `quick_battle`, `combat_chain`, `battle_sim`
+Under `playtests/`: treasury and market (`treasury`, `college_debt`,
+`market_receipt`, `market_batch`); raise sheets (`field_train`,
+`fleet_yard_batch`); fleet, port, seat, save, wall (`naval*`, `capital_move`,
+`persistence*`, `siege`); colony, terms, boycott (`colony`, `trade_terms`,
+`boycott_block`); observer and endings (`tools/ai_vs_ai.gd`,
+`observer_siege`, `observer_feed`, `overseas_invasion`, `campaign_end`,
+`defeat`); fleets and crews (`fleet_split_combine`, `civilian_pick`); battles
+(`quick_battle`, `combat_chain`, `battle_sim`).
 
 ## Coverage gaps / next targets
 
 - Observer: the feed's window is a row budget (DR-17-12).
-- A boycott's terms sit with the issuer; a debt past a turn's income.
-- Pick family closed ([DR-20261117-10](dr-20261117-10)).
+- The shipyard's one press names a count, not a sum (19,500 of 20,000 at the opening).
 - Simulator and plate read at handset size ([DR-20261117-14](dr-20261117-14)).
 - The sandbox's Seed dial is inert unless initiative ties on horse or medals.

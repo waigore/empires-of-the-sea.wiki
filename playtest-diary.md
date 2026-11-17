@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-18 — The shipyard's one press: the confirm a redraw never forgot, and the slip that kept promising hulls it had ordered
+
+- **Rules:** [Ships and naval](ships-and-naval) § Ship muster and the breaker's yard; [Military armies](military-armies) § Recruitment (the drill yard's sister press)
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" again (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_fleet_yard_batch.gd` (new; England, seed 1500, turn 0, mid-game ledger seated for the later passes). It opens the capital yard as a player does, presses **Launch all ready (n)** twice, arms the press then takes one row's own **Launch** to read the redraw, runs the drill yard's shared arm the same way, breaks up every hull kept in port so the slip stands with no squadron afloat, presses there, and re-reads the panel untouched.
+- **Found:** (1) the arm outlived its sheet: arming the batch then taking one row's own **Launch** left the press armed against a count it never named (the face fell from `Launch all ready (3)` to a loaded `Confirm — launch 2 hulls`, one tap from spending), and the arm survived the switch from the fleet dossier to the bare slip; (2) the slip with no squadron afloat was never redrawn after a launch — `refresh` returned on a null fleet — so it kept `Launch all ready (3)` over rows still reading **Launch** while the queue held three orders, a further press armed and answered nothing at all, and every row still offered another hull of a type already under orders. Working as written: the home slip names its count, files one order per ready type, prints them back as under orders and stands down; the line launches at Build/work; the drill yard reads the same; the founded fleet stands once the line is paid.
+- **Fixed:** [PR #956](https://github.com/waigore/empires-of-the-sea/pull/956) — `RaiseBatchPress.set_ready` spends any arm on a redraw (the face was re-read, so the confirm goes with it), and `MapPlayFleetYard.refresh` redraws the slip from the ledger when no squadron is afloat. Regressions in `tests/test_fleet_orders.gd`, `tests/test_panel_parts_rules.gd` (2 new). A row's own **Launch** still orders another of a waiting type, as published.
+- **Harness:** `playtests/playtest_fleet_yard_batch.gd` (new; opt-in, documented in `docs/testing.md`).
+- **Note for the design agent:** the opening press spends 19,500 of the crown's 20,000 ducats and names a count, not a sum (DR-20261118-08 publishes the count alone), so a crown learns the price after it signs; the towns, deed and college sheets name what they buy first (DR-20261117-15, DR-20261118-01).
+
 ## 2026-11-18 — The Battle Simulator: the army the rail invented, and the walk that never reached the aftermath
 
 - **Rules:** [Quick Battle](quick-battle) § Wings and collapse, § The crown's plan, § Outcome and integration; [Siege mechanics](siege-mechanics) § Quick Battle lanes
