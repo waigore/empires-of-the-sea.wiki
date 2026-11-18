@@ -20,6 +20,7 @@
 - **A control the rules never read is a lie**
   ([DR-20261118-18](dr-20261118-18)).
 - **A realm's rolls are not one purse:** name the chart a line spends.
+- **A long list is a window:** the seat's 32 grounds ride whole rows
 
 ## Harness inventory
 
@@ -38,5 +39,3 @@ fleet, port, save, wall, voyage (`naval*`, `capital_move`, `persistence*`,
 - The college on a handset: two studies and the press leave its lists 60
   points at 914x411 (171 bare) and 27 at 720x360; `test_mobile_layout` passes
   because the panel fits by shrinking them.
-- The port coast lists every ground — 32 rows at the seat — but the list is a
-  window of whole rows (DR-20261119-03).
