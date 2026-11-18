@@ -104,7 +104,9 @@ stays for a study the crown funds alone. The line under the press prices the act
 before it is signed — `Fund 2 of 3 studies at Medium — the college then spends
 450 ducats & 900 RP a turn`, and `… ; 1 of 3 waits on the purse` when the
 treasury cannot reach every slot — read through the same per-slot preview the
-Research phase spends by, so the line and the phase never disagree. A press that
+Research phase spends by, in its own slot order, so the line and the phase never
+disagree: a study that lands this turn changes the slots after it (the debt
+floor it opens, the +20% it buys), and the line carries that too. A press that
 would move no row reads `Every study already stands at Medium.` and stands down;
 a college with no study under way draws neither press nor line. The receipt names
 what moved (`3 studies now stand at Medium — the college pays 450 ducats a
