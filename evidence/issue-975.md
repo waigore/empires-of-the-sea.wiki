@@ -1,7 +1,7 @@
 # Evidence — issue #975
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/975
-- PR: (filled when opened — the buy-out doctrine, `fix/975-buys-out-of-its-crown-wars`)
+- PR: https://github.com/waigore/empires-of-the-sea/pull/984 (merged 2026-11-18, squash `feat(ai): a court that cannot re-arm buys out of its crown wars (#975)`)
 - Platform(s) exercised: ai-bench (`hills eval . -H ai-bench`, seed 1500, Standard),
   headless bench trace (`tools/ai_vs_ai.gd --ai=bench`, frozen `baseline_planners`
   @ `2c382bb2` via `tools/sync_ai_mainline.py`), unit suites (`tests/test_ai_rules.gd`)
