@@ -136,3 +136,23 @@ copy declares, so no reference inside the generated mainline can resolve
 onto the submission surface. Official evals always use the hill's frozen
 `baseline_planners/` (the CLI stages without `.git`), so local `--ai=bench`
 runs must `tools/sync_ai_mainline.py --ref 2c382bb2…` to match.
+
+## The climb, continued (2026-11-18, third run — the buy-out lands)
+
+Lever 1 of the two-lever sequence (#975) shipped in two probes, one journal
+row each:
+
+| probe | shape | score | verdict |
+|---|---|---|---|
+| 021 | the gated-floor purse leg (`AiArmyReinforce.muster_floor`) + a purse declaration hold | 1957.07 | **reworked**: the offer signs at once but the hold never bit — the floor's labour gate reads 0 while every worker stands on a war-footing estate, so the press carousel ran (declare t18, sign t19, re-declare at every 4-turn cooldown); the whole −13.6 is the income term |
+| 022 | the purse reads the muster **price** (`army.min_treasury` + `AiArmyReinforce.cheapest_line_price`); the brake honors the pair's truce | **2066.89** | **keeper, +96.2 over main's 1970.68**: 17 OW · funded 93.38 — the crown wars are bought out and the truce holds them shut |
+
+The reading is archived as `reports/ai-bench/910-22-price-and-truce.json`
+and ships as `latest.json` (≥ the 1904.52 baseline, `ai-bench-report`
+green). The doctrine, its rejection history and its trace evidence are on
+[evidence/issue-975](issue-975) and [DR-20261118-20](dr-20261118-20).
+
+What the keeper does **not** yet reach: `provinces_new` stays 0 (the colony
+rides the crew slots a *sustained* peace keeps open), and the +500 win
+bonus needs #974's re-fielded host besides. The crown gates (bench >
+2153.73 · New World > 0 · the win bonus) stay open on the container.

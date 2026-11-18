@@ -31,6 +31,19 @@ armies. The gate reads the same goal as every other spender (`AiIncome`, DR-2026
 and blocks declarations only, never peace, treaties or offers. A caller that publishes no
 order of battle for the court leaves the published rules unchanged.
 
+**Buy out of the crown wars (current product, [DR-20261118-20](dr-20261118-20)):** the
+planner's own purse leg. A court at war with a fellow Great Power that cannot re-arm —
+on an overstretched footing (`fronts`) or with a purse under the price of its next
+muster (`army.min_treasury` plus `AiArmyReinforce.cheapest_line_price`, while the
+court stands under its war-target regiments) — composes the white peace to that crown
+itself, even while the victory press holds the desire above the peace bar: a war it
+cannot pay for is a peace it takes while it saves for the army that can. Minor and
+Tribe wars are colonial business and are never bought out; the pair's peace-offer
+cooldown and the answering court's stance are unchanged. The re-declaration side
+honors the pair's truce: while a bought peace's truce window stands, no new crown war
+opens on that pair ("the pair's truce holds"), so a peace bought at turn *t* is not
+re-declared at *t+1*.
+
 **Treaties, not stalls (current product, [DR-20261115-19](dr-20261115-19)):** with the binding pact shipped, the planner's war and treaty slots read the same lifecycle the player's panel does. A war the rules refuse because the pair holds a non-aggression pact or an alliance is a **break candidate** in the peaceful slot (`warDesire − 10`), not a permanent block; the break clears an alliance too, waits out the one-turn lock, and the next free order is the declaration. The pact rung itself is scored as a **peace lock** (+8 when war desire is low against a peer) and stands down when the court is already in the declare band. Join Empire to a Great Power is priced by the target's plausible answer (near-defeat or a ≥ 2× published power gap): an accept-likely rung gains +30 and a doomed rung is not offered. The backstabber's betrayal pull runs at full weight under an alliance and at half under a bare pact.
 
 Trace should expose top candidates and the winner per slot for debugging ([turn trace interpretation](turn-trace-interpretation)).
