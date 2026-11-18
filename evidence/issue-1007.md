@@ -62,6 +62,13 @@ four estate marks (timber, ore, coin, grain).
 
 ![Stamp contact sheet](images/issue-1007-stamps.png)
 
+### Phone aspect (720x1280)
+
+The chart itself stays readable at a phone's aspect; stamps are small at map
+zoom and resolve on pinch-zoom, as before. No layout or input code changed.
+
+![Phone aspect](images/issue-1007-phone-aspect.png)
+
 ### Logs
 
 ```text
