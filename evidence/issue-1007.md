@@ -26,16 +26,17 @@ Raise the map view's cartographic quality without changing its style:
 
 ### Woods — groves, not one stamp per tile
 
-Trees are seeded two to four per forest tile around one centre, and every tree
-is checked against the terrain under it, so a grove stops at the coast and never
-spills onto plains.
+A wooded tile lays one stand: a crown tree at its middle and smaller companions
+ringed around it, each inside half a tile, so a grove stays on its own ground
+(`MapGrove`, shipped for this issue in #1009 and kept here).
 
 ![Hardwood forest](images/issue-1007-woods.png)
 
 ### Mountains — overlapping ridges
 
-Peaks cluster per mountain tile, so a patch reads as a ridge rather than one
-sticker per tile.
+Peaks and hills now lay a small cluster per tile (`MapGrove.cluster`), so a
+patch of mountain reads as a ridge rather than one sticker per tile. Density came
+down too, so a range no longer blankets its ground.
 
 ![Mountain patch](images/issue-1007-mountains.png)
 
