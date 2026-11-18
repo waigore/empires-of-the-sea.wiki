@@ -38,4 +38,5 @@ fleet, port, save, wall, voyage (`naval*`, `capital_move`, `persistence*`,
 - The college on a handset: two studies and the press leave its lists 60
   points at 914x411 (171 bare) and 27 at 720x360; `test_mobile_layout` passes
   because the panel fits by shrinking them.
-- The port coast lists every ground — 32 rows at the seat.
+- The port coast lists every ground — 32 rows at the seat — but the list is a
+  window of whole rows (DR-20261119-03).
