@@ -37,7 +37,13 @@ rows before it leave — a row at its ceiling, or one whose hand or town's works
 is missing, is skipped rather than offered. It arms on the first tap and files
 on the second, is filed as one order, and prints one receipt. One run per row,
 never a fill to the ceiling: the press cannot spend the labour or the inputs the
-crown meant to keep.
+crown meant to keep. **The line under it prices the walk before the crown signs
+([DR-20261118-24](dr-20261118-24)):** `3 runs · 6 labour · 2 Wool · 2 Timber ·
+1 Iron · 1 Coal — the phase keeps 14 of its 20 idle labour` — the idle labour the
+runs take, the store they spend in the catalogue's own labels and order, and what
+the phase leaves — and, when the walk leaves ready rows out, their count
+(`1 row waits on a ceiling, a hand, a town's works or the labour and store
+left`). A page with nothing to file prints neither press nor line.
 
 ### Capacity
 By design, the central stockpile is **permanently unbounded**: no per-commodity cap, no aggregate cap, and no ruleset-defined storage limits. Only per-turn **cargo** limits apply to **overseas delivery** (throughput), not to how much can be held once delivered (auto-transport _(CT program spec; out of wiki scope)_). This matches the strategic-abstraction model above: there is no warehouse simulation to cap the aggregate.
