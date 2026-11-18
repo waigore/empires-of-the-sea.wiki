@@ -36,8 +36,12 @@ as at war ([DR-20261119-04](dr-20261119-04))**: the conquest shortfall is the tr
 not the war — the buy-out keeps a court it cannot arm at peace, and a peace that never
 banks never arms. While that bank holds, the works trim to the farms, the line's own
 feedstock and its surveys, the college's doors and the envoy chain's paid rungs read the
-chest, the fleetless rebuild chest waits behind the line, and the farmhand hires read the
-cash floor — the pool the levy needs is the bank's own provision. Below the reserve the court reads **earn**: its income planners lead (Passage
+chest, the fleetless rebuild chest waits behind the line, the farmhand hires read the
+cash floor — the pool the levy needs is the bank's own provision — and the **town link
+keeps**: a province's estates pay only once its town reaches the capital under the Town
+rule, so the first unroaded step of the walk from an off-network owned town
+(`AiTownRoads.steps`) and any order on a crop the bank already keeps are the bank's own
+provisioning too, not optional works. The timber roads, the towns and the ports wait. Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
