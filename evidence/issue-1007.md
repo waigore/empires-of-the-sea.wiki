@@ -1,7 +1,7 @@
 # Evidence — issue #1007
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1007
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1010
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1010 (merged)
 - Platform(s) exercised: desktop — macOS arm64, Godot 4.7.2, map screen at zoom
   2 and 2.4; headless suite. No input, layout or export code changed, so the
   mobile path is the same chart on the same canvas.
