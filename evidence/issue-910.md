@@ -1,13 +1,15 @@
 # Evidence — issue #910
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/910
-- PRs: <the fix PR (this run)>
+- PRs: #937 (draft — the ration/honest-bench fixes, the keepers below, the
+  mainline materializer fix)
 - Platform(s) exercised: headless full-AI observer (`tools/ai_vs_ai.gd --ai=full`,
   seed 1500, Standard), headless bench observer (`--ai=bench`, same seed),
   ai-bench (`hills eval . -H ai-bench`), unit suites
-- Status: **in progress — task 1 (#894) verified; task 2 re-measured with the
-  famine fixed on three of four courts; the climb is opened from the honest
-  floor and continues.**
+- Status: **in progress — task 1 (#894) verified; task 2 retired by the owner
+  decision with its death-spiral bugs fixed; the climb holds the honest CI floor
+  at 1970.68 and the crown gates (bench &gt; 2153.73 · New World &gt; 0 · the +500 win
+  bonus) stay open.**
 
 ## What the run found on main (before any change)
 
@@ -87,3 +89,50 @@ tools/run.sh --headless --script res://tools/ai_vs_ai.gd -- \
 
 The strike census is `larder.strikers >= workers` per turn after t20 on the
 run's `run_00_turns.jsonl`.
+
+## The climb, continued (2026-11-18, second run)
+
+The keepers shipped in #937 and the CI gate reads green on the honest
+floor: **1970.68** (16 OW · 0 NW · 5 reg · 3 ships · funded 90.85,
+`reports/ai-bench/910-15-pressure-250.json` as `latest.json`) against the
+1904.52 baseline — `victory.pressure_start` 500 → 250 on top of the
+shipped margin-yields and honest-bench fixes.
+
+Two further levers were measured on the frozen bench and rejected:
+
+| attempt | score | reading | verdict |
+|---|---|---|---|
+| 019 — the press stays off fellow crowns until the colony stands | 1647.36 | 11 OW · 3 NW · income 216 | **−323**: the colony lands, but the minor-only peace courts England and France past the declaration ceiling and the crown front never re-opens; reverted |
+| 020 — a court keeps no crown war it has no field army to wage | 1970.68 | byte-identical to the control | **falsified**: the field army never dies — the hypothesis the lever was built on does not hold on this bench; reverted |
+
+**The stall, read precisely on the frozen bench** (`--ai=bench`, seed 1500,
+frozen `baseline_planners` @ `2c382bb2`): the opening blitz wins nine wars
+and ten provinces by t13, then the surface locks —
+
+- the standing **field army of five regiments never grows**: musters join
+  the Home Army, and a split only fires while no field army exists, so the
+  storm margin never recovers and every walled province prices the army out
+  from t13 to t201;
+- **seven wars stay lit** (three of them on random courts, which never
+  negotiate), holding the footing at `fronts`: the market top-up stays shut
+  (~180 "opens no speculative bid" turns), the crew hires and the colony
+  voyages never open, and the purse hovers **~580** against the ~2,200 the
+  next muster needs.
+
+The next levers, in order (recorded on `journal.html` for the next run):
+buy out of the fronts (a pressing, overstretched court with a purse under
+the muster floor puts the white peace to its crown enemies itself); let the
+Home Army's mustered mass reach the field (a court at target strength cuts a
+fresh field force even while one stands); then the colony slots re-open and
+the New World lands. The +500 win bonus needs all three.
+
+**Bench plumbing, fixed in the same PR:** the mainline materializer's
+rename list was hard-coded and went stale the day #959/#960 split the
+civilian hire helpers into new `Ai*` classes — the generated mainline called
+the submission's typed `AiCivilianHire` with a `MainlineAiConfig`, a parse
+error that killed the baselines' civilian pass (the #853 defect family,
+found again one day after #937 cleared it). The list is now every class the
+copy declares, so no reference inside the generated mainline can resolve
+onto the submission surface. Official evals always use the hill's frozen
+`baseline_planners/` (the CLI stages without `.git`), so local `--ai=bench`
+runs must `tools/sync_ai_mainline.py --ref 2c382bb2…` to match.
