@@ -10,6 +10,7 @@ See also: [Design Changelog](design-changelog) (newest-first index).
 
 | Part | Meaning |
 |------|---------|
+| [DR-20261119-05](dr-20261119-05) | The colonist lands on the coast its workshop can turn | A rival's landing reads its own workshop's appetite — the raws its open recipes turn and its store lacks, never a mineral — so the New World crops reach a court; the compass order breaks every tie and a caller with no appetite keeps the published order; measured bit-identical on the bench (2306.93), so a reading of the ground, not a lever on this map | accepted |
 | `YYYYMMDD` | UTC date the decision is recorded |
 | `NN` | Sequence that UTC day (`01`, `02`, …); next free after existing IDs that day |
 

@@ -183,9 +183,11 @@ Worker tiers supply labour: Peasant 1, Apprentice 4, Journeyman 6, Master 8 per 
   (`productionByRecipe`); the record rides the save, and the PRODUCTION ledger
   names a row's last output ("made 3") and totals the workshop's phase on the
   MANUFACTURED heading.
-- **deferred:** a rival court's recipe appetite for the two second-stage rows —
-  the gate itself is one rule for every court, but the AI's planner does not yet
-  choose a garment or a rum to make.
+- **current product, the rival's appetite:** a rival plans garments and rum
+  itself once the inputs stand in store and its best town stands at the row's
+  works level (the same plan the crown's ledger prices); what no court could
+  reach was the **raw**, and its colonist now lands on the charted coast its
+  workshop can turn ([DR-20261119-05](dr-20261119-05)). No appetite is deferred.
 
 ---
 
