@@ -117,6 +117,16 @@ on the purse.`), and a college of one names its own study (`it waits on the
 purse`) rather than counting `1 of 1`. No preset, rate, floor, slot count,
 progress, unlock or save key moves.
 
+**The sheet on a handset ([DR-20261119-02](dr-20261119-02)):** a phone cannot stand
+the slots, the one press at its line and the two lists at their own heights, so the
+queue takes a **window of whole rows** and scrolls, and the lists keep a floor under
+it — a tab bar and two rows. The sheet's height is then the room it is given: at
+720 × 360 with two studies it stands 298 points in a 360-point screen (bottom edge
+354) with one whole slot row in its window and 95 points of lists, where it used to
+run 12 points past the screen with 27 points of lists; at 914 × 411 every slot
+stands whole and the lists keep their floor. A chart wide enough for every row is
+unchanged. No slot, preset, rate, floor, progress, unlock or save key moves.
+
 **Goal slot:** Optional goal tech for UI sorting only; no spending. **The goal slot is UI-only and is NOT part of the research order payload**; it is purely client/UI state for sorting the research queue display. **current product:** the goal is kept with the campaign, so a load reopens the queue on the same path ([research-state](research-state) § Ledger goal, [DR-20261111-21](dr-20261111-21)). **The tree chart ([DR-20261115-15](dr-20261115-15)):** the college's TREE tab is replaced by a full-screen **TECH TREE** sheet raised from the college's own door. Every catalog advance is a node, laid out left to right by prerequisite depth (a tech's column is its longest prerequisite chain), with prerequisite edges drawn as right-angle roads and each column ordered so a chain stays near its parents. Selecting an advance lights its whole ancestor cone — nodes and edges — and the reading under the chart prints its era, branch, RP cost, where it stands for this crown, and the catalog's effect text; the same press sets or clears the goal, and a hover previews without aiming. The chart pans in both directions (drag, wheel, or two fingers), so all 113 nodes are reachable on a phone. It reads the catalog and `techUnlocked` and writes only the goal. **The ledger's rows name the payoff ([DR-20261118-04](dr-20261118-04)):** the college's AVAILABLE rows print, under each advance's era and RP, what the study opens in the catalog's own phrases — the cap it lifts, the orders it unlocks, or the advances a road-only advance leads to — while the chart's reading keeps the whole effect text, payoff and road alike. **Cancel:** Clearing a slot **loses all progress** (per Imp2). Research phase runs after Production and Consumption; see research-resolution _(CT program spec; out of wiki scope)_.
 
 ---
