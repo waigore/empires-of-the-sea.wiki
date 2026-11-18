@@ -19,6 +19,8 @@
   ([DR-20261118-18](dr-20261118-18)).
 - **A realm's rolls are not one purse:** name the chart a line spends.
 - **A long list is a window:** the seat's 32 grounds ride whole rows.
+- **A won line names its own dead:** the beaten side's loss is not the price
+  ([DR-20261119-07](dr-20261119-07)).
 - **A promise of silence is a lie:** the world's page prints whatever you
   follow.
 
