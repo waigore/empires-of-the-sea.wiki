@@ -12,6 +12,16 @@
 
 A **tile map** is the 2D grid for **one region**. Each cell is assigned to a **province** or **sea zone** (by id). Each **land** cell has a **terrain type** and an optional **resource** (at most one). Resource placement must satisfy **region** (oldWorld only, newWorld only, or both) and **terrain** (allowed terrain types per resource) rules. Full table: [resource-terrain-region-rules](resource-terrain-region-rules). Improvements (extraction level, road) are **mutable** and stored in world state; the tile map holds static terrain and resource (and optional initial improvement state for scenarios). The grid is per region; the world has one tile map per region, not one global grid.
 
+**Reading the chart.** Each land tile is painted with its own terrain's wash — plains the atlas
+paper, woodland a deep olive, scrub a bleached yellow-green, hills an ochre, mountains
+grey-brown, desert palest, swamp a wet grey — and an owned tile is washed half way toward
+its crown's heraldic colour. The grounds are set deep enough that this survives the crown's
+wash: every pair stands at least `TERRAIN_GAP` apart once tinted, and every ground stands
+`PLAINS_GAP` clear of the paper it lies on ([DR-20261118-29](dr-20261118-29)). Woods, scrub and
+swamp stand in **groves** — a crown tree per tile ringed by smaller companions, one more where
+the tile is walled by the same wood — so a wood thickens inland and thins at its edge.
+Presentation only: no terrain, resource, movement or ownership rule moves.
+
 ---
 
 ## Map generation
