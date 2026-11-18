@@ -96,6 +96,20 @@ These costs target one completed tech per active slot roughly every 6–12 turns
 | High    | 400       | 800     | 2.0 RP/gold                    |
 | Maximum | 1000      | 2500    | 2.5 RP/gold (efficiency bonus) |
 
+**The college's one press ([DR-20261118-26](dr-20261118-26)):** the RESEARCH
+ledger's slots take one preset in a single act. A `−` / `FUND ALL · <preset>` /
+`+` stepper walks the preset order above (held at both ends) and the press takes
+**every study under way** to the preset on its face; the per-row funding button
+stays for a study the crown funds alone. The line under the press prices the act
+before it is signed — `Fund 2 of 3 studies at Medium — the college then spends
+450 ducats & 900 RP a turn`, and `… ; 1 of 3 waits on the purse` when the
+treasury cannot reach every slot — read through the same per-slot preview the
+Research phase spends by, so the line and the phase never disagree. A press that
+would move no row reads `Every study already stands at Medium.` and stands down;
+a college with no study under way draws neither press nor line. The receipt names
+what moved (`3 studies now stand at Medium — the college pays 450 ducats a
+turn.`). No preset, rate, floor, slot count, progress, unlock or save key moves.
+
 **Goal slot:** Optional goal tech for UI sorting only; no spending. **The goal slot is UI-only and is NOT part of the research order payload**; it is purely client/UI state for sorting the research queue display. **current product:** the goal is kept with the campaign, so a load reopens the queue on the same path ([research-state](research-state) § Ledger goal, [DR-20261111-21](dr-20261111-21)). **The tree chart ([DR-20261115-15](dr-20261115-15)):** the college's TREE tab is replaced by a full-screen **TECH TREE** sheet raised from the college's own door. Every catalog advance is a node, laid out left to right by prerequisite depth (a tech's column is its longest prerequisite chain), with prerequisite edges drawn as right-angle roads and each column ordered so a chain stays near its parents. Selecting an advance lights its whole ancestor cone — nodes and edges — and the reading under the chart prints its era, branch, RP cost, where it stands for this crown, and the catalog's effect text; the same press sets or clears the goal, and a hover previews without aiming. The chart pans in both directions (drag, wheel, or two fingers), so all 113 nodes are reachable on a phone. It reads the catalog and `techUnlocked` and writes only the goal. **The ledger's rows name the payoff ([DR-20261118-04](dr-20261118-04)):** the college's AVAILABLE rows print, under each advance's era and RP, what the study opens in the catalog's own phrases — the cap it lifts, the orders it unlocks, or the advances a road-only advance leads to — while the chart's reading keeps the whole effect text, payoff and road alike. **Cancel:** Clearing a slot **loses all progress** (per Imp2). Research phase runs after Production and Consumption; see research-resolution _(CT program spec; out of wiki scope)_.
 
 ---
