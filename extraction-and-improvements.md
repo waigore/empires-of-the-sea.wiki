@@ -91,6 +91,8 @@ Improvement **names** are purely descriptive; they do **not** change extraction 
 
 If a tile has **no resource id** (e.g. development-only tile in a future ruleset), the improvement name is `Improvement` by default. UI layers **may** append the numeric level for clarity (e.g. `Farm (L2)`), but the canonical base name is given by the table above.
 
+**The estate wears the mark of its own work ([DR-20261119-06](dr-20261119-06)).** Every row that names an estate leads with a pictogram of the works itself, not of the survey group it belongs to: a felled **log** for a Lumber camp, a **pick** for an ore Mine, the **coin** for a precious-metal Mine, a **sheaf** for a Farm, a **fleece** for a Pasture, a **horseshoe** for a Ranch of remounts, a **cow's head** for a Ranch of beeves, a broad **leaf** for a Plantation and a stretched **hide** for a Fur post. Each kind carries its own ink — the good's colour while the works is a good's (timber green, ore blue-grey, gold, straw), the beast's or the crop's own beyond it — so two estates of one province separate by shape as well as by name. The **survey lens is unchanged**: it still counts a province's ground in its four published groups (timber, ore, riches, farm, [map-topology](map-topology)), and a resource the catalogue has not published falls back to its group's mark, so a row never draws nothing. Names, levels, yields, caps and orders are untouched by the pictogram.
+
 Acceptance criteria (naming only):
 
 - Given a land tile with resource id `gold` and improvement level \(N\) where \(N\) is an integer between 1 and 4 inclusive  
