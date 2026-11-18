@@ -75,7 +75,7 @@ registry stays under the architecture size cap. See [diplomacy](diplomacy)
 
 | Key | Category | Bounds | Default | Reads |
 |-----|----------|--------|---------|-------|
-| `ledger.escalate_turns` | ledger | 1–60 | 1 | turns an aim is deferred without its shortfall shrinking before the escalation answers (`AiDeferral`; #603) |
+| `ledger.escalate_turns` | ledger | 1–60 | 2 | turns an aim is deferred without its shortfall shrinking before the escalation answers (`AiDeferral`; #603 — two, because a bank that is progressing restarts the stall at one on every new-low turn, and the bar at one answered the fill's own progress, #995) |
 | `ledger.blocked_turns` | ledger | 2–200 | 40 | turns of stall past which the trace names the aim with its reason (the claim stands) |
 
 The escalation lives in `AiDeferral` (`scripts/ai`); its acting lever is the

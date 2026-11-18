@@ -45,6 +45,16 @@ stall past the blocked bar turns the row itself into a named reason —
 peace`, `no idle hull N turns`. A re-routed war chest shows in the same record
 as the reserve falling back to the cash floor.
 
+**Money-flow rows (issue #995's probe).** Each court's merged record carries a
+`flow` row: the riches the phase auto-sold, the college's gold with **each
+slot's preset** (a burn names its own slot), the worker hires, the staged
+market book, the pre-market treasury delta the plan projected, the money goal
+and reserve the economy pass itself planned with, and the **labour pool the
+levy reads** — workers, peasants, spare hands and the harvest slack. The
+observer rows alone cannot say why a chest never closes; the flow row can: a
+war chest that cannot exist for want of levy hands reads it in one turn
+([DR-20261119-01](dr-20261119-01)).
+
 ## Related
 
 - [AI architecture](ai-architecture)
