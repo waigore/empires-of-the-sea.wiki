@@ -63,6 +63,8 @@ stays under the architecture size cap. See [ai-architecture](ai-architecture)
 | `diplomacy.truce_fought_turns` | diplomacy | 0–40 | 6 | war length under which a peace counts as **unfought** |
 | `diplomacy.truce_penalty` | diplomacy | 0–100 | 40 | desire a truce takes off a new declaration |
 | `diplomacy.peace_refusal_cap` | diplomacy | 0–120 | 24 | ceiling on the peace-offer wait that each refusal doubles toward (`AiDiplomacyPlanner._peace_cooldown`, [DR-20261115-01](dr-20261115-01)) |
+| `diplomacy.pointless_window` | diplomacy | 0–30 | 4 | turns a war may take no attack on the enemy before it reads as pointless (`AiWarMemory.pointless`, [DR-20261118-27](dr-20261118-27)) |
+| `diplomacy.pointless_step` | diplomacy | 0–60 | 10 | desire a turn a pointless war erodes from the first quiet turn |
 
 The war-memory group lives in its own module (`AiParameterDiplomacy`) so the
 registry stays under the architecture size cap. See [diplomacy](diplomacy)
