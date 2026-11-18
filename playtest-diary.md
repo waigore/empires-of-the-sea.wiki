@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-18 — The raise sheets' line: the Builder a realm-wide roll spent on the wrong chart
+
+- **Rules:** [Civilian units](civilian-units) § One press files what the realm can raise, § Work Order Summary (a crew works the ground it stands on), § Movement (it walks its own chart's tiles); [DR-20261118-12](dr-20261118-12) (the line), [DR-20261118-17](dr-20261118-17) (this pass)
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" again (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_raise_line.gd` (new; England, seed 1500, turn 1, National Bureaucracy and Fortification seated so a step is open). It reads each raise sheet as a player does — the face, the printed line, the two taps — and holds the line's promise to the receipt, to the stores that actually left and to the crews that went to work; it seats a Builder on each chart, the way a colonial crown keeps one, and opens the estates card on a province whose estates its Builder could start.
+- **Found:** the towns, walls and hospitals sheets read both charts in one snapshot and priced their line against the realm's whole roll of the trade, while the press sends the nearest idle crew on the row's own chart: with a Builder on each chart and five ready Old World towns the towns sheet printed `12 Lumber · 12 Cast Iron · 3 Builders — 2 of 5 wait` and the tap raised two towns for 8 Lumber — an order the old chart's single Builder could not take, and a price the crown never paid. Working as written: the receipt names what it raised of what it promised, the short-stores line speaks the work order's own sentence, the estates card prices its one chart and re-prices each estate against the stores the orders before it leave, and every hand the line names does go to work.
+- **Fixed:** [PR #973](https://github.com/waigore/empires-of-the-sea/pull/973) — `RaiseLedger.snapshot` reads its idle crews chart by chart (`crews_by_region`, `free_crews`), and `RaiseLine.plan` draws the hand of the chart each ready row stands on, stopping where the filing walk stops; a one-chart sheet still hands the walk its single pool. Three regressions in `tests/test_ledgers.gd`.
+- **Harness:** `playtests/playtest_raise_line.gd` (new; opt-in, documented in `docs/testing.md`).
+- **Note for the design agent:** the armed confirm still names the view's ready count while the line under it names the line that will file (DR-20261118-11/-12's chosen face) — on a crown with one Builder, `Confirm — raise 6 towns` sits two lines above `1 Builder — 5 of 6 wait`, and both describe the same tap.
+
 ## 2026-11-18 — The shipyard's one press: the confirm a redraw never forgot, and the slip that kept promising hulls it had ordered
 
 - **Rules:** [Ships and naval](ships-and-naval) § Ship muster and the breaker's yard; [Military armies](military-armies) § Recruitment (the drill yard's sister press)

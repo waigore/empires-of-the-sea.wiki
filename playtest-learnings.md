@@ -11,19 +11,20 @@
 - **Answering a consent ends the turn:** re-read the calendar.
 - **A struck record names no one:** drop a fallen crown's dealings.
 - **An observer has no plate:** a fight the trace omits is unseen.
-- **A sheet over a list of refusals says nothing:** say the wait.
-- **A line with no men fights no more:** an emptied side spends no points.
-- **A harness that seats one type reads one wing:** seat horse and foot, and the sibling sheet.
+- **A list of refusals says nothing:** say the wait.
+- **A line with no men fights no more:** it spends no points.
+- **One type reads one wing:** seat horse and foot, and the sibling sheet.
 - **An armed confirm dies with the face it named:** a redraw forgets the arm.
 - **A yard with no fleet has no dossier to redraw:** re-read its own rows.
+- **A realm's rolls are not one purse:** a line that spends two charts' crews promises an order the press refuses.
 
 ## Harness inventory
 
 Under `playtests/`: treasury and market (`treasury`, `college_debt`,
 `market_receipt`, `market_batch`); raise sheets (`field_train`,
-`fleet_yard_batch`); fleet, port, seat, save, wall (`naval*`, `capital_move`,
-`persistence*`, `siege`); colony, terms, boycott (`colony`, `trade_terms`,
-`boycott_block`); observer and endings (`tools/ai_vs_ai.gd`,
+`fleet_yard_batch`, `raise_line`); fleet, port, seat, save, wall (`naval*`,
+`capital_move`, `persistence*`, `siege`); colony, terms, boycott (`colony`,
+`trade_terms`, `boycott_block`); observer and endings (`tools/ai_vs_ai.gd`,
 `observer_siege`, `observer_feed`, `overseas_invasion`, `campaign_end`,
 `defeat`); fleets and crews (`fleet_split_combine`, `civilian_pick`); battles
 (`quick_battle`, `combat_chain`, `battle_sim`).
@@ -32,4 +33,5 @@ Under `playtests/`: treasury and market (`treasury`, `college_debt`,
 
 - Observer: the feed's window is a row budget (DR-17-12).
 - Simulator and plate read at handset size ([DR-20261117-14](dr-20261117-14)).
-- The sandbox's Seed dial is inert unless initiative ties on horse or medals.
+- The sandbox's Seed dial is inert unless initiative ties.
+- The armed confirm names the view's count, the line the walk's.
