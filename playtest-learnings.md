@@ -16,6 +16,10 @@
 - **One type reads one wing:** seat horse and foot, and the sibling sheet.
 - **An armed confirm dies with the face it named:** a redraw forgets the arm.
 - **A yard with no fleet has no dossier to redraw:** re-read its own rows.
+- **A control the rules never read is a lie:** the sandbox's seed dial moved
+  nothing a lone attacker's fight could feel, while the battery's line and the
+  chevrons — which the siege does read — had no dial at all; the rail now sets
+  only the levers the resolver reads ([DR-20261118-18](dr-20261118-18)).
 - **A realm's rolls are not one purse:** a line that spends two charts' crews promises an order the press refuses.
 
 ## Harness inventory
@@ -33,5 +37,4 @@ Under `playtests/`: treasury and market (`treasury`, `college_debt`,
 
 - Observer: the feed's window is a row budget (DR-17-12).
 - Simulator and plate read at handset size ([DR-20261117-14](dr-20261117-14)).
-- The sandbox's Seed dial is inert unless initiative ties.
 - The armed confirm names the view's count, the line the walk's.
