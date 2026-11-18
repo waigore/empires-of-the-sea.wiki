@@ -213,3 +213,14 @@ The named candidates for the next run:
 - **army forensics** — the home/field split and the mauling curve need the
   agent-debug-bridge drive (a headless bench dump), which the rows do not
   carry.
+
+## The container closes on its met gates (owner direction, 2026-11-18)
+
+[DR-20261118-25](dr-20261118-25): **the win chase moves to
+[issue #995](https://github.com/waigore/empires-of-the-sea/issues/995)** with
+its own acceptance (the bonus claimed and `--final`-verified, the famine
+guard, the baseline gates, the record per change), and the container closes on
+the gates it has met: bench **2373.61 > 2153.73** with the New World landed
+(`provinces_new` 6), the baseline monotone, no rules change outside the AI
+surface, and the wiki + DR + evidence record shipped with every behavior
+change. The win path's full map above rides #995's Proposal.
