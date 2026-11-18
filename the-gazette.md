@@ -80,7 +80,10 @@ knowledge the human crown holds at turn close:
 - **No numbers for another court.** A watched court's battle line names the
   place, the winner and the beaten side (and the holder of the water after a
   withdrawal) but never prints its losses in regiments or hulls. The crown's own
-  battles, captures and losses always print their numbers.
+  battles, captures and losses always print their numbers — on a won field and a
+  kept sea as well as a lost one, both sides' dead in the crown's own voice
+  (`2 of our regiments are lost`), and never a zero for a side that left nobody
+  ([DR-20261119-07](dr-20261119-07)).
 - **Withheld means absent.** A battle in uncharted water, or a study no spy
   witnessed, adds no line; a turn with nothing left to print is archived as an
   empty sheet.
