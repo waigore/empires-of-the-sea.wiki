@@ -53,7 +53,7 @@ and reserve the economy pass itself planned with, and the **labour pool the
 levy reads** — workers, peasants, spare hands and the harvest slack. The
 observer rows alone cannot say why a chest never closes; the flow row can: a
 war chest that cannot exist for want of levy hands reads it in one turn
-([DR-20261119-01](dr-20261119-01)).
+([DR-20261119-04](dr-20261119-04)).
 
 ## Related
 

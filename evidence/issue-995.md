@@ -83,9 +83,15 @@ layers the money leg exposed, all recorded on `journal.html` (row 995-01):
 2. **The phoney war's market** — a war with no attacks for a hundred turns
    holds the footing and shuts the market top-up; the purse idles at ~150
    net against a 2,200 chest.
-3. **The connected farm** — an unconnected estate yields nothing; the bank's
-   works trim waits the roads with the towns, so the harvest the pool needs
-   grows only on the connected old estates.
+3. **The connected farm — the road keeps** ([DR-20261119-04](dr-20261119-04)
+   decision 4): the bank's trim waited every road with the towns, but a
+   province's estates pay only once its town reaches the capital under the
+   Town rule, and the Builder prices an off-network raise on the engineer's
+   road following. The town-link step (`AiTownRoads.steps`) now keeps.
+   Measured: the signed bench reads **bit-identical** (2439.10, 15 OW, 9 NW,
+   forces 5, funded 85.46, France wins t122) — over the first 60 turns the
+   subject banked 20 turns with **0** owned towns off the network, so the
+   clause is a guard, not a lever on this map.
 
 ## Logs
 

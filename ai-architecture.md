@@ -17,7 +17,7 @@ Design principles:
 - Personality + hidden agenda bias goals and scores; they do not bypass legality.
 - Separated concerns: **strategic goals** → **domain planners** → **orders**.
 
-**Current product: money first at war (DR-20261113-19, narrowed by DR-20261113-22, banked by [DR-20261119-01](dr-20261119-01)).** A
+**Current product: money first at war (DR-20261113-19, narrowed by DR-20261113-22, banked by [DR-20261119-04](dr-20261119-04)).** A
 court's wants are ordered, not equal: **the victory**, then **income** while it fights,
 then everything it can defer. Income comes first because the victory cannot be bought
 without it — a court that cannot pay for its next regiment cannot take a province, and a
@@ -32,7 +32,7 @@ own price keeps the war chest it sits on, so the regiment it is one payment shor
 actually rises instead of being auctioned away the turn peace opens
 ([DR-20261114-14](dr-20261114-14)). **And a court that stands short of the bar with a
 host under strength and a purse one line-cycle short of the chest banks at peace exactly
-as at war ([DR-20261119-01](dr-20261119-01))**: the conquest shortfall is the trigger,
+as at war ([DR-20261119-04](dr-20261119-04))**: the conquest shortfall is the trigger,
 not the war — the buy-out keeps a court it cannot arm at peace, and a peace that never
 banks never arms. While that bank holds, the works trim to the farms, the line's own
 feedstock and its surveys, the college's doors and the envoy chain's paid rungs read the
