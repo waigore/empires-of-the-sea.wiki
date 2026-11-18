@@ -180,3 +180,36 @@ second-seed cost. The doctrine and its trace are on
   the subject holds 15 Old World provinces at the t200 cap against the win
   bar's 31; the campaign does not resolve on this surface yet. This is the
   container's one remaining open box.
+
+## The win path, mapped for the next run (probe 910-23)
+
+The 974-01 run itself carries the win template: **the frozen baseline France
+banks its opening purse (17,500 at t30 — no estate programme on the Nov-14
+surface), musters steadily to 7 regiments and storms 23 provinces in the last
+21 turns — 31 Old World provinces and the win at t121, in the subject's own
+bench.** The subject instead holds 15: its estate keepers (#878/#894) spend
+the opening purse (~14,700 by t7) on the income engine (income 378.5, workers
+5), and after t24 its army of 4 cannot pass a walled margin while
+**`muster.line — "muster out of reach 40 turns"`** cycles: the purse hovers
+~585 against the ~2,400 chest, the #603 escalation dropping the reserve so the
+spenders lead again.
+
+Probe 910-23 (archived as
+`reports/ai-bench/910-23-arms-before-builds.json`, journal row 910-23)
+measured the first lever shape — the objective ledger's rank shift
+(military leads, works wait while the muster is due on earn) —
+**byte-identical to 974-01**: the ledger is the explainability layer, and the
+production and work-order planners spend on their own gates without reading
+the rank. The inert code was reverted; the finding eliminates a layer.
+
+The named candidates for the next run:
+
+- **the opening trade** — the estate bootstrap's ~8,000 against 3-4 more
+  lines: the scorer prices the win path (+500 plus ~16 provinces × 100) at
+  five times the estate engine's income term, and the France template shows
+  the bank converts;
+- **the #603 cycle** — the chest re-arm/escalation oscillation that keeps
+  the purse at the cash floor while the muster reads out of reach;
+- **army forensics** — the home/field split and the mauling curve need the
+  agent-debug-bridge drive (a headless bench dump), which the rows do not
+  carry.
