@@ -88,10 +88,12 @@ layers the money leg exposed, all recorded on `journal.html` (row 995-01):
    province's estates pay only once its town reaches the capital under the
    Town rule, and the Builder prices an off-network raise on the engineer's
    road following. The town-link step (`AiTownRoads.steps`) now keeps.
-   Measured: the signed bench reads **bit-identical** (2439.10, 15 OW, 9 NW,
-   forces 5, funded 85.46, France wins t122) — over the first 60 turns the
-   subject banked 20 turns with **0** owned towns off the network, so the
-   clause is a guard, not a lever on this map.
+   Measured: the signed bench reads **bit-identical** to the committed
+   reading of the tree it sits on — 2439.10 (15 OW, 9 NW, forces 5, funded
+   85.46, France wins t122) before #1026's production refactor, and 2306.93
+   (16 OW, 6 NW, forces 8, funded 92.94, resolves t201) on the rebased tree.
+   Over the first 60 turns the subject banked 20 turns with **0** owned towns
+   off the network, so the clause is a guard, not a lever on this map.
 
 ## Logs
 
