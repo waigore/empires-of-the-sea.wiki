@@ -167,11 +167,21 @@ light, regular or heavy infantry, the strongest `FPN + FPM` it can build today,
 then the newer era, then the lowest id — into its Home Army at its capital
 through the same `ArmyTraining.recruit` the human drill yard uses, paying the
 same treasury, material inputs and one peasant. The muster is throttled by the
-growth stage: a court musters only while under `army.regiment_target` (8)
+growth stage: a court musters only while under `army.regiment_target` (5)
 regiments, plus `army.war_extra` (4) at war, and only if it still holds
-`army.min_treasury` (400 ducats) and `army.min_peasants` (3) peasants after
+`army.min_treasury` (200 ducats) and `army.min_peasants` (3) peasants after
 paying. A court at war arms up past its peace target; a poor court builds its
 economy first.
+
+*Re-fielding the host ([DR-20261118-22](dr-20261118-22)).* The guard is a
+condition, not a lifetime lock: while the Home Army stands at or above the
+court's muster target, the split cuts a fresh field force even while another
+stands, and the musters refill the seat. And the rotation: while the Home Army
+holds mass above the guard, the smallest standing field army marches home on
+interior lines and folds into the Home Army through the published
+`ArmyRoster.combine` — the Home Army is always the merge target — so the next
+split re-fields a full-strength replacement. Below target the published lock
+stands: a court still building its army keeps the mass at home.
 
 *Provisioning.* A court under its target holds the material row of the line it
 is **saving for** — the strongest pattern its purse could pay for today, else the

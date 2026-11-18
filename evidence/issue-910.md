@@ -156,3 +156,27 @@ What the keeper does **not** yet reach: `provinces_new` stays 0 (the colony
 rides the crew slots a *sustained* peace keeps open), and the +500 win
 bonus needs #974's re-fielded host besides. The crown gates (bench >
 2153.73 · New World > 0 · the win bonus) stay open on the container.
+
+## The climb, continued (2026-11-18, fourth run — the crown gate falls)
+
+Lever 2 of the sequence (#974) — the guard becomes a condition, not a
+lifetime lock, and the smallest field army rotates home to merge with the
+Home Army's mustered mass — reads **2373.61**
+(`reports/ai-bench/974-01-re-field-the-host.json` as `latest.json`):
+**15 OW · 6 NW · workers 5 · income 378.5**, **+306.7 over the #975 keeper
+and +219.9 over the 2153.73 crown gate**. The trace shows the re-formed
+host crossing the Passage with an army (t15), landing at Cusco (t17) and
+storming six New World provinces by t24 — the conquest capacity the issue
+called frozen for 180 turns. The seed-1501 spot-check reads byte-identical
+on every tree (the lever is inert there), so the gain carries no
+second-seed cost. The doctrine and its trace are on
+[evidence/issue-974](issue-974) and [DR-20261118-22](dr-20261118-22).
+
+**The container's crown gates now read:**
+
+- [x] bench above **2153.73** — 2373.61, official signed report
+- [x] `provinces_new` > 0 — 6 New World provinces
+- [ ] the **+500 win bonus** claimed at least once, verified with `--final` —
+  the subject holds 15 Old World provinces at the t200 cap against the win
+  bar's 31; the campaign does not resolve on this surface yet. This is the
+  container's one remaining open box.
