@@ -23,6 +23,8 @@
 - **A promise of silence is a lie:** the world's page prints what you follow.
 - **The last rung names both roads:** near-defeat, or twice its power — and
   the hulls it hands over.
+- **A gate inside a band names its steps:** a warmth refusal prints the climb
+  up the herald's meter ([DR-20261119-13](dr-20261119-13)).
 
 ## Harness inventory
 
@@ -37,5 +39,4 @@
 
 - The one station's fan: ≤3 crown squadrons in one water, and the stack
   ([DR-20261119-08](dr-20261119-08)).
-- The warmth gate hides inside one herald band: 50 and 51 both read Neutral.
 - A rival cannot raise a Join Empire offer: its purse is untracked.
