@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-19 — The wall's return fire: the reserve that shot from a parapet it never stood on
+
+- **Rules:** [combat](combat) § The line and the reserve — "a reserve adds no strength, takes no casualties, and takes no battle wear"; [siege-mechanics](siege-mechanics) § Quick Battle lanes — "ranged share of its own count, and none for a pike garrison", "a garrison with no firearm behind a wall sallies on its own"; [quick-battle](quick-battle) § Battlefield layout — "the reserve is dealt nowhere", § The opposing script step 3 — "whose **wall line** has no firearm".
+- **Method:** headless rules probe (no live map: the defect is a number, not a screen). One garrison of ten pikemen with four bowmen behind the limit and the mirror case (ten musketeers with four levies behind it), read through `SiegeLanes` and `QuickBattleActions.resolve` in the state shape `QuickBattle._side_state` builds — the line, the lanes and the gates as the resolver deals them — then one wall volley each.
+- **Found:** (1) the wall's ranged share counted every regiment the garrison has, not the line it dealt: ten pikemen with four bowmen in reserve returned 4/14 of a volley from a wall that holds no firearm, and that wall broke a besieger regiment it never touched; the mirror thinned ten musketeers to 10/14 by four levies who never stood on the wall; (2) the automatic sally read the same share, so the pike wall was handed `defensive` and sat behind a wall it cannot shoot from, where the page has it sally; (3) `can_reach_wall` read the whole side too — latent behind `striking_weight`, wrong at the public `strike` door. Working as written: casualties of both lanes, the wall's reduction, the artillery share behind the parapet, the gates, and every other line the line-not-reserve reads (charge, battery, wear, chevrons).
+- **Fixed:** [PR #1052](https://github.com/waigore/empires-of-the-sea/pull/1052) — `SiegeLanes.return_fire_share(side, line)` and `can_reach_wall(side, line)` read `_deployed(side, line)`, `QuickBattleTerms.plan_for` takes the line, and the resolver passes the line it dealt. Three regressions in `tests/test_battle_rules.gd`.
+- **Harness:** none; the probe was throwaway. Three regressions in `tests/test_battle_rules.gd` pin the three reads.
+
 ## 2026-11-19 — The crown's news sheet: the walk-in printed as a storm, and the watchlist that promised silence
 
 - **Rules:** [the-gazette](the-gazette) § Item catalog ("Provinces the crown took or lost"), § Prose, § Classes, § Courts of interest, § What the crown can know; [quick-battle](quick-battle) § Outcome and integration (the occupation); DR-20261110-14, DR-20261110-28

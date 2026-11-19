@@ -21,6 +21,8 @@
 - **A long list is a window:** the seat's 32 grounds ride whole rows.
 - **A won line names its own dead:** the beaten loss is not the price
   ([DR-20261119-07](dr-20261119-07)).
+- **A reserve is not on the wall:** a bow kept behind the line fires no shot from
+  it, and a wall of pikes still sallies ([PR #1052](https://github.com/waigore/empires-of-the-sea/pull/1052)).
 - **A promise of silence is a lie:** the world's page prints what you follow.
 
 ## Harness inventory
