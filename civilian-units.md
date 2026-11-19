@@ -218,6 +218,8 @@ types follow.
 
 **Engaging a civilian is a `BuildUnitOrder`.** A hire is queued in the Orders phase, paid and mustered at the capital in the Build/work pass at the turn's close, and the unit takes orders with the next turn. Its completion prints on the crown's [Gazette](the-gazette) § Item catalog that turn; an order the turn cannot keep is refused at resolution and never printed ([workers-and-population](workers-and-population) § Phase placement).
 
-Deferred: road level 2 (Road Construction), the gathering tech tree (default
-extraction cap 1), and transport path caps.
+Road level 2 (*Road Construction*) and the gathering tree's caps are **live**:
+`CivilianTransport` gates the road's next step on `road_construction` and each
+railroad on its terrain's steam or dynamite study, and every extraction cap the
+gathering tree lifts reaches the phase through `TechCatalog.extraction_caps`.
 `build_fort` rises on the province town tile and stays province-scoped (see [DR-20261110-27](dr-20261110-27)).

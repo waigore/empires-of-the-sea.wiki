@@ -37,8 +37,10 @@ observer and endings (`observer_*`, `overseas_invasion`, `campaign_end`,
 
 ## Coverage gaps
 
-- The sheet is a modal (#692) while the-gazette publishes a soft plate: a
-  design call, not a copy fix.
+None open. Closed since:
+
+- The sheet's modal-versus-soft-plate disagreement — the page now publishes the
+  full-screen sheet ([DR-20261119-10](dr-20261119-10)).
 - The battle plate at handset size ([DR-20261117-14](dr-20261117-14)).
-- The college on a handset: its lists fall to 27 points at 720x360, and
-  `test_mobile_layout` passes because the panel shrinks them.
+- The college on a handset: its queue keeps a window of whole rows and the lists
+  keep their floor at 720x360 ([DR-20261119-02](dr-20261119-02)).

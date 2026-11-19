@@ -24,12 +24,15 @@ past sheet in the archive carries no standing.
   opens a Gazette (nothing has resolved yet).
 - **Source turn:** the Gazette shown at the start of turn *T* narrates the
   resolved events of turn *T − 1*.
-- **Empty sheet:** if that prior turn produced no qualifying items, the soft
-  overlay is **skipped**; the history screen still records an empty entry for
+- **Empty sheet:** if that prior turn produced no qualifying items, the sheet is
+  **filed but not raised**; the history screen still records an empty entry for
   that turn so the archive has no gaps.
-- **Soft overlay:** the Gazette auto-opens as a **non-blocking** plate — one
-  dismiss clears it; the map and orders stay usable underneath
-  (`REQ-P5-06`). Phone and desktop share the same path (`REQ-P5-07`).
+- **The sheet:** the Gazette auto-opens as **the one full-screen sheet every bar
+  door uses** — a dim wash that takes the pointer, the door's own whole room,
+  one dismiss (or the back gesture) clears it. The news is read on the sheet,
+  not skimmed beside the chart ([DR-20261119-10](dr-20261119-10); `REQ-P1-05`,
+  `REQ-P1-07`, `REQ-P5-06`). Phone and desktop share the same path
+  (`REQ-P5-07`).
 
 ## Classes
 
@@ -159,8 +162,8 @@ public map names; they never invent rules outcomes.
 - The Gazette and **every prior turn's sheet** are readable in a **history
   screen** (newest first, same class order and prose).
 - The history is **unbounded** within a campaign and **saved** with it.
-- Opening history never blocks the map; it is the same soft surface as the
-  turn-start plate, opened on demand.
+- Opening history is the same sheet as the turn-start news, one tab back, raised
+  on demand from the cartouche's GAZETTE seal ([DR-20261119-10](dr-20261119-10)).
 - **Read by class ([DR-20261115-06](dr-20261115-06)).** The screen carries a
   reading filter — **All news · The world · Our court · Courts of interest** —
   each chip tallying the lines of that class the whole archive holds. `All news`
@@ -185,9 +188,10 @@ next turn's open.
 ## Current product
 
 Defined by [DR-20261110-14](dr-20261110-14), with its masking sentence resolved
-by [DR-20261110-28](dr-20261110-28) and its archive's reading by
-[DR-20261115-06](dr-20261115-06). Implementation follows this page in full:
-soft overlay from turn 2, three classes, seed + editable watchlist, uncapped
+by [DR-20261110-28](dr-20261110-28), its archive's reading by
+[DR-20261115-06](dr-20261115-06) and its sheet by
+[DR-20261119-10](dr-20261119-10). Implementation follows this page in full:
+the full-screen sheet from turn 2, three classes, seed + editable watchlist, uncapped
 sheets in World → Our court → Courts of interest order, thick imperial templates,
 a persisted history screen read by class, and the three knowledge tiers — the
 crown's own news with numbers, a watched court's battles only where its own chart
