@@ -199,7 +199,10 @@ growth stage: a court musters only while under `army.regiment_target` (5)
 regiments, plus `army.war_extra` (4) at war, and only if it still holds
 `army.min_treasury` (200 ducats) and `army.min_peasants` (3) peasants after
 paying. A court at war arms up past its peace target; a poor court builds its
-economy first.
+economy first. The host it raises needs a war it can walk into: while a court is
+overstretched it keeps the front on a crown whose land touches its own — the one
+war the field army can prosecute — and settles the fronts it cannot reach
+([DR-20261119-16](dr-20261119-16)).
 
 *Re-fielding the host ([DR-20261118-22](dr-20261118-22)).* The guard is a
 condition, not a lifetime lock: while the Home Army stands at or above the

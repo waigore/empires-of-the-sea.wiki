@@ -76,7 +76,17 @@ and food, which is never a speculative buy, so the coin and the holds go to the
 front while its **sales** stay open as the income the front is paid from
 (`at war: no top-up`, DR-20261117-01). An **overstretched** court
 **takes any white peace** it is offered between rivals instead of refusing it
-(the shared peace rules sign it) and, on the same footing, **opens no war it
+(the shared peace rules sign it) — **except on the border front it keeps**
+([DR-20261119-16](dr-20261119-16)): a war on a crown whose land touches its own
+is not a front it is overstretched by, because the field army storms a province
+next door every turn, so that pair's offer is answered by the court's own peace
+stance instead of signed (`AiPhasePlanner.takes_peace`) and the buy-out
+doctrine of [issue #975](https://github.com/waigore/empires-of-the-sea/issues/975)
+stands down on it — both legs, the footing and the purse under the muster price.
+The border is `AiBorderFronts.marches_on`, the same adjacency the land planner
+stages a field army on. Every front the court cannot reach is still settled, and
+its desire leg still offers the peace itself once a border war is no longer
+worth waging. On the same footing it **opens no war it
 cannot win**: against a Great Power it does not outmatch the declare slot closes,
 the candidate reads `overstretched: no third front`, and the court's one order
 goes to the next aim — a crown it *does* outmatch stays a cheap province next

@@ -1,7 +1,8 @@
 # Evidence — issue #995
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/995
-- PRs: #1023 (the bank) · #1028 (the town-link road) · the doors: branch `feat/995-the-war-the-conquest-needs`
+- PRs: #1023 (the bank) · #1028 (the town-link road) · the doors: branch
+  `feat/995-the-war-the-conquest-needs` · the border front: this PR
 - Platform(s) exercised: ai-bench (`hills eval . -H ai-bench`, seed 1500,
   Standard, 200 turns, signed; seed 1501 spot-check), the full-AI observer
   (`tools/ai_vs_ai.gd --ai=full`), unit suites (`test_ai_rules.gd`,
@@ -70,10 +71,46 @@ on destitute courts — Spain 181 / Portugal 176 whole-workforce strike turns
 after t20, the same courts the #910 census recorded (UP 181, Sweden 179,
 Portugal 95, Spain 68): observation, not a gate.
 
+## The border front (2026-11-19, `feat/995-the-border-front`)
+
+The lever the t201 probe named was measured
+([DR-20261119-16](../dr-20261119-16)): **the overstretched court keeps the war
+on a crown whose land touches its own, and settles the fronts it cannot reach.**
+`AiBorderFronts.marches_on` is the adjacency the land planner stages a field army
+on; on the `fronts` footing a white peace offered over that pair is answered by
+the court's own stance instead of signed (`AiPhasePlanner.takes_peace`), and
+`AiDiplomacyGates.buys_out` stands down on it on both legs — the footing and the
+purse under the muster price. Every front it cannot reach is still settled and
+still bought out, and the desire leg still offers the peace itself once a border
+war is no longer worth waging, so no war outlives the published social contract.
+
+| reading | keeper (#1088) | border front kept |
+|---|---|---|
+| score | 3075.84 | **3534.38** |
+| Old World · New World | 19 · 12 | **30** · 0 |
+| forces | 11 reg · 0 ships · 8 workers | 7 reg · 3 ships · 4 workers |
+| funded share (floor 58) | 74.82 | **65.21** |
+| campaign | resolves t201 | resolves t201, no winner |
+
+The signed bench is `reports/ai-bench/995-06-the-border-front-kept.json`. The
+trade is the one the issue asked for: the purse goes to the front instead of the
+estate engine, the host marches on the land the bar counts, and the New World
+colony is given up for it (12 → 0). **One province short of the 31** the bar
+needs, so the +500 is still open.
+
+The symmetric check — every court on the change, no frozen baselines
+(`tools/ai_vs_ai.gd --ai=full`, seed 1500, 200 turns) — moves Spain from 1
+province to 3 with the others unchanged, and no court's larder reaches a
+workforce strike in the subject's row: the lever reads the same in a world where
+every rival plays it.
+
 ## The win (acceptance 1) — not yet claimed
 
 The +500 win bonus is **still open**; no `--final` claim was taken (the
-hill's rule: use once for a claim, not for fishing).
+hill's rule: use once for a claim, not for fishing). The next lever named by the
+border-front run: **the last province** — what stops the subject at 30 (the
+pact wall on the big holders, or the frontier running out) is not yet read from
+a trace, and the desire leg sold the border war before the 31st storm.
 
 ### The doors run (2026-11-19, `feat/995-the-war-the-conquest-needs`)
 
