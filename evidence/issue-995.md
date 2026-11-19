@@ -84,19 +84,30 @@ purse under the muster price. Every front it cannot reach is still settled and
 still bought out, and the desire leg still offers the peace itself once a border
 war is no longer worth waging, so no war outlives the published social contract.
 
-| reading | keeper (#1088) | border front kept |
+| reading | base (`origin/main` #1092) | border front kept |
 |---|---|---|
-| score | 3075.84 | **3534.38** |
-| Old World · New World | 19 · 12 | **30** · 0 |
-| forces | 11 reg · 0 ships · 8 workers | 7 reg · 3 ships · 4 workers |
-| funded share (floor 58) | 74.82 | **65.21** |
-| campaign | resolves t201 | resolves t201, no winner |
+| score | 3809.54 | **4297.83** |
+| Old World · New World | 30 · 0 | **31** · 0 |
+| forces | 5 reg · 4 ships · 4 workers | 5 reg · 3 ships · 4 workers |
+| funded share (floor 58) | 69.21 | **70.94** |
+| campaign | resolves t200, no winner | **the subject WINS at t101** |
 
-The signed bench is `reports/ai-bench/995-06-the-border-front-kept.json`. The
-trade is the one the issue asked for: the purse goes to the front instead of the
-estate engine, the host marches on the land the bar counts, and the New World
-colony is given up for it (12 → 0). **One province short of the 31** the bar
-needs, so the +500 is still open.
+The same tree one commit back, on the campaign's own record: 3075.84 with 19 Old
+World provinces was the keeper this lever started from; the base now reads
+3809.54 at 30 of the 31, so the border front is what takes **the last
+province** — and with it the +500. The trade is the one the issue asked for: the
+purse goes to the front instead of the estate engine, the host marches on the
+land the bar counts, and the New World colony is given up for it.
+
+### The claim (acceptance 1)
+
+One `--final` claim, taken once the win was there:
+`reports/ai-bench/995-07-final-claim.json` — mode `test`, seed 1500, Standard,
+**4297.83 · 31 Old World · early_win true · resolves t101 · funded 70.94** —
+identical to the validation run, which is the same seed today.
+
+The signed validation bench the CI gate reads is
+`reports/ai-bench/995-06-the-border-front-kept.json` (= `latest.json`).
 
 The symmetric check — every court on the change, no frozen baselines
 (`tools/ai_vs_ai.gd --ai=full`, seed 1500, 200 turns) — moves Spain from 1
@@ -104,13 +115,15 @@ province to 3 with the others unchanged, and no court's larder reaches a
 workforce strike in the subject's row: the lever reads the same in a world where
 every rival plays it.
 
-## The win (acceptance 1) — not yet claimed
+## The win (acceptance 1) — claimed
 
-The +500 win bonus is **still open**; no `--final` claim was taken (the
-hill's rule: use once for a claim, not for fishing). The next lever named by the
-border-front run: **the last province** — what stops the subject at 30 (the
-pact wall on the big holders, or the frontier running out) is not yet read from
-a trace, and the desire leg sold the border war before the 31st storm.
+The subject **wins the bench campaign at t101** and earns the +500: 31 Old World
+provinces (the bar), 4297.83, funded 70.94 against the 58 floor. The acceptance's
+single `--final` claim is the run above, identical to validation.
+
+The layer the earlier reading named ("what stops the subject at 30") is closed:
+nothing did — it was the border war being sold one province short, which is the
+desire leg's own reading and stays published.
 
 ### The doors run (2026-11-19, `feat/995-the-war-the-conquest-needs`)
 
