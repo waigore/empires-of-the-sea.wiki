@@ -130,6 +130,20 @@ Like military and civilian **units**, each ship **hull** in play has a **stable 
 
 ---
 
+## Fleets in one station ([DR-20261119-08](dr-20261119-08))
+
+Several squadrons may keep one station — the same sea zone, or the same port. The chart lays them out so each can be read and picked:
+
+- **The crown's row.** Up to **three** of the crown's squadrons in one station stand in a short row across the water, one step each, centred on the station. The step is measured in the marker's own ink, so the row keeps its proportions at every chart zoom and never drifts over the coast beside it.
+- **The stack.** Any other squadron of the crown's in that station, and **every rival's**, ride one stacked marker: her head draws the hull, the squadrons behind her show as pennant pips above the masthead in their own courts' colours, and a tap cycles them. A rival is never given a nation row of her own beside the crown's row.
+- **The pick.** A tap is read against the hull as drawn — the station's centre plus her step — so it lands on the squadron it looks like it hits. A squadron covered by her stack's head takes no tap.
+- **The cycle.** The first tap on a stack picks the head; each further tap on the same marker picks the next squadron the chart draws, and the squadron in hand comes to the head so she keeps drawing the hull. The station's order is fixed — the crown's squadrons beyond the row, then the rivals, each by id — so a crowded water is read one command at a time without the count moving under the player's finger. A rival the fog does not draw never takes the head and is skipped by the cycle.
+- **The words.** A selection that lands in a shared station prints the cycle's place and the flagship (`2 of 4 squadrons here — Trinidad`); a rival adds `Fleet of Portugal — observe only`. A squadron standing alone says nothing new.
+- **The plate.** A squadron's weighted strength prints on the plate for the squadron in the crown's hand — and always for a rival the crown has sighted but not read, whose plate must still say `*` (§ Sighted strength). A fanned row therefore reads three hulls and one figure, not three figures over one another. The hull badge is unchanged.
+- **What it never does.** The row and the stack are a reading and a picker: they order nothing, move nothing, spend no move, change no strength and add no save field. A station with one squadron lays out exactly where it always did.
+
+---
+
 ## Ship Reveal Mechanic
 
 When a fleet **enters** a sea zone (move order), all **coastal land tiles** of provinces adjacent to that sea zone are set to **revealed** for that player, and all **water** tiles in that sea zone are set **fully visible** for that player (see [fog-and-exploration](fog-and-exploration) § Distant sea zone fog for End-of-turn re-fog when no owned adjacent coast and no fleet at sea there). This enables Explorer deployment to New World (at least one coastal tile must be revealed first). Reference: I2 03-units-civilian — "first terrain tile is uncovered when a ship enters a sea zone adjacent to the New World."
@@ -188,7 +202,7 @@ The **home fleet** is a special fleet for each Great Power:
   - (1) transport of cross‑region resources (e.g. New World → Old World), and
   - (2) trade/export shipments on the open market. See [world-market](world-market) § Cargo for which side ships a deal.
 
-**Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), a squadron docking there merges hull by hull ([DR-20261109-03](dr-20261109-03), [DR-20261111-13](dr-20261111-13)), and a squadron already moored beside her takes the one-tap **Join the home fleet** order from its dossier. The merge keeps hull ids, names and passengers, reports the hulls and holds it moved, leaves the player looking at the home fleet, and a save written before the merge repairs itself on load. Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. The opening muster moors the player's third squadron (one Fluyte, 4 holds) at the seat. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
+**Current product (Empires of the Sea).** The single-squadron fleet model treats one squadron in port at the crown's **seat** as its home fleet: hulls launched at the capital join it ([DR-20261109-01](dr-20261109-01)), a squadron docking there merges hull by hull ([DR-20261109-03](dr-20261109-03), [DR-20261111-13](dr-20261111-13)), and a squadron already moored beside her takes the one-tap **Join the home fleet** order from its dossier. The merge keeps hull ids, names and passengers, reports the hulls and holds it moved, leaves the player looking at the home fleet, and a save written before the merge repairs itself on load. Only **merchant** hulls contribute holds (warships carry 0). Capacity is summed over every region's rosters, so viewing the New World never hides the Old World home fleet; a crown with no seat or no squadron there has 0 holds. **The opening muster moors every Great Power's whole opening command in its one home fleet, in port at its capital** ([issue #1043](https://github.com/waigore/empires-of-the-sea/issues/1043)): the crown's carries one carrack, one sloop and one Fluyte (4 holds), and no opening hull starts at sea. A chart where a power holds no capital (the New World at game start) musters no squadron for that power: its navy stays home until it crosses a Passage. Unused holds do not carry; the overseas-extraction reservation is 0 until cross-region transport ships.
 
 **The crown reads the crossing before it strands a harvest ([DR-20261116-05](dr-20261116-05)).** The MARKET tab prints, under the holds banner, a `CROSSING` line naming the tonnage the overseas estates will yield this turn, the tonnage the holds will land and the tonnage left on the far shore (`CROSSING  9 tons abroad  ·  4 tons cross this turn  ·  5 tons left on the far shore`). When tonnage strands, a second line names the cap and the step that would land the rest — `A hold carries one unit a turn: 5 more would land the rest. Whatever is left stays on the far shore — no per-province storage. Left: timber 3, grain 2.` — with the goods in the plan's own shipping order (richest first, ties by id). A crown whose home squadron carries no hold reads the cause instead of only the loss (`No holds cross: the home squadron's merchant hulls are the only holds, and she is away from the seat or carries none. Launch a merchant hull at the seat, or moor her there.`). The reading appears only when the rule bites: no overseas tonnage, or holds that carry everything, print no extra line. Every figure is the Extraction phase's own plan over the same region totals and the same capacity, so the sheet can never promise a crossing the phase would not make, and asking it spends nothing. The turn's despatch names its rule too: `N left on the far shore — the holds were full`.
 
@@ -258,13 +272,23 @@ Durability is defined as `HULL × (1 + ARM/10)`
 
 The aggregation above is what the **resolver** fights with. What the **crown** may read of it is a separate rule:
 
-- A crown's **own squadrons** always print their weighted strength and hull count: the map marker carries the number on a parchment plate (whole at fit zoom, one decimal at the closer chart), and the fleet dossier prints the arithmetic.
+- A crown's **own squadrons** always read their weighted strength and hull count: the map marker carries the number on a parchment plate (whole at fit zoom, one decimal at the closer chart) for the squadron in the crown's hand, and the fleet dossier prints the arithmetic. A station holding several of her squadrons prints the plate once — on the one she has picked (§ Fleets in one station).
 - A **rival squadron under the crown's fog** is drawn (the crown can see her sails) but her weight is not read: the marker flies `*` in place of the number and drops the hull badge, and the dossier prints `??? strength — the fog has not yet given up her weight.` with no hull pool, no zone odds and no share.
 - **The watch:** a first sighting reads nothing. When the squadron is still in view at the opening of the **next** turn (sighted on turn N, still under the same eye on turn N+1), her strength is read for good. Dropping out of view **clears the read and restarts the clock**; a squadron that returns must be watched afresh.
 - **Zone odds** weigh only squadrons the crown has read. While an unread rival shares the water the dossier says `This zone: <ours> of ours against a strength not yet read.` and gives no verdict.
 - The watch (`seen` by fleet id and turn, plus `revealed` ids) is saved with the campaign; a save from before this rule resumes with every rival unread.
 
 Nothing here changes a battle: the resolver still aggregates every hull in the zone, read or not. Only the crown's reading is gated ([fog-and-exploration](fog-and-exploration) § Naval strength intel).
+
+### Fleet markers in shared water (current product, [issue #1043](https://github.com/waigore/empires-of-the-sea/issues/1043))
+
+Several squadrons can share one station — a sea zone, or a port. The chart keeps them legible and every one of them pickable:
+
+- **Own squadrons fan out.** Up to **three** of the crown's squadrons in one station stand in a short row, each on a marker of her own.
+- **Everything else stacks.** The crown's fourth and later squadrons, and **every rival squadron** in that station, share **one stacked icon**. A small ink badge counts the squadrons under it.
+- **A tap cycles the stack.** The first tap picks the squadron drawn on top; each further tap on the same stack brings the next one forward and opens her dossier, wrapping back to the first. Fanned squadrons are picked directly by their own marker.
+- **Nations stay distinct.** The pennant at the masthead is the nation's own colour on every marker, fanned or cycled, so friend and rival read apart in shared water.
+- **Strength follows the pick.** A squadron alone in her station prints her strength plate as before. In shared water only the **selected top** squadron prints it; the others keep the hull badge and drop the plate, so a row of markers never collides.
 
 ## Naval Retreat Formula
 
