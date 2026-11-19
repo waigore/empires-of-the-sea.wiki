@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-20 — The station's two prices: the hull the sheet called "a Indiaman"
+
+- **Rules:** [ships-and-naval](ships-and-naval) § Naval Interception Probability, § Trade and Transport Interception, § Sighted strength; [DR-20261120-01](dr-20261120-01), [DR-20261120-02](dr-20261120-02)
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" again (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_station_prices.gd` (new; Spain, seed 1500, turn-100 advanced start). It reaches a state a player reaches a turn later: the home squadron sorties and takes a patrol at peace, one turn books the cargo, the war is declared after it, then a rival squadron is seated in the water (read, then unread), a second crown station joins, a blockade is taken, and real turns close through `MapPlayTurn` — every read is the dossier's own station line and the record the pass wrote.
+- **Found:** the prize line named the hull it would sink with a hard-coded "a": `Prize: 44% to take ~5 cargo off Ámsterdam; a hit sinks a Indiaman on 40%.` — the catalogue's one vowel-initial hull; and `docs/naval-missions.md` published that line as naming "the zone, any hull and the ring" while it names the coast a patrol works, the hull at risk and its chance. Working as written: the printed catch is the pass's own (30% to catch 5 hulls; the group's 32% against the record's own `interception_chance` 0.318, the crown's attempt), an unread rival withholds the number, a Defend station prices neither, a blockade names no coast its station note already names, and the prize's chance is the raid's (22%).
+- **Fixed:** [PR #1112](https://github.com/waigore/empires-of-the-sea/pull/1112) — `MapPlayFleetMissions.with_article` gives the hull the article its name asks for, and the docs paragraph reads the shipped words. One regression in `tests/test_naval_rules.gd`.
+- **Harness:** `playtests/playtest_station_prices.gd` (new; opt-in, documented in `docs/testing.md`; 12 checks, 0 failed).
+- **Note for the design agent:** the catch line says `the odds wait on a squadron the fog has not read` for a rival the chart does not draw at all, so a crown whose station water is only partly charted learns a hostile squadron is there without sighting her — is that presence meant to leak, or should the line stay silent while nothing is drawn? Also: the prize prices the cargo booked at the last close, so a campaign's first turn always reads `no cargo afloat` — true then, and only then.
+
 ## 2026-11-20 — Fleets in one station: the row that never spoke, and the pennant the fog still flew
 
 - **Rules:** [ships-and-naval](ships-and-naval) § Fleets in one station, § Sighted strength; [DR-20261119-08](dr-20261119-08); issue [#1043](https://github.com/waigore/empires-of-the-sea/issues/1043) (chart half)
