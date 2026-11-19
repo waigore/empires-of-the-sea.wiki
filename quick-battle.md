@@ -148,6 +148,15 @@ plate can carry: a tall plate keeps their published size, and a short one (a
 handset's) draws them up to half again as large, so three still read beside a
 line whose miniatures are already at their floor ([DR-20261117-14](dr-20261117-14)).
 
+**The plate is read as the fight stands.** The plate is filled before the first
+round plays, so what it opens with is the state the battle begins in: each
+side's wings as they were dealt, and — in a siege — the three gates standing and
+no sally made. A wings chip is struck through and a gate falls on the round that
+does it, and the aftermath block then names the break, the breach and the
+sorties beside the wall as it opened. An opening line never names a result the
+rounds have yet to make ([DR-20261117-14](dr-20261117-14); `REQ-P5-05`,
+`REQ-P5-06`).
+
 **The plate fits the screen.** The plate is a soft overlay a court dismisses
 with one tap, so the screen it is handed outranks its own furniture: the painted
 field gives way on a short screen (never under a 96-point floor) rather than the
