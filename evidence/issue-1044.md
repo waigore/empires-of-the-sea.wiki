@@ -56,6 +56,15 @@ python tools/lint_docs_words.py                                     all ≤ 500
 python tools/lint_arch.py                                           OK
 ```
 
+The headless batch harness is unchanged and still runs:
+
+```text
+$ godot --headless --path . --script res://tools/ai_vs_ai.gd -- \
+    --turns=3 --seed=1500 --size=0 --runs=1 --ai=noop --out=…
+Elapsed: 21.4s for 1 run(s) · 21.4s per run · budget 420s per run
+run_00_turns.jsonl · run_00_summary.json written
+```
+
 `tests/test_menu_flow.gd` covers the switch parsing (`--ai-observer` alone is
 read; `--ai-observer=1` and `--ai-observe` are not), the boot that skips the
 title screen, and the removed `observer_pressed` signal.
