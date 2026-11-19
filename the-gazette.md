@@ -179,11 +179,13 @@ public map names; they never invent rules outcomes.
 |---------|------|
 | Court chronicle | Pair-scoped diplomatic history in the court panel |
 | Spy court reports | Last-turn despatch under a shadowed crown's chronicle |
-| HUD toasts | Ephemeral acknowledgements during play |
+| HUD toasts | The turn clock, the crown's own order acks, and danger — never routine news ([hud-toasts](hud-toasts)) |
 
-The Gazette **selects and narrates**; it does not replace those channels. An
-event may appear as a toast when it resolves and again as Gazette prose at the
-next turn's open.
+The Gazette **selects and narrates**; it does not replace those channels. It is
+the **first** home for automatic news: the despatch lane does not announce a
+turn's work and the sheet repeat it at the next turn's open. The lane speaks
+only for the clock, the crown's own orders, and news that needs a fast reaction
+— the policy and the full inventory live on [hud-toasts](hud-toasts).
 
 ## Current product
 

@@ -34,6 +34,7 @@ AI pages use explicit **Design intent** vs **Architecture / implementation** sec
 - [Ruleset and Config](ruleset-config)
 - [Turn Time Mapping](turn-time-mapping)
 - [The Gazette](the-gazette)
+- [HUD Toasts](hud-toasts)
 - [Campaign Persistence (Save and Load)](campaign-persistence)
 - [Auto Mode](auto-mode)
 
