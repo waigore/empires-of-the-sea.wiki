@@ -68,8 +68,8 @@ playtest: 0 of 60 provinces read differently than they fight
 playtest: e.g. Córdoba reads [Plains (main) · also Hills]
 ```
 
-The 12 impacted suites: 2252 passed (`gd-tools test --coverage`), patch coverage
-97% against the 80% gate.
+The 9 impacted suites: 1951 passed (`gd-tools test --coverage`), patch coverage
+96% against the 80% gate.
 
 ## Notes
 
