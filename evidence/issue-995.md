@@ -244,6 +244,36 @@ that borders the court**, where the field army can storm something every turn,
 and to let that war outlive the `fronts` footing. No run of it was measured
 inside this session's budget.
 
+## The win still standing (2026-11-20)
+
+The claim shipped with #1095 (merged `e7ed76e9`). Three merges landed on top
+of it — #1096 the college refactor, #1097 the test re-seating, #1098 and
+#1099 the naval fixes — so the standing check re-ran the raw bench on
+current main (`8d368256`, the hill's frozen baselines):
+
+| reading | value |
+|---|---|
+| seed 1500 (the bench campaign) | **Spain wins a military victory at t170 — 31/31 Old World** |
+| seed 1501 (spot check) | no winner (the hard world it has always been — the subject squeezed to 9 OW) |
+
+The later merges slow the conquest (t101 → t170) but the border front holds
+the win. The signed claim stays the one on `e7ed76e9`
+(`995-06`/`995-07-final-claim.json`, 4297.83 · 31 OW · early_win true ·
+funded 70.94).
+
+### One lever package measured and dropped (post-#1095)
+
+A three-lever package was built against the pre-#1095 base (before the
+win was known to have landed): scope #1082's frontier stamp to the pressing
+conquest (`need ≤ 5`), release the bank one storm from the bar
+(`need ∈ [0,1]`, the income row stamping the need), and let minor wars not
+hold a pact break (`pact_break_block` reads Great-Power fronts only). On the
+post-#1095 base it reads **29 OW, no win** — the levers fight the border
+front they were meant to complete: the scoped stamp un-keeps wars the
+pair-level border read keeps, and the release opens breaks the settled world
+does not need. Reverted; not retried. The journal carries the same record
+(PR #1101).
+
 ## Logs
 
 Reproduce with:
