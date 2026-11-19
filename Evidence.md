@@ -80,3 +80,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #919 | ready for review — every Old World capital opens at Wood (advanced starts included) and a Great Power's Mine Engineering / Modern Forts lifts its own capital once; Minors excluded, no post-siege restore (PR #926 merged) | [evidence/issue-919](evidence/issue-919) |
 | #1007 | ready for review — the chart art pass merged (PR #1010) | [evidence/issue-1007](evidence/issue-1007) |
 | #1044 | ready for review — the observer opens from `-- --ai-observer` (desktop only) and the title menu drops its `AI OBSERVER (DEBUG)` button (PR #1045 merged) | [evidence/issue-1044](evidence/issue-1044) |
+| #1043 | ready for review — the chart rows and stacks (PR #1047 merged) and one home fleet per power at its capital (PR #1051 merged) | [evidence/issue-1043](evidence/issue-1043) |
