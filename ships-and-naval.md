@@ -141,6 +141,7 @@ Several squadrons may keep one station — the same sea zone, or the same port. 
 - **The words.** A selection that lands in a shared station prints the cycle's place and the flagship (`2 of 4 squadrons here — Trinidad`); a rival adds `Fleet of Portugal — observe only`. A squadron standing alone says nothing new.
 - **The plate.** A squadron's weighted strength prints on the plate for the squadron in the crown's hand — and always for a rival the crown has sighted but not read, whose plate must still say `*` (§ Sighted strength). A fanned row therefore reads three hulls and one figure, not three figures over one another. The hull badge is unchanged.
 - **What it never does.** The row and the stack are a reading and a picker: they order nothing, move nothing, spend no move, change no strength and add no save field. A station with one squadron lays out exactly where it always did.
+- **A merge re-reads the station ([DR-20261119-17](dr-20261119-17)).** When a squadron leaves the roster into her home fleet — by the court's own docking order, by a rival planner that only moves hulls, or by the turn's own seat pass — the chart re-reads the water: the marker whose command has left is dropped, the home fleet flies the hulls she brought (badge and escort hulls alike), and the row or stack closes up behind her.
 
 ---
 
@@ -176,6 +177,7 @@ The **home fleet** is a special fleet for each Great Power:
   - A `join home fleet` order resolves successfully when a sea‑going fleet is **in port at the capital**: one tap in the fleet dossier, spending no move, keeping every instance id and passenger ([DR-20261111-13](dr-20261111-13)). It exists for a squadron already moored at the seat; a docking move merges on its own.
 - Ships **leave** the home fleet when they receive a naval move or mission order that creates or updates a non‑home fleet (a fleet that can move and receive missions).
 - **A hull detaches only from a sea-going squadron** ([DR-20261116-12](dr-20261116-12)): the home squadron keeps the seat, so a squadron moored at the crown's capital splits nothing until it sorties, while a squadron at sea or in a foreign port detaches a hull into a command of her own in the same station (§ Ship instances).
+- **The turn's own pass merges too, and the chart and the court follow it ([DR-20261119-17](dr-20261119-17)).** A squadron any planner leaves moored at its own capital is folded into the home fleet at the turn's close — no move spent, no fog revealed, every instance id and passenger kept. The chart re-reads the station (the marker whose command has left is dropped, the home fleet flies the hulls she brought, the row closes up), and a **crown** whose own squadron is folded that way reads the line the docking order prints (`1 hull joins the home fleet at Madrid — she now carries 12 cargo holds.`). A rival's fold stays silent.
 - Debug console `/spawn_ship` also appends new hulls to the home fleet (in port at capital), bypassing normal tech and build-cost checks; it must fail with no mutation when the player has no valid capital/home-fleet context.
 
 ### Missions and movement
