@@ -1,7 +1,7 @@
 # Evidence — issue #1084
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1084
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1087
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1087 (merged)
 - Platform(s) exercised: macOS desktop (Godot 4.7.2, Metal, 1280 × 720) and a
   headless playtest drive
 
