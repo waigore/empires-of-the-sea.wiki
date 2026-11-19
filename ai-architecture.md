@@ -268,7 +268,11 @@ reads in the observer panel as `field hospitals`. See
 
 **Overseas invasions (Empires of the Sea).** With no hostile province on its own
 border — or with one, when the court is on **earn** and cannot pay for its next
-regiment — a court with a lawful far shore — a declared enemy's coast, or a
+regiment, **unless the court presses for the bar it must clear**: inside
+`victory.pressure_start` of the published 31 the earn lift stands down, because
+the gold is no longer the impasse and the host that would cross the Passage is
+the host that storms the land the bar counts ([DR-20261119-14](dr-20261119-14),
+issue #995) — a court with a lawful far shore — a declared enemy's coast, or a
 Tribe's, which needs no declaration — detaches as many of the Home Army's weakest
 regiments as an idle squadron can carry (one keeps the seat, and a host already
 standing on the court's own land is never detached) — and a **field** army too
