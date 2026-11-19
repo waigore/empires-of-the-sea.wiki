@@ -106,6 +106,13 @@ type and the instance id, so no rule outcome changes.
 - **Persistence.** Names are written with the fleet and restored with it,
   including across a merge. A save written before names existed is christened on
   load by the same arithmetic and keeps those names thereafter.
+- **A merge settles a name the squadron already flies.** Two squadrons christen
+  apart, so the hulls one of them brings can bear a name the squadron she joins
+  already flies. The hull earlier in the receiving squadron's roster keeps that
+  name and the joined hull is christened again past the names the squadron now
+  bears — the same arithmetic, so the same merge always settles the same name
+  and a reload speaks it. An ordinary merge changes no name, and a save that
+  holds one name on two hulls is settled the same way on load.
 - **Where it prints.** The fleet dossier's hull list (`Revenge — Carrack`), the
   launch and break-up despatches, and the break-up confirmation, which names the
   hull it will break.
