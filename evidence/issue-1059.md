@@ -1,7 +1,7 @@
 # Evidence — issue #1059
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1059
-- PRs: branch `fix/1059-food-chain-outgrows-the-mouths` (the bank holds the college)
+- PRs: [#1075](https://github.com/waigore/empires-of-the-sea/pull/1075) (merged 2026-11-19, squash `86a6f717`)
 - Platform(s) exercised: ai-bench (`hills eval . -H ai-bench`, seed 1500,
   Standard, 200 turns, signed ×2), the raw bench probe on the
   origin/main-baseline world (`tools/ai_vs_ai.gd --ai=bench` before
@@ -68,13 +68,13 @@ Two signed runs (`hills eval . -H ai-bench`, seed 1500, Standard, 200 turns):
 | run | score | provinces | forces | workers | income | funded | notes |
 |---|---|---|---|---|---|---|---|
 | `1059-01-the-bank-holds-the-college.json` | **3288.54** | 27 OW + 3 NW | 4 | 10 | 259.46 | 74.97 | levers 1+2 |
-| `1059-02-pace-the-hires.json` | **3075.84** | 19 OW + **12 NW** | **11** | 8 | 344.59 | 74.82 | levers 1+2+3 |
+| `1059-03-final.json` (shipped tree) | **3075.84** | 19 OW + **12 NW** | **11** | 8 | 344.59 | 74.82 | levers 1+2+3 |
 
 Both read **at or far above the recorded floor** (1904.52; the committed
 keeper was 2306.93) and the funded share stays green (≥ 58) — the baseline is
-never lowered, and `1059-02` is bound to this tree's AI surface
+never lowered, and `1059-03` is bound to the shipped tree's AI surface
 (`tools/check_ai_bench_report.py --always` → OK). `1059-01` is kept as
-`latest.json`'s best score; `1059-02` is the acceptance run.
+`latest.json`'s best score; `1059-03` is the acceptance run.
 
 ### Nobody starves (acceptance 4)
 
