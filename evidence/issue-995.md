@@ -84,18 +84,19 @@ purse under the muster price. Every front it cannot reach is still settled and
 still bought out, and the desire leg still offers the peace itself once a border
 war is no longer worth waging, so no war outlives the published social contract.
 
-| reading | base (`origin/main` #1092) | border front kept |
+| reading | base (`origin/main` @ `99b05f4b`, #1093 merged) | border front kept |
 |---|---|---|
-| score | 3809.54 | **4297.83** |
-| Old World · New World | 30 · 0 | **31** · 0 |
+| score | 2628.60 | **4297.83** |
+| Old World · New World | 22 · 0 | **31** · 0 |
 | forces | 5 reg · 4 ships · 4 workers | 5 reg · 3 ships · 4 workers |
-| funded share (floor 58) | 69.21 | **70.94** |
+| funded share (floor 58) | 73.24 | **70.94** |
 | campaign | resolves t200, no winner | **the subject WINS at t101** |
 
-The same tree one commit back, on the campaign's own record: 3075.84 with 19 Old
-World provinces was the keeper this lever started from; the base now reads
-3809.54 at 30 of the 31, so the border front is what takes **the last
-province** — and with it the +500. The trade is the one the issue asked for: the
+The campaign's own record: 3075.84 at 19 Old World was the keeper this lever
+started from, the tree before #1093 read 3809.54 at 30, and #1093's conquest-gap
+stamp alone reads 22 — scoped to `fronts` or not, bit-identical. The pair-level
+border read is what takes **the last nine provinces and the last one**, and with
+it the +500. The trade is the one the issue asked for: the
 purse goes to the front instead of the estate engine, the host marches on the
 land the bar counts, and the New World colony is given up for it.
 
