@@ -129,6 +129,70 @@ The layers the money leg exposed, all recorded on `journal.html` (rows
    Over the first 60 turns the subject banked 20 turns with **0** owned towns
    off the network, so the clause is a guard, not a lever on this map.
 
+## The t201 probe on current main (2026-11-19)
+
+The keeper reproduces exactly: `hills eval . -H ai-bench` on `main@e8c15cfa`
+reads **3075.84** — the committed `latest.json` number, same parts (19 OW,
+12 NW, 11 regiments, 0 ships, 8 workers, funded 74.82, no winner at t201). A
+raw `tools/ai_vs_ai.gd --ai=bench` run of the same tree with the hill's frozen
+`baseline_planners/` reads the same world turn for turn, so the numbers below
+are that world, read from the turn trace.
+
+### Where the +500 stops
+
+| turns | Old World | the trace |
+|---|---|---|
+| t2–15 | 7 → 17 | the opening blitz: a war every turn, ten provinces stormed |
+| t15–49 | 17 → 18 | one more |
+| t49–75 | 18 → 19 | one more |
+| t75–201 | 19 | nothing |
+
+- **Every Great Power war ends the turn after it opens.** France is declared
+  on at t11 and given peace at t12: the `fronts` footing (two or more Great
+  Power wars) takes any white peace, so the subject fights France for **1** of
+  200 turns. Same shape on every crown it declares on.
+- **The big holders never become the front.** England's pact is never broken:
+  the break reads refused on **198 of 200 turns** — 111 "the court is banking
+  for its army", 85 "the court is at war on another front". France: 77 and 83.
+  France (12 OW) and England (9 OW) hold 21 of the 47 Old World provinces the
+  bar counts; the subject is at war with France 1 turn and England 0.
+- **The wars it keeps are phantom.** Scotland **188** turns, Genoa **184**,
+  Austria **180**, Sweden **98** — with no attack on any of them. They hold the
+  `fronts` footing, which shuts the market top-up and the crew hires.
+- **The host grows but never marches.** 4 regiments at t20 → 11 at t145 → 11 at
+  t201. Its only late storms land twice (Róterdam t49, Aveiro t75).
+
+### Three levers measured and dropped
+
+1. **Keep the big holder's war open** (skip the `fronts` buy-out on the biggest
+   Old World holder among the court's wars): **bit-identical** to the keeper.
+   It only fires from t129, and by then the subject is at war with no big
+   holder at all, so there is no war to keep.
+2. **Price the press only on land the army can walk to** (the +30 victory
+   press needs a land border, because a field army storms only a province its
+   own frontier touches): the subject reads **17 OW, 9 NW, 9 regiments** and
+   **France wins the campaign on t180**. The map is winnable — and the
+   subject's phantom wars were what had been holding France off the bar.
+   Reverted: the lever would have lost the score.
+3. **Concentrate on the big holder** (the declaration, the pact break and the
+   peace all reserved for the biggest Old World holder once the host stood;
+   its own phantom fronts no longer counted as a second front): the subject
+   reads **16 OW, 12 NW, 6 regiments, 4 workers** — worse than the keeper on
+   every part. The petty wars are where its provinces actually came from, so
+   taking them away took the conquest with them, and the big holder's war
+   never produced a storm the army could reach. Reverted.
+
+What the three measurements say together: the subject's conquest is a **border
+war** — every province it ever took came from a crown whose land touched its
+own at that moment. It opens well (10 provinces by t13) and then runs out of
+frontier: the wars it keeps after t15 (Scotland, Genoa, Austria) share no
+border, and the crowns that do border it (France, and Portugal) are settled the
+turn they are declared on. The next lever is not "fight the big holder" and not
+"walk only to the border" — both were tried. It is to **keep the war on a crown
+that borders the court**, where the field army can storm something every turn,
+and to let that war outlive the `fronts` footing. No run of it was measured
+inside this session's budget.
+
 ## Logs
 
 Reproduce with:
