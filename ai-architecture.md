@@ -49,7 +49,16 @@ And a **phoney front holds no coin** ([DR-20261119-09](dr-20261119-09)): the mar
 speculative top-up re-opens while every crown war the court holds is phoney — past its
 grace with no attack inside the pointless window — so a war the diplomacy pass is
 already eroding to its peace (#999) does not starve the very chest the bank is filling;
-a war being fought keeps the slot shut as published. Below the reserve the court reads **earn**: its income planners lead (Passage
+a war being fought keeps the slot shut as published. **The college honors the chest too**
+([DR-20261119-12](dr-20261119-12), issue #1059): while the bank holds, the provision
+crews — the Builder and the Engineer the ration estates and their roads need — keep the
+works purse, and every other crew (Explorer, Merchant, Spy) reads the standing purse, so
+the chart the empire grows does not burn the fill the muster waits for (`AiCivilianHire.REASON_BANK`);
+the standing study carries the cheapest unfinished grain/meat cap study the court already holds
+(`AiResearchPlanner._ration_study`, a slot-row swap that cancels no progress); and the
+worker-recruit ladder hires to the levy's own pool — `army.min_peasants` plus the levy's
+hand — not `economy.worker_target`, every hire paying the ration the muster's own gate plans
+with, so the farms outgrow the mouths instead of feeding a pool the muster cannot spare. Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
