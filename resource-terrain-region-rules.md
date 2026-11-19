@@ -112,6 +112,24 @@ When a surface only has the persisted terrain **id string** (no resolved
 and title-cases each word (`hardwoodForest` → `Hardwood Forest`), never
 emitting `HardwoodForest` (no space) or a lower-cased variant.
 
+### Which ground a surface names
+
+A province holds several terrain types at once, so two surfaces read them
+differently ([DR-20261119-15](dr-20261119-15)):
+
+- **Chart hover tooltip:** names the terrain of the **tile under the cursor**
+  and repaints whenever the pointer crosses into another ground inside the same
+  province. It never keeps the terrain of the tile the pointer entered the
+  province by.
+- **Province sheet Terrain row:** names the **dominant** terrain — the ground
+  the Combat phase fights on, ties falling to the lower terrain id — labelled as
+  the main type, and names the **second-most common** terrain beside it:
+  `Hardwood Forest (main) · also Scrub Forest`. A province of one ground
+  throughout reads `All Plains`.
+
+Combat reads the dominant terrain only; the second type is a reading for the
+player, not a second modifier.
+
 ---
 
 ## Multi-region resource cap (Pass 7)
