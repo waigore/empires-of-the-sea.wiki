@@ -280,16 +280,6 @@ The aggregation above is what the **resolver** fights with. What the **crown** m
 
 Nothing here changes a battle: the resolver still aggregates every hull in the zone, read or not. Only the crown's reading is gated ([fog-and-exploration](fog-and-exploration) § Naval strength intel).
 
-### Fleet markers in shared water (current product, [issue #1043](https://github.com/waigore/empires-of-the-sea/issues/1043))
-
-Several squadrons can share one station — a sea zone, or a port. The chart keeps them legible and every one of them pickable:
-
-- **Own squadrons fan out.** Up to **three** of the crown's squadrons in one station stand in a short row, each on a marker of her own.
-- **Everything else stacks.** The crown's fourth and later squadrons, and **every rival squadron** in that station, share **one stacked icon**. A small ink badge counts the squadrons under it.
-- **A tap cycles the stack.** The first tap picks the squadron drawn on top; each further tap on the same stack brings the next one forward and opens her dossier, wrapping back to the first. Fanned squadrons are picked directly by their own marker.
-- **Nations stay distinct.** The pennant at the masthead is the nation's own colour on every marker, fanned or cycled, so friend and rival read apart in shared water.
-- **Strength follows the pick.** A squadron alone in her station prints her strength plate as before. In shared water only the **selected top** squadron prints it; the others keep the hull badge and drop the plate, so a row of markers never collides.
-
 ## Naval Retreat Formula
 
 This defines when a fleet can retreat from naval combat. Refer to the following pseudo-code:
