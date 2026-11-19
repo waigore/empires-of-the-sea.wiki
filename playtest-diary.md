@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-19 — The opening home fleet: the one command that keeps the seat, and the count line that called one warship a fleet
+
+- **Rules:** [ships-and-naval](ships-and-naval) § Home Fleet, § Ship combat and cargo stats, § Ship instances; issue #1043
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` ended ROUGH after 420 s with twelve frames of the title screen, 0 events and "Nothing happens" (this map is one it cannot drive), so a headless drive: `playtests/playtest_home_fleet.gd` (new; seed 1500, Spain, turn 0 and `PT_ADVANCED=turns100`). It reads both charts' rosters (a stray hull id or a second command in port shows up), the marker's badge, the dossier, the navy sheet's count line and hull rows, the holds the market may spend and the food the navy eats, then puts the home squadron to sea and moors her back, lays a hull down at the seat, and lays one down again with her away.
+- **Found:** (1) the navy sheet's count line read "1 warships, 2 merchant hulls" in every scope: every crown opens with a single warship in its one home fleet, so the first line a new court read about its navy was wrong, and a test had frozen that wording. Working as written: one command per power in port at its own capital on both charts and on the turn-100 start (no stray hull ids, the tier's galleons riding the same slip), the dossier (3 ships · upkeep 6 food · 7 cargo holds) matching the sheet's 7 holds and 6 food, the market's capacity falling to 0 when she sorties with the refusal naming why, the moor back restoring 7 holds and one command at the seat, and a hull laid down while she is away founding a slip the returning squadron merges into (5 hulls, 13 holds, one command).
+- **Fixed:** PR [#1060](https://github.com/waigore/empires-of-the-sea/pull/1060) — `NavalLedger.summary` names one hull as one (warship, merchant hull, hold), the way the fleet dossier and the army and province ledgers already do; the frozen case now asserts the whole corrected line and a new case reads a merchant alone and a warship alone.
+- **Harness:** `playtests/playtest_home_fleet.gd` (new; opt-in, documented in `docs/testing.md`).
+- **Note for the design agent:** with one command per power a rival's whole navy can leave its seat for a raid (the planner holds the seat only when a hostile is beside it), so a rival's holds leave the market with her — read "England's fleet is sighted in the Mar Egeo" a few turns in. Intended, or a rule pass?
+
 ## 2026-11-19 — The wall's return fire: the reserve that shot from a parapet it never stood on
 
 - **Rules:** [combat](combat) § The line and the reserve — "a reserve adds no strength, takes no casualties, and takes no battle wear"; [siege-mechanics](siege-mechanics) § Quick Battle lanes — "ranged share of its own count, and none for a pike garrison", "a garrison with no firearm behind a wall sallies on its own"; [quick-battle](quick-battle) § Battlefield layout — "the reserve is dealt nowhere", § The opposing script step 3 — "whose **wall line** has no firearm".
