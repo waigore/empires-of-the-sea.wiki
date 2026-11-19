@@ -35,13 +35,21 @@ host under strength and a purse one line-cycle short of the chest banks at peace
 as at war ([DR-20261119-04](dr-20261119-04))**: the conquest shortfall is the trigger,
 not the war — the buy-out keeps a court it cannot arm at peace, and a peace that never
 banks never arms. While that bank holds, the works trim to the farms, the line's own
-feedstock and its surveys, the college's doors and the envoy chain's paid rungs read the
+feedstock and its surveys, the college's doors **and its ordinary ladder** read the
+chest — the canonical reserve the income row stamps beside the goal's re-routable one
+(`bank_chest`), so a fill that peaks inside the #603 wobble is still a fill the bank
+holds — the envoy chain's paid rungs read the
 chest, the fleetless rebuild chest waits behind the line, the farmhand hires read the
 cash floor — the pool the levy needs is the bank's own provision — and the **town link
 keeps**: a province's estates pay only once its town reaches the capital under the Town
 rule, so the first unroaded step of the walk from an off-network owned town
 (`AiTownRoads.steps`) and any order on a crop the bank already keeps are the bank's own
-provisioning too, not optional works. The timber roads, the towns and the ports wait. Below the reserve the court reads **earn**: its income planners lead (Passage
+provisioning too, not optional works. The timber roads, the towns and the ports wait.
+And a **phoney front holds no coin** ([DR-20261119-09](dr-20261119-09)): the market's
+speculative top-up re-opens while every crown war the court holds is phoney — past its
+grace with no attack inside the pointless window — so a war the diplomacy pass is
+already eroding to its peace (#999) does not starve the very chest the bank is filling;
+a war being fought keeps the slot shut as published. Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one

@@ -1,7 +1,7 @@
 # Evidence — issue #995
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/995
-- PR: TBD (branch `feat/995-banks-before-builds`)
+- PRs: #1023 (the bank) · #1028 (the town-link road) · the doors: branch `feat/995-the-war-the-conquest-needs`
 - Platform(s) exercised: ai-bench (`hills eval . -H ai-bench`, seed 1500,
   Standard, 200 turns, signed; seed 1501 spot-check), the full-AI observer
   (`tools/ai_vs_ai.gd --ai=full`), unit suites (`test_ai_rules.gd`,
@@ -73,8 +73,42 @@ Portugal 95, Spain 68): observation, not a gate.
 ## The win (acceptance 1) — not yet claimed
 
 The +500 win bonus is **still open**; no `--final` claim was taken (the
-hill's rule: use once for a claim, not for fishing). The probe named the
-layers the money leg exposed, all recorded on `journal.html` (row 995-01):
+hill's rule: use once for a claim, not for fishing).
+
+### The doors run (2026-11-19, `feat/995-the-war-the-conquest-needs`)
+
+Three doors the money leg left shut behind the bank are opened and covered by
+tests ([DR-20261119-09](../dr-20261119-09)): the phoney front's market hold
+(`AiWarMemory.holds_front` — the #999 read the market now honors), the
+college's ordinary ladder (it reads the row's `bank_chest`, the canonical
+reserve the #603 valve cannot wobble — the probe caught a 450-ducat burn on
+the one turn a big sale landed), the bank's own release (`AiIncome.banking`
+prices its shortfall from the canonical chest, never the wobbling goal row),
+and the pact break's wait-then-lead (the break is not spent while the court
+banks; once the host stands with the gap holding it takes the one order
+before any petty war, scoped by the income row's gap so a frozen baseline
+breaks no pact for a conquest).
+
+The signed bench reads **bit-identical to the committed 995-03 keeper** —
+2306.93, the frozen-baseline world never runs the doors
+(`995-04-the-war-the-conquest-needs.json`, now `latest.json`). On the
+origin/main-baseline probe world the doors bite and the DR's Measured table
+names them: the college burn ends, the phoney slot re-opens (41 shut turns
+against ~180), the fill rides the chest, and one late muster lands with a
+late conquest. One lever was measured and dropped: blocking all new wars
+while the court banks killed the opening blitz the committed score rides on
+(3 Old World provinces by t13 instead of 10) — the bank gates its own
+deferrable purchases, not the war the score rides on.
+
+**The layer the probe names next: the food-rate gate.** The host's growth is
+bound by the muster's own #807 bar — "the harvest cannot carry one more
+ration" — which opens about one turn in six on this map (28 of 180 turns read
+a slack ≥ 1), so the banked purse buys ~one line per 40-60 turns and the pact
+break waits behind a host that never stands inside the cap. The next lever is
+the #807 food chain (the farms' raises outpacing the mouths), not the ducats.
+
+The layers the money leg exposed, all recorded on `journal.html` (rows
+995-01 and 995-04):
 
 1. **The pact wall** — the subject NAPs its big holders in the opening, and
    the war behind the pact never opens. The shared-diplomacy break-first
