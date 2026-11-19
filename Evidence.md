@@ -79,4 +79,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #920 | ready for review — transparent app/launcher icons merged (PR #923); the adaptive background plate stays by platform rule | [evidence/issue-920](evidence/issue-920) |
 | #919 | ready for review — every Old World capital opens at Wood (advanced starts included) and a Great Power's Mine Engineering / Modern Forts lifts its own capital once; Minors excluded, no post-siege restore (PR #926 merged) | [evidence/issue-919](evidence/issue-919) |
 | #1007 | ready for review — the chart art pass merged (PR #1010) | [evidence/issue-1007](evidence/issue-1007) |
-| #1044 | in progress — the observer opens from `-- --ai-observer` (desktop only) and the title menu drops its `AI OBSERVER (DEBUG)` button; PR #1045 | [evidence/issue-1044](evidence/issue-1044) |
+| #1044 | ready for review — the observer opens from `-- --ai-observer` (desktop only) and the title menu drops its `AI OBSERVER (DEBUG)` button (PR #1045 merged) | [evidence/issue-1044](evidence/issue-1044) |

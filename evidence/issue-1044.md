@@ -1,7 +1,7 @@
 # Evidence — issue #1044
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1044
-- PR: https://github.com/waigore/empires-of-the-sea/pull/1045
+- PR: https://github.com/waigore/empires-of-the-sea/pull/1045 (merged)
 - Platform(s) exercised: Linux desktop (Godot 4.7.2, Xvfb window 1280×720),
   plus the headless test suites
 
