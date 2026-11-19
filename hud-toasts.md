@@ -94,7 +94,7 @@ on the ledger sheet and the Gazette.
 |------------|----------------|
 | Regiments re-equipped with a new pattern | Army dossier, muster roll |
 | The capital's wall rose (fort tech unlocked) | Province sheet, walls ledger |
-| Build/Work completions: estimation, road, rail, port, town, wall, ward; a survey's find | The chart, the crew's panel, the province sheet's deposits |
+| Build/Work completions: a survey's find, a road, a rail, a port, a town, a wall, a ward | The chart, the crew's panel, the province sheet's deposits |
 | First contact with a people | The Gazette — World page |
 | The spy court despatch (up to eight lines per shadowed court) | The court panel's **COURT REPORTS** ([civilian-units](civilian-units) § Spy) |
 | A rival's battles, falls and court moves | The Gazette — World and Courts of interest |

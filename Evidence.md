@@ -81,3 +81,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #1007 | ready for review — the chart art pass merged (PR #1010) | [evidence/issue-1007](evidence/issue-1007) |
 | #1044 | ready for review — the observer opens from `-- --ai-observer` (desktop only) and the title menu drops its `AI OBSERVER (DEBUG)` button (PR #1045 merged) | [evidence/issue-1044](evidence/issue-1044) |
 | #1043 | ready for review — the chart rows and stacks (PR #1047 merged) and one home fleet per power at its capital (PR #1051 merged) | [evidence/issue-1043](evidence/issue-1043) |
+| #1056 | ready for review — the despatch lane keeps the clock, the crown's acks and danger; the quiet news reads on the Gazette and the sheets (PR #1062 merged) | [evidence/issue-1056](evidence/issue-1056) |
