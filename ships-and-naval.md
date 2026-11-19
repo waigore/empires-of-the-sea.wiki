@@ -313,6 +313,8 @@ current product contract: these interception factors are hardcoded in logic (`pa
 
 Interception tech bonus: **Privateering Companies** multiplies the intercepting fleet's `Σ interceptRating` by `1.25` before the clamp (see § Trade and Transport Interception); no other interception tech/composition bonus is applied in current product.
 
+**The dossier prices the catch ([DR-20261120-02](dr-20261120-02)).** A station at sea prints, on its station line, the chance the formula above gives it against the water it holds: `Interception: 62% to catch 4 hulls if they stay.` The sum is the station's own holders — a patrol, or a blockade that still stands, **as one group** with every other station the crown keeps in that water, because the combat pass rolls them together — and every **hostile** squadron afloat there. Only squadrons the crown has **read** are weighed (§ Sighted strength): while an unread rival shares the water the line reads `the odds wait on a squadron the fog has not read` instead of a number, and a water with nothing to catch, or a squadron holding no station, prints no line at all. Nothing a battle rolls moves: the line is a reading of the published formula.
+
 
 ---
 
