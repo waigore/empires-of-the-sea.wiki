@@ -84,7 +84,12 @@ own coast note is the order's acknowledgement, not news.
 
 The resolved turn speaks only when it asks the crown to act:
 `LedgerReportText.turn_summary(report, true)` prints the blockaded coast, the
-strikers, an unstaffed ward, an unfunded research slot. A quiet turn says
+strikers, an unstaffed ward, an unfunded research slot. **The larder's warning
+speaks a turn early** (`LarderRead.warning`, [DR-20261119-11](dr-20261119-11)):
+when the closed phase fed every mouth and the next would not, one line names the
+shortfall and the hands it takes — `The larder runs short — 2 food; 1 worker
+will strike at the next close, masters first.` A phase that already struck keeps
+the line to itself, because its summary names its strikers. A quiet turn says
 nothing on the lane; the harvest, the deliveries and the finished studies read
 on the ledger sheet and the Gazette.
 
