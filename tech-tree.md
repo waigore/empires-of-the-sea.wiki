@@ -127,6 +127,23 @@ run 12 points past the screen with 27 points of lists; at 914 × 411 every slot
 stands whole and the lists keep their floor. A chart wide enough for every row is
 unchanged. No slot, preset, rate, floor, progress, unlock or save key moves.
 
+**The college measures the plate it stands in ([DR-20261120-03](dr-20261120-03)):**
+every bar door opens a full plate (issue #692), so the room the college budgets is
+the **plate's own box**, not the dossier dock's margins it read until now — on a
+desktop the fit asked for 532 points of a 598-point sheet and left a band under the
+last line; it now asks for the plate. A phone spends **one row on chrome, not two**:
+the goal strip rides the slots heading's own row, between the spend figure and the
+TECH TREE door, with its tag and icon tightened, its name clipped behind its
+tooltip and its Clear press kept, and the heading prints its figure without the
+`RESEARCH SLOTS · ` caption the rows under it give. The plate is never asked to be
+taller than its box either: when the room cannot stand the tab strip beside the
+queue's window, the **window** gives way, because it scrolls. Measured with three
+studies at Maximum, a goal set and a purse that cannot pay (the worst state the
+college has): the lists go 43 → 75 points at 800 × 360 and 28 → 58 at 720 × 360,
+where the plate used to run 2 points past its box and now fits it (298, bottom
+354), one whole slot row standing in the window. Nothing a preset pays, a floor
+sets, an unlock grants or a save keeps moves.
+
 **Goal slot:** Optional goal tech for UI sorting only; no spending. **The goal slot is UI-only and is NOT part of the research order payload**; it is purely client/UI state for sorting the research queue display. **current product:** the goal is kept with the campaign, so a load reopens the queue on the same path ([research-state](research-state) § Ledger goal, [DR-20261111-21](dr-20261111-21)). **The tree chart ([DR-20261115-15](dr-20261115-15)):** the college's TREE tab is replaced by a full-screen **TECH TREE** sheet raised from the college's own door. Every catalog advance is a node, laid out left to right by prerequisite depth (a tech's column is its longest prerequisite chain), with prerequisite edges drawn as right-angle roads and each column ordered so a chain stays near its parents. Selecting an advance lights its whole ancestor cone — nodes and edges — and the reading under the chart prints its era, branch, RP cost, where it stands for this crown, and the catalog's effect text; the same press sets or clears the goal, and a hover previews without aiming. The chart pans in both directions (drag, wheel, or two fingers), so all 113 nodes are reachable on a phone. It reads the catalog and `techUnlocked` and writes only the goal. **The ledger's rows name the payoff ([DR-20261118-04](dr-20261118-04)):** the college's AVAILABLE rows print, under each advance's era and RP, what the study opens in the catalog's own phrases — the cap it lifts, the orders it unlocks, or the advances a road-only advance leads to — while the chart's reading keeps the whole effect text, payoff and road alike. **Cancel:** Clearing a slot **loses all progress** (per Imp2). Research phase runs after Production and Consumption; see research-resolution _(CT program spec; out of wiki scope)_.
 
 ---
