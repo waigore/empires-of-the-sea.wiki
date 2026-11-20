@@ -104,6 +104,12 @@ When the battle is a **siege** (`fortLevel ≥ 1` per [siege-mechanics](siege-me
 
 Each group has cohesion on a 0-3 integer scale. Current implementation uses cohesion as a multiplier.
 
+**Cohesion is spent, never banked** ([DR-20261120-07](dr-20261120-07)): both
+sides open at the ceiling of **3** (`QuickBattleTerms.COHESION_MAX`) and fight
+at `cohesion / 3`. A line loses a step when a blow breaks a quarter of it at
+once, when it manoeuvres while under pressure, and when it falls back; no
+action ever returns a step, and a line already at 0 pays nothing more.
+
 Current phase formula:
 
 - Group effective strength = `Σ ((FPN + FPM) × chevronMultiplier × healthFraction × decorationMultiplier)` over the deployed regiments, `× (cohesion / 3) × laneModifier` (a citation `×1.05`, a laurel `×1.10`; [combat](combat) § Strength, [DR-20261113-04](dr-20261113-04)).
@@ -179,9 +185,9 @@ Core actions (exact numeric modifiers in technical spec):
 
 - **Volley Fire (1 CP):** Front-line units (and eligible artillery/support) in a chosen lane fire at the opposing front-line group. Terrain and cohesion adjust hit chances and losses.
 - **Defend / Entrench (1 CP):** Set a lane to a defensive stance for the round, improving defense (especially in `HILL`, `WOODS`, `TOWN`) at the cost of maneuverability.
-- **Maneuver (1 CP):** Rotate `FRONT`/`SUPPORT` within a lane, or move a group between `RESERVE` and a lane. Maneuvering through bad terrain or while under heavy pressure can cost cohesion.
+- **Maneuver (1 CP):** Rotate `FRONT`/`SUPPORT` within a lane, or move a group between `RESERVE` and a lane. A manoeuvre while the line is **under pressure** — it has already lost a regiment — costs **one step of cohesion**; an intact line pays nothing for it, and a manoeuvre never restores a step ([DR-20261120-07](dr-20261120-07)).
 - **Sortie (2 CP, defender only, siege):** Leave the wall through a gate to strike the besiegers with every regiment. The garrison is exposed for the round, so the wall no longer reduces the enemy's blows. A defending script may hold or sally.
-- **Fall Back / Refuse Flank (2 CP):** Pull a front-line group back to `RESERVE` (and optionally replace it) to avoid destruction, or deliberately weaken a flank to reinforce `CENTER` or the opposite flank. This trades space and cohesion for preservation of forces.
+- **Fall Back / Refuse Flank (2 CP):** Pull a front-line group back to `RESERVE` (and optionally replace it) to avoid destruction, or deliberately weaken a flank to reinforce `CENTER` or the opposite flank. This trades space and **one step of cohesion** for preservation of forces ([DR-20261120-07](dr-20261120-07)).
 - **Assault / Charge (2 CP):** Launch a high-risk, high-reward attack in one lane, especially suited for cavalry or high-MVR infantry. Very strong against disrupted or badly positioned enemies; much weaker into `WOODS`, `TOWN`, or uphill `HILL`.
 
 Players do not spend CP round by round. The player's tactical input is the
@@ -327,4 +333,16 @@ The game then applies casualties and province ownership changes using the same w
 - Given a crown sets `aggressive` and then saves the campaign  
   When the player loads that slot  
   Then the crown resumes with `aggressive`; a save written without the plan field loads as `balanced`.
+
+- Given a side walks `Maneuver` while its line is under pressure — it has already lost a regiment — at cohesion 2  
+  When the resolver resolves the manoeuvre  
+  Then the side's cohesion is 1, the manoeuvre breaks no regiment, and its despatch line names the step and the cause (`cohesion -1, under pressure`); the same manoeuvre by an intact line spends nothing.
+
+- Given a side at cohesion 2 walks `Fall back`  
+  When the resolver resolves it  
+  Then the side's cohesion is 1, it keeps the shelter the order buys, and its despatch line reads `cohesion -1, the line gives ground`.
+
+- Given a side at cohesion 0 walks a stance that would cost it a step  
+  When the resolver resolves it  
+  Then its cohesion stays 0, the stance still lands, and no step is printed — no stance ever returns a step of cohesion.
 
