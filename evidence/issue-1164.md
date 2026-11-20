@@ -79,6 +79,31 @@ of Hull to level 2.` — one Builder on the step) and then holds the estates car
 to the line under its press (`Raised 2 of 11 estates. The next waits: No idle
 Builder musters…`).
 
+### Wiki alignment (revision)
+
+The first pass left three live rules pages describing the removed sheets as
+current product. They now read the realm instead:
+
+- [combat](combat) § Regiment condition — the ward is read on the **Defence**
+  view (`Hospital 2`), the dossier's ward order is the one press.
+- [siege-mechanics](siege-mechanics) § Fort Levels — the fort, its guns and the
+  ground are read on the **Defence** row, the dossier's fort order is the one
+  press.
+- [extraction-and-improvements](extraction-and-improvements) § Town
+  manufacturing bonus — the estates and their **economic output**
+  (`Σ output × WorldMarket.sell_price`) are read on the **Economy** view; the
+  town level and its raise sit on the Defence row and the dossier's
+  `upgrade_town` order, with a new acceptance criterion stating it.
+- [civilian-units](civilian-units) § One press files what the realm can raise —
+  the towns / walls / wards batches went with their sheets; the estates ledger
+  keeps the one **Raise all ready (n)** press and the realm sheet raises
+  nothing.
+
+Historical records ([DR-20261115-12](dr-20261115-12),
+[DR-20261116-01](dr-20261116-01), [DR-20261116-02](dr-20261116-02),
+[design-changelog](design-changelog)) keep their own wording, as a record of
+what shipped then; [DR-20261120-12](dr-20261120-12) supersedes them.
+
 ### Removed
 
 `TOWN / WALL / HOSPITAL` sheets and their map hooks are gone; `B` and `V` no
