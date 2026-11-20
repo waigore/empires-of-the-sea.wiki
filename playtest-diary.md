@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-21 — The boycott's blocked deal: the colony row that quoted a press nothing would clear
+
+- **Rules:** [diplomacy](diplomacy) § GP–Tribe — Boycott, R6; [world-market](world-market) § Trade orders
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_boycott_block.gd` (fixed; Spain, seed 1500, turn-100 advanced start). It seats the two records no session waits for (a rival holding a Tribe as its colony, that rival boycotting the crown), then reads the market page's MINOR NATIONS & TRIBES plate row by row — the words, the press's state, its tooltip and the footer — presses the colony's own Bid, and reads two real turn closes (despatch, LAST CLEARING, notes, carry).
+- **Found:** (1) the colony's rows carried a price and an open Bid with no word of the bar: the matcher refused the pair (both closes, the colony's 20 tons went to the standing counterparty) while the plate read like any other offer, and the terms banner printed `imports at 110% and exports at 90%` with no cause — so the 17 bids pressed on Guaraní's timber cleared from **Genoa** at the same 33 ducats, the right price from the wrong merchant, unannounced; (2) the drive itself had been blind: it read `_offers_box` off the page, where the private does not live (the box belongs to the offers plate), so `get()` returned null, every row read as absent and the run reported `0 presses` and `asks -1` as a pass — the earlier claim that it pressed "the colony's own row" was never exercised. Working as written: the bar is the pair's, not the good's, so the press is honest once the row says why Guaraní's own tons cannot come.
+- **Fixed:** [PR #1177](https://github.com/waigore/empires-of-the-sea/pull/1177) — `DiplomacyTradeTerms.sealed_terms` publishes `viewer -> {seller: issuer}` on the market beside the rates; the offer row prints `Boycotted by England — no deal of ours clears with its colony.` (`MinorMarket.sealed_line`) and the terms banner names the issuer. Three regressions (`tests/test_diplomacy_rules.gd`, `tests/test_economy_screen.gd`).
+- **Harness:** `playtests/playtest_boycott_block.gd` (fixed: reads the plate's own box, prints every drawn row, reports the clearing's carry and notes; documented in `docs/testing.md`).
+- **Note for the design agent:** the press is left open because a colony row stages a *commodity* bid that may fill from another court — should the row keep quoting the colony's own ask and tonnage once those tons cannot serve us, or is "same good, another seller" the intent?
+
 ## 2026-11-20 — The phase's four attacks: the medal a general earned and the count on another battle's line
 
 - **Rules:** [military-generals](military-generals) § Assignment, § Medals, § The crown's command; [leader-bonuses](leader-bonuses) § Bonus Table
