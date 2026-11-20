@@ -1,0 +1,30 @@
+# Issue 1156 — lens wash, final local run (branch fix/lens-wash-soft-edges)
+
+python tools/select_impacted_tests.py --print-command
+gd-tools test --coverage --parallel 4 --timeout 240 tests/test_ai_rules.gd tests/test_map_screen.gd tests/test_map_view_rules.gd tests/test_wash_bake.gd
+
+with --no-cache to regenerate the plan, or exclude the file from the plan.
+  res://scripts/ai_mainline/ai_diplomacy_planner.gd
+    Cause: Trackers could not be injected, so the script did not reload (Godot 
+error code 43): res://scripts/ai_mainline/ai_diplomacy_planner.gd
+    Fix:   The engine's SCRIPT ERROR lines logged above this warning name the 
+failing construct in the instrumented source. If the reported line does not 
+exist in the original file, the injected coverage code is at fault -- re-run 
+with --no-cache to regenerate the plan, or exclude the file from the plan.
+  res://scripts/ai_mainline/ai_objective.gd
+    Cause: Trackers could not be injected, so the script did not reload (Godot 
+error code 43): res://scripts/ai_mainline/ai_objective.gd
+    Fix:   The engine's SCRIPT ERROR lines logged above this warning name the 
+failing construct in the instrumented source. If the reported line does not 
+exist in the original file, the injected coverage code is at fault -- re-run 
+with --no-cache to regenerate the plan, or exclude the file from the plan.
+                  Test Results                  
+┏━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+┃ Total ┃ Passed ┃ Failed ┃ Skipped ┃ Duration ┃
+┡━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+│  1108 │   1108 │      0 │       0 │   56.95s │
+└───────┴────────┴────────┴─────────┴──────────┘
+Run artifacts: 
+/Users/waigore/Documents/GitHub/eots_all/1/.gd-tools/artifacts/fb2af4e2228644348
+b77a07e6bb5078b/artifacts.json
+[OK] All 1108 test(s) passed.
