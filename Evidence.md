@@ -91,5 +91,5 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #1154 | ready for review — nine theme beds (196–198 s) and a thirteen-bed rotate (PR #1158 and follow-up #1163 merged); the beds are shipped, the rotate is tested, and a listening pass is the player's call | [evidence/issue-1154](evidence/issue-1154) |
 | #1156 | ready for review — the shared lens wash is baked soft: band edges sway on the map's tile lines and the linear filter feathers them into the ground, one draw per reading (PR #1166) | [evidence/issue-1156](evidence/issue-1156) |
 | #1157 | ready for review — the defence reading names the dominant ground and its shelter: PR #1162 merged (`d1bd353d`) | [evidence/issue-1157](evidence/issue-1157) |
-| #1161 | in progress — every dismissible panel wears one top-right antique close seal (PR #1165 open) | [evidence/issue-1161](evidence/issue-1161) |
+| #1161 | ready for review — every dismissible panel wears one top-right antique close seal (PR #1165 merged, `541482fa`) | [evidence/issue-1161](evidence/issue-1161) |
 | #1164 | ready for review | [evidence/issue-1164](evidence/issue-1164) |

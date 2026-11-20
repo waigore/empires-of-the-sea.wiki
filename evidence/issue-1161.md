@@ -1,7 +1,8 @@
 # Evidence — issue #1161
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1161
-- PR: https://github.com/waigore/empires-of-the-sea/pull/1165
+- PR: https://github.com/waigore/empires-of-the-sea/pull/1165 (merged,
+  `541482fa`)
 - Platform(s) exercised: macOS desktop (1280×720) and landscape phone
   (914×411, subviewport); headless suites and e2e on macOS.
 
