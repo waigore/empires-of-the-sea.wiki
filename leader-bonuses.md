@@ -100,5 +100,5 @@ Leaders **without** a row in a domain do not modify that domain. Medals, terrain
 - **Isabella:** First GP–Tribe contact for that crown opens at relation 60.0.
 - **Henry:** Ship coastal reveal includes one extra orthogonal land ring at `fullyVisible`.
 - **Victoria:** Funding RP × 1.15 before spy boost.
-- **UI:** Setup and any bonus label copy name the published effect (not a generic “no land-combat bonus” for keys that have non-land effects).
+- **UI:** Setup and any bonus label copy name the published effect (not a generic “no land-combat bonus” for keys that have non-land effects). **In play ([DR-20261120-09](dr-20261120-09)):** the pause page prints the crown's own line — `Napoleon — +25% land-combat strength`, the same wording the new-game chooser uses (`LeaderCatalog.crown_line`) — and every court dossier names, under the leader, the effect that court's key brings (`+15% naval-combat strength`); a crown that fields no leader prints no effect, and neither surface names a bonus the table does not publish.
 - **Matching:** Exact key first, then case-insensitive substring; unknown → no bonus.
