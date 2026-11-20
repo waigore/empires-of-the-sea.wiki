@@ -17,7 +17,7 @@ Players experience this as different AI “feels” when a profile is selected a
 
 **Profile JSON:** named profile → map of parameter key → value (validated against bounds). Missing keys inherit defaults.
 
-**Seed profiles:** a small blessed set (e.g. normal / aggressive / economic) for tools and new-game AI slot overrides ([game setup](game-setup)).
+**Seed profiles:** a small blessed set (normal / aggressive / economic) for tools and new-game AI slot overrides ([game setup](game-setup)). **Current product ([DR-20261120-08](dr-20261120-08)):** the new-game screen binds one profile per rival, fixed for the run and saved with the campaign (`AiProfile`).
 
 Lookup at runtime: profile override → registry default. Invalid keys/values rejected at load.
 

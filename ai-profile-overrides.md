@@ -21,6 +21,20 @@ At game creation, an AI slot may bind a blessed profile name; that binding is fi
 
 Scope (seed): personality-parameter categories first; victory-config-style overrides remain separate unless explicitly added.
 
+## Playable slice
+
+The binding is live ([DR-20261120-08](dr-20261120-08)): the new-game screen's
+**RIVAL TEMPERAMENTS** block offers the three blessed profiles for every rival,
+prints one line under a non-neutral row naming what it shifts, and names the
+picks in the ready summary. `AiProfile` is the one home — `roster` publishes
+faction → id for every Great Power, `from_saved` rehydrates a save (an unnamed
+or unblessed crown plans **normal**), and `for_court(faction, seed, profiles)` is
+the one config path the AI turn, the peace answer, the victory press, the navy
+chest, the objective ledger and the observatory all build through. The run
+keeps its pick — `GameConfig.ai_profiles`, `PlaySession.ai_profiles` and the
+save carry it — and the turn trace's `profile` field names the id each court
+read. A run that binds nothing resolves exactly on the registry defaults.
+
 ## Related
 
 - [AI parameter registry](ai-parameter-registry)
