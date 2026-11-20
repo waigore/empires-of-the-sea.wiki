@@ -214,6 +214,15 @@ interior lines and folds into the Home Army through the published
 split re-fields a full-strength replacement. Below target the published lock
 stands: a court still building its army keeps the mass at home.
 
+*The crown reads the muster ([DR-20261121-03](dr-20261121-03)).* The plan this
+pass books — the line, its footing, the larder and harvest gates, the hull's
+chest and row, the victory pressure and the conquest bank — is one call
+(`MapPlayArmyMusterAi.plan` → `AiArmyReinforce.plan`), and the crown's own drill
+yard reads it: the Home Army's **Muster regiments** block prints, in gold, the
+line the published muster would raise (or its target, the purse or stores it is
+saving, or the gate that holds it). A reading, never an order — the pass books
+exactly the plan it always booked, and the crown still presses her own Muster.
+
 *Provisioning.* A court under its target holds the material row of the line it
 is **saving for** — the strongest pattern its purse could pay for today, else the
 cheapest line its techs and fields open — even while the muster itself is still
