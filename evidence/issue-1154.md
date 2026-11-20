@@ -1,7 +1,8 @@
 # Evidence — issue #1154
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1154
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1158 (fix)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1158 (merged) and
+  https://github.com/waigore/empires-of-the-sea/pull/1163 (follow-up, merged)
 - Platform(s) exercised: macOS desktop (headless import, suites, e2e); the
   scoring code has no platform branch, so mobile rides the same path.
 
@@ -115,3 +116,6 @@ the in-game catalogue names the beds itself.
   are three minutes long; the era beds keep q6.
 - `AudioDirector` had to stay inside the 25-method soft cap (`RUB-P3-01`): the
   rotate cost two methods and the dead `mix_state()` passthrough paid for one.
+- Follow-up in PR #1163: `play_music`'s new flag is `rotate`, and it only ever
+  clears the catalogue's own `loop` answer, so a non-looping entry played through
+  it can never loop forever.
