@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-20 — The phase's four attacks: the medal a general earned and the count on another battle's line
+
+- **Rules:** [military-generals](military-generals) § Assignment, § Medals, § The crown's command; [leader-bonuses](leader-bonuses) § Bonus Table
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" again (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_command.gd` (extended; Spain, seed 1500, turn-100 advanced start). A fourth pass runs one whole phase as a crown with three commanders facing four attacks and a defence: it declares war on two rivals, seats four marching armies (three of one rival's provinces, one of another's), garrisons each with three guards, and holds a home province against a rival's march; it reads `GeneralBinding.bind_phase` before a blow lands, then closes the phase through `MapPlayLandTurn.resolve` and reads every battle's medals, the despatch lane's own lines and the command ledger.
+- **Found:** (1) the despatch's medal line printed the pool's **later** figure: one commander won twice in the phase (the defence at Bilbao, then the attack on London, each role drawing from its own ledger) and his first win was announced as `Marquis of Spinola earns a medal (2 now)` — the count when the line was written, not the one that award produced; (2) the ledger's fallback footnote read `No free commander: the leader's own 4 medals.` under a count line that said `3 of 3 commanders` — a standing the sheet was not in. Working as written: four attacks against a pool of three bind three distinct commanders and leave the fourth on the leader's fallback (4 medals at the land apex, 14 regiments in the line), a defending army draws from the same pool without spending an attacker's commander, and each win moves the next engagement's line.
+- **Fixed:** [PR #1133](https://github.com/waigore/empires-of-the-sea/pull/1133) — `BattleSettlement._medal` records `medal_count` at settlement and `MapPlayLandTurn` prints that figure; `CommandLedger.fallback_line` names the condition. Two regressions in `tests/test_battle_rules.gd`.
+- **Harness:** `playtests/playtest_command.gd` (extended: pass four — one phase, four attacks, one defence; documented in `docs/testing.md`).
+- **Note for the design agent:** a commander may hold an offensive and a defensive commitment in the same phase, so one turn's despatches can credit the same general twice; and every defending army in a shared province takes a commander though only the primary's medals are used, which can leave a second front on the leader's fallback.
+
 ## 2026-11-20 — The station's two prices: the hull the sheet called "a Indiaman"
 
 - **Rules:** [ships-and-naval](ships-and-naval) § Naval Interception Probability, § Trade and Transport Interception, § Sighted strength; [DR-20261120-01](dr-20261120-01), [DR-20261120-02](dr-20261120-02)
