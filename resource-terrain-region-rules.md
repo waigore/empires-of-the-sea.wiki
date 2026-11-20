@@ -126,9 +126,19 @@ differently ([DR-20261119-15](dr-20261119-15)):
   the main type, and names the **second-most common** terrain beside it:
   `Hardwood Forest (main) · also Scrub Forest`. A province of one ground
   throughout reads `All Plains`.
+- **Defence reading (DR-20261120-11):** the military lens's slip, its hover line
+  and the province sheet's defence line name the **dominant** terrain and what
+  it buys a defender — `Hardwood Forest — shelters a defence`,
+  `Plains — nothing to hold`. The words are derived from Combat's own
+  `TERRAIN_DEFENCE` multiplier (≥ 1.25 *shelters*, ≥ 1.10 *favours*, above 1.0
+  *edge*, plains *nothing to hold*), so the reading can never praise ground the
+  battle would not favour. The lens's shield still reads the wall first, then
+  the garrison: the ground is a reading, never a band.
 
 Combat reads the dominant terrain only; the second type is a reading for the
-player, not a second modifier.
+player, not a second modifier. The defence reading re-uses that same pick and
+changes no strength: a slip that reads `Garrison only` on hardwood still fights
+the battle Combat would have resolved there.
 
 ---
 
