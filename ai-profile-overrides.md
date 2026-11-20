@@ -31,8 +31,9 @@ faction → id for every Great Power, `from_saved` rehydrates a save (an unnamed
 or unblessed crown plans **normal**), and `for_court(faction, seed, profiles)` is
 the one config path the AI turn, the peace answer, the victory press, the navy
 chest, the objective ledger and the observatory all build through. The run
-keeps its pick — `GameConfig.ai_profiles`, `PlaySession.ai_profiles` and the
-save carry it — and the turn trace's `profile` field names the id each court
+keeps its pick — `GameConfig.ai_profiles` carries the setup's choice, the
+router stamps it onto `AiState.profiles`, and the save already carries that
+bookkeeping — and the turn trace's `profile` field names the id each court
 read. A run that binds nothing resolves exactly on the registry defaults.
 
 ## Related
