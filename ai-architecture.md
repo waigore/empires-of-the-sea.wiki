@@ -321,21 +321,25 @@ keeps its 128-point minimum on a landscape handset
 **Colonisation voyages (Empires of the Sea).** A rival with no civilian in the
 other region musters its colonist at its **own harbour** — the seat when the
 seat has a port, else its lowest-id port province — sends a free squadron there,
-takes an idle Explorer aboard — or a Builder when it already owns overseas land
-— sails one zone per turn, crosses at a Passage and lands on the first legal
-coast. The squadron docks only where the crown owns land and the colonist boards
-only in that port province, so the Explorer policy holds an idle Explorer at the
-muster port instead of marching it off to survey; a court with no port plans no
-voyage. One colonist of each kind is abroad at a time, and with no colonist
-abroad the Explorer resumes its chart. Explorers may land anywhere; Builders
+takes an idle Explorer aboard — or a Builder when it already holds ground across
+the water, or a **Merchant once its Explorer is ashore** — sails one zone per
+turn, crosses at a Passage and lands on the first legal coast. The crew the next
+voyage carries is one reading (`VoyageRead.voyage_kind`): Builder on crown
+ground (a purchased deed counts), Merchant while an Explorer of the court is
+ashore there, Explorer while nobody has landed. The squadron docks only where
+the crown owns land and the colonist boards only in that port province, so the
+crew's own policy holds an idle crew at the muster port instead of marching it
+off to survey or sign a deed; a court with no port plans no voyage. One colonist
+of each kind is abroad at a time (#1127). Explorers may land anywhere; Builders
 need crown land. **A colonist ashore where the crown holds no land cannot sail
 on:** it founds nothing and cannot board again (boarding needs a squadron in
 port, docking needs a crown port), so the ledger reads `colonise.new_world`
 **blocked** with that reason (the Explorer is ashore with no crown land) and
 prices no hull and no colonist, instead of funding a voyage the planner will
-never order (#602). A Merchant ashore keeps the voyage alive: the deeds it buys
-are what founds the colony. `CivilianVoyage`, `NavalMovement` and `WarpTravel`
-own every
+never order (#602) — unless the claim crew still stands ready at home, in which
+case the voyage is still to sail. A Merchant ashore keeps the voyage alive: the
+deeds it buys are what founds the colony. `CivilianVoyage`, `NavalMovement` and
+`WarpTravel` own every
 gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. With the colonist ashore the empty squadron crosses home one legal
 step a turn, so the court's hulls are not stranded across the water; a squadron

@@ -1,0 +1,48 @@
+tools/ai_vs_ai.gd --ai=full --turns=200 --seed=1500 --size=1
+United Provinces, turns 2-10 (every other court's rows omitted)
+
+BEFORE  origin/main 00cfa334
+  t2   events: United Provinces musters an Explorer.
+        { colonise.new_world u50 funded }
+  t3   events: United Provinces musters a Merchant.; United Provinces's Explorer boards at Ámsterdam.
+        { colonise.new_world u50 deferred (expedition.hull (hull 0/1)) }
+  t4   events: -
+        { colonise.new_world u50 funded }
+  t5   events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 funded }
+  t6   events: United Provinces's Explorer lands at Tucapel.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t7   events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t8   events: -
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t9   events: -
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t10  events: -
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  ... colonise.new_world stays blocked 'the Explorer is ashore with no crown land'
+      for 8 turns (the crown is overrun at t17; France 196, England 137 over the run).
+
+AFTER   this tree (PR #1132)
+  t2   events: United Provinces musters an Explorer.
+        { colonise.new_world u50 funded }
+  t3   events: United Provinces musters a Merchant.; United Provinces's Explorer boards at Ámsterdam.
+        { colonise.new_world u50 deferred (expedition.hull (hull 0/1)) }
+  t4   events: -
+        { colonise.new_world u50 funded }
+  t5   events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 funded }
+  t6   events: United Provinces's Merchant boards at Ámsterdam.; United Provinces's Explorer lands at Tucapel.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t7   events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t8   events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t9   events: United Provinces's Merchant lands at Tucapel.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+  t10  events: United Provinces's voyage crosses the Passage.
+        { colonise.new_world u50 blocked (the Explorer is ashore with no crown land) }
+
+Everyone's New World holdings at the end of each run
+  BEFORE (t200, no winner): United Provinces 1, Spain 5, Sweden 2, France 0, England 0, Portugal 0
+  AFTER  (t57, France wins): France 3, Spain 0, Sweden 2, England 0, Portugal 0, United Provinces 0
