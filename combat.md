@@ -136,9 +136,9 @@ A side does not field every regiment it has. The **line** is the strongest regim
   When the next turn begins  
   Then the ward is still unstaffed and rests at `25%`, and a save written before this rule reads every ward as staffed.
 
-- Given the crown opens the realm ledger's **Hospitals ›** door  
+- Given the crown opens the realm's **Defence** view  
   When the sheet reads the crown's provinces  
-  Then it lists one row per province that can carry a ward in both charts, each naming its level, the ward that heals there today, whether its staff ate, the price, the wait and the study of the next level, and the Engineer at work; the count line names the wards that keep none, the food the whole staff eats and the wards that went unfed; and **Raise** sends the nearest idle Engineer on the same `build_hospital` order the civilian panel files, while a row the order would refuse carries no press.
+  Then each row prints its ward beside the fort and the ground, and the province dossier's ward order is the only press that raises one — the separate hospitals sheet and its door are gone ([DR-20261120-12](dr-20261120-12)); the order is the same `build_hospital` work the civilian panel files, and a press the order would refuse stays greyed with the order's own words.
 
 - Given a crown's army stands on its own land, holds Organised Regiments and the stockpile holds 2 lumber and 1 fabric  
   When the crown pitches a field hospital train from the army dossier  
@@ -219,6 +219,10 @@ A side does not field every regiment it has. The **line** is the strongest regim
 - Given two combat resolutions for the same province in the same game state with identical unit compositions, stats, modifiers, and move orders  
   When the system executes combat resolution for that province both times  
   Then the system produces the same ordered sequence of battle pairings, the same winner for the overall province combat, the same casualty counts per faction and side, the same province ownership outcome in both executions, and the same regiment types for any mutual-annihilation recovered garrison regiments.
+
+- Given the crown opens the realm's **Defence** view
+  When the sheet reads the crown's provinces in both charts
+  Then each row prints one defensiveness figure — `round(ArmyForce.side_strength × ArmyModifiers.TERRAIN_DEFENCE + FortRules.emplaced_strength)` for that province's own garrison, its dominant terrain and its fort — with the terms it was built from (town, strength, ground and multiplier, fort, guns, ward) and the defence lens's band as its chip; the view is ordered highest first, and no second combat formula, strength, casualty, band order or AI decision exists behind the reading.
 
 ## Configurable Values
 

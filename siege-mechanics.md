@@ -143,5 +143,5 @@ Forts have three gates. Friendly units can sortie or retreat through gates. Enem
   Then the System treats field artillery as regiments in battalion groups and emplaced pieces only as virtual gun entities; the System does not spawn virtual emplaced units that duplicate existing field artillery regiments.
 
 - Given the crown holds provinces that can carry a fort in either chart
-  When the crown opens the realm ledger's **Walls ›** door (or presses `V`)
-  Then one row per such province names its fort level, the wall that stands there, the price, the wait and the study of the next level from the fort table, and what the step waits on (`READY`, `AT WORK`, `NO ENGINEER`, `LOCKED`, `WALLED`); **Raise** dispatches the nearest idle Engineer on the same `build_fort` order the civilian panel files, and a row that cannot be raised carries no press ([DR-20261116-01](dr-20261116-01)).
+  When the crown opens the realm's **Defence** view
+  Then each row names its fort level, the wall's guns and the ground the fight would be had on, and the province dossier's fort order is the only press that raises one — the separate walls sheet, its door and its `V` key are gone ([DR-20261120-12](dr-20261120-12)); that order dispatches the nearest idle Engineer on the same `build_fort` work the civilian panel files, and a press the order would refuse stays greyed ([DR-20261116-01](dr-20261116-01)).

@@ -95,6 +95,8 @@ A tile in an **overseas** province is connected iff it satisfies the **port and 
 
 **Current product.** Roads are not drawn on the chart itself: at fit zoom a full network buries the coastline, borders and names. The **survey lens** (`LENS`, **L**) carries the built network instead — a stroke between every pair of 4-adjacent road tiles the crown owns, solid where the stroke reaches the capital along the crown network and dashed where it does not, with railroad sleepers at transport level 4. Every province plaque also prints a **link** row, `linked/developed`: how many of the crown's **developed** estates (improvement level ≥ 1) reach the capital under the **Road rule** or **Town rule**, out of how many are developed. The row is green when every developed estate is linked, amber when some are, crimson when none is, and `—` when the province has no developed estate yet. The plaque's badge remains the worked/total estate count and its bar the worked share; the link row is the connectivity reading. Unknown ground contributes neither a road nor a link. Both the stroke ink and the link count read the crown's **sealed coasts**: a blockaded harbour is no landfall, so that province's estates read cut, none of them counts as linked, and a stroke that reached the crown only through the sealed harbour draws dashed (§ Blockade).
 
+**The realm's own reading (DR-20261120-12).** The crown's **Realm** sheet carries a **Connectivity** view ([DR-20261120-12](dr-20261120-12)): per province, how many **owned-land province hops** it sits from the seat (`ProvinceGraph.hops` over the provinces the crown holds on that chart, the seat at 0), whether the crown road reaches it (the same `province_link` reading the province dossier prints), and whether it lies on the seat's chart. It is a **province-level map reading**, distinct from this page's tile-level extraction connectivity: a province can be three hops away and still pay every estate on a road. A province no owned land reaches (an overseas holding, or a shore no neighbour joins) prints last.
+
 ---
 
 ## Sea paths
@@ -345,5 +347,10 @@ For debug command `/flip_province` (see debug-console-panel _(CT UI spec; out of
 - Given a Minor Nation lost its capital and capital reassignment selected a deterministic new capital province `P_new` in the original region  
   When the system serializes the resulting `Game` via `toJson` and deserializes it via `fromJson`  
   Then the deserialized Minor Nation entry has the same `capitalProvinceId == P_new.id` and `capitalTile` equal to the post-reassignment `CapitalTile`, with no other Minor Nation fields changed by the round trip.
+
+
+- Given the crown opens the realm's **Connectivity** view
+  When the sheet reads the crown's provinces in both charts
+  Then each row names its owned-land province hops from the seat (the seat at 0), whether the crown road reaches it and whether it lies on the seat's chart, the reading is ordered near-first with a province no owned land reaches last, and nothing is ordered or spent — the view is the province-level reading, not a second extraction network.
 
 - **Implementation:** Capital choice and init: [capital-choice-phase](capital-choice-phase). Connectivity and extraction: extraction-pipeline _(CT program spec; out of wiki scope)_. Capital reassignment on loss: turn-resolution-phase-details _(CT program spec; out of wiki scope)_ § Combat.

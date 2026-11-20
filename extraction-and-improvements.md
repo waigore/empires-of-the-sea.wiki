@@ -282,6 +282,8 @@ Extractable commodities are exactly the same as in Imp2. See [commodity-catalog]
 
 ---
 
+**Economic output (DR-20261120-12).** The realm's **Economy** view prices a province's harvest: **economic output** is the totality of the **market value** of the resources its estates extracted this turn, priced at the **current sell** price — `Σ output × WorldMarket.sell_price(commodity)` over the estates ledger's own rows, so the figure is the one the market would pay for that harvest today and never a base-price guess. It reads `output`, which the Extraction phase pays, so an estate gated by a road, a survey or a transport cap contributes nothing to the figure until it pays.
+
 ## Configurable Values
 
 | Parameter | Default | Notes |
@@ -382,3 +384,7 @@ Extractable commodities are exactly the same as in Imp2. See [commodity-catalog]
 - Given a tile's improvement level, transport level, or town development level changes
   When the next production phase runs
   Then extraction recalculates using the updated values
+
+- Given the crown opens the realm's **Economy** view
+  When the sheet reads the crown's provinces in both charts
+  Then each row names how many estates the province holds, how many are developed (level ≥ 1), how many still have room to raise (below the lowest of the terrain hard cap, the study's cap and the level cap, and prospected where the deposit needs it), the units the estates gathered this turn and their **economic output** — that harvest priced at today's sell, `Σ output × WorldMarket.sell_price(commodity)` — and the view may be ordered by total output or by one resource kind (timber / ore / riches / farm), highest first.
