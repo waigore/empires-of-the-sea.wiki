@@ -1,7 +1,7 @@
 # Evidence — issue #1157
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1157
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1162 (fix)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1162 (merged, `d1bd353d`)
 - Platform(s) exercised: macOS desktop (real GL context for the screenshots,
   headless for the suites). The reading is `CanvasItem` drawing and one pure
   rules call with no platform branch, so Android/iOS ride the same path.
