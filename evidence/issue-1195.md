@@ -1,7 +1,7 @@
 # Evidence — issue #1195
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1195
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1200
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1200 (merged, `db3bff28`)
 - Platform(s) exercised: desktop window 1280×720 and a phone-shaped 540×960
   window (Godot 4.7.2, llvmpipe under Xvfb); unit suites `test_ledgers.gd` and
   `test_a_map_screen.gd`

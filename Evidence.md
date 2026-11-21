@@ -99,4 +99,4 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | #1157 | ready for review — the defence reading names the dominant ground and its shelter: PR #1162 merged (`d1bd353d`) | [evidence/issue-1157](evidence/issue-1157) |
 | #1161 | ready for review — every dismissible panel wears one top-right antique close seal (PR #1165 merged, `541482fa`) | [evidence/issue-1161](evidence/issue-1161) |
 | #1164 | ready for review | [evidence/issue-1164](evidence/issue-1164) |
-| #1195 | in progress — the row body is a reading and Visit is one small seal (PR #1200) | [evidence/issue-1195](evidence/issue-1195) |
+| #1195 | ready for review — the row body is a reading and Visit is one small seal: the whole-row tap goes, Visit is a 44 px icon seal with a tooltip on every LedgerRow sheet (PR #1200 merged, `db3bff28`) | [evidence/issue-1195](evidence/issue-1195) |
