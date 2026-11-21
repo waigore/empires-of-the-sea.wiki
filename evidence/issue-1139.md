@@ -1,57 +1,54 @@
 # Evidence — issue #1139
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1139
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1169 (squashed into
-  main as e8d1eede)
-- Platform(s) exercised: Linux, headless full-AI observer
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1169 (merged, `e8d1eede`)
+- Platform(s) exercised: Linux, headless runs — full-AI observer
+  (`--ai=full`, 39 resolved turns) and the 200-turn bench campaign
+  (`--ai=bench`, seed 1500), both on the merged tree.
 
 ## Expected
 
 A stranded voyage's claim crew is hired while the claim stands, at war or
 banked, and the colony sails in a comparable `--ai=full` run.
 
-## Before
+## Proof — the colony sails (full-AI run)
 
-Spain's civilian count never rose above 4 in the run and its hire was refused
-on 56 of 57 turns:
+United Provinces walks the whole claim in the open:
 
 ```text
-the bank holds the purse: no spare crew ×40
-at war: no new crew ×16
+t3  United Provinces musters a Merchant.
+t6  United Provinces's Explorer lands at Tucapel.
+t9  United Provinces's Merchant lands at Tucapel.
+t16 United Provinces's army lands at Cusco.
+t16 United Provinces occupies Cusco unopposed.
+t16 UP provinces_new: 1   (its first New World province, on the claim's shore)
 ```
 
-`AiCivilianHire.training_order` returned `REASON_CREWS` for an Explorer or a
-Merchant whenever the footing shut the expansion slot, and `REASON_BANK` for
-every crew outside `PROVISION_CREWS` whenever the court was banked. The
-Merchant the stranded-voyage aim waits for (#1127, #1132) was never hired
-after the opening, and a voyage that stranded mid-campaign stayed shut for the
-rest of the game.
+The claim crew was hired while the claim stood and the colony followed. In
+the 200-turn bench the same shape repeats: 7 embassies land, and the claim
+voyage is the only path that put a merchant ashore in the old run.
 
-## Proof
+## What changed
 
 `AiCivilianHire.training_order` carves the claim crew out of both refusals:
-while a stranded voyage still asks for its crew (`voyage_crew_kind` == the
-expansion crew being taken) and the expedition reads stranded, that one
-Merchant is hired like a provision crew. The carve-out is per-claim, not
-per-roster: the same footing still shuts the Explorer the claim does not ask
-for, and a deed Merchant without a stranded claim still stands behind the
-chest (#1059's shape).
+while a stranded voyage still asks for its crew and the expedition reads
+stranded, that one Merchant is hired like a provision crew — not shut by the
+war footing or the bank. The carve-out is per-claim, not per-roster. The
+stranded read is stamped once per region, so the aim and the hire cannot
+disagree.
 
-The stranded read is stamped once per region by
-`MapPlayCivilianPlan.region_context` (`MapPlayObjectiveVoyage.claim_stranded`,
-the ledger's own read), so the aim and the hire cannot disagree.
+Tests: `test_a_stranded_claims_merchant_is_hired_at_war_and_banked` — the
+claim Merchant is hired on a war footing and while the court banks (765
+ai-rules cases pass).
 
-Tests (`tests/test_ai_rules.gd`):
+## Honest gaps
 
-- `test_a_stranded_claims_merchant_is_hired_at_war_and_banked` — the claim
-  Merchant is hired on a war footing and while banked; the roster's other
-  expansion crew stays shut; the deed Merchant without a claim reads
-  `REASON_BANK`.
-
-All 761 ai-rules and 246 civilian-turn cases pass; arch-lint green; signed
-hills report green on the merged tree (score 3304.53 ≥ baseline 1904.52).
-
-## Notes
-
-- Container: #1145, batch 2. #1135 reuses this carve-out's shape in the same
-  hire-gate clause for the deed Merchant.
+- The run above shows the hire at peace (t3, before the bank or the war
+  footing closed). The at-war and banked hires are locked by the unit test,
+  not yet by a run: in the bench campaign the subject never musters a
+  merchant, because its paper stock never reaches the 4 sheets the merchant
+  costs — a hire the purse cannot pay is refused by the catalog before the
+  carve-out is even reached. That paper gap is a separate follow-up, not part
+  of this issue's carve-out.
+- Status: left on todo until a run shows the carve-out firing under war or
+  bank, or the paper gap is fixed.

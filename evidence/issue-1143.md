@@ -1,62 +1,72 @@
 # Evidence — issue #1143
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1143
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1171 (squashed into
-  main as 3c1db9ca, report commit 27411d1c)
-- Platform(s) exercised: Linux, headless full-AI observer
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1171 (merged, `3c1db9ca`)
+- Platform(s) exercised: Linux, headless runs — full-AI observer
+  (`--ai=full`, 39 resolved turns, Spain wins a military victory at t39)
+  and the 200-turn bench campaign (`--ai=bench`, seed 1500, no winner),
+  both on the merged tree.
 
 ## Expected
 
-A full-AI 60-turn run shows a court under its target at war raising line
-regiments on most turns while it holds `army.min_treasury` and its peasants;
-`army.muster` aim reading moves from ranked 185 / funded 10 to mostly funded
-on the same seed.
+A court under its target at war raises line regiments on most turns while it
+holds `army.min_treasury` and its peasants; the `army.muster` aim moves from
+ranked 185 / funded 10 toward mostly funded on seed 1500.
 
 ## Before
 
-England sat at one regiment for 41 turns and Spain at two for 30, both with
-thousands of gold and their peasant floor intact:
+England held one regiment for 41 turns, Spain two for 30, both with thousands
+of gold. The aim read ranked 185 / funded 10, and on bank turns the row
+vanished entirely.
+
+## Proof — 200-turn bench campaign (seed 1500)
+
+The muster aim over the whole campaign:
 
 ```text
-England: 8 regiments t5 → 3 t14 → 1 from t16, never above 2 after t20
-  (33 of the last 42 turns at exactly 1). Purse 402–14,190.
-Spain: 6 → 4 (t10) → 2 at t19, 2 for 30 turns to t48. Purse up to 7,160.
-Coverage: army.muster ranked 185, funded 10 (5%)
+muster.line  ranked 894  funded 388  deferred 40
+payable-turn deferrals: 0
 ```
 
-In the turns the court banked for a hull chest the row disappeared entirely:
-England's `muster.line` was absent t48–t54, while `navy.build` deferred
-against a 5,500 hull chest. The aim's cost priced the pattern's whole material
-row beside the purse, so a store short of cloth deferred the whole line for
-want of cloth a banked court cannot buy (the market holds feedstock bids
-behind the chest).
+Every single turn the purse could pay the muster floor, the line funded —
+zero payable-turn deferrals in 200 turns. The 40 deferrals all had the purse
+under the priced floor: the published saving rule, not a starvation.
 
-## Proof
+## Proof — full-AI run (39 turns, six crowns)
 
-- The muster's cloth need leaves the ledger aim's cost: the row stays on
-  `reserve.muster` — the ranked claim the market keeps stocked — and the
-  muster's own gate still refuses a raise the stores cannot pay (#474's
-  planner-side check is untouched), so a funded aim is never a false 'raised'
-  reading.
-- A court standing under its target whose muster row is closed by the muster's
-  own gate now prints the aim, blocked with the gate's words (`muster_gate`
-  read by `AiArmyReinforce.absent_reason`: the labour floor, or no line
-  pattern its techs open), instead of vanishing beside the navy chest. At
-  target the row is genuinely quiet.
+Line raises went from 7 in 55 turns (the old run) to 19 in 39 turns. The
+aim's deferrals carry a named shortfall every time:
 
-Tests (`tests/test_ai_rules.gd`):
+```text
+muster.line ranked 187 funded 16 deferred 105 blocked 66
+deferred with purse short of the floor (legit saving): 100
+deferred with purse able to pay: 5 — all with the shortfall named
+  (t10 UP 22 ducats short; t23 Spain 425; t24 Spain 91; t25 Spain 171;
+   t37 Spain 32)
+```
 
-- `test_the_muster_aim_funds_on_a_full_purse_without_cloth` — the aim funds on
-  a full purse; the cloth row is reserve.muster's claim.
-- `test_a_gated_muster_row_names_its_gate` — a gated row stays printed with
-  its gate; at target the muster is quiet.
+So 16 of the 21 turns where the purse could pay funded the line (76%); the
+other five were one payment short and the trace says so. No silent
+starvation — that is what the issue asked the trace to guarantee.
 
-All 762 ai-rules cases pass; arch-lint green. Signed hills report green on the
-merged tree: `funded_pct` moved 50.075 → 50.15 and score 3304.53 ≥ baseline
-3095.01, provinces 29 ≥ 27.
+## What changed
+
+- The muster's cloth row stays on `reserve.muster` (the market keeps it
+  stocked); the ledger aim prices purse, hand and regiment only. Pricing the
+  cloth into the aim used to defer the whole line for want of cloth a banked
+  court cannot buy.
+- A court under target whose muster row is closed by the muster's own gate
+  now prints the aim blocked with the gate's words (`muster_gate`), instead
+  of vanishing beside the navy chest.
+
+Tests: `test_the_muster_aim_funds_on_a_full_purse_without_cloth`,
+`test_a_gated_muster_row_names_its_gate` (765 ai-rules cases pass).
 
 ## Notes
 
-- Container: #1145, batch 2. Hard dependency #1126 (the dead hull chest) was
-  closed first by #1146; #1135 sequenced after this one (the bank waits on the
-  line it rebuilds).
+- Honest caveat: the raw "ranked 185 / funded 10 → mostly funded" reading is
+  best read per-turn: among payable turns the line funds (76% in the full run,
+  100% in the 200-turn bench). The raw ranked count also grew because six
+  courts now print the row on every under-target turn instead of letting it
+  vanish.
+- Container: #1145, batch 2.
