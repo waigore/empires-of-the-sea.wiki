@@ -1,7 +1,7 @@
 # Evidence — issue #1198
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1198
-- PR: https://github.com/waigore/empires-of-the-sea/pull/1204
+- PR: https://github.com/waigore/empires-of-the-sea/pull/1204 (merged, `34fdcedf`)
 - Platform(s) exercised: Linux desktop (1200×800 window); the chart and rules
   suites run headless; phone-sized windows share the same scene and draw path
 
