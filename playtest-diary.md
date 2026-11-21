@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-21 — A routed host off its ground: the whole realm offered in one march
+
+- **Rules:** [military-armies](military-armies) § Movement and attacks ([DR-20261121-15](dr-20261121-15))
+- **Method:** headless drive `playtests/playtest_routed_host.gd` (Spain, seed 1500, turn-100 advanced start), played before and after the fix.
+- **Found:** the bordered pass had been read as the rule working — the host beaten in Dordrecht (United Provinces' ground) pressed home to Madrid in one march. It should not have: the published sentence gives a host standing on ground its own court does not hold **no interior lines**, and that host's tap list held twelve provinces (Madrid, Granada, Málaga, Salamanca, Badajoz …) though only one of them borders it. The dossier's hint promised `your own land is open` over that list. Working as written: the stranded host's four-neighbour list, the walk one province at a time, and the seat reached once own land is open.
+- **Fixed:** [PR #1237](https://github.com/waigore/empires-of-the-sea/pull/1237) — the tap list, the overlay and the order gate keep a host off its own ground to the provinces beside it (`No interior lines run from this ground — march through the provinces beside you, one march at a time, to reach home.`), the hint says the same, and the drive presses the first leg onto its own province (Badajoz) before interior lines carry it to Madrid. Found, not shipped: the rival's walk ranks own land by distance although the rule makes it the road's end; that edit owes an ai-bench report and is left to the AI pass.
+- **Harness:** `playtests/playtest_routed_host.gd` (bordered pass now reads the first leg home).
+
 ## 2026-11-21 — A routed host: the ground the dossier never named and the hull it was told to buy
 
 - **Rules:** [military-armies](military-armies) § Movement and attacks, § Combat and province loss; [combat](combat) § Outcomes, § Auto-resolve ratio bands
