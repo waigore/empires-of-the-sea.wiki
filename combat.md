@@ -74,7 +74,11 @@ A side does not field every regiment it has. The **line** is the strongest regim
 
 - Given a defender and an ordered list of attackers as defined above, each with at least one regiment remaining  
   When the system executes the multi-attacker chain for that province  
-  Then the system first resolves a battle between the defender and the highest-initiative attacker, and for each subsequent attacker it resolves a new battle between the previous battle’s winner (without healing or regenerating regiments) and the next attacker in the ordered list until either all attackers are eliminated or the defender side is eliminated.
+  Then the system first resolves a battle between the defender and the highest-initiative attacker, and for each subsequent attacker it resolves a new battle between the previous battle’s winner (without healing or regenerating regiments) and the next attacker in the ordered list, until no attacker remains. A holder whose last regiment falls leaves the province to the side that broke it at once, and that side meets the next attacker from the walls it just took ([DR-20261121-04](dr-20261121-04)).
+
+- Given a multi-attacker chain whose current holder is left with no regiments by a blunted stalemate and another attacker still stands in the province  
+  When the system continues the chain  
+  Then the system fights no further engagement in that province this turn: the province keeps the owner it had, with no garrison ([DR-20261121-04](dr-20261121-04)).
 
 - Given a side in combat has no assignable general after **pre-Combat army–general binding** for that engagement  
   When the system derives `generalMedals` for initiative and combat modifiers  
