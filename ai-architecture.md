@@ -214,6 +214,17 @@ interior lines and folds into the Home Army through the published
 split re-fields a full-strength replacement. Below target the published lock
 stands: a court still building its army keeps the mass at home.
 
+*The stranded host walks home ([DR-20261121-15](dr-20261121-15)).* An army standing on
+ground its own court does not hold has no interior lines, so the land pass gives
+it the walk the rules already allow the crown: the province beside it that
+shortens the road to its seat, read on a breadth-first field over its own land and
+unclaimed wilderness, the lower province id on a tie — own land is the seat's
+own distance and always wins. The rotation is read first — the seat one march away still folds the host
+into the Home Army — and the walk answers only when no attack, defence, staging or
+rotation order does, so a beaten army is never parked on ground it never took. At
+peace the walk still runs; foreign land is no step, because a march into it is a
+war the attack branch already prices.
+
 *The crown reads the muster ([DR-20261121-03](dr-20261121-03)).* The plan this
 pass books — the line, its footing, the larder and harvest gates, the hull's
 chest and row, the victory pressure and the conquest bank — is one call
