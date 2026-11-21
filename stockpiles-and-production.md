@@ -45,6 +45,19 @@ the phase leaves — and, when the walk leaves ready rows out, their count
 (`1 row waits on a ceiling, a hand, a town's works or the labour and store
 left`). A page with nothing to file prints neither press nor line.
 
+**The court's own plan ([DR-20261121-07](dr-20261121-07)).** The tab prints, in
+gold under the press's priced line, the runs the court's own economy pass would
+book this phase — `The court would run Lumber ×2 and Cast Iron ×1 this phase.` —
+and tints the title of every row it names. The reading is the published plan's
+own (`production_orders`), asked with the crown's ledger, its best town and the
+material rows its muster and its yard claim, so it is the plan the same court
+would book on the same turn and never a second opinion. When the plan books
+nothing the line names which gate left the rows out: `its stores already meet the
+reserve it keeps`, `too few hands stand idle in the fields`, or `its stores and
+benches hold every row back`. Outputs come in the catalogue's own order, and
+beyond four the clause counts the rest. Nothing is set, no input or hand is
+spent, and the crown still presses her own steppers.
+
 ### Capacity
 By design, the central stockpile is **permanently unbounded**: no per-commodity cap, no aggregate cap, and no ruleset-defined storage limits. Only per-turn **cargo** limits apply to **overseas delivery** (throughput), not to how much can be held once delivered (auto-transport _(CT program spec; out of wiki scope)_). This matches the strategic-abstraction model above: there is no warehouse simulation to cap the aggregate.
 
