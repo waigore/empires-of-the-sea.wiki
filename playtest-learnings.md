@@ -21,6 +21,8 @@
 - **Answering a consent ends the turn.**
 - **A private read one node too high is a silent pass:** the offers box lives on
   the plate, not the page.
+- **`forge_playtest` drops an `addons/gameforge/` and a report dir in the tree:**
+  unmapped paths make `select_impacted_tests` print ALL — remove them first.
 
 ## Harness inventory
 
