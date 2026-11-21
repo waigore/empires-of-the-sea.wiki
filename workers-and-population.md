@@ -48,6 +48,10 @@ Source of truth for worker pool changes outside of military / naval builds and c
 - **Apprentice / Journeyman / Master:** Pay the treasury + paper amounts above and consume **1 peasant** from the pool; add **+1** of the target tier. Requires the tech gate for that tier to be unlocked (see Tech gates).
 - **UI (Empires of the Sea):** the ledger's `WORKERS` tab lists every tier with `RECRUIT`, which files **one** order. A tier the crown can pay for more than once also carries one **batch press** under its row — `Recruit ×N · <whole price>` — that files **N** orders in one press, N being the tightest of the free peasants, the treasury and the paper the cost row asks per head. A batch that stops short names the limit that stopped it, and the queue reads the batch as one line. Each order in a batch is the published `RecruitWorkerOrder` and pays its own cost in Build / work, so a batch is never a discount and never a promise the crown cannot keep. **Every row also names its own deal on the sheet** ([DR-20261118-02](dr-20261118-02)): one dim line under the row prints the price one head pays (`Recruit 200 ducats · Paper ×2`), then the clause that matters — the two studies a locked tier waits on (`needs Apprentice Workers and Sugar Refining`, from the Tech gates table below), the validation reason that stops a payable row (`insufficient treasury`), or what one worker of the tier eats (`eats 1 grain + 1 meat and Refined Sugar a turn`). The line is printed, not a hover, so a phone reads the deal before the press; the control's tooltip keeps the same words.
 
+**The tab names what the court would recruit** ([DR-20261122-01](dr-20261122-01)). Under the `LARDER` block and above the tier rows, one gold line prints the workers the crown's own economy pass would buy this phase — `The court would recruit 3 Peasants and 1 Apprentice this phase.` Each tier comes in the ladder's own order with the count the plan books, three tiers named and the rest counted (`… and 1 more`), and every tier the plan buys leads with `▸` before its name, so the head is found among four rows instead of being pressed blind. The reading is the `recruitment_orders` call the phase books, through one home (`MapPlayEconomyCourt.recruit_orders`) over the same larder slack, muster hand and harvest pace the phase reads, so the tab cannot name a head the close would refuse and cannot disagree with what the crown's Auto seat does on the same turn.
+
+A plan that buys none names the gate its own figures show, in the order the planner weighs them: the target the pool already holds (`the court would recruit no worker this phase — its pool already stands at the 10 it keeps`), the larder (`… its larder cannot feed another mouth`) or the bank a bar-short court keeps (`… it banks its purse for the army its bar still needs`). A refusal the sheet cannot read — the purse's floor, the levy's hand, a locked tier's study — stays the tier rows' own crimson line and is never re-invented in gold. Nothing is recruited, paid or demoted by the reading, and no save field moves.
+
 ### Train (peasant → higher tier only)
 
 - Converts exactly **one peasant** into **one** worker of a higher tier (apprentice, journeyman, or master) per queued order.
@@ -135,7 +139,12 @@ A rival Great Power trains through the same rows as the human, but it holds no p
 - **Order:** up to `economy.max_recruits` (1) rows a turn, highest tech-gated tier first, each checked against both floors before it is planned — the plan ends one row early rather than abandoning a row. A court at or over `economy.worker_target` (10) plans nothing.
 - **The banked pool reads the harvest** ([DR-20261119-12](dr-20261119-12), issue #1059): while the court banks for the army its conquest still needs, the ladder hires to the **levy's own pool** — `army.min_peasants` plus the levy's hand — not `economy.worker_target`, and every hire pays the ration the muster's own gate plans with (`harvest_slack`, the same reading the muster gate and the provision premium read). When the pool already carries the levy, the trained tiers wait for the muster to stand; a hire the harvest cannot carry is refused before it is made. A court with no harvest reading or no bank keeps the published ladder exactly, and the #489 fed-slack gate stands behind the pace either way.
 
-See [DR-20261111-06](dr-20261111-06), [DR-20261119-12](dr-20261119-12).
+The crown reads the same ladder on its own tab, in gold above the tier rows
+([DR-20261122-01](dr-20261122-01)), asked for her own seat rather than a
+rival's.
+
+See [DR-20261111-06](dr-20261111-06), [DR-20261119-12](dr-20261119-12),
+[DR-20261122-01](dr-20261122-01).
 
 ## Relations
 
