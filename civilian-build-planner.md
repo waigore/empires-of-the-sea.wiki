@@ -41,7 +41,15 @@ the Engineer — prints one `Follow` press beside the gold line, which frames th
 ground on the chart it names and opens the surface that can press it (the
 estates ledger for an estate, the province dossier for a road). The press opens,
 it never orders; a pick underfoot, a march and every order the crew's own sheet
-presses carry no door. The seed is closed.
+presses carry no door. **The estates ledger names the raise too**
+([DR-20261121-10](dr-20261121-10)): the whole-realm card prints one gold line
+above its press — `The court would raise the lumber camp at Cádiz, the mine at
+Sevilla and the farm at Toledo this phase.` — the estates the same pass would
+raise, in the order the card prints its rows, each the catalogue's name and the
+province it stands in, beyond three counted (`… and 2 more`); with no Builder
+standing idle it names that gate, and a Builder booked elsewhere (a town, a
+road, a march) prints nothing, because the crew's own sheet names that work.
+The seed is closed.
 
 ## Related
 
