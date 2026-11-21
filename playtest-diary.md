@@ -13,6 +13,15 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-22 — The colonies' gold line: the bond offered where the envoy refuses
+
+- **Rules:** [diplomacy](diplomacy) § GP–Tribe Rules — Join Empire, § Join Empire ([DR-20261121-16](dr-20261121-16))
+- **Method:** `forge_playtest target=godot policy=explorer duration=40 seed=1500` reports PLAYABLE with "Nothing happens" (0 events, 0 coverage cells) — this map is one it cannot drive — so a headless drive: `playtests/playtest_colony_counsel.gd` (new; Spain, seed 1500, turn-100 advanced start). It seats every contacted Tribe at one common rung, then holds THE COLONIES' gold line to the crown's own press through `MapPlayDiplomacy.on_order`, reading the envoy sheet's own counsel beside it.
+- **Found:** (1) a court holding a Non-Aggression Pact at score 40 read `The court would offer the Aztec the Join Empire this turn — the bond that makes it a colony.` while its own envoy row was off — `Join Empire needs a warmer court than this one — the gate stands one step up the meter.`; (2) the same turn the chain's pact landed, the line promised the rung after it, which the press refused for `An overture was already made to this court this turn.` Working as written: the warm bond signs at 11,000 ducats and founds the colony, the study gate names the door it owes, and the Embassy lands at the 1,000 the pick prices.
+- **Fixed:** [PR #1241](https://github.com/waigore/empires-of-the-sea/pull/1241) — the pick reads `DiplomacyRules.can_establish_overture`, the gate every envoy row answers, and a refused link prints the rule's own reason (`The court's chain with the Aztec waits this turn (Join Empire needs a warmer court than this one …)`); two regressions in `tests/test_ledgers.gd`; `docs/colonies.md` publishes the gate.
+- **Harness:** `playtests/playtest_colony_counsel.gd` (new; opt-in, documented in `docs/testing.md`; 47 steps, 0 failed)
+- **Note for the design agent:** in the same state the envoy sheet's own counsel said `The court's one order goes to Genoa this turn — nothing for` the colony, while the colonies line promised that Tribe's link "this turn" — two sheets of one pass disagreeing. Does the colony slot outrank the envoy's one order, or should the colony line read "the next turn"?
+
 ## 2026-11-21 — A routed host off its ground: the whole realm offered in one march
 
 - **Rules:** [military-armies](military-armies) § Movement and attacks ([DR-20261121-15](dr-20261121-15))
