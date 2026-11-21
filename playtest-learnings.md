@@ -8,6 +8,9 @@
 - **A counsel that says "this turn" must read the press's gate:** advice built
   off an ambition alone promises links the envoy's own row refuses
   (`DiplomacyRules.can_establish_overture`).
+- **A counsel that says "this turn" must read the court's one order too:**
+  advice built off an ambition alone promises an envoy step THE COURT's own line
+  spends elsewhere ([DR-20261121-18](dr-20261121-18)).
 - **A beaten host stands where it fought:** name its ground and the walk home —
   no hull helps a land army.
 - **A share arrives without a buy:** a deed pays in a turn the crown stages
@@ -36,5 +39,4 @@
 
 ## Coverage gaps
 
-None open. Next: the envoy's one order weighed against the colony chain it also
-prices — two sheets, one turn.
+None open.

@@ -13,6 +13,14 @@ Compact session log for **free-playtest-agent**. Newest first. See [Playtest Lea
 - **Harness:** `<path>` | none
 ```
 
+## 2026-11-22 — Two sheets, one envoy: the colony chain weighed against the court's own order
+
+- **Rules:** [diplomacy](diplomacy) § GP–Tribe Rules, § The crown's own envoy ([DR-20261121-05](dr-20261121-05), [DR-20261116-17](dr-20261116-17), [DR-20261121-18](dr-20261121-18))
+- **Method:** headless drive `playtests/playtest_colony_counsel.gd` (Spain, seed 1500, turn-100 advanced start), now printing the envoy's one order beside every colony reading and reading both sheets at once in a fifth pass; the mounted case in `tests/test_ledgers.gd` seats a chain the press can take on the small chart.
+- **Found:** the colony line read `AiTribeColony.best` and THE COURT's line read `AiDiplomacyPlanner.decide`, with nothing holding the two together — although one court gives one order a turn and the chain takes it ahead of a Minor or Tribe war, never ahead of a Great Power front. Measured: the drive's envoy line read `overture Tlaxcala` while the colony sheet named the Aztec's Join Empire (the cold court's press gate held that link back), and the mounted case reads a pressable chain as the wait, because the court's one order went to another court. Working as written: the warm bond signs at 11,000 ducats, the study gate names the door it owes, and the fifth pass read `The court would offer the Inca the Join Empire this turn` beside `The court's envoy would bring Inca into the empire.`
+- **Fixed:** [DR-20261121-18](dr-20261121-18) — the colony line reads that same plan, so a link the one order did not take prints `The court's chain with the Guaraní waits this turn — its one order goes to England.`, or `… — its envoy gives the turn no order`.
+- **Harness:** `playtests/playtest_colony_counsel.gd` (extended: a fifth pass and the one order beside every reading).
+
 ## 2026-11-22 — The colonies' gold line: the bond offered where the envoy refuses
 
 - **Rules:** [diplomacy](diplomacy) § GP–Tribe Rules — Join Empire, § Join Empire ([DR-20261121-16](dr-20261121-16))
