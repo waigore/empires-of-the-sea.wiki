@@ -76,6 +76,7 @@ appointment, muster or medal moves.
 | Line | Reads |
 |------|-------|
 | Count | `2 of 3 commanders · next: Nationalism (4)`; `4 commanders (cap 1)` above cap |
+| Counsel | the hosts the court would lead this turn and which commanders answer them |
 | Road | every cap rung with its study and whether it is taken |
 | Commander | the name the roster christened him with, and his medals |
 | Effects | `Line +2 · morale +10% · initiative +20` |
@@ -85,6 +86,33 @@ Every figure is the combat module's own — `deployment_limit`, `medal_aura`,
 `W_medal`, `cap_for` and `fallback_medals` — so the sheet cannot name a bonus
 the battle would not pay. The army dossier keeps one line naming who leads; the
 medal note lives in the ledger.
+
+### The hosts the court would lead
+
+One gold line under the count names the fights the court's own land pass would
+start this turn and how many commanders answer them
+([DR-20261122-02](dr-20261122-02)):
+
+- `The court would send 2 hosts into battle — each led by a commander.`
+- `The court would send 3 hosts into battle — its 2 commanders would lead 2, and
+  the last host would fight on the leader's own 2 medals.`
+- `The court would send no host into battle this turn.`
+
+A fight is a march the land pass words as a **storm** (ground the crown does not
+hold) or a **relief** (its own land holding a hostile host). A frontier advance,
+a rotation home, a walk home and the seat's split start no battle, so they spend
+no commander. Attackers bind before defenders, one commander per attacking army
+(§ Assignment), so the first `min(hosts, commanders)` hosts are led whatever the
+crown's defenders draw; the rest fight on `ArmyModifiers.fallback_medals` for
+the attack side — the leader's own medals, the figure the footnote already
+names. The draw is random, so the line counts hosts and commanders and never
+claims which man leads which host.
+
+The reading is `MapPlayCommandPick`: `MapPlayArmyOrdersPick` — the plan THE
+CROWN'S ARMY prints — narrowed to the marches that fight, against the `held` and
+`fallback` figures the projection already paints. The two sheets cannot
+disagree. Nothing is appointed, split, marched or awarded, and no save key
+changes; the crown still presses her own order.
 
 ---
 
