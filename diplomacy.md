@@ -229,6 +229,19 @@ The rival court works the **whole court menu**, not only overtures and alliances
 - **Human consent.** `Alliance`, `Establish Overture` and `Establish FTP` are queued as proposals for the court's answer. `Grant Aid`, `Set Subsidy`, `Cancel Subsidy`, `Boycott`, `Revoke Boycott`, `Revoke FTP`, `Break Alliance` and `Break NAP` are one-sided acts: no rule gives the target an answer, so they land at once and the chronicle records them.
 - The turn trace keeps every peaceful candidate with the reason it was passed over ([DR-20261110-15](dr-20261110-15)).
 
+#### The crown's own envoy (DR-20261121-05)
+
+The one order a court's policy emits (§ Planner selection) is also published to the court that holds the pen. **THE COURT**'s sheet prints, in gold above the order presses, the order the court's own seat would spend this turn **on the court in view**:
+
+- `The court's envoy would declare war on Genoa.` — the one order is bound for this court, whether a declaration, a peace, an envoy rung, a pact, a boycott, a gift or a break.
+- `The court's one order goes to Genoa this turn — nothing for England.` — the order is spoken for elsewhere.
+- `The court's envoy would say nothing to Venice — the standing is too warm for war.` — the gate the planner named for this court, in its own words (the war still worth waging, no quarrel to press, the standing too warm, overstretched, the pair's truce, the war cooldown, the pair's cooling peace offer, a proposal already waiting, an envoy chain with a claim). A candidate that was legal and lost the one order names no gate.
+
+- The reading asks the same planner call the rival pass books, with the crown's own config (seed and bound temperament), its own relations and chart, and its own ledger bound into the AI book the Auto seat uses — so the advice and the crown's Auto turn cannot disagree.
+- Every order kind the planner can emit has a sentence; the overture rung is said in the chain's own stage words (`Trade Consulate`, `Embassy`, `Non-Aggression Pact`, `Join Empire`) and a gift in the published `Grant Aid` step.
+- It prints nothing for a court that runs no planner (`AiControl` NOOP), a session with no ledger, an observer session or a decided campaign.
+- It never prints the hidden relation score, the war-desire figure or a utility (§ Player-facing relation display). It is a **reading**: pressing the order is still the crown's press.
+
 ### Diplomatic Order Types
 
 - **Declare War** — target faction; valid if AT_PEACE, **no active non-aggression pact or formal alliance with the target**, and the pair's treaty war lock elapsed (see GP–GP Rules — **Breaking a pact**).
