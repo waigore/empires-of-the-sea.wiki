@@ -1,7 +1,7 @@
 # Evidence — issue #1304
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1304
-- PRs: [#1330](https://github.com/waigore/empires-of-the-sea/pull/1330) (open)
+- PRs: [#1330](https://github.com/waigore/empires-of-the-sea/pull/1330) (merged 2026-11-22, squash `ad3d7dc6`)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2. Headless probe and windowed
   screenshots of the reported campaign (Standard, seed 1500, Spain, advanced
   start turn 100, Madrid). Suites `test_ledgers`, `test_map_play_pick_prose`,
