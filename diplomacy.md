@@ -253,6 +253,20 @@ The one order a court's policy emits (§ Planner selection) is also published to
   still says where the order went. The mark comes off the same pick the line is
   worded from, so the two cannot disagree, and it orders nothing; a court with
   no planner wears none.
+- **The order list marks the press the line names
+  ([DR-20261123-01](dr-20261123-01)).** The presses under the gold line are the
+  list the crown reads, and the one the court's own envoy would take leads its
+  label with the counsel's `▸` — `▸ Offer Embassy · 1,000 ducats`, `▸ Set
+  Subsidy · 10%`, `▸ Declare War` — and, on the trade block, `TRADE TERMS ·
+  ▸ court` above its own marked press. The press is matched by the order
+  catalogue's own key: an overture's stage, a subsidy's percent, and a press
+  that takes no argument by its kind. At most one press wears it, because a
+  court gives one diplomatic order a turn. The sheet prints `▸ marks the press
+  the court would take` directly under the line while a press stands, and
+  nothing when none does. A gift marks none: its press is one, and its face is
+  the sum the crown steps herself, so the line names the sum and the press stays
+  plain. A line that names another court's order, a gate or a hold marks
+  nothing.
 - It never prints the hidden relation score, the war-desire figure or a utility (§ Player-facing relation display). It is a **reading**: pressing the order is still the crown's press.
 
 ### Diplomatic Order Types
