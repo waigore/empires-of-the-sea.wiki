@@ -54,11 +54,11 @@ the line already names is printed once; the crews behind it are counted in the
 
 THE CROWN'S PEOPLE, with the fixed gold line (staged Madrid prospects):
 
-![The crown's people counsel names the prospect ground](issue-1304-people.png)
+![The crown's people counsel names the prospect ground](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/issue-1304-people.png)
 
 The Madrid province sheet, built from the same picks:
 
-![Madrid province counsel](issue-1304-province.png)
+![Madrid province counsel](https://raw.githubusercontent.com/wiki/waigore/empires-of-the-sea/evidence/issue-1304-province.png)
 
 ### Tests
 
