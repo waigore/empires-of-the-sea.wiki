@@ -28,30 +28,23 @@ The stockpile is an **in-game abstraction** of a nation’s **strategic resource
 
 For UI preview of upcoming stockpile changes in the production panel, the same four-phase order above is used by a dry-run projection API; preview must not use allocation-only recipe arithmetic.
 
-**Current product — the one press (DR-20261116-08).** A crown sets its runs on
-the PRODUCTION tab's per-row steppers, each capped by the allowance the rules
-report from the post-Consumption store and idle labour. The tab carries one
-press under its MANUFACTURED heading: **Queue all ready (n)** sets **one run on
-every ready row**, in the page's own order, each capped by the allowance the
-rows before it leave — a row at its ceiling, or one whose hand or town's works
-is missing, is skipped rather than offered. It arms on the first tap and files
-on the second, is filed as one order, and prints one receipt. One run per row,
-never a fill to the ceiling: the press cannot spend the labour or the inputs the
-crown meant to keep. **The line under it prices the walk before the crown signs
-([DR-20261118-24](dr-20261118-24)):** `3 runs · 6 labour · 2 Wool · 2 Timber ·
-1 Iron · 1 Coal — the phase keeps 14 of its 20 idle labour` — the idle labour the
-runs take, the store they spend in the catalogue's own labels and order, and what
-the phase leaves — and, when the walk leaves ready rows out, their count
-(`1 row waits on a ceiling, a hand, a town's works or the labour and store
-left`). A page with nothing to file prints neither press nor line.
+**Current product — the rows (issue #1196).** A crown sets its runs on the
+PRODUCTION tab's per-row steppers (`+` / `−` beside each Manufactured row), each
+capped by the allowance the rules report from the post-Consumption store and idle
+labour. The **Queue all ready** press and its priced line are gone: the press
+retired with the columns the tab now reads in (PR #1205), so nothing on the page
+fills a row to a ceiling or signs a batch the crown did not set. A row at its
+ceiling, or one whose hand, town's works or stores are short, says why on the row
+itself — a phone never reads a hover.
 
 **The court's own plan ([DR-20261121-07](dr-20261121-07)).** The tab prints, in
-gold under the press's priced line, the runs the court's own economy pass would
-book this phase — `The court would run Lumber ×2 and Cast Iron ×1 this phase.` —
-and tints the title of every row it names. The reading is the published plan's
-own (`production_orders`), asked with the crown's ledger, its best town and the
-material rows its muster and its yard claim, so it is the plan the same court
-would book on the same turn and never a second opinion. When the plan books
+gold above its columns, the runs the court's own economy pass would book this
+phase — `The court would run Lumber ×2 and Cast Iron ×1 this phase.` — and leads
+the title of every row it names with `▸`, the MANUFACTURED heading printing the
+legend `▸ court` whenever a row wears it ([DR-20261122-10](dr-20261122-10)). The
+reading is the published plan's own (`production_orders`), asked with the crown's
+ledger, its best town and the material rows its muster and its yard claim, so it
+is the plan the same court would book on the same turn and never a second opinion. When the plan books
 nothing the line names which gate left the rows out: `its stores already meet the
 reserve it keeps`, `too few hands stand idle in the fields`, or `its stores and
 benches hold every row back`. Outputs come in the catalogue's own order, and
