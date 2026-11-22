@@ -9,8 +9,8 @@
   turns — if the courts move, the ladder is the block, not the planners.
 - **Count province transfers, not marches:** a trace full of "marches into"
   can be every court walking its own ground.
-- **A parameter's comment is not its predicate:** `min_peasants 1` still wants
-  two hands once the levy's own is subtracted
+- **A parameter's comment is not its predicate:** `min_peasants 1` wants two
+  hands once the levy's own is subtracted
   ([#1355](https://github.com/waigore/empires-of-the-sea/issues/1355)).
 - **A scratch field on a rebuilt config is not state:** `AiControl.court`
   returns a new object each call, so a reading written by the pass never
