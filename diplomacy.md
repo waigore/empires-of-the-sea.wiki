@@ -243,6 +243,16 @@ The one order a court's policy emits (§ Planner selection) is also published to
 - The colony roll reads this same plan, so a chain the one order did not take prints
   the wait and the court the order went to rather than a second promise
   ([DR-20261121-18](dr-20261121-18)).
+- **The crown list marks the court the order is bound for
+  ([DR-20261122-11](dr-20261122-11)).** The list keeps every court in contact,
+  and the one the crown's own pick is bound for leads its name with the
+  counsel's `▸`, so a crown reads where this turn's envoy goes without opening
+  each court's page. At most one row wears it: a court gives one diplomatic
+  order a turn. A court the order is spent elsewhere on, or one whose pick is
+  held by a gate, keeps its plain name — the selected court's own gold line
+  still says where the order went. The mark comes off the same pick the line is
+  worded from, so the two cannot disagree, and it orders nothing; a court with
+  no planner wears none.
 - It never prints the hidden relation score, the war-desire figure or a utility (§ Player-facing relation display). It is a **reading**: pressing the order is still the crown's press.
 
 ### Diplomatic Order Types
