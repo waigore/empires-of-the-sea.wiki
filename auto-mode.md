@@ -36,11 +36,12 @@ run for any court:
 
 | Tick | Pass |
 |------|------|
-| 1 | The crown's crews work (civilians) |
-| 2 | Expeditions (invasion planner) |
-| 3 | Land orders (muster, field hospital, detachments, marches) |
-| 4 | Voyages (colonisation planner) |
-| 5 | Sails (naval planner) |
+| 1 | The crown's household files its orders (production runs, workers, works, the college's study, the market's trade) |
+| 2 | The crown's crews work (civilians) |
+| 3 | Expeditions (invasion planner) |
+| 4 | Land orders (muster, field hospital, detachments, marches) |
+| 5 | Voyages (colonisation planner) |
+| 6 | Sails (naval planner) |
 | — | Then the rest of the turn: rivals plan, battles resolve, upkeep and the new turn |
 
 The speed seal cycles **PAUSE → 1× (1 s) → 2× (0.5 s) → 3× (0.25 s)**. Pause
@@ -71,17 +72,38 @@ list is narrowed to the crown for one pass (`PlaySession.ai_stage_faction`), so
 ([ai-architecture](ai-architecture)). The crown's own ledger is the ledger the
 seat reads, so it spends the purse the player sees and never a shadow copy.
 
+## The crown's household ([DR-20261122-17](dr-20261122-17))
+
+An AFK crown used to march and expand while its household stood still: sixty-two
+turns with **0 techs known, +0 ducats a turn** and a store it never sold (issue
+#1302). The seat now files the crown's own economy orders as the player's presses
+would — the seat's **first** tick.
+
+**The plan is the rival pass's own.** `MapPlayAuto.household` plans the crown's
+turn through the published economy pass: its money goal, the production
+runs its recipes and labour open, the workers Build/work buys, the crews' work
+orders, the college's study and the market's trade. It plans on the crown's
+**real** ledger, and it opens the court through `draft`, so the seat never seeds
+a rival's opening crew for a court that already fields its own.
+
+**The orders are filed, the ledger is not closed.** `book_orders` books what the
+plan names — exactly the presses the court would make — and nothing else:
+extraction, consumption, production and the market clearing stay the crown's own
+`resolve_turn`, so a paced turn is never paid twice and no rule is re-timed. A
+turn that closes early still closes with the crown's own arithmetic.
+
+**The log names it.** Each kind it files is a line — `Studies Printing Press`,
+`Recruits 2 Peasants`, `Sets 3 runs and 2 work orders`, `Hires — Builder`,
+`Trades at the mart — 2 bids, 1 offer` — and a tick that files nothing says so
+(`The household files no order this turn.`). A court that runs no planner
+answers `The crown runs no household plan this turn.`
+
 What the seat does **not** do, by design:
 
-- It does not **commission works, studies or market trades** on the crown's
-  behalf. The crown's household still resolves every turn through its own ledger
-  (income, works in progress, upkeep, consumption), exactly as before.
 - It does not **declare war or sign treaties**. It answers decisions; it does
-  not open them.
-
-Those are the crown's own offices, left to the player. An autonomous war chest
-and a self-directed college would change what the campaign *is*, not just who
-presses the button.
+  not open them. Those are the crown's own offices, left to the player: an
+  autonomous war office would change what the campaign *is*, not just who
+  presses the button.
 
 ## Read-only while it runs
 
@@ -118,6 +140,7 @@ session state and are never written to a slot
 | Module | Owns |
 |--------|------|
 | `MapPlayAuto` | The seat's lifecycle, pace, log, consent policy and the staged passes |
+| `MapPlayAuto.household` / `MapPlayEconomyCourt.book_orders` | The crown's household: the published economy plan and the orders it files |
 | `AutoBar` | The AUTO seal, badge, speed control, the LOG seal and the pacing tick |
 | `AutoLogPlate` | The action-log plate and the whole-log sheet it opens |
 | `AutoLogSheet` | Every kept log line, oldest first, turn by turn |
