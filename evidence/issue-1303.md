@@ -1,7 +1,7 @@
 # Evidence — issue #1303
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1303
-- PR: [#1328](https://github.com/waigore/empires-of-the-sea/pull/1328) (`fix/eyes-ledger-copy`)
+- PR: [#1328](https://github.com/waigore/empires-of-the-sea/pull/1328) (merged 2026-11-22, squash `63dd2cd0`)
 - Platform(s) exercised: macOS arm64, Godot 4.7.2 — windowed `SubViewport` shots of
   the live sheet at 1280×800 (0 spies and 2 spies), plus suite `test_ledgers`
   (260 green) and `arch-lint` / `docs-lint`.
