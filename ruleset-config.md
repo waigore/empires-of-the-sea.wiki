@@ -75,8 +75,10 @@ For the current product ruleset, each Great Power starts the game with a small, 
   - `grain = initialPeasants × initialGrainTurns` (food bootstrap per [stockpiles-and-production](stockpiles-and-production) and [workers-and-population](workers-and-population)).
   - `lumber = initialImprovementSlots`
   - `castIron = initialImprovementSlots`
+  - `fabric = 12` — the opening muster and crew training (a regiment's raise needs cloth).
+  - `bronze = 12`, `steel = 8` — the opening civilian works (the first fort, port and roads).
   - `wool = 4`
-  - `paper = 2` (commodity id `paper`; supports civilian training costs per [civilian-units](civilian-units))
+  - `paper = 8` (commodity id `paper`; the opening civilian hires per [civilian-units](civilian-units) — an Explorer, Engineer or Builder costs 2 paper, a Spy, Merchant or Rail Builder 4). The opening is sized for the surveys and crews a crown hires before an estate yields, not for one hire.
   - `treasury = 20,000` ducats — the seed capital of the income chain: the
     college, the explorers' surveys and the builders' first roads are all paid
     before an estate yields ([DR-20261115-16](dr-20261115-16)). The difficulty
@@ -99,7 +101,7 @@ The concrete integers `initialPeasants`, `initialGrainTurns`, `initialImprovemen
 | New World provinces | ≈80 | Base, Scenario |
 | Continent count | 3–4 | Base, Scenario |
 
-Starting stockpile quantities are part of the economic starting-conditions profile and are configured via the ruleset’s economy/setup sections (current product: constants in `StartingResourcesConfig` mirrored into the resolved ruleset when a loader is introduced). For the default current product ruleset, every Great Power’s starting stockpile uses the same values, including `wool = 4` and `paper = 2` from turn 0.
+Starting stockpile quantities are part of the economic starting-conditions profile and are configured via the ruleset’s economy/setup sections (current product: constants in `StartingResourcesConfig` mirrored into the resolved ruleset when a loader is introduced). For the default current product ruleset, every Great Power’s starting stockpile uses the same values: `peasants = 6`, `grain = 120` (6 × 20), `lumber = 40`, `castIron = 40`, `fabric = 12`, `bronze = 12`, `steel = 8`, `wool = 4`, `paper = 8` and 20,000 ducats from turn 0.
 
 Turn-time mapping parameters are part of the resolved ruleset but documented in [turn-time-mapping](turn-time-mapping). Scenarios or future ruleset layers may override the mapping as a whole; when no mapping is present in the resolved ruleset, the System uses the default described there.
 
