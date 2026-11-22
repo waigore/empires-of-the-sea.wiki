@@ -126,13 +126,14 @@ Turn-time mapping parameters are part of the resolved ruleset but documented in 
   - `grain` equal to `initialPeasants × initialGrainTurns` from the active starting-resources config,
   - `lumber` equal to `initialImprovementSlots`,
   - `castIron` equal to `initialImprovementSlots`,
+  - `fabric` equal to 12, `bronze` equal to 12 and `steel` equal to 8 — the opening muster, the first wall and the first port,
   - `wool` equal to 4,
-  - and `paper` equal to 2,
+  - and `paper` equal to 8,
   and these quantities are identical across all Great Powers.
 
 - **Starting stockpile overrides:** Given a scenario or difficulty layer in the resolved ruleset overrides the starting stockpile quantity for `wool` with a non-negative integer value `W_override`, and a new game is started using that ruleset, when the System completes game setup step 7f, then for every Great Power player the central stockpile contains `wool = W_override` and not the base value 4.
 
-- **Starting stockpile paper override:** Given a scenario or difficulty layer overrides the starting stockpile quantity for `paper` with a non-negative integer value `P_override`, and a new game is started using that ruleset, when the System completes game setup step 7f, then for every Great Power player the central stockpile contains `paper = P_override` and not the base value 2.
+- **Starting stockpile paper override:** Given a scenario or difficulty layer overrides the starting stockpile quantity for `paper` with a non-negative integer value `P_override`, and a new game is started using that ruleset, when the System completes game setup step 7f, then for every Great Power player the central stockpile contains `paper = P_override` and not the base value 8.
 
 - **Province naming at setup:** Given a game in the setup phase, when the System names provinces owned by each faction, then it uses the resolved naming section from the ruleset. Provinces acquired during play retain their existing display name.
 
