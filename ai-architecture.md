@@ -57,7 +57,7 @@ the chart the empire grows does not burn the fill the muster waits for (`AiCivil
 the standing study carries the cheapest unfinished grain/meat cap study the court already holds
 (`AiResearchPlanner._ration_study`, a slot-row swap that cancels no progress); and the
 worker-recruit ladder hires to the levy's own pool — `army.min_peasants` plus the levy's
-hand — not `economy.worker_target`, every hire paying the ration the muster's own gate plans
+hand over the floor — not `economy.worker_target`, every hire paying the ration the muster's own gate plans
 with, so the farms outgrow the mouths instead of feeding a pool the muster cannot spare. Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
@@ -197,9 +197,10 @@ through the same `ArmyTraining.recruit` the human drill yard uses, paying the
 same treasury, material inputs and one peasant. The muster is throttled by the
 growth stage: a court musters only while under `army.regiment_target` (5)
 regiments, plus `army.war_extra` (4) at war, and only if it still holds
-`army.min_treasury` (200 ducats) and `army.min_peasants` (3) peasants after
-paying. A court at war arms up past its peace target; a poor court builds its
-economy first. The host it raises needs a war it can walk into: while a court is
+`army.min_treasury` (200 ducats) and `army.min_peasants` (1) free hands for
+the levy to draw (issue #1355 — the retuned floor names the hands the levy may
+draw, the fields keep the rest). A court at war arms up past its peace target;
+a poor court builds its economy first. The host it raises needs a war it can walk into: while a court is
 overstretched it keeps the front on a crown whose land touches its own — the one
 war the field army can prosecute — and settles the fronts it cannot reach
 ([DR-20261119-16](dr-20261119-16)).
@@ -257,8 +258,10 @@ the seat guard claims **no** per-turn regiment slot — the muster's regiment *i
 the Home Army — so the muster's own claim prices the seat's garrison and the
 deferred-aim escalation reads a true stall instead of a phantom one. Behind that
 un-latch, a court at war under its target with the line's material row in store
-and the war chest in hand keeps `army.min_peasants` (3) **plus the levy's own
-hand** in the fields, so worker training never makes the muster illegal; a court
+and the war chest in hand keeps `army.min_peasants` (1) **plus the levy's own
+hand** in the fields, so worker training never makes the muster illegal — one
+head above the floor, so a levy that drew the pool to its head cannot strand
+the next muster with an empty pool (issue #1355); a court
 that is not arming trains freely under the published last-peasant throttle.
 
 *The seat.* The Home Army always stands in the court's capital
