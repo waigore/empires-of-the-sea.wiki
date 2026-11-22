@@ -1,10 +1,10 @@
 # Evidence — issue #1355
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1355
-- PR: https://github.com/waigore/empires-of-the-sea/pull/1364
-- Platform(s) exercised: headless unit suites (`gd-tools test`), `arch-lint`,
-  `docs-lint`, the ai-bench gate (fresh signed report for the changed AI
-  surface), wiki ai-architecture § Land reinforcement aligned.
+- PR: https://github.com/waigore/empires-of-the-sea/pull/1364 (merged as `6ff2989f`)
+- Platform(s) exercised: headless unit suites (`gd-tools test`), the ai-bench
+  gate (a fresh signed report bound to the merged AI surface), `arch-lint`,
+  `docs-lint`, wiki ai-architecture § Land reinforcement aligned.
 
 ## Expected
 
@@ -54,5 +54,6 @@ page say the same thing.
 Impacted suites green on the branch: `test_ai_rules` (803), `test_ai_observer`,
 `test_battle_rules`, `test_generated_world_rules`; `arch-lint`, `docs-lint`
 clean. The `ai-bench-report` gate (the AI surface changed) is answered by a
-fresh signed report `reports/ai-bench/latest.json` ≥ the committed baseline,
-carried by the PR.
+fresh signed report `reports/ai-bench/latest.json` bound to the merged tree's
+own AI surface — score 1210.28 ≥ baseline 1012.81, `funded_pct` 62.66 ≥ floor
+49.0, provinces 10, forces 10 — carried by the PR after merging main.
