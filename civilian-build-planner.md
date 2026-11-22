@@ -46,7 +46,9 @@ presses carry no door. **The estates ledger names the raise too**
 above its press — `The court would raise the lumber camp at Cádiz, the mine at
 Sevilla and the farm at Toledo this phase.` — the estates the same pass would
 raise, in the order the card prints its rows, each the catalogue's name and the
-province it stands in, beyond three counted (`… and 2 more`); with no Builder
+province it stands in, beyond three counted (`… and 2 more`), and every estate
+it names leads with `▸` in its row so the raise is found among a long page
+([DR-20261122-04](dr-20261122-04)); with no Builder
 standing idle it names that gate, and a Builder booked elsewhere (a town, a
 road, a march) prints nothing, because the crew's own sheet names that work.
 The seed is closed.
