@@ -46,7 +46,7 @@ A side does not field every regiment it has. The **line** is the strongest regim
 - **The player sees the line.** The battle plate prints `Line — <crown> N of M in the line` for each side that kept a reserve, and the land-battle despatch appends `— N regiments held in reserve`. The army dossier does not predict the line, because the limit depends on the general bound at combat; the plate and despatch report it once known.
 - **The despatch names both sides' dead ([DR-20261119-07](dr-20261119-07)).** A land battle names what each side the record carries left on the field — the beaten side first, then the winner: `España takes Flanders — England loses 2 regiments; España loses 1 regiment`, `España holds the field at Flanders — England loses 2 regiments; España loses 1 regiment`. A side with no loss is unspoken, so a despatch never prints a zero, and the sea's despatch reads the same way.
 
-**Modifiers:** Terrain (the province's dominant type — the sheet names it as the main ground beside the runner-up per [resource-terrain-region-rules](resource-terrain-region-rules) § Player-facing terrain display names, and the defence reading names that same ground and its shelter per [DR-20261120-11](dr-20261120-11) without changing any number here), fort (level 0–3; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses) — Napoleon both sides, Gustavus attack-only, Frederick defence-only; including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
+**Modifiers:** Terrain (the province's dominant type — the sheet names it as the main ground beside the runner-up per [resource-terrain-region-rules](resource-terrain-region-rules) § Player-facing terrain display names, and the defence reading names that same ground and its shelter per [DR-20261120-11](dr-20261120-11) without changing any number here), fort (level 0–5; damage reduction + emplaced guns per [siege-mechanics](siege-mechanics)), difficulty (scales the rival side's strength when it meets the human crown — 85/100/115/130 % per [ruleset-config](ruleset-config) § Difficulty), general (+1 deployment per medal + initiative contribution), leader (per [leader-bonuses](leader-bonuses) — Napoleon both sides, Gustavus attack-only, Frederick defence-only; including fallback medal derivation when no uncommitted general is available), feeding coverage (see table below).
 
 **Resolution:** Compare total attacker vs defender strength after modifiers. Deterministic output: winner + casualties per side.
 
@@ -60,7 +60,7 @@ A side does not field every regiment it has. The **line** is the strongest regim
 
 ## Acceptance Criteria
 
-- Given a province owned by a defending faction with fort level between 0 and 3 inclusive and at least one defending regiment (via a defending army)  
+- Given a province owned by a defending faction with fort level between 0 and 5 inclusive and at least one defending regiment (via a defending army)  
   When a Great Power moves an **attacking army** into that province and the move ends in that province  
   Then the system starts a combat resolution for that province, designates the moving faction as the attacker, designates the province owner (or, on ownership ties, the lowest faction id) as the defender, and selects `Field` battle mode when fort level = 0 or `Siege` battle mode when fort level ≥ 1.
 
@@ -253,7 +253,7 @@ A side does not field every regiment it has. The **line** is the strongest regim
 | Garrison recovery type | Most-advanced infantry at era `E` | Per § Garrison recovery type; `garrisonRecoveryRegimentTypeForEra` in `combat_config.dart` |
 | Feeding modifiers | 1.0 / 0.75 / 0.5 | Coverage ≥ 1.0 / 0.5–1.0 / < 0.5; implemented via morale multiplier and **adopted as the intended rule** (no open question). |
 | Terrain modifiers | Per terrain type | In ruleset config |
-| Fort modifiers | Per fort level 0–3 | In ruleset config |
+| Fort modifiers | Per fort level 0–5 | In ruleset config |
 | Difficulty modifiers | 0.85 / 1.0 / 1.15 / 1.30 on the rival side | [ruleset-config](ruleset-config) § Difficulty (current product) |
 
 ### Auto-resolve ratio bands and loss fractions
