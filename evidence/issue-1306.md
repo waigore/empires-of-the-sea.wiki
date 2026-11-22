@@ -1,7 +1,7 @@
 # Evidence — issue #1306
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1306
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1318
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1318 (merged, squash `0d5a31ee`)
 - Platform(s) exercised: desktop, Godot 4.7.2 on macOS 27.2 (arm64), 1400×1800 window
 
 ## Expected
