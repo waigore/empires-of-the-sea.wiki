@@ -76,7 +76,7 @@ appointment, muster or medal moves.
 | Line | Reads |
 |------|-------|
 | Count | `2 of 3 commanders · next: Nationalism (4)`; `4 commanders (cap 1)` above cap |
-| Counsel | the hosts the court would lead this turn and which commanders answer them |
+| Counsel | the fights the court would lead this turn, and which commanders answer them |
 | Road | every cap rung with its study and whether it is taken |
 | Commander | the name the roster christened him with, and his medals |
 | Effects | `Line +2 · morale +10% · initiative +20` |
@@ -91,11 +91,16 @@ medal note lives in the ledger.
 
 One gold line under the count names the fights the court's own land pass would
 start this turn and how many commanders answer them
-([DR-20261122-02](dr-20261122-02)):
+([DR-20261122-02](dr-20261122-02)). The fights are named, not only counted
+([DR-20261122-22](dr-20261122-22)):
 
-- `The court would send 2 hosts into battle — each led by a commander.`
-- `The court would send 3 hosts into battle — its 2 commanders would lead 2, and
-  the last host would fight on the leader's own 2 medals.`
+- `The court would send 2 hosts into battle — the field army at Tucapel to storm
+  Cádiz and the Home Army to throw the host out of Lisbon — each led by a
+  commander.`
+- `The court would send 3 hosts into battle — the field army at Tucapel to storm
+  Cádiz, the Home Army to throw the host out of Lisbon and the field army at
+  Coimbra to storm Badajoz — its 2 commanders would lead 2, and the last host
+  would fight on the leader's own 2 medals.`
 - `The court would send no host into battle this turn.`
 
 A fight is a march the land pass words as a **storm** (ground the crown does not
@@ -107,6 +112,16 @@ crown's defenders draw; the rest fight on `ArmyModifiers.fallback_medals` for
 the attack side — the leader's own medals, the figure the footnote already
 names. The draw is random, so the line counts hosts and commanders and never
 claims which man leads which host.
+
+Each fight is named in the words THE CROWN'S ARMY prints for that standard — the
+standard by the sheet's own title (the seat by its title, a field army by the
+province it stands in) and the order's own verb phrase, `to storm Cádiz`, `to
+throw the host out of Lisbon` — read in the order that sheet prints its headings.
+Three fights are named and the rest counted (`…, the field army at Coimbra to
+storm Badajoz and 1 more …`), and two standards that would fight alike read as
+one clause with the count of the one behind it, so a wide front stays one
+sentence. A pass that names no fighting march prints the count-only line, and a
+fight whose entry carries no standard or no order names nothing.
 
 The reading is `MapPlayCommandPick`: `MapPlayArmyOrdersPick` — the plan THE
 CROWN'S ARMY prints — narrowed to the marches that fight, against the `held` and
