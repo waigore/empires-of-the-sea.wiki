@@ -60,11 +60,11 @@ Auto-resolve reads **both** wall protections, each against a different quantity,
 
 A march into a province with **no defending regiments** is an **unopposed capture only on open ground (fort 0)**. At fort level ≥ 1 the wall and its battery stand where no regiment does, and the march resolves as a **storm**:
 
-- The storming host must beat the **storm threshold** — `FortRules.storm_threshold` = wall HP + the standing battery's strength (`guns × (FPN + FPM)` of the emplaced type). A host at or below the threshold is repelled: the outcome reads as a defender victory, the province keeps its owner, and the host loses nobody.
+- The storming host must beat the **storm threshold** — `FortRules.storm_threshold` = wall HP + the standing battery's strength (`guns × (FPN + FPM)` of the emplaced type **the defender's studies set**, Royal → Heavy → Siege). A host at or below the threshold is repelled: the outcome reads as a defender victory, the province keeps its owner, and the host loses nobody.
 - A host over the threshold takes the province. Each whole **10 strength** past the threshold costs one regiment, weakest first (the same weakest-first casualty draw every battle reads) — `FortRules.storm_losses`.
 - The battery is never captured or silenced by a storm; a taken province keeps whatever walls and guns survive.
 
-The calibration anchor: the opening Great Power muster (2 peasant levies, pikemen, arquebusiers, squires — 21 strength) faces a Wood fort's 40 HP + 11-strength Royal gun = 51 threshold and cannot cross it. The rival AI's `_can_storm` gates (land and naval) read the same figure, so a thin host never marches on a wall it cannot beat.
+The calibration anchor: the opening Great Power muster (2 peasant levies, pikemen, arquebusiers, squires — 21 strength) faces a Wood fort's 40 HP + 11-strength Royal gun = 51 threshold and cannot cross it. The rival AI's `_can_storm` gates (land and naval) cannot read another court's ledger, so they price the **top of the emplaced line** — `FortRules.storm_ceiling`, wall HP plus Siege Guns' 19 a piece, 59 for a Wood wall — and a host they admit clears whatever battery the province mounts. Pricing the Royal floor instead admitted a 54-strength host that a defender who studied Heavy Emplaced Artillery turns back.
 
 ### Damage Reduction (Tactical Combat)
 
@@ -91,10 +91,10 @@ Quick Battle resolves regiment counts, not placed figures, so the two positions 
 - **Lanes:** infantry (`is_infantry`) man the wall; cavalry and artillery wait behind it. The split is read when the battle opens and reported with the battle record. A garrison has no wings: the two lanes are its whole line, while the besieging line is dealt into wings like any line in the open ([quick-battle](quick-battle) § Wings and collapse, DR-20261117-08).
 - **Ground:** the province's dominant land sets one contested lane's terrain — hills/mountains → `hill`, hardwood/scrub forest → `woods`, swamp → `marsh`, and `town` where a fort rings open ground (DR-20261110-27). Volleys and assaults are weaker into broken ground; an entrenchment is surer there. The province-level defender multiplier still applies on top (see [quick-battle](quick-battle) § Terrain).
 - **Reaching the wall:** only regiments with RNG ≥ 2 (firearms, bows, artillery) can strike it. A besieger with RNG 1 regiments only is turned aside entirely — no casualties, no gun loss — and must bring firearms or guns.
-- **The wall's reduction:** one blow is scaled by `1 − damage reduction` (0.75 / 0.55 / 0.40) before wall-lane casualties are drawn. This mirrors the auto-resolve casualty scaling; the battery is not sheltered.
+- **The wall's reduction:** one blow is scaled by `1 − damage reduction` (0.90 / 0.80 / 0.70 / 0.60 / 0.50 at levels 1–5) before wall-lane casualties are drawn. This mirrors the auto-resolve casualty scaling; the battery is not sheltered.
 - **Behind the wall:** the share of a blow that crosses the parapet is `round(blow × artillery / besieging regiments)`, drawn from the behind lane only. Without artillery, the behind lane takes nothing. Both lanes share one deployment limit: one blow bleeds at most the deployed slice, the wall drawing first ([combat](combat) § The line and the reserve).
 - **Sortie:** the defender's own **Sortie** order (2 CP), not an Assault on the wall it stands on. Every defending regiment may strike that round (the ranged-share rule is suspended), but the garrison is exposed for the rest of the round, so wall-scaled reduction does not protect it. A garrison that holds the wall strikes only with its RNG ≥ 2 regiments: ranged share of its own count, and none for a pike garrison. A defending script may hold or sally; a garrison with no firearm behind a wall sallies on its own.
-- **Gates:** a fort has three. Each gate opens once `ceil(wall HP / 3)` casualties have been drawn from the wall lane (4 / 7 / 10 at levels 1 / 2 / 3); gates open monotonically. While no gate is down the wall protects as published. Once one is down, the wall's damage reduction no longer applies and the share of a blow that reaches the behind lane is `max(artillery share, gates broken / 3)`. A melee-only besieger can neither damage the wall nor enter through a gate.
+- **Gates:** a fort has three. Each gate opens once `ceil(wall HP / 3)` casualties have been drawn from the wall lane (14 / 27 / 40 at levels 1 / 2 / 3); gates open monotonically. While no gate is down the wall protects as published. Once one is down, the wall's damage reduction no longer applies and the share of a blow that reaches the behind lane is `max(artillery share, gates broken / 3)`. A melee-only besieger can neither damage the wall nor enter through a gate.
 - **Battery:** while any virtual gun stands, a besieger that can reach the wall spends its blow on the battery before the lanes — the guns take the blow up to their remaining HP, and only what is left of it reaches the wall or behind it. Every gun lost by battle's end applies the fort downgrade below.
 
 ---
@@ -106,6 +106,10 @@ Every fort includes **emplaced artillery**; there is no separate build queue for
 - Level 1 (Wood): **1** emplaced gun.
 - Level 2 (Stone): **2** emplaced guns.
 - Level 3 (Modern): **3** emplaced guns.
+- Level 4 (Bastion): **4** emplaced guns.
+- Level 5 (Star): **5** emplaced guns.
+
+The count is the level itself (issue #1314's one ladder); a silenced or destroyed piece stops answering until the next campaign.
 
 **The instrument seats each line ([DR-20261118-18](dr-20261118-18)):** the Battle Simulator's rail chooses the defending court's emplaced line (Royal / Heavy / Siege) and each side's chevrons, so a playtester reads the battery's tech step through the game's own resolver (`docs/battle-sim` in the code repo).
 
@@ -140,17 +144,17 @@ Forts have three gates. Friendly units can sortie or retreat through gates. Enem
 
 ## Acceptance Criteria
 
-- Given a province has a fort level of 0, 1, 2, or 3 stored in the world model and the combat resolver creates a BattleContext for a battle in that province  
+- Given a province has a fort level of 0–5 stored in the world model and the combat resolver creates a BattleContext for a battle in that province  
   When the System chooses the battle mode per [combat](combat)  
   Then the System selects field battle rules when `fortLevel == 0` and siege rules from this document (including wall damage reduction and emplaced artillery treatment per resolution path) when `fortLevel ≥ 1`.
 
-- Given defenders are in a province with a fort level of 1, 2, or 3 and incoming attack triggers **auto-resolved** siege combat  
+- Given defenders are in a province with a fort level of 1–5 and incoming attack triggers **auto-resolved** siege combat  
   When the System computes effective strengths  
   Then the System applies wall HP soak and damage reduction per the Wall Protection / auto-resolve tables in this document, silences one emplaced piece per gun's weight of the besieging deployed artillery (whole pieces only), scales the defender's emplaced bonus by the guns still standing, and sets `fortLevel` to `max(0, fortLevel - 1)` when every emplaced piece was silenced, even if the attack is repelled ([DR-20261110-22](dr-20261110-22)).
 
-- Given a fort with level 1, 2, or 3 is present and the player (or pipeline) resolves combat via **Quick Battle**  
+- Given a fort with level 1–5 is present and the player (or pipeline) resolves combat via **Quick Battle**  
   When the System builds Quick Battle input for that siege  
-  Then the System spawns exactly 1, 2, or 3 **virtual** emplaced gun entities respectively, assigns per-gun HP and attack/defense from ruleset and defender tech per this document, applies +1 RNG vs comparable heavy artillery of the same era, places them behind the fort per [quick-battle](quick-battle), excludes them from the deployment limit, allows Quick Battle actions to damage and destroy them, and when applying the Quick Battle result, sets `fortLevel` to `max(0, fortLevel - 1)` if every emplaced virtual gun was destroyed during that battle, even if the battle outcome is defender hold or mutual exhaustion.
+  Then the System spawns exactly `FortRules.guns(level)` **virtual** emplaced gun entities (1–5), assigns per-gun HP and attack/defense from ruleset and defender tech per this document, applies +1 RNG vs comparable heavy artillery of the same era, places them behind the fort per [quick-battle](quick-battle), excludes them from the deployment limit, allows Quick Battle actions to damage and destroy them, and when applying the Quick Battle result, sets `fortLevel` to `max(0, fortLevel - 1)` if every emplaced virtual gun was destroyed during that battle, even if the battle outcome is defender hold or mutual exhaustion.
 
 - Given a siege Quick Battle reaches three gates and a province whose dominant ground is hills, forest, swamp or open plains
   When the System builds the battle
