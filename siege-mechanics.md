@@ -15,10 +15,14 @@
 | 1 | Wood | 1 emplaced | Light | 3 Lumber, 3 Bronze |
 | 2 | Stone | 2 emplaced | Medium | 4 Lumber, 4 Bronze (+ Mine Engineering) |
 | 3 | Modern | 3 emplaced | Heavy | 5 Steel, 5 Lumber (+ Modern Forts) |
+| 4 | Bastion | 4 emplaced | Very Heavy | 5 Steel, 4 Lumber, 3 Bronze (+ Bastion Forts) |
+| 5 | Star | 5 emplaced | Fortress | 6 Steel, 6 Lumber (+ Star Forts) |
 
-Engineers build forts on the town tile using `WorkOrder` target `build_fort`. Each completed fort build or upgrade is a **multi-turn project** resolved during the Build/Work phase; higher fort levels require more turns and stricter tech prerequisites (Mine Engineering, Modern Forts) and consume the materials shown above. A completed project leaves the province at the level it was ordered for (one turn per level reached); two projects running in one province do not stack, so a duplicate that finishes later adds no level and cannot bypass a gate. Fort level is stored in the world model and read by the combat system; see development-resolution _(CT program spec; out of wiki scope)_ and [world-model](world-model). **Province identity:** when logic looks up or updates a province (e.g. conflict detection, build_fort completion, fort downgrade), use full province id or region-scoped lookup per [world-model-identity](world-model-identity). **The crown reads its own walls in the realm ([DR-20261116-01](dr-20261116-01), [DR-20261120-12](dr-20261120-12)):** THE CROWN'S REALM's **Defence** view prints, per province, the fort level and the wall it names (`Fort 2 stone fort`), the guns it emplaces and the ground the fight would be had on, under a figure that already counts them. The separate **THE CROWN'S WALLS** sheet, its **Walls ›** door and its `V` key are gone; the province dossier's fort order is the one press that sends the nearest idle Engineer on the same `build_fort` work the civilian panel files, and `CivilianWorkPlan.fort_refusal` still prints the two gates in one wording, so no press offers a wall the order would refuse.
+**Scaling formula (issue #1314):** every level prices off one ladder — wall HP = **40 × level**, emplaced guns = **level**, damage reduction = **10% × level**. The ladder is calibrated so the opening Great Power field army (the starting muster, 21 strength) cannot storm a Wood fort.
 
-**Starting walls:** every **Old World capital province** — Great Power and Minor alike — opens a campaign at **Wood (1)**, advanced starts included. New World and colonial capitals get no starting wall. A **Great Power** whose capital stands lower takes a one-time free step when it finishes research: **Mine Engineering** lifts it to **Stone (2)**, **Modern Forts** to **Modern (3)**. Minors never receive that step (their walls are what an Engineer builds), an inherited tech list from an advanced start does not spend it, and a capital later taken down by a siege is **not** restored — the crown must engineer it back up.
+Engineers build forts on the town tile using `WorkOrder` target `build_fort`. Each completed fort build or upgrade is a **multi-turn project** resolved during the Build/Work phase; higher fort levels require more turns and stricter tech prerequisites (Mine Engineering, Modern Forts, Bastion Forts, Star Forts) and consume the materials shown above. A completed project leaves the province at the level it was ordered for; two projects running in one province do not stack, so a duplicate that finishes later adds no level and cannot bypass a gate. Fort level is stored in the world model and read by the combat system; see development-resolution _(CT program spec; out of wiki scope)_ and [world-model](world-model). **Province identity:** when logic looks up or updates a province (e.g. conflict detection, build_fort completion, fort downgrade), use full province id or region-scoped lookup per [world-model-identity](world-model-identity). **The crown reads its own walls in the realm ([DR-20261116-01](dr-20261116-01), [DR-20261120-12](dr-20261120-12)):** THE CROWN'S REALM's **Defence** view prints, per province, the fort level and the wall it names (`Fort 2 stone fort`), the guns it emplaces and the ground the fight would be had on, under a figure that already counts them. The separate **THE CROWN'S WALLS** sheet, its **Walls ›** door and its `V` key are gone; the province dossier's fort order is the one press that sends the nearest idle Engineer on the same `build_fort` work the civilian panel files, and `CivilianWorkPlan.fort_refusal` still prints the two gates in one wording, so no press offers a wall the order would refuse.
+
+**Starting walls (issue #1314):** every **Old World province** owned by a Great Power or Minor — seat or not — opens a campaign at **Wood (1)**, and every Old World **capital** opens at **Stone (2)**, advanced starts included. New World, tribal and colonial ground gets no starting wall. A **Great Power** takes a one-time free step on its own capital when it finishes research: **Modern Forts** lifts it to **Modern (3)**, **Bastion Forts** to **Bastion (4)**, **Star Forts** to **Star (5)** (Mine Engineering's Stone step is already the start wall). Minors never receive the step (their walls are what an Engineer builds), an inherited tech list from an advanced start does not spend it, and a capital later taken down by a siege is **not** restored — the crown must engineer it back up.
 
 ---
 
@@ -32,23 +36,35 @@ In **auto-resolved combat**, the wall absorbs a fixed amount of damage (HP soak)
 
 | Fort Level | Wall HP | Description |
 |-----------|----------|-------------|
-| 1 (Wood) | 10 | Light wall absorbs 10 damage |
-| 2 (Stone) | 20 | Medium wall absorbs 20 damage |
-| 3 (Modern) | 30 | Heavy wall absorbs 30 damage |
+| 1 (Wood) | 40 | Light wall absorbs 40 damage |
+| 2 (Stone) | 80 | Medium wall absorbs 80 damage |
+| 3 (Modern) | 120 | Heavy wall absorbs 120 damage |
+| 4 (Bastion) | 160 | Very heavy wall absorbs 160 damage |
+| 5 (Star) | 200 | Fortress absorbs 200 damage |
 
-**Mechanism:** Attacker strength is first reduced by the wall HP value. Damage exceeding the wall HP is applied to the defender casualty ratio. Exact values are configurable in the ruleset (CT program specs/combat-resolution.md, `combat_config.dart`).
+**Mechanism:** Attacker strength is first reduced by the wall HP value. Damage exceeding the wall HP is applied to the defender casualty ratio. The ladder is the scaling formula above (40 × level).
 
 ### Auto-resolve composite (Empires of the Sea)
 
 Auto-resolve reads **both** wall protections, each against a different quantity, and adds the defender's emplaced battery as aggregate strength:
 
 - Attacking side strength is reduced by the wall HP above (floored at zero); the reduced strength picks the ratio band.
-- The defender's casualty share of that band is multiplied by `1 − damage reduction` (0.75 / 0.55 / 0.40), so walls also spare the garrison.
+- The defender's casualty share of that band is multiplied by `1 − damage reduction` (0.90 / 0.80 / 0.70 / 0.60 / 0.50), so walls also spare the garrison.
 - Defender side strength gains `fortGunCount × (FPN + FPM)` of its emplaced gun type: Royal Artillery by default, Heavy Artillery with **Heavy Emplaced Artillery**, Siege Guns with **Emplaced Siege Guns** ([tech-tree-military](tech-tree-military)).
 - The besieging train answers the battery: each emplaced piece is worth its type's `(FPN + FPM)`, and one piece is silenced per gun's weight of the deploying side's field artillery (whole pieces only). Only the pieces still standing add their strength, and the last gun drops the fort one level even when the attack is repelled — the same rule Quick Battle applies to its virtual pieces ([DR-20261110-22](dr-20261110-22)).
 - The fort belongs to the **province** (`fortLevel` in the world model), not to a tile; a captured province keeps its walls. Build target, duration and tech gates: [civilian-units](civilian-units) § Work Order Summary and [DR-20261108-04](dr-20261108-04).
 
-**The crown reads the wall it will meet ([DR-20261120-06](dr-20261120-06)).** The province sheet's **Fort** row names the level and its battery; the **Wall** row beneath it prints what the wall takes and spares — `10 wall hp · 25% off a blow`, rising to `20 wall hp · 45% off` and `30 wall hp · 60% off` — for every province either chart shows, the crown's own or another court's, and leaves the grid whole on open ground. The same words price a march: an army ordered into another court's walled province reads `The army marches on Badajoz — a wood fort stands: 10 wall hp, 1 emplaced gun, 25% off a blow.` in place of the plain receipt, while open ground and the crown's own land keep `The army marches on …` and `The army reaches …`. Every figure is the fort table's own, read through `WallRead`, so the sheet and the march cannot name a wall the exchange would not fight. Nothing is predicted: the deployment slice waits on the general bound at combat, and the battery's strength waits on the defender's studies.
+**The crown reads the wall it will meet ([DR-20261120-06](dr-20261120-06)).** The province sheet's **Fort** row names the level and its battery; the **Wall** row beneath it prints what the wall takes and spares — `40 wall hp · 10% off a blow`, rising to `80 wall hp · 20% off` and so on up the ladder to `200 wall hp · 50% off` — for every province either chart shows, the crown's own or another court's, and leaves the grid whole on open ground. The same words price a march: an army ordered into another court's walled province reads `The army marches on Badajoz — a wood fort stands: 40 wall hp, 1 emplaced gun, 10% off a blow.` in place of the plain receipt, while open ground and the crown's own land keep `The army marches on …` and `The army reaches …`. Every figure is the fort table's own, read through `WallRead`, so the sheet and the march cannot name a wall the exchange would not fight. Nothing is predicted: the deployment slice waits on the general bound at combat, and the battery's strength waits on the defender's studies.
+
+### Storming an empty walled province (issue #1314)
+
+A march into a province with **no defending regiments** is an **unopposed capture only on open ground (fort 0)**. At fort level ≥ 1 the wall and its battery stand where no regiment does, and the march resolves as a **storm**:
+
+- The storming host must beat the **storm threshold** — `FortRules.storm_threshold` = wall HP + the standing battery's strength (`guns × (FPN + FPM)` of the emplaced type). A host at or below the threshold is repelled: the outcome reads as a defender victory, the province keeps its owner, and the host loses nobody.
+- A host over the threshold takes the province. Each whole **10 strength** past the threshold costs one regiment, weakest first (the same weakest-first casualty draw every battle reads) — `FortRules.storm_losses`.
+- The battery is never captured or silenced by a storm; a taken province keeps whatever walls and guns survive.
+
+The calibration anchor: the opening Great Power muster (2 peasant levies, pikemen, arquebusiers, squires — 21 strength) faces a Wood fort's 40 HP + 11-strength Royal gun = 51 threshold and cannot cross it. The rival AI's `_can_storm` gates (land and naval) read the same figure, so a thin host never marches on a wall it cannot beat.
 
 ### Damage Reduction (Tactical Combat)
 
@@ -57,9 +73,11 @@ In tactical/quick battle, damage to defenders on or behind the wall is reduced b
 | Fort Level  | Damage Reduction | Rationale             |
 | ----------- | ---------------- | --------------------- |
 | 0 (no fort) | 0%               | Baseline              |
-| 1 (Wood)    | 25%              | Modest protection     |
-| 2 (Stone)   | 45%              | Significant advantage |
-| 3 (Modern)  | 60%              | Very hard to crack    |
+| 1 (Wood)    | 10%              | Modest protection     |
+| 2 (Stone)   | 20%              | Significant advantage |
+| 3 (Modern)  | 30%              | Hard to crack         |
+| 4 (Bastion) | 40%              | Very hard to crack    |
+| 5 (Star)    | 50%              | Fortress              |
 
 
 - **Units on the wall** (adjacent to wall hex): Can be hit by firearms and artillery (at reduced damage per table above).
