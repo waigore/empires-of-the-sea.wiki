@@ -113,10 +113,10 @@ not only for the player: a rival's foreign ground and distant water fog while
 its own provinces, coastal water, a fleet at sea and a crew ashore hold what its
 court knows.
 
-- **Explorer / end-of-turn pass:** When no Explorer or Spy of the viewer remains in an other-faction province and no Spy decay timer applies for that province, **only** tiles currently stored as `fullyVisible` are set to `fogged`. Tiles that are `unknown` or `fogged` are unchanged (no `unknown` → `fogged` from this rule).
-- **Spy timer expiry:** When the Spy fog-decay timer for (player, province) reaches 0, apply the same rule as Explorer decay: **only** `fullyVisible` → `fogged`; `unknown` and `fogged` unchanged. When a Spy leaves an other-faction province, a timer (Spy fog decay turns, default 5; see Configurable Values) starts for (player, province). Spy timers are **per-player, per-province counters** (playerId, fullProvinceId) and **MUST NEVER be started for, or cause visibility changes in, the Spy owner's own provinces.
+- **Explorer / end-of-turn pass:** When no Explorer or Spy of the viewer remains in an other-faction province, **only** tiles currently stored as `fullyVisible` are set to `fogged`. Tiles that are `unknown` or `fogged` are unchanged (no `unknown` → `fogged` from this rule).
+- **A departed Spy gets no grace (current product, [DR-20261110-03](dr-20261110-03)).** The last Spy leaving an other-faction province fogs that province in the **same end-of-turn** pass — no timer, no grace turns ([civilian-units](civilian-units) § Spy (1): "visibility reverts to fogged immediately at end-of-turn (no grace timer)"). Only `fullyVisible` → `fogged`; `unknown` and `fogged` unchanged. A province where another Spy of the same crown still stands stays held.
 
-Own provinces never decay (they remain fully visible regardless of Explorer/Spy presence or timers). When a player gains ownership of a province for which they previously had an active Spy timer, that timer is cleared immediately and can no longer cause decay in that province.
+Own provinces never decay (they remain fully visible regardless of Explorer/Spy presence).
 
 ### Explorer vs Spy
 
@@ -161,7 +161,7 @@ Mineral resources may only be extracted from tiles that are (a) connected and (b
 Per [world-model-identity](world-model-identity):
 
 - **Tile keys** (visibility map, prospected set) use the 4-part format `regionId|provinceId|x|y`; the second segment is the local province id within the region; full province id is `regionId|localId`.
-- **Province keys** (e.g. Spy reveal timer `provinceKey`) must be **full province id** (`regionId|localId`), not bare local id, so that lookups and multi-region consistency are correct.
+- **Province keys** (e.g. a Spy hold `provinceKey`) must be **full province id** (`regionId|localId`), not bare local id, so that lookups and multi-region consistency are correct.
 - **Ship coastal reveal** and **fog decay** logic resolve provinces by `(regionId, provinceId)` or prefixed id only.
 
 ---
@@ -172,7 +172,7 @@ Per [world-model-identity](world-model-identity):
 |---|---|---|
 | Explore max turns | 3 | Scaled by province size |
 | Prospect turns per tile | 1 | |
-| Spy fog decay turns | 5 | **Fixed constant for current product** (not ruleset-configurable). When Spy leaves other-faction province, turns until that province's tiles revert to fogged |
+| Spy fog decay turns | **none** | Current product has **no grace**: the last Spy's province reverts to fogged in the same end-of-turn ([civilian-units](civilian-units) § Spy (1); [DR-20261110-03](dr-20261110-03)) |
 | Old World initial visibility | fogged | Own = fully visible |
 | New World initial visibility | unknown | |
 
@@ -202,22 +202,22 @@ Per [world-model-identity](world-model-identity):
 - **Initial visibility:** Old World starts fogged (own fully visible); New World starts unknown; coastal tiles reveal when ships enter adjacent sea zones per ships-and-naval.
 - **Exploration:** Explorer work `explore` uses region-scoped formula: turns = `ceil(3 * tilesInProvince / maxTilesInAnyProvinceInRegion)` (max 3). On completion, all tiles in the province become fully visible for that player only.
 - **Prospecting:** Explorer work `prospect` is one turn per tile; minerals require prospecting before extraction; mineral-eligible terrain and prospect-required vs terrain-known resources are as listed in Rules.
-- **Fog decay:** Explorer/Spy end-of-turn pass and Spy timer expiry: for other-faction provinces, **only** tiles stored as `fullyVisible` become `fogged`; `unknown` and `fogged` tiles are unchanged. Spy timers are never started for a player's own provinces and can never cause tiles in own provinces to decay. Own provinces never decay.
+- **Fog decay:** Explorer/Spy end-of-turn pass, with no grace after the last Spy leaves ([DR-20261110-03](dr-20261110-03)): for other-faction provinces, **only** tiles stored as `fullyVisible` become `fogged`; `unknown` and `fogged` tiles are unchanged. Own provinces never decay.
 - **Order visibility:** Move orders require source and destination each with at least one tile at `fogged` or `fullyVisible`. Work orders require minimum visibility per unit type and target (e.g. explore ≥ fogged, prospect ≥ fogged, build_* ≥ fogged); province and tile identity use prefixed form per world-model-identity.
 - **Extraction gating:** Minerals extractable only from connected, prospected tiles for that player; non-minerals unchanged.
-- **Implementation:** Visibility resolution, Spy timer, and PlayerView construction: fog-and-exploration-resolution _(CT program spec; out of wiki scope)_.
+- **Implementation:** Visibility resolution and PlayerView construction: fog-and-exploration-resolution _(CT program spec; out of wiki scope)_.
 - **Coastal sea zone visibility:** For each Great Power, all tiles in sea zones adjacent (P–S) to provinces they fully own are fully visible; recalculated every turn in End-of-turn after fog decay; only direct ownership; overrides unknown/fogged for those tiles.
 - **App map boundaries:** In player-constrained map mode, topology and political strokes follow map-widget _(CT UI spec; out of wiki scope)_ (edges gated unless at least one adjacent tile is known to the player).
 
 ### Given–When–Then acceptance criteria
 
-- Given a player A has an active Spy timer for province `P` that is currently owned by player B and at least one tile in `P` is fully visible for player A  
-  When player A gains ownership of province `P` via any game rule (e.g. combat conquest, Join Empire/Colony)  
-  Then the system immediately removes the Spy timer entry for `(player A, P)` and leaves all tiles in `P` for player A at their current visibility (no tiles in `P` become fogged for player A due to that timer).
+- Given a Spy belonging to player A is located in a province `P` owned by another faction and that province has at least one tile at `fogged` or better for player A  
+  When the last Spy of player A leaves `P` — or is killed there — and the end-of-turn fog pass resolves  
+  Then the tiles stored as `fullyVisible` in `P` revert to `fogged` in that **same** pass (no grace timer); `unknown` and `fogged` tiles are unchanged.
 
 - Given a player owns a province `P` and that province's tiles are fully visible for that player  
   When any Spy owned by that player moves out of, or is removed from, province `P`  
-  Then the system does not start or maintain any Spy fog-decay timer for `(player, P)` and no tiles in `P` ever revert from `fullyVisible` to `fogged` due to Spy timers or Explorer/Spy fog decay (own provinces remain fully visible).
+  Then the system never starts a Spy fog-decay timer for `(player, P)` and no tiles in `P` ever revert from `fullyVisible` to `fogged` in this pass (own provinces remain fully visible).
 
 - Given a Spy belonging to player A is located in a province owned by player B and that province has at least one land tile  
   When the system constructs the PlayerView for player A  
