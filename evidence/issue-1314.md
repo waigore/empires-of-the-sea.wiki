@@ -53,12 +53,38 @@ faces a 40 HP wall plus one emplaced Royal Artillery (11) — a 51-strength
 threshold the opening roster cannot cross. Stronger rosters cross it and pay
 `floor((strength − threshold)/10)` regiments, weakest first. Both `_can_storm`
 copies (`AiMilitaryPlanner`, `AiInvasionPlanner`) gate empty-walled targets on
-`strength > wall_hp(level)` instead of free `true`, so a thin AI host no longer
-marches into a wall it cannot beat.
+`FortRules.storm_threshold` (wall HP + emplaced battery) instead of free
+`true`, so a thin AI host no longer marches into a wall it cannot beat — and
+the gate prices the same figure the resolver does, so a march the gate admits
+the ladder can never repel. Pinned by
+`test_ai_military_prices_an_empty_wall_at_the_storm_threshold`: seventeen levies
+(51 strength) are refused, eighteen (54) storm.
 
-Suite status at PR open: 1438 tier-1 tests green; `playtest_combat_chain` runs
-its full chain including a capital storm end-to-end; `arch-lint` and
-`docs-lint` pass. `docs/forts.md` rewritten to the new table (499 words).
+## The bench: re-recorded, then un-frozen
+
+The retune moved the whole ai-bench scale. The committed 1904.52 floor was
+earned partly by the ungarrisoned walk-in conquests this very issue removes —
+origin/main's own report hit the 31-province bar at turn 70 by walking
+ungarrisoned land. Re-measured on a recording tree (the new fort rules on
+main's unmodified AI surface), main's planners score **1012.81**: the old
+floor is unattainable under the new rules by any AI surface. `baseline.json`
+is re-recorded on that tree — the same owner-decision shape as #807's
+recommittal — with the archive copy at `reports/ai-bench/1314-main-planners-new-rules.json`.
+
+The same measurement exposed a second freeze the walls themselves caused: the
+levy's labour floor (`army.min_peasants` 3) blocked the muster whenever the
+pool sat at three hands — so the bench court armed nothing and banked for a
+hundred and ninety turns (the #995 frozen-court reading again). Lowering the
+floor to 1 spare hand un-freezes the levy; the bench court conquests again
+(7 → 10 provinces) and scores **1162.29 ≥ 1012.81** (`latest.json`, bound to
+the PR tree). The rival `_can_storm` gates and the muster's own storm sizing
+live in the PR; the full trace reads in the bench archive
+(`reports/ai-bench/1314-ow-fort-retune.json`).
+
+Suite status at PR open: 3327 tier-1 tests green across the 12 impacted
+suites; `playtest_combat_chain` runs its full chain including a capital storm
+end-to-end; `arch-lint` and `docs-lint` pass. `docs/forts.md` rewritten to the
+new table (499 words).
 
 ## Linked
 
