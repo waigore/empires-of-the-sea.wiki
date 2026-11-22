@@ -12,9 +12,9 @@
 - **A parameter's comment is not its predicate:** `min_peasants 1` wants two
   hands once the levy's own is subtracted
   ([#1355](https://github.com/waigore/empires-of-the-sea/issues/1355)).
-- **A scratch field on a rebuilt config is not state:** `AiControl.court`
-  returns a new object each call, so a reading written by the pass never
-  reaches the advisor ([#1356](https://github.com/waigore/empires-of-the-sea/issues/1356)).
+- **A field on a rebuilt config is not state:** `AiControl.court` returns a new
+  object each call, so the pass's reading never reaches the advisor
+  ([#1356](https://github.com/waigore/empires-of-the-sea/issues/1356)).
 - **Auto plays no economy** ([#1302](https://github.com/waigore/empires-of-the-sea/issues/1302)).
 - **Never dedupe panel text:** identical labels are the reading.
 - **A resized window is not a phone:** measure compact in a SubViewport.
