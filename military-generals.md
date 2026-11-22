@@ -129,6 +129,15 @@ CROWN'S ARMY prints — narrowed to the marches that fight, against the `held` a
 disagree. Nothing is appointed, split, marched or awarded, and no save key
 changes; the crown still presses her own order.
 
+**The door the fights answer ([DR-20261123-06](dr-20261123-06)).** The fights are
+printed on **THE CROWN'S ARMY**, where the standards they lead wear the counsel's
+`▸`, so one press, **Open the army**, sits under the gold line and above the cap
+road. It stands only while the reading names a fight — the count-only line
+carries no press — and it opens that sheet and steps the command sheet aside, so
+the crown reads one page; an army sheet already standing is left standing rather
+than toggled shut. Its tooltip names the sheet it opens. Nothing is appointed,
+marched or awarded, and the crown still presses her own order.
+
 ---
 
 ## Regiment Economy (Training & Upkeep)
