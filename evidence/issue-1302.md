@@ -1,7 +1,7 @@
 # Evidence — issue #1302
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1302
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1327 (squash into `main`)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1327 (merged, squash `3fef7b14`)
 - Platform(s) exercised: headless Godot 4.7.2 on macOS 27.2 (arm64); desktop 1440×900 for the chrome shots
 
 ## Expected
@@ -36,7 +36,7 @@ The crown's purse sat at the floor and never hired, sold or studied.
 `feat/auto-household` (PR #1327), the same probe and the same seed:
 
 ```
---- after turn 12 (after, e1aa6436) ---
+--- after turn 12 (after, PR #1327 — merged as `3fef7b14`) ---
   Spain                1155 ducats ·  4 techs ·  9 crews ·   7 regiments ·   55 stock
   England              2014 ducats ·  4 techs ·  8 crews ·   2 regiments ·  122 stock
   France               1100 ducats ·  3 techs ·  6 crews ·   5 regiments ·   69 stock
