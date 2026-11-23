@@ -139,6 +139,8 @@ make: no planner counts a force its chart has never reached.
 
 **The province sheet names the squadrons (DR-20261123-14).** The same dossier prints the squadrons in the province's harbour — one clause per court, counted in hulls: `England 3 hulls · Spain 1 hull`. The province's own court leads and every other court follows by id; the crown's own hulls count everywhere and another court's only where the chart holds the port at `fogged` or better, the gate above, so the row carries the count a marker cannot (a rival's marker is drawn only where the province is fully visible). A squadron at sea rides no harbour and counts nowhere here, and a slip with no hulls names none. A harbour no squadron rides carries no row. It is a count only: no strength, no hull types and no prediction, and nothing is ordered.
 
+**The same row names the men the hulls carry (DR-20261123-18).** The order-of-battle reads above publish a **third** count — "a regiment aboard a squadron wherever that squadron is seen" — and the harbour row carries it in the court's own clause: `England 3 hulls, 2 regiments aboard · Spain 1 hull`. The men are the host the squadron's own `embarked_army` names, counted in regiments; a squadron carrying no host keeps its plain hull clause, and a host ashore is the **Hosts** row's, never this one's. The fog gate is the row's own, so a rival's men stay unread where her hulls do, and the pair of rows accounts for every regiment the rules let a crown read on one province. Nothing is counted twice, nothing is ordered, and no strength is named.
+
 ### Order Visibility Requirements
 
 **Move orders:**
