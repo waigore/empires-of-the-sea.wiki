@@ -264,6 +264,17 @@ head above the floor, so a levy that drew the pool to its head cannot strand
 the next muster with an empty pool (issue #1355); a court
 that is not arming trains freely under the published last-peasant throttle.
 
+*The workshop's pair ([DR-20261123-12](dr-20261123-12)).* While the court still
+stands under its worker target and its stores carry the raw a build-input
+recipe spends (wool or timber, two units), the muster's labour floor holds the
+**pair of hands one labour-2 run spends above the levy's own** — three free
+peasants beside a floor of 1 — because a pool the muster drafts to zero can
+run no recipe at all, and the court it starves can neither weave the cloth the
+muster and the yard both wait for nor hire the hands back: every build input
+in the world is a labour-2 run, a peasant recruit costs fabric ×2, and a pool
+that cannot run a recipe can never refill itself. A court at its worker
+target, or holding no recipe's raw, drafts as published (issue #1375).
+
 *The seat.* The Home Army always stands in the court's capital
 ([military-armies](military-armies) § Home Army). When a lost capital
 reassigns the court, the Home Army moves with it; a court whose Home Army died
