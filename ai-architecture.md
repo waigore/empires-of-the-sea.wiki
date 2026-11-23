@@ -398,7 +398,12 @@ the water, or a **Merchant once its Explorer is ashore** — sails one zone per
 turn, crosses at a Passage and lands on the first legal coast. The crew the next
 voyage carries is one reading (`VoyageRead.voyage_kind`): Builder on crown
 ground (a purchased deed counts), Merchant while an Explorer of the court is
-ashore there, Explorer while nobody has landed. The squadron docks only where
+ashore there, Explorer while nobody has landed, and **Engineer** once that
+ground has no port to root its network ([DR-20261123-23](dr-20261123-23)). The
+crew the voyage will board waits at the harbour instead of taking work and walks
+there when it stands elsewhere, and the expedition aim stays priced while a crew
+is still to send, so the chain runs past the first landing; the muster reads the
+idle squadron a court owns when the claim has given up on the hull. The squadron docks only where
 the crown owns land and the colonist boards only in that port province, so the
 crew's own policy holds an idle crew at the muster port instead of marching it
 off to survey or sign a deed; a court with no port plans no voyage. One colonist
