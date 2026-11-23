@@ -1,7 +1,7 @@
 # Evidence — issue #1383
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1383
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1399 (merged, `000ea0ff`) · https://github.com/waigore/empires-of-the-sea/pull/1416 (the deed's priced reads)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1399 (merged, `000ea0ff`) · https://github.com/waigore/empires-of-the-sea/pull/1416 (merged, `c5c21d39`)
 - Platform(s) exercised: headless full-AI batch (`tools/ai_vs_ai.gd`, 200 turns, Standard, seeds 1500 and 1501, `--ai=full`), the `test_ai_rules` / `test_civilian_turn_rules` suites, and the ai-bench evaluator.
 
 ## Expected
