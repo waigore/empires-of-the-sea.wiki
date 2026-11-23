@@ -370,6 +370,23 @@ carrying a colonist or an army, and any squadron in the home region, is left to
 the naval policy. See [DR-20261109-22](dr-20261109-22),
 [DR-20261111-05](dr-20261111-05), [DR-20261114-03](dr-20261114-03).
 
+**Explorer survey ground (Empires of the Sea).** A mineral is hidden until the
+court's own Explorer surveys it, so a deed to a rich tile is only reachable by a
+court that has dug that tile first — and no rival Explorer ever dug foreign
+ground, which left every gold, silver, gem and diamond deed to a player. An idle
+Explorer now reads the court's own unsurveyed ground **first**, then the charted
+ground of a Minor Nation or Tribe whose deed the court could sign: the seller is
+a Minor or Tribe, the court holds an **embassy** with it, and neither war nor
+boycott stands in the way — the gates the deed itself answers (`LandPurchase`),
+restated as a survey gate (`AiExplorerWork.deed_ground`). The gate reads the
+seller, the footing and the bond only, never the deposit, so no plan can price a
+mineral before its survey; and a caller that publishes no court keeps the
+published own-land walk tile for tile. The Merchant's deed score then adds the
+cash a rich tile clears, the same `RICHES_CASH` reading a mine's next level
+takes, so a rich deed outranks a crop deed of the same published price. See
+[DR-20261123-11](dr-20261123-11), [DR-20261119-05](dr-20261119-05),
+[DR-20261111-26](dr-20261111-26).
+
 **Builder estate valuation (Empires of the Sea).** An idle Builder prices an
 estate from the same `ImprovementLedger` rows the player's ESTATES ledger
 renders — one read per region per court per turn — instead of from the tile
