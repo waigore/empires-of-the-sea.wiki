@@ -256,6 +256,8 @@ A side does not field every regiment it has. The **line** is the strongest regim
 | Fort modifiers | Per fort level 0–5 | In ruleset config |
 | Difficulty modifiers | 0.85 / 1.0 / 1.15 / 1.30 on the rival side | [ruleset-config](ruleset-config) § Difficulty (current product) |
 
+**The crown reads the ladder where it decides.** The army dossier prints, under its strength line, the share of the last turn's army bill the granary fed and the morale every engagement will read — `Rations · 60% of the bill fed · engagements fight at 0.75 morale`, `Rations · the whole bill fed · engagements fight at full morale` when the bill was covered, `… at half morale` under half — off the same per-crown coverage the exchange reads (`ArmyModifiers.feeding_multiplier` over `PlaySession.feeding`). The row's tip names the consequence below. Another court's larder is not the crown's to read, so her standard prints no row (DR-20261124-02).
+
 ### Auto-resolve ratio bands and loss fractions
 
 Auto-resolve currently uses deterministic ratio bands and loss fractions to select a winner and assign casualties when resolving engagements by strength ratio:

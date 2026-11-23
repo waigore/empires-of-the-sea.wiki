@@ -63,6 +63,8 @@ Each Great Power has exactly one **Home Army**, analogous to the **Home Fleet**:
 
 ## Combat and province loss
 
+- **The standard reads what its rations buy (current product, [DR-20261124-02](dr-20261124-02)).** Under the strength line the army dossier prints the share of last turn's army bill the granary fed and the morale every engagement will read — `Rations · 60% of the bill fed · engagements fight at 0.75 morale`, `Rations · the whole bill fed · engagements fight at full morale` when the whole bill was covered, `… at half morale` under half — off the same per-crown coverage the exchange reads ([combat](combat) § Configurable Values — Feeding modifiers, § Auto-resolve ratio bands). The row's tip names the consequence: a crown fed less than the enemy it attacks fights the blunted band between 1.5 and 4.0 to one — heavier losses, and a stalemate even when the garrison is wiped. Another court's standard prints no row, because her larder is not the crown's to read. It is a reading: nothing is eaten, ordered or rolled.
+
 - **Defensive resolution order:** For a defending province, **army casualties and army elimination** are applied **before** province ownership flips. If all defending armies of the defender faction in that province are **eliminated** (no regiments remain) as a result of combat, **then** province capture / flip rules apply per [combat](combat).
 - **Battle grouping:** Multiple defending **armies** of the same faction in one province contribute regiments to a **single defender side** for that province’s land battle; **defender general medals** use the **primary defending army**’s bound general — deterministic choice: army with the **most regiments** before battle resolution, tie-break **lexical army id**.
 
