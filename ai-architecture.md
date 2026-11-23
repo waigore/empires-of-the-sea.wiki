@@ -414,17 +414,22 @@ gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. With the colonist ashore the empty squadron crosses home one legal
 step a turn, so the court's hulls are not stranded across the water; a squadron
 carrying a colonist or an army, and any squadron in the home region, is left to
-the naval policy. **An `earn` court's Explorer bets on the ground**
-([DR-20261123-15](dr-20261123-15)): while the court sails for income, its
-Explorer's landing adds a `riches` bet to the workshop's read — every
-prospectable tile (swamp, hills, peak, desert) carries it, and nothing else
-does, so the landing prefers ground worth surveying without ever naming a
-deposit before that court's own survey lands (the fog rule,
-[DR-20261111-26](dr-20261111-26)). A raw the workshop is short of still leads
-the bet, the sailing follows the same read (a zone fronting prospectable ground
-comes first), and only the Explorer bets: a Builder lands to work crown ground
-and a Merchant to sign deeds. See [DR-20261109-22](dr-20261109-22),
-[DR-20261111-05](dr-20261111-05), [DR-20261114-03](dr-20261114-03).
+the naval policy. **Every court's landing reads the treasury once its chart
+crosses the Passage** ([DR-20261123-21](dr-20261123-21), extending
+[DR-20261123-15](dr-20261123-15)): the workshop's appetite carries a `riches`
+weight (`economy.riches_route_weight`) as soon as the court's own chart holds a
+charted New World sea zone, so a `spend` court weighs the ground worth surveying
+beside its crops — every prospectable tile (swamp, hills, peak, desert) carries
+the weight and nothing else does, so the landing prefers that ground without
+ever naming a deposit before that court's own survey lands (the fog rule,
+[DR-20261111-26](dr-20261111-26)). A raw the workshop is short of always leads
+the bet — its shortfall is shifted above every weight — the sailing follows the
+same read (a zone fronting prospectable ground comes first), and only the
+Explorer carries its own extra bet: a Builder lands to work crown ground and a
+Merchant to sign deeds. A court that has never charted the New World reads no
+riches weight, and a weight of 0 keeps the published walk. See
+[DR-20261109-22](dr-20261109-22), [DR-20261111-05](dr-20261111-05),
+[DR-20261114-03](dr-20261114-03).
 
 **Explorer survey ground (Empires of the Sea).** A mineral is hidden until the
 court's own Explorer surveys it, so a deed to a rich tile is only reachable by a
