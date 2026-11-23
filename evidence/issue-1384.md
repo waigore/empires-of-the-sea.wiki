@@ -2,8 +2,9 @@
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1384
 - PRs:
-  - **#1418** — the bank invests above its chest (the split), open; design
+  - **#1418** — the bank invests above its chest (the split), merged; design
     [DR-20261123-17](dr-20261123-17)
+  - **#1423** — the bank holds the declaration too, merged
 - Platforms: headless unit suites and the e2e smoke (desktop). The split is
   AI-surface only — every reading is the same pure planner read a mobile run
   makes (`REQ-P3-03`), so phone parity is the same code.
@@ -19,51 +20,46 @@
 
 ## Proof
 
-### Logs
+### The split (PR #1418)
 
-The seed-1500 bench (200 turns, subject Spain, every turn banked — reserve
-14,200 against a purse that never catches it):
+The seed-1500 bench (200 turns, subject Spain), off the per-turn trace:
 
-- **Studies paid where the freeze paid nothing**: 177 of 200 turns carry a
-  paid study, 10,950 ducats over the run (~54 ducats a turn). The published
-  freeze priced the whole ladder at the `none` preset — an unpaid study the
-  ledger still counted as funded — so the frozen court learned nothing while
-  it saved.
-- **Hires the region's own asks name**: 10 hire events across the run
-  (4 Explorer, 2 Builder, 1 Engineer, 2 Merchant, 1 Spy), where the frozen
-  court re-hired nothing for the whole campaign (the issue's own measurement:
-  a chest fill of ~16 ducats a turn against a 2,200 muster chest, no hires
-  for 150 turns).
-- **The chest itself never dips**: the invest floor is the court's own cash
-  floor (`economy.min_treasury`), never the chest — `bank_chest` stands the
-  whole run, and every deferrable purchase (the auction's speculative bids,
-  the deed, a new war) still reads it.
+- **Studies lead**: the college's ladder and doors price against the court's
+  own cash floor (`economy.min_treasury`) while it banks, never the chest. 198
+  of 200 turns carry a paid study (50 ducats on 64, 150 on 122, 450 on 11,
+  1,300 on 1). The freeze priced the whole ladder at the `none` preset — an
+  unpaid study the ledger still counted as funded.
+- **The region's own asks keep the works purse**: 7 hire events and 5 bank
+  refusals, against 149 refusals and no chart crew before the split. The
+  court's own taste beyond the asks still waits.
+- **The purchases stand down**: the auction's speculative bids, imports above
+  the works floor, the deed, the pact break (#995), the envoy rung (#1135) and
+  — after #1423 — the declaration.
+
+### The declaration (PR #1423)
+
+The war gate reads the same `AiIncome.bank_refusal` the pact break and the
+envoy rung answer, so a court saving for its host opens no new war. On the same
+seed-1500 trace the merged tree printed 58 declarations; with #1423 it prints
+**1** — turn 1, on a purse of 10,160 against a 2,200 chest, where the bank is
+already released. The declaration leads again the turn the host's price stands.
 
 ### The signed bench report
 
-`reports/ai-bench/latest.json` on the PR tree (turns 200, seed 1500, size 1,
+`reports/ai-bench/latest.json` on the #1423 tree (turns 200, seed 1500, size 1,
 `ai=bench`), signed and verified by the CI gate:
 
-| metric | baseline | this tree |
+| metric | baseline | merged tree |
 |---|---|---|
-| score | 1012.81 | **1015.96** |
+| score | 1012.81 | **1165.00** |
 | provinces | 7.00 | 7.00 |
-| forces | 3.00 | **6.00** |
-| funded_pct | 78.01 | 67.47 (floor 49.00) |
+| forces | 3.00 | **9.00** |
+| income_per_turn | 200.44 | **284.87** |
+| funded_pct | 78.01 | 87.73 (floor 49.00) |
 
 The funded share moves with what the ledger prices: the freeze counted a
 0-gold `none` study as a funded row, and the split prices the study the
-college actually pays — the share's own meaning is what the retune keeps
-honest, not a second score.
-
-### The veto holds
-
-The PR's diff touches no war-path file (`ai_diplomacy_gates.gd`,
-`ai_diplomacy_desire.gd`, `ai_diplomacy_planner.gd` are byte-identical to
-main). Every deferrable purchase keeps its published gate: the pact break and
-the envoy rung read `AiIncome.bank_refusal`, and the war the banking court
-cannot yet pay for stands behind the same bank the buy-out read
-(#995's own gates).
+college actually pays.
 
 ## Tests
 
@@ -72,7 +68,10 @@ cannot yet pay for stands behind the same bank the buy-out read
 | `test_the_banked_college_leads_from_the_invest_floor` | the published chest prices every slot at `none`; the same purse above the invest floor keeps the published preset |
 | `test_a_banked_court_hires_the_crew_its_own_asks_name` | the region's own ask leads while banked; the taste's extra crew waits |
 | `test_the_bank_reads_earn_as_the_investments_goal` | the split read names every caller it keeps on the published read |
+| `test_a_banked_court_declares_no_new_war` | the war gate refuses on the bank and the published declaration leads past the host's price |
 | `test_the_capital_rail_prints_the_bank_that_holds_the_hire` | the crown's rail names the purse the banked court's own ask waits on, not a blanket refusal |
 
-Impacted suites at **2,890/2,890** on the PR tree; patch coverage **92%**
-(37/40 lines); e2e smoke and auto pass.
+`test_ai_rules` 829 pass; impacted suites (`test_a_map_screen`,
+`test_civilian_turn_rules`, `test_market_economy_rules`,
+`test_diplomacy_rules`) 1,122 pass; e2e smoke and auto pass; docs and arch lint
+clean.

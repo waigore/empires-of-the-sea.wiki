@@ -40,7 +40,9 @@ feedstock and its surveys, the college's doors **and its ordinary ladder** read 
 chest — the canonical reserve the income row stamps beside the goal's re-routable one
 (`bank_chest`), so a fill that peaks inside the #603 wobble is still a fill the bank
 holds — the envoy chain's paid rungs read the
-chest, the fleetless rebuild chest waits behind the line, the farmhand hires read the
+chest, a new war waits behind the same bank (the declaration leads again the
+turn the host's own price stands, `AiDiplomacyGates.war_block`), the fleetless
+rebuild chest waits behind the line, the farmhand hires read the
 cash floor — the pool the levy needs is the bank's own provision — and the **town link
 keeps**: a province's estates pay only once its town reaches the capital under the Town
 rule, so the first unroaded step of the walk from an off-network owned town
