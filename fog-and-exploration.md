@@ -137,6 +137,8 @@ make: no planner counts a force its chart has never reached.
 
 **The province sheet names the hosts (DR-20261123-13).** The dossier prints the hosts that stand on the province's ground — one clause per court, counted in regiments: `England 3 regiments · Portugal 1 regiment`. The province's own court leads and every other court follows by id; the crown's own hosts count everywhere and another court's only where the chart holds the province at `fogged` or better, the gate above, so the row carries the count a map marker cannot (a rival's standard is drawn only where the province is fully visible). A host aboard its squadron is not ashore and counts with the fleet it sails. Ground no host stands on carries no row. It is a count only: no strength, no general, no chevron and no prediction, and nothing is ordered.
 
+**The province sheet names the squadrons (DR-20261123-14).** The same dossier prints the squadrons in the province's harbour — one clause per court, counted in hulls: `England 3 hulls · Spain 1 hull`. The province's own court leads and every other court follows by id; the crown's own hulls count everywhere and another court's only where the chart holds the port at `fogged` or better, the gate above, so the row carries the count a marker cannot (a rival's marker is drawn only where the province is fully visible). A squadron at sea rides no harbour and counts nowhere here, and a slip with no hulls names none. A harbour no squadron rides carries no row. It is a count only: no strength, no hull types and no prediction, and nothing is ordered.
+
 ### Order Visibility Requirements
 
 **Move orders:**
