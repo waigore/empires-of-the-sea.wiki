@@ -93,6 +93,14 @@ own legs are pinned at the planner level (`test_a_rival_explorer_walks_to_the_gr
 `test_the_deed_read_names_no_deposit_before_its_survey`), but acceptance 1
 awaits the envoy ladder #1384 frees. The issue stays `todo`.
 
+The batch itself exits **1** on the harness's own coverage gate, not on the
+deed rows: across both runs it prints
+`Exercised 17 of 22 · never-exercised major 2: army.muster, navy.launch`, and
+the per-turn records carry **0** `reinforce` and **0** `build` orders in 400
+crown-turns. Both runs still resolve their full 200 turns and write their
+records. That is the muster/yard surface #1381/#1384 are working; this issue's
+change is on the deed reads only.
+
 ## Bench
 
 ```text
