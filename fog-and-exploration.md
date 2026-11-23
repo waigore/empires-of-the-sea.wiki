@@ -135,6 +135,8 @@ authoritative for every court (§ Province ownership intel), so the published
 province count is never fogged. An order's reading is the reading its court can
 make: no planner counts a force its chart has never reached.
 
+**The province sheet names the hosts (DR-20261123-13).** The dossier prints the hosts that stand on the province's ground — one clause per court, counted in regiments: `England 3 regiments · Portugal 1 regiment`. The province's own court leads and every other court follows by id; the crown's own hosts count everywhere and another court's only where the chart holds the province at `fogged` or better, the gate above, so the row carries the count a map marker cannot (a rival's standard is drawn only where the province is fully visible). A host aboard its squadron is not ashore and counts with the fleet it sails. Ground no host stands on carries no row. It is a count only: no strength, no general, no chevron and no prediction, and nothing is ordered.
+
 ### Order Visibility Requirements
 
 **Move orders:**
