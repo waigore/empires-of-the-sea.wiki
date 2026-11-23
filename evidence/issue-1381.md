@@ -4,7 +4,7 @@
 - PRs: https://github.com/waigore/empires-of-the-sea/pull/1398 and
   https://github.com/waigore/empires-of-the-sea/pull/1404 (merged, no conquest) ·
   this pass: https://github.com/waigore/empires-of-the-sea/pull/1419
-- Design record: [DR-20261123-19](dr-20261123-18)
+- Design record: [DR-20261123-19](dr-20261123-19)
 - Platform(s) exercised: headless drives (`tools/ai_vs_ai.gd`, 200 turns,
   Standard, seed 1500, `--ai=full --historical`), desktop, and the ai-bench
   evaluator (subject vs the hill's frozen baselines vs randoms)
