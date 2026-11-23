@@ -3,8 +3,10 @@
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1382
 - PRs: [#1386](https://github.com/waigore/empires-of-the-sea/pull/1386) merged
   (`81277a97`, the landing bet + the mine's cash);
-  [#1413](https://github.com/waigore/empires-of-the-sea/pull/1413) — the charted
-  treasury read (this pass).
+  [#1413](https://github.com/waigore/empires-of-the-sea/pull/1413) merged
+  (`7e251b51`, the charted treasury read);
+  [#1424](https://github.com/waigore/empires-of-the-sea/pull/1424) merged
+  (`17730338`, the riches read under the workshop's appetite).
 - Platform(s) exercised: headless desktop (`godot --headless`, Godot 4.7.2,
   macOS arm64), full-AI observer (`tools/ai_vs_ai.gd`).
 
@@ -17,7 +19,7 @@ when the workshop is short.
 
 ## Proof
 
-### The read that ships (PR #1413)
+### The read that ships (PRs #1413 + #1424)
 
 `AiEconomyPlanner.ground_appetite` carries a `riches` weight under
 `economy.riches_route_weight` (default 100) once the court's own chart holds a
@@ -73,7 +75,8 @@ scratch probe and did not reach a deposit by turn 100 on 1500.
 
 ## Notes
 
-- What this PR proves: the fog rule, the workshop's lead, and the chart gate.
+- What the merged PRs prove: the fog rule, the workshop's lead, and the chart
+  gate.
 - What blocks the acceptance: the colony chain (no overseas port/road), the New
   World's riches density on forest-heavy seeds, and the survey rate.
 - Status: **in progress** — the issue stays `todo`.
