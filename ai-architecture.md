@@ -346,7 +346,15 @@ other region musters its colonist at its **own harbour** — the seat when the
 seat has a port, else its lowest-id port province — sends a free squadron there,
 takes an idle Explorer aboard — or a Builder when it already holds ground across
 the water, or a **Merchant once its Explorer is ashore** — sails one zone per
-turn, crosses at a Passage and lands on the first legal coast. The crew the next
+turn, crosses at a Passage and lands on the first legal coast. **The landing
+reads the ground, and an earn court bets on the ground that pays:** the
+workshop's appetite names the raws its recipes turn (never a mineral, which no
+chart shows), and while the court is on `earn` its **Explorer** prefers a
+prospectable tile — swamp, hills, peak or desert — at `RICHES_GROUND` (1) when no
+wanted raw lies on it. Every prospectable tile weighs the same, so the bet reads
+terrain and never a deposit the survey has not dug, and a raw the workshop is
+short of still leads it; a Builder or a Merchant aboard keeps the appetite alone
+([DR-20261123-09](dr-20261123-09), [DR-20261119-05](dr-20261119-05)). The crew the next
 voyage carries is one reading (`VoyageRead.voyage_kind`): Builder on crown
 ground (a purchased deed counts), Merchant while an Explorer of the court is
 ashore there, Explorer while nobody has landed. The squadron docks only where
@@ -381,7 +389,12 @@ that links it is the Engineer's order. A town's score adds `UNLOCK_VALUE` (20)
 per estate level its province would gather once the town is fully developed,
 beside the manufactures priced by [DR-20261110-18](dr-20261110-18), so a seat or
 colony whose town caps its estates raises the town first and the lifted levels
-after. See [DR-20261111-10](dr-20261111-10).
+after. A **prospected mine** is priced on the cash it clears as well as the tons
+it gathers: the score adds the riches base price times the units the next level
+adds (`RICHES_CASH` = 4 per hundred ducats a level pays a turn), so a mine leads
+a crop nobody is short of and never a raw the workshop wants
+([DR-20261123-09](dr-20261123-09)). See
+[DR-20261111-10](dr-20261111-10).
 
 **Town-per-province roads (Empires of the Sea).** Every province town must reach
 the capital network before its Town rule connects the estates beside it. An idle
