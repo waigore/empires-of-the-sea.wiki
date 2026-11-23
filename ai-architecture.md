@@ -25,7 +25,8 @@ court that cannot take a province never reaches the bar. Before its planners run
 court reads one goal from its own ledger (`AiIncome`): at war the reserve it must hold is
 the muster it is saving for while it stands under `army.regiment_target` (plus
 `army.war_extra`), else its `economy.min_treasury` floor; **at peace the reserve is that
-floor alone**, so a court that is not fighting still funds studies, buys short inputs and
+floor alone** — plus the price of the **next man** of the host its thinnest wall
+prices while a wall stands above it ([DR-20261123-19](dr-20261123-19)) — so a court that is not fighting still funds studies, buys short inputs and
 hires the builders, engineers and merchants whose works and deeds pay for the army it
 will need — except that a peaceful court whose purse already holds the cheapest line's
 own price keeps the war chest it sits on, so the regiment it is one payment short of
@@ -215,7 +216,27 @@ regiments, plus `army.war_extra` (4) at war, and only if it still holds
 `army.min_treasury` (200 ducats) and `army.min_peasants` (1) free hands for
 the levy to draw (issue #1355 — the retuned floor names the hands the levy may
 draw, the fields keep the rest). A court at war arms up past its peace target;
-a poor court builds its economy first. The host it raises needs a war it can walk into: while a court is
+a poor court builds its economy first.
+
+*The wall's host is a target, not a purse ([DR-20261123-19](dr-20261123-19)).* A
+court that can see a wall arms for it **before it declares**: the thinnest wall it
+does not own — priced with the **battery its holder mounts**
+(`AiStormGate.threshold` over the campaign's own tech table,
+`AiConfig.wall_techs`, noted each turn by the map layer), the same read
+`ArmyStorm` resolves a storm with, so a Minor Nation's Wood wall prices the Royal
+floor (51) and a crown's own emplaced line the top of the ladder (59) — raises the
+muster target at peace as at war (`AiArmyReinforceHost.target`: the guard, or the
+wall's host when it is larger). The host is sized and raised on the **cheapest
+line** the court's techs open (`AiArmyReinforceLine.storm_line`): a levy's 3
+strength for 2,000 ducats is more strength per ducat than an arquebusier's 6 for
+5,000, and the wall counts strength. The purse keeps the **next man** of that
+host, never the whole host (`AiArmyReinforceChest.storm_line_hold`), so a filled
+bank is paid out into the men it was saved for instead of freezing the court
+behind a price it never crosses. A caller with no table keeps the top of the
+ladder and a court with no reading keeps the published target. No wall,
+threshold, gun or price moves.
+
+The host it raises needs a war it can walk into: while a court is
 overstretched it keeps the front on a crown whose land touches its own — the one
 war the field army can prosecute — and settles the fronts it cannot reach
 ([DR-20261119-16](dr-20261119-16)).

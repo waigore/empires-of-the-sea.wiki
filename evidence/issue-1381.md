@@ -1,77 +1,133 @@
 # Evidence — issue #1381
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1381
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1398 · https://github.com/waigore/empires-of-the-sea/pull/1404
-- Merged: PR #1398 (`8eea1422`) and PR #1404 (`2d5e9762`) into `main`
-- Platform(s) exercised: headless drives (`tools/ai_vs_ai.gd`, 200 turns, Standard, seed 1500), desktop, and the ai-bench evaluator (subject vs origin/main baselines vs randoms)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1398 and
+  https://github.com/waigore/empires-of-the-sea/pull/1404 (merged, no conquest) ·
+  this pass: https://github.com/waigore/empires-of-the-sea/pull/1419
+- Design record: [DR-20261123-19](dr-20261123-18)
+- Platform(s) exercised: headless drives (`tools/ai_vs_ai.gd`, 200 turns,
+  Standard, seed 1500, `--ai=full --historical`), desktop, and the ai-bench
+  evaluator (subject vs the hill's frozen baselines vs randoms)
 
 ## Expected
 
 From the issue:
 
-1. A Great Power without the bar banks toward a chest that pays a wall-crossing host, then takes an Old World walled province in a 200-turn ai-vs-ai run.
+1. A Great Power without the bar banks toward a chest that pays a wall-crossing
+   host, then takes an Old World walled province in a 200-turn ai-vs-ai run.
 2. The fort ladder (`FortRules`) is unchanged; all change is on the AI surface.
+
+## What the previous pass left (main @ 6735c528)
+
+- The storm chest was held as a **floor** every muster had to leave untouched:
+  24,200 ducats at peace, 14,200 at war. The batch raised **no regiment at all**
+  in 200 turns (`army.muster` never exercised — a coverage failure).
+- Every court stood at its opening 5 regiments / **21 strength** all age.
+- Only a war raised the muster target, so a court banked a host it never stood up.
+- The gate priced every empty walled province at the **top** of the emplaced
+  line (siege guns: a Wood wall's 59), while the resolver storms with the
+  **defender's** own line (a Minor Nation's Royal battery is 51).
+
+## What this pass changed (DR-20261123-19)
+
+- The wall's host now rides the muster target **at peace as at war**
+  (`AiArmyReinforceHost.target`), so the men a storm needs are standing before
+  the declaration.
+- The host is sized and raised on the **cheapest line** the techs open
+  (`AiArmyReinforceLine.storm_line`) — the most strength per ducat — and the
+  purse keeps the **next man**, not the whole host
+  (`AiArmyReinforceChest.storm_line_hold`).
+- The gate prices the **battery the holder mounts** (`AiStormGate.threshold`
+  over `AiConfig.wall_techs`, the campaign's own tech table), the same read
+  `ArmyStorm` resolves with. No table keeps the top.
+- `FortRules` is byte-identical: the diff touches only `scripts/ai/` and
+  `scripts/map/`.
 
 ## Proof
 
-### The bank itself (acceptance 1, first half)
+### The muster fires (acceptance 1, first half)
 
-Before the fix, every court's money goal reserved `army.min_treasury` (200) plus the cheapest line's own price — about 2,200 ducats, one regiment. After the fix, the reserve prices the storm host the court's thinnest wall reads:
-
-- **Peace courts** (the wall prices money through the map layer's own read, `MapPlayArmyMusterAi.storm_chest`): 200 + 12 × 2,000 = **24,200 ducats** — the host a Wood wall wants (12 regiments at the cheapest line).
-- **War courts** (the read rides the shared config, net of the standing host): 200 + 7 × 2,000 = **14,200 ducats**.
-
-Measured reserve rows on the 200-turn full-AI drive (seed 1500):
+200-turn full-AI run, seed 1500, Standard, `--historical`, final standing:
 
 ```text
-before the fix (turn 2 → 201):   Portugal 2200 … 2200  (one regiment, all run)
-after the fix  (turn 2 → 201):   Portugal 24200 … 24200 (the storm host, all run)
-                                 Spain    2200→14200    (war court, net host)
-                                 France   2200→14200    (war court, net host)
+main @ 6735c528                     this pass (PR #1419)
+Portugal  str 21  regs 5            Portugal  str 48  regs 8
+Spain     str 21  regs 5            Spain     str 30  regs 8
+France    str 21  regs 5            France    str 31  regs 8
+England   str 21  regs 5            England   str 36  regs 8
+United P. str 21  regs 5            United P. str 30  regs 8
+Sweden    str 21  regs 5            Sweden    str 31  regs 8
+army.muster: never exercised        army.muster: 18 orders, 6/6 crowns
+coverage: 17 of 22, 2 major never   coverage: 19 of 22, 0 major never
+Old World transfers: 0              Old World transfers: 0
 ```
 
-Full 200-turn final standing after both fixes (seed 1500, `--ai=full --historical`):
+Every crown now arms: three peasant levies at the open toward the wall's host,
+then the rest of the age's musters as its purse allows. The batch closes clean on
+the coverage gate where `main` failed it on `army.muster`.
+
+### The gate prices the wall it will meet
+
+`tests/test_ai_rules.gd::test_the_storm_gate_prices_the_battery_the_wall_mounts`:
 
 ```text
-Portugal           wars:0 reserve: 24200 treasury: 24340 old:8
-France             wars:6 reserve: 14200 treasury:  5874 old:7
-Sweden             wars:0 reserve: 24200 treasury: 24263 old:7
-Spain              wars:5 reserve: 14200 treasury:  2785 old:7
-United Provinces   wars:0 reserve: 24200 treasury: 24291 old:7
-England            wars:5 reserve: 14200 treasury:  2461 old:6
+nine arquebusiers (54 strength) vs a Wood wall
+  no tech table              refused   (the top of the ladder, 59)
+  Minor Nation holder        admitted  (the Royal floor, 51)
+  crown with siege guns      refused   (its own emplaced line, 59)
 ```
 
-Every court now carries a chest sized to the wall-crossing host — the purse can no longer be the reason a war never starts.
+### `FortRules` untouched (acceptance 2)
+
+```text
+$ git diff --stat origin/main -- scripts/rules/
+(empty)
+```
+
+### Tests
+
+```text
+test_ai_rules     823 tests, 822 passed (1 pre-existing env-only failure on this
+                  host: test_a_court_read_back_hands_the_same_config, which
+                  asserts the no-mainline fallback — this host materializes
+                  scripts/ai_mainline/; CI never does)
+test_ai_observer   53 passed
+test_battle_rules 564 passed
+arch-lint         OK (RUB-P3-01…05)
+docs-lint         all 46 docs ≤ 500 words
+```
 
 ### The bench
 
-`reports/ai-bench/latest.json` (signed, bound to the merged AI surface):
+`reports/ai-bench/latest.json` (signed, bound to this tree):
 
 ```text
-ai-bench-gate: OK score=1072.24 >= baseline=1012.81
-ai-bench-gate: funded_pct 75.52 (floor 49.00)
+ai-bench: PASSED score=1103.18 (max) provinces=7 (max) forces=9 (max)
+          funded_pct=72.09 (max)   baseline 1012.81, funded floor 49.0
 ```
 
-`test_ai_rules` (the #1381 contracts):
+### Acceptance 1, second half — still open
 
-```text
-test_the_war_chest_banks_the_storm_host            passed
-test_the_storm_bank_at_peace_asks_the_line_first   passed
-test_the_storm_bank_prices_the_purse_not_the_target passed
-test_a_court_with_no_wall_reading_banks_no_storm   passed
-test_the_wall_reading_keeps_the_thinnest_wall_across_regions passed
-```
+**Zero Old World province transfers in the 200-turn run.** The crowns' one field
+army peaks inside the age at 30–48 total strength (Portugal's 48 at turn 199, at
+peace), and the warring crowns sit at 30–36; the storm the resolver runs against
+a Minor Nation's Wood wall needs more than 51 in one army. The economy, not the
+gate, is the remaining wall:
 
-### Acceptance 1, second half — the province transfer
+- a crown's opening purse (14,000–22,000 ducats) buys three to five line
+  regiments and is spent on crews, colonies and production inside the first
+  ~25 turns;
+- the measured net income (~170 ducats a turn) is consumed by the court's own
+  upkeep, so no chest above a few thousand ducats fills in the age — the same
+  reading [DR-20261123-17](dr-20261123-17) made for issue #1384.
 
-Zero Old-World province transfers still occur in the 200-turn full-AI runs, because **no Great Power declares a Great-Power war** all campaign: the wars fought are on Minor Nations and Tribes, and the courts that bank the storm chest hold zero wars (Portugal, Sweden, United Provinces). The declaration lever — war desire and its gates (`AiDiplomacyDesire`, `AiDiplomacyGates.war_block`, `outmatches`) — is a separate surface this issue's bank work does not touch, and the sibling issue #1384 owns the banking-court economy surface around it. The bank is the prerequisite this issue names; the war-desire lever that spends it is left open as the next defect. Recorded honestly here rather than flipping the acceptance line on a missing war.
-
-### Acceptance 2 — the ladder is unchanged
-
-The diff across both PRs touches no `scripts/rules/` file: `FortRules.storm_ceiling`, `storm_threshold`, the wall ladder and `STORM_STEP` are byte-identical to main. All change sits on `scripts/ai/` and `scripts/map/map_play_*_ai.gd` (AI surface only).
+Pricing the wall honestly (51, not 59) is what this pass could do without moving
+a rule; funding a 51-strength host inside 200 turns is the economy surface issue
+#1384 owns. Recorded here rather than flipping the acceptance line on a missing
+conquest.
 
 ## Notes
 
-- The wall never moves and the peace-time muster target stays published — the retune is purely on the money goal: the chest the court holds grows to the host, the target the muster arms for does not.
-- The wall prices money alone at peace: the chest stands only while the purse can already fund the line it would raise today (issue #603's reach test), so a poorer court keeps its cash floor instead of a bank that would freeze its economy — #1384's retuned stand-down lands after this and keeps that shape.
-- Second-region defect found and fixed during verification: the muster pass notes its read per region, so a colony army in the wall-less New World overwrote the Old World read and the at-war chest fell back to 2,200 (that was the PR #1404 half).
+- The previous pass's note that "the peace-time muster target stays published" is
+  superseded: the peace target now carries the wall's host.
+- The previous pass's region-overwrite fix (PR #1404) stands unchanged.
