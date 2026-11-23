@@ -62,8 +62,23 @@ with, so the farms outgrow the mouths instead of feeding a pool the muster canno
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
-regiment keeps the seat. Research is the one bounded exception: when the reserve cannot
-pay the cheapest preset, the first slot keeps a **standing study** at Low while the court
+regiment keeps the seat. **The stand-down is a choice, not a rule, and it splits**
+([DR-20261123-17](dr-20261123-17), issue #1384): the **deferrable purchases** — a war, a
+pact break, an envoy rung, the auction's speculative bids, imports above the works floor,
+the court's own taste crew beyond the region's asks — keep standing down, but the
+**income investments** lead, because they are what fills the chest. The college's ladder
+and its door studies price against the court's own cash floor (`economy.min_treasury`,
+`AiIncome.invests`'s invest floor), never the chest, so the study a banked court funds is
+the published preset above the floor it keeps — the freeze measured a 45,000-ducat storm
+chest filling at ~170 ducats a turn while the court saved by doing nothing, and the
+retune keeps the college learning while the chest fills. The region's own asks
+(`AiCivilianTargets.region_targets`) are income investments the same way: an Explorer,
+Builder or Engineer the work itself calls for keeps the works purse while the court banks
+(`AiCivilianHire.training_order`), and the court's own taste beyond them
+(`AiStaffTaste.raises`) is the spending that waits. A banked court's objective ledger
+prices its study on the same floor it leads from, never against a number the planner
+would not spend. Research keeps the one bounded exception: when even the invest floor
+cannot pay the cheapest preset, the first slot keeps a **standing study** at Low while the court
 can pay it above half its own cash floor, so a court saving for a regiment still learns
 ([DR-20261113-24](dr-20261113-24)); the ledger prices that study on its own one-slot
 budget, never as a 0-gold `funded` row, and a study the purse cannot fund at all reads
