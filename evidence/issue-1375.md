@@ -67,6 +67,22 @@ sloop, 10 holds and 2 workers; Sweden and France each float a sloop; four
 crowns laid hulls across the age. Final coverage: every major rule exercised,
 no coverage failure.
 
+Run 1 (seed 1501, the issue's own second run) confirms it on the fixed tree:
+
+| reading | main, run 1 | fixed, seed 1501 |
+|---|---|---|
+| `navy.pursue` | 7 orders, t2..t3, then nothing | **153 orders, t2..t201, all 6 crowns** |
+| `navy.sortie` | 0 (gated) | **11 orders, t87..t181 — the row reads `ok`** |
+| hulls laid | 7, t8..t108, 4 crowns | 6, t11..t145, 4 crowns |
+| yard refusals | heavy (the same material gate) | 14 |
+| warships afloat at t200 | Spain 1 (her 4-hull port squadron), Portugal 1 | UP 1, France 1, England 1, Spain 1 — four crowns |
+| pools at t200 | Spain 0, England 2, Portugal 3, UP 0, Sweden 0 | Spain 2, England 2, Portugal 2, UP 1, France 1, Sweden 0 |
+| final coverage | every major exercised, sortie `gated` | **every major exercised, sortie `ok`** |
+
+Sweden stays pool-0 both ways on this seed: her harvest reads negative from
+the opening, so the food governor (not the muster) holds her hires — the
+#1059 gate doing its own work.
+
 ## Notes
 
 - `navy.home` still reads its gate: every afloat squadron held a profitable
