@@ -145,8 +145,24 @@ Three probes on top of `2064be64`, each reverted:
    the workshop's recipe pair (3 hands, #1375). A 51-strength levy host needs
    ~14 more peasants than the court ever has.
 
-So the next pass should start at the population/workshop surface and the
-discretionary-spend floor, not at the wall or the muster target.
+A fourth probe (hands + the man) got furthest and was reverted anyway:
+
+- **The hands can be grown, and the host follows.** Hiring the pool toward the
+  host's missing men (`recruitment_orders(..., storm_host)`) plus holding the
+  man's own price in the reserve gave **39 musters t2–t199**, Portugal at
+  **57 strength / 17 regiments** (seed 1500), a 51-strength crown on seed 1501,
+  and the first Old World storm the batch has ever thrown: *Portugal storms into
+  Delft* (t153), where a Dutch relief column turned it into a field battle and a
+  stand-off that cost Portugal nine regiments. **It regressed the bench** —
+  score 1,103 → **936** (baseline 1,012.81), income 211 → 120 a turn, extraction
+  43.6 → 2.9 — because a reserve one line higher puts the court back on `earn`
+  and re-freezes the economy [DR-20261123-17](dr-20261123-17) just opened. The
+  hands half alone is inert (the crowns still stop at three levies: the money
+  gate holds them), so neither half shipped.
+
+So the next pass should start at the population/workshop surface **and** the
+`earn` stand-down's shape, not at the wall or the muster target — and check the
+bench gate before believing a muster count.
 
 ## Notes
 
