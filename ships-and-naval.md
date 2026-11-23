@@ -300,6 +300,8 @@ enemyAggression = 0.1 if enemyMission == Patrol else (0.2 if enemyMission == Blo
 
 `existsFriendlyOrNeutralAdjacentZone()` means there is an adjacent sea zone with no hostile fleet present for the retreating side (hostility from diplomacy `atWar` relation).
 
+**The dossier prices the way out ([DR-20261124-06](dr-20261124-06)).** A sea zone the crown would **lose** prints, on the line that strikes its odds, the retreat the beaten side would take: `This zone: 3.0 against 9.0 — you hold 25%. Beaten here by England: 40% to slip into the Golfo de México.` The court named is the **strongest hostile court in the water** — the side that would beat her — and the figure is the formula above, over the crown's own squadrons there as the beaten side and that court's squadrons as the victor, at that court's station aggression. When no adjacent water is safe the line names the rout instead (`Beaten here by England: no adjacent water is safe — every hull goes down.`), because that is what losing the zone would then cost. A water the crown **holds**, a water with no hostile in it and a water the fog leaves unread print none: a retreat is rolled only for the beaten side, and the reading is `NavalRetreat.preview`, the very reading the combat pass settles through, so the sheet can promise no retreat the turn would refuse. Nothing a battle rolls moves — the line is a reading.
+
 ## Naval Interception Probability
 
 Patrol vs blockade interception chance:
