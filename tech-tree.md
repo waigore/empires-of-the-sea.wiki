@@ -117,6 +117,24 @@ on the purse.`), and a college of one names its own study (`it waits on the
 purse`) rather than counting `1 of 1`. No preset, rate, floor, slot count,
 progress, unlock or save key moves.
 
+**The college names when a study lands (current product,
+[DR-20261124-01](dr-20261124-01)):** the cost table prices every study in turns
+(6 at Medium for a tier-1 advance, and a preset only moves that pace), but a
+slot row printed only the gold it spends, the points it has banked and the points
+the next phase adds — so a crown divided the two to learn when the advance would
+land. The row's line now carries the wait at its own preset: `+300 → 1,100 ·
+4 turns left`, the points still missing over the points the next phase buys,
+rounded up, so a study the coming phase completes reads `1 turn left`. The words
+are the raise ledger's (`1 turn` / `4 turns`), and the line's tip names the
+premise in the same figures (`… it meets the cost in 4 turns at this preset`).
+**One read:** the points are `ResearchWalk`'s own preview — the per-slot price
+the Research phase pays, the one press prices and the gauge draws — so the spy
+share and the Industrial Funding floor ride the same figure and the row cannot
+promise a pace the phase denies. **The gates keep their words:** `unpaid next
+turn` and `earns nothing` stand as they read and name no wait, and an idle slot
+prints none. Nothing is assigned, no preset moves, no ducat or RP is spent and
+no save key changes.
+
 **The sheet on a handset ([DR-20261119-02](dr-20261119-02)):** a phone cannot stand
 the slots, the one press at its line and the two lists at their own heights, so the
 queue takes a **window of whole rows** and scrolls, and the lists keep a floor under
