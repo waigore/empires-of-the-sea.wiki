@@ -403,8 +403,10 @@ seller, the footing and the bond only, never the deposit, so no plan can price a
 mineral before its survey; and a caller that publishes no court keeps the
 published own-land walk tile for tile. The Merchant's deed score then adds the
 cash a rich tile clears, the same `RICHES_CASH` reading a mine's next level
-takes, so a rich deed outranks a crop deed of the same published price. See
-[DR-20261123-11](dr-20261123-11), [DR-20261119-05](dr-20261119-05),
+takes, so a rich deed outranks a crop deed of the same published price. **The deed's priced reads answer
+the same rule** (`AiMerchantWork.deed_known`): a crop prices at once, a deposit only after the court's own
+survey, so the aim the ledger funds, the chain it opens and the crew it hires name no unseen mineral. See
+[DR-20261123-11](dr-20261123-11), [DR-20261123-16](dr-20261123-16), [DR-20261119-05](dr-20261119-05),
 [DR-20261111-26](dr-20261111-26).
 
 **Builder estate valuation (Empires of the Sea).** An idle Builder prices an
