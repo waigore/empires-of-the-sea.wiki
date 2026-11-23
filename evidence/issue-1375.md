@@ -1,7 +1,7 @@
 # Evidence — issue #1375
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1375
-- PR: https://github.com/waigore/empires-of-the-sea/pull/1402 (in review)
+- PR: https://github.com/waigore/empires-of-the-sea/pull/1402 — merged as `7951a752`
 - Platform(s) exercised: the seed-1500 full-AI batch
   (`tools/ai_vs_ai.gd --ai=full --runs=2`, 200 turns, `--historical`) on
   desktop Linux headless, plus 40-turn probes on the same seed for the lever
