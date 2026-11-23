@@ -378,7 +378,16 @@ gate, and the ordinary civilian planner prospects or improves once the colonist
 is ashore. With the colonist ashore the empty squadron crosses home one legal
 step a turn, so the court's hulls are not stranded across the water; a squadron
 carrying a colonist or an army, and any squadron in the home region, is left to
-the naval policy. See [DR-20261109-22](dr-20261109-22),
+the naval policy. **An `earn` court's Explorer bets on the ground**
+([DR-20261123-15](dr-20261123-15)): while the court sails for income, its
+Explorer's landing adds a `riches` bet to the workshop's read — every
+prospectable tile (swamp, hills, peak, desert) carries it, and nothing else
+does, so the landing prefers ground worth surveying without ever naming a
+deposit before that court's own survey lands (the fog rule,
+[DR-20261111-26](dr-20261111-26)). A raw the workshop is short of still leads
+the bet, the sailing follows the same read (a zone fronting prospectable ground
+comes first), and only the Explorer bets: a Builder lands to work crown ground
+and a Merchant to sign deeds. See [DR-20261109-22](dr-20261109-22),
 [DR-20261111-05](dr-20261111-05), [DR-20261114-03](dr-20261114-03).
 
 **Explorer survey ground (Empires of the Sea).** A mineral is hidden until the
@@ -409,7 +418,13 @@ that links it is the Engineer's order. A town's score adds `UNLOCK_VALUE` (20)
 per estate level its province would gather once the town is fully developed,
 beside the manufactures priced by [DR-20261110-18](dr-20261110-18), so a seat or
 colony whose town caps its estates raises the town first and the lifted levels
-after. See [DR-20261111-10](dr-20261111-10).
+after. **A mine pays cash, not tons** ([DR-20261123-15](dr-20261123-15)): a
+prospected riches estate adds `base price × gain × RICHES_CASH / 100` to its
+score — one point per hundred ducats the next level clears to the treasury,
+beside the tons it gathers. The premium leads a crop nobody is short of and
+never a raw the workshop wants, and it is paid only on an estate row the ledger
+already holds, so nothing prices a deposit before the court's own survey lands.
+See [DR-20261111-10](dr-20261111-10).
 
 **Town-per-province roads (Empires of the Sea).** Every province town must reach
 the capital network before its Town rule connects the estates beside it. An idle
