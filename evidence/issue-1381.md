@@ -126,6 +126,28 @@ a rule; funding a 51-strength host inside 200 turns is the economy surface issue
 #1384 owns. Recorded here rather than flipping the acceptance line on a missing
 conquest.
 
+### What the next pass should know (measured after the merge)
+
+Three probes on top of `2064be64`, each reverted:
+
+1. **The bank is barely unreachable.** Holding the whole missing host as the
+   reserve (13 levies × 2,000 = 26,200, so 28,200 to raise the first man),
+   Portugal peaked at **27,512** ducats — 688 short — and raised nobody. The
+   bank path needs the host priced at what the age can actually save.
+2. **The purse has consumers that do not read the reserve.** The cargo yard laid
+   a Carrack out of the chest at turn 4 (**−6,330**), and colonies, builds and
+   the region's own crews take the rest; a court banking 26,200 still fell to
+   ~2,000 by turn 14. Gating the cargo launch on the reserve (a probe) made
+   England accumulate ~1,000 a turn, but the other consumers still drained it.
+3. **The real ceiling is hands, not ducats.** With the merged one-man purse the
+   crowns raise exactly **three levies** and stop: the free-hand pool sits at
+   **2–3** all age, and the muster's labour floor holds `army.min_peasants` plus
+   the workshop's recipe pair (3 hands, #1375). A 51-strength levy host needs
+   ~14 more peasants than the court ever has.
+
+So the next pass should start at the population/workshop surface and the
+discretionary-spend floor, not at the wall or the muster target.
+
 ## Notes
 
 - The previous pass's note that "the peace-time muster target stays published" is
