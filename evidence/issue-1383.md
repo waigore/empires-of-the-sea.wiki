@@ -120,3 +120,65 @@ The single local red, `test_a_court_read_back_hands_the_same_config`, is
 reproduced on clean `main` and only when `scripts/ai_mainline/` is materialized
 locally for the bench; its own docstring says it passes on an un-materialized
 tree, which is how CI runs it.
+
+## 2026-11-24 — the envoy ladder (PRs #1463 + #1466)
+
+The blocker named on the issue (`conquest_gap` holding the chain) is real and
+large. Measured on `main` (`45788d21`), seed 1500, 200 turns, `--ai=full`,
+Standard — the bank was the whole wall:
+
+| read, seed 1500, 200 turns | `main` | ladder opened |
+|---|---|---|
+| overtures refused `the court is banking for its army` | 16,439 | 15,992 |
+| consulate-stage overtures legal | 218 | 355 |
+| **embassy-stage overtures legal** | **4** | **152** |
+| embassies with a Minor Nation or Tribe | none | 9 (Spain: Genoa, Venice, Denmark, Austria, Poland, Scotland, Maya, Inca, Pueblo) |
+| deeds signed | 0 | 0 |
+
+Seed 1501 on the same tree **does sign a deed**: United Provinces buys Tlaxcala's
+sugar cane at Tizatlán (region 1) — so the path runs end to end once the ladder
+opens, and the deed book was shut by the envoy gate, not by the survey or the
+fog rule.
+
+`AiDiplomacyTreaties.best` now reads the deed chain apart from the colony chain
+and lets the deed's rung through the bank when
+`income.treasury − DiplomacyCatalog.stage_cost(next) ≥ economy.min_treasury`
+(the floor the studies and the crews lead from, [DR-20261124-10](dr-20261124-09)).
+It names **one seller**: the court's own deed partner (`AiMerchantWork.deed_seller`),
+the seller the published nudge walks alone.
+
+| ai-bench, seed 1500, 200 turns | score | earned income |
+|---|---|---|
+| `main` before either change | 1165.00 | 284.87 |
+| every charted seller freed (PR #1463) | 1036.99 | 149.45 |
+| the named partner alone (PR #1466) | 1076.98 | 196.65 |
+
+Both pass the frozen gate (1012.81, funded floor 49); a single seed is the
+hill's own caveat, so the narrowing is argued on doctrine as well — a banked
+court that chains ten sellers buys embassies its deed book cannot use.
+
+**Acceptance 1 is still not met, and the ladder is no longer why.** The turn-201
+probe on the fixed tree (throwaway `probe_deeds.gd`, not shipped) reads each
+court's roster and its own deed book:
+
+```text
+Spain    treasury 2273  roster {builder 3, engineer 2, explorer 4}  embassies 9  buyable 128
+France   treasury  912  roster {builder 2, engineer 3, spy 2, explorer 4}  embassies 9  buyable 128
+Portugal treasury 1718  roster {builder 3, engineer 2, spy 1, explorer 4}  embassies 10 buyable 130
+England  treasury  489  roster {builder 6, engineer 1, spy 1}               embassies 1  buyable 0
+Sweden   treasury   88  roster {builder 2, engineer 2, spy 1, explorer 2}   embassies 0  buyable 0
+United P. treasury  37  roster {builder 2, engineer 1, explorer 1}          embassies 2  buyable 0
+DEEDS total=0 mineral=0                      (seed 1500)
+```
+
+Every court holding a Minor's embassy now prices 128–130 buyable deed tiles
+(450 ducats on the Old World, 825 on the New). **None of them holds a Merchant**:
+the hire needs `merchant_companies`, **2,000 ducats + 4 paper**, and the deed
+Merchant's own purse is `treasury − economy.min_treasury` (`AiClaims.purse`), so a
+court must hold **2,500** before it may hire one. Spain — the richest, its chain
+landed — holds 2,065–2,419 over the run's last 82 turns (turns 120–200), 200–400
+short, and touches 2,500+ only on turns 2–7, before any embassy exists.
+
+So acceptance 1 is gated by the purse, not by the deed read: the economy surface
+#1432/#1433. The issue stays `todo` until a court can stand the crew that signs
+the ground its embassy opens.

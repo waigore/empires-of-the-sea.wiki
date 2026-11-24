@@ -22,7 +22,10 @@ behind the army it can raise ([DR-20261114-11](dr-20261114-11)); at peace,
 `economy.min_treasury` alone — and every deferrable
 spend keeps that reserve back: the auction bids only the surplus above it, and research
 keeps one standing study at Low above half its cash floor when the reserve cannot pay the
-cheapest preset ([DR-20261113-24](dr-20261113-24)).
+cheapest preset ([DR-20261113-24](dr-20261113-24)). **The deed's envoy rung leads from
+that cash floor** ([DR-20261124-10](dr-20261124-09), issue #1383): the embassy it lands
+opens ground that clears to the treasury, so a banked court walks it while the colony
+chain's rungs keep waiting for the host.
 The income planners lead instead: Passage voyages, market sales of stock above the reserve, extraction
 works, and prizes. A court at or above its reserve reads **spend** and trades as published.
 Hiring and new wars are not deferred by the goal: a peaceful court that cannot hire its
