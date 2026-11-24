@@ -1,0 +1,71 @@
+# Evidence — issue #1432
+
+- Issue: https://github.com/waigore/empires-of-the-sea/issues/1432
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1481 (open — stacked run: [#1482](https://github.com/waigore/empires-of-the-sea/pull/1482) on top)
+- Platform(s) exercised: desktop macOS, headless drives (`tools/ai_vs_ai.gd`)
+
+## Expected
+
+A court banking for its conquest keeps the muster's own floor in the fields: a
+200-turn seed-1500 full-AI run musters after turn 4, and no court's pool is
+pinned at the levy floor alone for the whole age. Wiki follow-up: ai-architecture
+states one floor, not two.
+
+## Proof
+
+### The freeze, before (seed 1500, 60 turns, main @ 3a1c02a6)
+
+Peasant pool per court (`last.flow.pool.peasants`):
+
+```text
+t2   5 4 5 5 5 5     t10  2 2 2 2 2 2     t60 3 2 2 4 4 2
+```
+
+Every muster.line row after t4 blocked: `the labour floor holds: no spare hand
+for the levy` (257 rows in 60 turns). `reinforce` orders: 18, all t2–t4.
+
+### After the fix (same run, PR #1481)
+
+```text
+t20  2 2 4 2 4 2     t50  4 2 4 4 4 2     t100 10 2 4 4 4 2
+```
+
+- Labour-blocked muster rows 257 → 208 in the 60-turn window; the muster now
+  prices a chest instead of labour-blocking (`muster.line treasury 1009/2200
+  deferred`).
+- Two courts stay at 2 on a **negative harvest** (−9, −5 rations) — the
+  food-starved surface #1433 covers ("the starving seat sheds the mouths its
+  land cannot carry", merged #1468), not a ladder freeze.
+
+### 200 turns (seed 1500, with #1481)
+
+- No pool pinned at the levy floor alone for the age — met.
+- The muster still does not fire after t4: the age's next gate is the money
+  chain's own. The chest filled at war (499 → 1,152 over t40–t50, ≈ +65 a
+  turn), then the #603 re-route latched it (`muster out of reach 40 turns`)
+  and the re-routed college burned the fill back to 356; with the low water
+  set at the old fill, a spend-mode court can never re-arm the chest.
+  `land.assault`, `navy.launch`, `invade.landing` remain never-exercised — the
+  batch names them in its own words.
+
+### Bench (working tree, both fixes)
+
+`hills eval . -H ai-bench --current`: score **1,031.47** ≥ the 1,012.81
+baseline cited on #1383; funded 73.58 ≥ floor 49; provinces 7, forces 9,
+resolved 200 turns.
+
+### Tests
+
+`tests/test_a_ai_rules.gd`: 840 pass — new
+`test_a_banking_court_hires_to_the_muster_own_floor` (the banked ladder hires
+the farmhand the muster's floor asks for; the two readings agree).
+
+## Notes
+
+- Acceptance 1, second clause met (no pool pinned at the levy floor alone);
+  the first clause (musters after t4) is gated by the money chain named above
+  — issue stays `todo` until that chain lets a chest close.
+- Wiki follow-up done: [ai-architecture](ai-architecture) § Money first and
+  § Land reinforcement state one floor; [DR-20261124-13](dr-20261124-13)
+  records it; [DR-20261123-12](dr-20261123-12) links the ladder to the same
+  reading.

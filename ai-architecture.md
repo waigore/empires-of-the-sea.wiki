@@ -62,9 +62,14 @@ works purse, and every other crew (Explorer, Merchant, Spy) reads the standing p
 the chart the empire grows does not burn the fill the muster waits for (`AiCivilianHire.REASON_BANK`);
 the standing study carries the cheapest unfinished grain/meat cap study the court already holds
 (`AiResearchPlanner._ration_study`, a slot-row swap that cancels no progress); and the
-worker-recruit ladder hires to the levy's own pool — `army.min_peasants` plus the levy's
-hand over the floor — not `economy.worker_target`, every hire paying the ration the muster's own gate plans
-with, so the farms outgrow the mouths instead of feeding a pool the muster cannot spare. Below the reserve the court reads **earn**: its income planners lead (Passage
+worker-recruit ladder hires to the muster's own labour floor — the levy's own pool
+(`army.min_peasants` plus the levy's hand) or the muster's floor, whichever stands
+higher (`AiArmyReinforceLine.labour_floor`: the workshop's pair joins while the raw
+is in store) — not `economy.worker_target`, every hire paying the ration the muster's own gate plans
+with, so the farms outgrow the mouths instead of feeding a pool the muster cannot
+spare; one floor, read from the muster's own home, so a court arming for its
+storm is never one hand short of the muster it banks for (issue #1432,
+[DR-20261124-13](dr-20261124-13)). Below the reserve the court reads **earn**: its income planners lead (Passage
 voyages, market sales, extraction works, prizes), the auction bids only the surplus above
 the reserve, and a Passage voyage may open even on a
 war footing — an army already fighting on its own soil is never detached and one
@@ -315,6 +320,12 @@ muster and the yard both wait for nor hire the hands back: every build input
 in the world is a labour-2 run, a peasant recruit costs fabric ×2, and a pool
 that cannot run a recipe can never refill itself. A court at its worker
 target, or holding no recipe's raw, drafts as published (issue #1375).
+
+*One floor, not two ([DR-20261124-13](dr-20261124-13)).* The conquest bank's
+hire ladder reads this same figure: while the court banks, its pool target is
+the levy's own pool or the muster's labour floor, whichever stands higher —
+so a court arming for its storm hires the hands that muster needs and is
+never pinned one hand short of it (issue #1432).
 
 *The seat.* The Home Army always stands in the court's capital
 ([military-armies](military-armies) § Home Army). When a lost capital
