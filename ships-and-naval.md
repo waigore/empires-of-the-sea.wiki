@@ -94,6 +94,8 @@ See [DR-20261109-01](dr-20261109-01).
 
 **Source of truth:** Per turn, each ship consumes **2 food units** (grain/meat, same stockpile abstraction as land military upkeep). Values are stored on `ShipEconomyEntry.foodUpkeep` in game data package (currently **2** for every row). A ration trim was prototyped and **measured a regression** — the trim stays off ([DR-20261116-10](dr-20261116-10)). Consumption phase order and invalid-id behavior: [workers-and-population](workers-and-population) § Consumption and Production.
 
+**The squadron names the rations ([DR-20261124-15](dr-20261124-15)).** The fleet dossier prints, under the strength line the draw rests on, the share of the crown's hulls the last Consumption fed and the band every sea battle reads — `Rations · the whole fleet fed · sea battles fight at full morale`, `Rations · 60% of the hulls fed · sea battles fight at 0.75 morale` — because [workers-and-population](workers-and-population) § Consumption scales naval strength by the same morale multipliers land combat reads, so a fleet fed short fights short. The figures are the ledger's filed `navy_feeding` and `ArmyModifiers`' one ladder, so the band can name no morale the sea would not; a rival's squadron, or a session with no ledger, prints none.
+
 ### Ship combat and cargo stats (canonical)
 
 **Source of truth:** The table below defines per-ship **FRP**, **RNG**, **ARM**, **HULL**, **MV**, **interceptRating**, **fleeRating**, and **cargoHold** for naval combat, interception, and home-fleet cargo (`NavalStatsCatalog` and related code MUST match). **Warships** use `cargoHold = 0` (they do not contribute merchant cargo capacity). **Merchants** use `cargoHold ≥ 1`.
