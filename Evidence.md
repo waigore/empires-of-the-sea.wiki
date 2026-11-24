@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1454 | ready for review | [evidence/issue-1454](evidence/issue-1454) |
 | #426 | ready for review | [evidence/issue-426](evidence/issue-426) |
 | #427 | ready for review | [evidence/issue-427](evidence/issue-427) |
 | #446 | ready for review | [evidence/issue-446](evidence/issue-446) |
