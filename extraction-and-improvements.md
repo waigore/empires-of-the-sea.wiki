@@ -156,6 +156,8 @@ Iron, copper, tin, coal, silver, gold, gems, diamonds stay hidden until that cou
 
 Tech only **allows** building — it does not upgrade existing tiles. Ports and railroads both provide level 4. Railroads are a tech-gated road type; for connectivity they function like roads (tiles with road/railroad form paths). No separate "railroad" connectivity rule. Adjacent port tile grants level 4 to that tile. See [tech-tree-transport](tech-tree-transport), [capital-and-connectivity](capital-and-connectivity).
 
+**The province sheet reads the port it has ([DR-20261125-06](dr-20261125-06)).** Every coastal province carries a quay site, but only a laid port carries level 4, so the dossier's **Port** row reads the work, not the site: `Harbour · <water> · Transport 4 — the quay and the estates beside it` where `LandWorks.province_has_port` holds, and on a bare coast the order that would change it — `No harbour on the Mar Caribe · a port brings Transport 4 — 5 lumber + 5 cast iron`, the port table's own price. A sealed harbour prints `sealed — no landfall, and its estates gather by road` ([capital-and-connectivity](capital-and-connectivity) § Blockade), inland ground stays `Landlocked`, and a sheet with no seated works names only the water because it cannot say whether a harbour stands. The observatory's province sheet reads the same home, so neither sheet names a harbour the works do not hold.
+
 ### Flow to Stockpile
 
 Connected tiles' effective yields are summed by commodity. **Same-region:** added to owning player's stockpile. **Overseas:** sea transport step (cargo limit + priority). No per-province storage. See [stockpiles-and-production](stockpiles-and-production).
