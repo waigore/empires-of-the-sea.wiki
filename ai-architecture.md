@@ -32,10 +32,18 @@ will need — except that a peaceful court whose purse already holds the cheapes
 own price keeps the war chest it sits on, so the regiment it is one payment short of
 actually rises instead of being auctioned away the turn peace opens
 ([DR-20261114-14](dr-20261114-14)). **And a court that stands short of the bar with a
-host under strength and a purse one line-cycle short of the chest banks at peace exactly
+host under strength and a purse short of the chest banks at peace exactly
 as at war ([DR-20261119-04](dr-20261119-04))**: the conquest shortfall is the trigger,
 not the war — the buy-out keeps a court it cannot arm at peace, and a peace that never
-banks never arms. While that bank holds, the works trim to the farms, the line's own
+banks never arms. **The bank releases at the host's own price**
+([DR-20261125-02](dr-20261125-02)): when the purse covers the chest the income row stamps —
+the war's next line, its own levy and price — the bank lets go and the pact break and
+the declaration lead again; the chest is floor-protected while it stands, so the
+spending the release frees cannot eat it — what the release hands over is the war. The
+second line's price the shortfall once carried on top priced a purse no full-AI economy
+presents (the bank's own provisioning and the college's ladder spend the close's own
+margin by design), and no war opened for the age's last 170 turns (issue #1488). While
+that bank holds, the works trim to the farms, the line's own
 feedstock and its surveys, the college's doors **and its ordinary ladder** read the
 chest — the canonical reserve the income row stamps beside the goal's re-routable one
 (`bank_chest`), so a fill that peaks inside the #603 wobble is still a fill the bank
