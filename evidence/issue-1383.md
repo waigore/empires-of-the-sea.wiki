@@ -182,3 +182,8 @@ short, and touches 2,500+ only on turns 2–7, before any embassy exists.
 So acceptance 1 is gated by the purse, not by the deed read: the economy surface
 #1432/#1433. The issue stays `todo` until a court can stand the crew that signs
 the ground its embassy opens.
+
+Both fixed-tree batches exit **1** on the harness's own coverage gate — `land.assault`,
+`navy.launch` and `invade.landing` were never exercised in either 200-turn run — not on
+the deed rows; both resolve their full 200 turns and write their records, and the probe
+runs (no coverage gate) exit 0.
