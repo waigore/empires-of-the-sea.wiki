@@ -57,6 +57,13 @@ t20  2 2 4 2 4 2     t50  4 2 4 4 4 2     t100 10 2 4 4 4 2
 baseline cited on #1383; funded 73.58 ≥ floor 49; provinces 7, forces 9,
 resolved 200 turns.
 
+### The crown's own Standard campaign (Auto from turn 3, seed 1500, merged tree)
+
+Closes at 1800 on **7 of 31** — the count never moves (7 at t2 through t201),
+0 violations, 0 notes. No Old World province transfer: acceptance 3 is **not
+met**. The crown's own chest reads the same money chain (`purse 152, −450 a
+turn` at the close).
+
 ### Tests
 
 `tests/test_a_ai_rules.gd`: 840 pass — new
@@ -65,9 +72,16 @@ the farmhand the muster's floor asks for; the two readings agree).
 
 ## Notes
 
-- Acceptance 1, second clause met (no pool pinned at the levy floor alone);
-  the first clause (musters after t4) is gated by the money chain named above
-  — issue stays `todo` until that chain lets a chest close.
+- Acceptance 1: the unpin half met (no pool pinned at the levy floor alone);
+  the muster-after-t4 half met on **seed 1501** (France t111/t124), not yet on
+  seed 1500 — both hold on the money chain named above (the #603 re-route
+  latching the chest, the re-routed college burning the fill). Issue stays
+  `todo` until a chest closes and a province changes hands.
+- Acceptance 2 met via its escape clause: the batch names the remaining gates
+  in its own words (`muster out of reach 40 turns`; coverage names
+  `land.assault`, `invade.landing`).
+- Acceptance 3 **not met**: the crown's Auto campaign (seed 1500) holds 7/31
+  with no transfer.
 - Wiki follow-up done: [ai-architecture](ai-architecture) § Money first and
   § Land reinforcement state one floor; [DR-20261124-13](dr-20261124-13)
   records it; [DR-20261123-12](dr-20261123-12) links the ladder to the same
