@@ -1,8 +1,8 @@
 # Evidence — issue #1432
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1432
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1481 (open — stacked run: [#1482](https://github.com/waigore/empires-of-the-sea/pull/1482) on top)
-- Platform(s) exercised: desktop macOS, headless drives (`tools/ai_vs_ai.gd`)
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1481 (**merged** `4f88bae4`) · stacked [#1482](https://github.com/waigore/empires-of-the-sea/pull/1482) (**merged** `61d23244`)
+- Platform(s) exercised: desktop macOS, headless drives (`tools/ai_vs_ai.gd`, `playtest_standard_campaign.gd`)
 
 ## Expected
 
@@ -37,15 +37,18 @@ t20  2 2 4 2 4 2     t50  4 2 4 4 4 2     t100 10 2 4 4 4 2
   food-starved surface #1433 covers ("the starving seat sheds the mouths its
   land cannot carry", merged #1468), not a ladder freeze.
 
-### 200 turns (seed 1500, with #1481)
+### 200 turns, both seeds (merged tree, seeds 1500 + 1501)
 
-- No pool pinned at the levy floor alone for the age — met.
-- The muster still does not fire after t4: the age's next gate is the money
-  chain's own. The chest filled at war (499 → 1,152 over t40–t50, ≈ +65 a
-  turn), then the #603 re-route latched it (`muster out of reach 40 turns`)
-  and the re-routed college burned the fill back to 356; with the low water
-  set at the old fill, a spend-mode court can never re-arm the chest.
-  `land.assault`, `navy.launch`, `invade.landing` remain never-exercised — the
+- Seed 1501 **musters after turn 4**: France raises lines at t111 and t124 —
+  3 funded `muster.line` rows past t4, the first post-t4 musters in a
+  200-turn run on this surface.
+- Seed 1500: the muster still does not fire after t4 — the age's next gate is
+  the money chain's own. The chest filled at war (499 → 1,152 over t40–t50,
+  ≈ +65 a turn), then the #603 re-route latched it (`muster out of reach 40
+  turns`) and the re-routed college burned the fill back to 356; with the low
+  water set at the old fill, a spend-mode court can never re-arm the chest.
+- Coverage moves 15 → **17 of 22** across the two seeds: `navy.launch` is now
+  exercised; `land.assault` and `invade.landing` remain never-exercised — the
   batch names them in its own words.
 
 ### Bench (working tree, both fixes)

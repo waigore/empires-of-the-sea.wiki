@@ -1,7 +1,7 @@
 # Evidence — issue #1429
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1429
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1482 (open — stacked on [#1481](https://github.com/waigore/empires-of-the-sea/pull/1481))
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1482 (**merged** `61d23244`, on top of merged #1481)
 - Platform(s) exercised: desktop macOS, headless drives (`tools/ai_vs_ai.gd`)
 
 ## Expected

@@ -4,8 +4,8 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 
 | Issue | Status | Page |
 |-------|--------|------|
-| #1432 | in progress — PR #1481 open | [evidence/issue-1432](evidence/issue-1432) |
-| #1429 | in progress — PR #1482 open | [evidence/issue-1429](evidence/issue-1429) |
+| #1432 | in progress — #1481 merged; muster-after-t4 waits on the chest-fill chain | [evidence/issue-1432](evidence/issue-1432) |
+| #1429 | in progress — #1482 merged; port-and-cargo leg waits on the crew-hire bank | [evidence/issue-1429](evidence/issue-1429) |
 | #1435 | ready for review — merged #1437 | [evidence/issue-1435](evidence/issue-1435) |
 | #1433 | ready for review — merged #1468 | [evidence/issue-1433](evidence/issue-1433) |
 | #1434 | ready for review | [evidence/issue-1434](evidence/issue-1434) |
