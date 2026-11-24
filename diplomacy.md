@@ -42,7 +42,7 @@ The **formal alliance** flag is a **persisted treaty state**, distinct from the 
 
 While relationState is `AT_WAR` between a Great Power and any other faction, **no new overtures may be established** between that pair. Any existing overtures between that pair are **terminated when war begins** and are **not restored automatically** by later peace; the GP must rebuild the overture chain from `none` after peace — **except** the GP–GP **auto-embassy** seeded at game start (see § GP–GP Rules), which survives war and peace.
 
-**Spy-death diplomacy penalty (Refs #3834 R8):** When a spy is killed in foreign territory during spy-resolution, apply **−8** to the relation score between spy owner and territory owner (stackable per kill). Sets `lastInteractionTurn` to the current turn, suppressing per-turn decay that same turn (skip-on-event).
+**Spy-death diplomacy penalty (Refs #3834 R8):** When a spy is killed in foreign territory during spy-resolution, apply **−8** to the relation score between spy owner and territory owner (stackable per kill). Sets `lastInteractionTurn` to the current turn, suppressing per-turn decay that same turn (skip-on-event). **The crown reads that price before it posts the spy ([DR-20261124-12](dr-20261124-12)):** the crown's eyes sheet prints, under its network and with spies or none, the chance a host's screen catches a shadow, the share of survivors it turns, and this −8 — `A host's screen catches a shadow on 5% a turn and turns a survivor on 10% — every catch costs −8 with that court.` ([civilian-units](civilian-units) § Spy (3)).
 
 - Given a spy from GP A is killed in GP B's territory, when spy-resolution completes, then the relation score between A and B decreases by 8 and `lastInteractionTurn` is set to the current turn.
 
