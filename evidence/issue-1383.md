@@ -187,3 +187,27 @@ Both fixed-tree batches exit **1** on the harness's own coverage gate — `land.
 `navy.launch` and `invade.landing` were never exercised in either 200-turn run — not on
 the deed rows; both resolve their full 200 turns and write their records, and the probe
 runs (no coverage gate) exit 0.
+
+## Re-measured on the one-floor + hull-yield tree (2026-11-24)
+
+With #1432's hire-ladder floor ([PR #1481](https://github.com/waigore/empires-of-the-sea/pull/1481))
+and #1429's hull yield ([PR #1482](https://github.com/waigore/empires-of-the-sea/pull/1482))
+stacked (`fix/issue-1429-voyage-hull`, seeds 1500 + 1501, full-AI, 200 turns each):
+
+- The envoy ladder still opens: embassies accepted on both seeds — Poland and
+  Scotland on 1500; **Tlaxcala** (a Minor) and Austria on 1501 — and every
+  court prices a `market.deed` aim, all deferred on the purse (treasury claims
+  0–357 against 450+).
+- **Zero deeds signed on either seed in this run.** The purse wall stands:
+  the deed Merchant still needs 2,500 (the 2,000 hire + the 500 floor), and
+  the money chain (#603 re-route latching the chests, the re-routed college
+  burning the fill) keeps every treasury under it. No mineral is ever named or
+  priced — the #1416 fog gate holds.
+- Adjacent movement on the same tree: seed 1501 **musters after turn 4**
+  (3 funded `muster.line` rows) for the first time in a 200-turn run, and
+  `navy.launch` is exercised (17 of 22 covered, `land.assault` and
+  `invade.landing` remaining).
+
+Acceptance 1 stays gated by the purse — the economy surface #1432/#1433 and
+the chest-fill chain above. The issue stays `todo` until a rival can pay the
+crew that signs the ground its embassy opens.
