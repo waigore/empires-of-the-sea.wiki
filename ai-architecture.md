@@ -122,7 +122,19 @@ chest the court has stalled on drops out of the reserve (the cash floor and the
 reachable hull chest remain), so the studies, imports, hires and worker
 training it was holding shut lead again; the moment the shortfall starts
 shrinking the chest resumes and the court banks for its regiment as published.
-A stall that passes `ledger.blocked_turns` names itself in the trace — a
+**The shrinking is measured from the episode's own floor
+([DR-20261125-01](dr-20261125-01))**: past the escalation bar the valve has
+answered, so a shortfall that falls back above the best the stall has seen —
+the court spending its margin under the re-route — resets the record's low
+water to the current gap, and the fill's recovery from that dip restarts the
+stall. The chest re-arms on the fill's first true progress: the re-route is a
+**damper** — the fill pauses, the income investments lead, the fill resumes,
+the chest closes, the muster fires — not a one-way latch. Without the reset the
+low water is a monotone historic best a spend-down can never beat, and a chest
+that once stood high never re-arms (issue #1484: the reserve re-routed at t38
+and never returned — 1,162 re-routed court-turns, no muster after turn 4, the
+age frozen at peace). A stall that passes `ledger.blocked_turns` names itself
+in the trace — a
 `blocked` row with its reason (`muster out of reach N turns`, `purse under half
 the cash floor`, `the court presses its war`) — instead of another silent
 deferred line. One rule, read once, everywhere the reserve is read.
