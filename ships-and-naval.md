@@ -287,6 +287,8 @@ The aggregation above is what the **resolver** fights with. What the **crown** m
 - **Zone odds** weigh only squadrons the crown has read. While an unread rival shares the water the dossier says `This zone: <ours> of ours against a strength not yet read.` and gives no verdict.
 - The watch (`seen` by fleet id and turn, plus `revealed` ids) is saved with the campaign; a save from before this rule resumes with every rival unread.
 
+**The zone prices the rations its battle reads ([DR-20261125-07](dr-20261125-07)).** The share a contested water prints is the share the turn's close strikes, so it folds the same three terms `NavalExchange` does — the rations the last Consumption bought, the difficulty layer and the leader's row — over the hulls' published aggregation. A crown whose larder fed half her hulls reads `This zone: 2.1 against 2.8 — you hold 43%.` and the red loss beside it, where an unfed hull read `2.8 against 2.8 — you hold 50%` and lost the water. A squadron whose court the ledger does not speak for (a hand-built read, the full-AI observer, a rival's own fight) is priced as published, and a rival fed short is priced short on the same ladder. The figures are `NavalStrength`' own over the `navy_feeding` dictionary the battle pass hands the resolver, so the sheet can never name a morale band the sea would not fight at. It is a reading: nothing eats, starves or rolls.
+
 Nothing here changes a battle: the resolver still aggregates every hull in the zone, read or not. Only the crown's reading is gated ([fog-and-exploration](fog-and-exploration) § Naval strength intel).
 
 ## Naval Retreat Formula
