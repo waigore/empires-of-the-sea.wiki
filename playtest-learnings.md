@@ -14,6 +14,12 @@
   crown's host, 5 of 8 regiments, with 22 rations in store
   ([#1496](https://github.com/waigore/empires-of-the-sea/issues/1496)).
 - **Read `short` and `strikers` before believing a famine.**
+- **A shipped sheet can promise more than it reads:** the town press's own doc
+  said "an order that cannot run carries no press" while the press read only
+  the province gate and never the hand the order sends
+  ([#1506](https://github.com/waigore/empires-of-the-sea/pull/1506)). Compare a
+  sheet's current-product sentence to the gate it actually calls, and compare it
+  to its neighbours on the same rail.
 - **A chip's sign can be wrong, not just its rounding:** −50 on 108 closes
   while the purse gained 58, and the fix was a hover tooltip
   ([#1434](https://github.com/waigore/empires-of-the-sea/issues/1434)).
