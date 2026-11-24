@@ -75,7 +75,14 @@ carried bill, an empty hull before a colour, nothing to shed), `test_ai_rules`
 names the strike), `test_auto_mode` (the despatch), plus the impacted suites the
 impact map selects.
 
+## Suites and bench
+
+- CI: `tests` (impacted suites + ≥80% patch), `build`, `e2e-smoke`, `docs-lint`,
+  `arch-lint`, `ai-bench-report` on the PR.
+- `hills eval . -H ai-bench` on the merged tree: score **1076.98** ≥ baseline
+  **1012.81**, provinces 7 = 7, forces **9 vs 3**, `funded_pct` 86.70 (floor 49).
+
 ## PR
 
-- `fix(ai): the starving seat sheds the mouths its land cannot carry` — linked
-  below once opened.
+- [#1468](https://github.com/waigore/empires-of-the-sea/pull/1468) —
+  `fix(ai): the starving seat sheds the mouths its land cannot carry`.
