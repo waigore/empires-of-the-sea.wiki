@@ -48,7 +48,8 @@ The market suffix is the shared market book's own line
 | `X moves its court to Y` | `MapPlayLandTurn.apply_capital_loss` | The reassigned court is the human crown's |
 | Sea battle line (winner, losses, withdrawal) | `MapPlayNavalTurn.resolve` | The human crown is attacker or defender, with or without the naval dispatch plate |
 | `N regiments went down with a sunken squadron` | `MapPlayNavalTurn.resolve` | The drowned army was the crown's |
-| `A civilian went down with a sunken squadron` | `MapPlayNavalTurn.resolve` | The drowned crew was the crown's |
+| `N civilians went down with a sunken squadron` | `MapPlayNavalTurn.resolve` | The drowned crew was the crown's |
+| `N regiments went down with the sunk hulls — the deck could not hold them` / `N colonists went down with the sunk hulls — the deck could not hold them` | `MapPlayNavalTurn.reconcile_decks` (`NavalDeck.drown_news`) | A shortened deck drowned the crown's surplus; one line per kind, counted |
 | Raid line (cargo taken, merchant hull sunk) | `MapPlayRaids._report` | The raid is the **incoming** one, on the crown's own cargo |
 | Spy killed or turned (`−8 with …`) | `MapPlaySpies.resolve` | The spy was the crown's, or a rival's spy in the crown's land |
 | `Civilian… lost with the province` / `… withdraws from …` | `MapPlayCivilians.settle_stranding` | The crew was the crown's |
