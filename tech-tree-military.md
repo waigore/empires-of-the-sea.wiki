@@ -91,6 +91,14 @@ fights on credit, an unfunded attack still resolves, and an unopposed occupation
 costs nothing. The factors multiply and floor — **100 / 75 / 85 / 63** ducats.
 The battle context reads every Great Power's researched set, and a land battle
 the human attacks prints the ducats spent ([DR-20261110-17](dr-20261110-17)).
+**The dossier prices the fight before the order**
+([DR-20261124-11](dr-20261124-11)): the crown's own standards print, under the
+ration band, `Battles · each land battle costs 100 ducats` or
+`… 75 ducats — Industrial Machinery cuts the 100` / `… 63 ducats — Industrial
+Machinery and Modern Military Funding cut the 100`, off this charge's own
+figures, with the base, both factors, the floor and the walk-in that pays
+nothing in the tip. Another court's standard prices none of it: her studies are
+not the crown's to read.
 
 ---
 
