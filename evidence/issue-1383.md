@@ -135,7 +135,7 @@ Standard — the bank was the whole wall:
 | embassies with a Minor Nation or Tribe | none | 9 (Spain: Genoa, Venice, Denmark, Austria, Poland, Scotland, Maya, Inca, Pueblo) |
 | deeds signed | 0 | 0 |
 
-Seed 1501 on the same tree **does sign a deed**: United Provinces buys Tlaxcala's
+Seed 1501 on the same (wider) reading **does sign a deed**: United Provinces buys Tlaxcala's
 sugar cane at Tizatlán (region 1) — so the path runs end to end once the ladder
 opens, and the deed book was shut by the envoy gate, not by the survey or the
 fog rule.
