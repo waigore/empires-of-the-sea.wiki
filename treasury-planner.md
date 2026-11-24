@@ -48,6 +48,7 @@ issue passes the same rules.
 
 - **Affluent speculative bidding** — idle cash may chase selected commodities under gates/caps.
 - **Lock-recovery** — when market locks threaten food/inputs: align priority tiers, rotate designated buyers, release safe food surplus, bootstrap regiment build-input bids, reserve feedstock on offers, supply cast-iron/improvement inputs carefully.
+- **Famine order** — the escalation lock-recovery has no answer for, when the whole purse cannot buy the ration: a court that has struck past a thin turn sheds the mouths its harvest cannot carry (an empty hull, then the thinnest colours), so the pool is fed and works again ([DR-20261124-09](dr-20261124-09); [military-armies](military-armies) § Dismissing regiments).
 - **Partial-fill forecasting** — prior fill rates adjust urgency; avoid double-counting carry-over.
 - **Boycott / relation-aware bidding** — suppress or prefer counterparties per diplomacy state.
 
