@@ -111,7 +111,10 @@ Tiles that already show a terrain-known resource are not prospect-eligible, even
 **Current product (DR-20261110-21).** The pass runs once per court per region,
 not only for the player: a rival's foreign ground and distant water fog while
 its own provinces, coastal water, a fleet at sea and a crew ashore hold what its
-court knows.
+court knows. It is read again once the turn is final — after the layer turn-over
+seats squadrons and the rival economy applies its crews' moves and sails — so a
+province or sea zone that lost its last crew or hull during those passes fogs in
+this same end-of-turn, with no grace.
 
 - **Explorer / end-of-turn pass:** When no Explorer or Spy of the viewer remains in an other-faction province, **only** tiles currently stored as `fullyVisible` are set to `fogged`. Tiles that are `unknown` or `fogged` are unchanged (no `unknown` → `fogged` from this rule).
 - **A departed Spy gets no grace (current product, [DR-20261110-03](dr-20261110-03)).** The last Spy leaving an other-faction province fogs that province in the **same end-of-turn** pass — no timer, no grace turns ([civilian-units](civilian-units) § Spy (1): "visibility reverts to fogged immediately at end-of-turn (no grace timer)"). Only `fullyVisible` → `fogged`; `unknown` and `fogged` unchanged. A province where another Spy of the same crown still stands stays held.
