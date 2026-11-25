@@ -1,7 +1,9 @@
 # Evidence — issue #1520
 
 - Issue: https://github.com/waigore/empires-of-the-sea/issues/1520
-- PRs: https://github.com/waigore/empires-of-the-sea/pull/1523
+- PRs: https://github.com/waigore/empires-of-the-sea/pull/1523 (the fix),
+  https://github.com/waigore/empires-of-the-sea/pull/1524 (two more seeds in the
+  suite)
 - Platform(s) exercised: headless Godot 4.7.2 on Linux, Standard New World chart
   (84×58), eight seeds
 
@@ -52,13 +54,13 @@ both-share of the plot ≈ 67%; seeds 777, 2024, 99991 placed no open-ground cro
 ```
 gd-tools test tests/test_generated_world_rules.gd
 263 passed  · test_standard_new_world_seeds_fund_the_colonies: shared census
-             chart (seed 160) + one freshly generated Standard seed
+             chart (seed 160) + freshly generated seeds 42 and 777
 ```
 
 The case asserts the forest share, the hardwood split, the open-ground carrying
-share, the 60:40 split and the per-province floor on the shared census chart and
-on a freshly generated Standard chart, and the cash-crop and rich **averages**
-across the two. The eight-seed sweep lives in `tools/nw_seed_audit.gd` (the
+share, the 60:40 split, the per-province floor and the land-scaled money floor on
+three distinct Standard charts, and the cash-crop and rich **averages** across
+them. The eight-seed sweep lives in `tools/nw_seed_audit.gd` (the
 table above) so the tier-1 suite stays inside its 5 min budget.
 
 ## Notes
