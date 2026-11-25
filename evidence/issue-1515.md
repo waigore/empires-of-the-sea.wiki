@@ -69,6 +69,13 @@ turn 201 · 8 regs · 4 hulls · strength 30.0 · purse 87
 CI on the PR: `tests` (impacted suite + ≥80% patch), `build`, `e2e-smoke`,
 `docs-lint`, `arch-lint`.
 
+## Bench
+
+`hills eval . -H ai-bench --current` on this tree (seed 1500, Standard, 200
+turns, six courts): score **1125.21** ≥ baseline **1012.81**, provinces **7**,
+forces **9**, `funded_pct` **43.63** (floor 40). The change touches no planner
+order, so the climb's reading is the tree's own.
+
 ## PR
 
 - [#1522](https://github.com/waigore/empires-of-the-sea/pull/1522) —
