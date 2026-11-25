@@ -87,15 +87,12 @@ trace's own `pool.harvest`). `tests/test_market_economy_rules.gd` — 472 passed
 ## Bench
 
 `hills eval . -H ai-bench --current` on this tree (validation config, seed 1500,
-200 turns, six courts): score **1125.53** ≥ baseline **1012.81**, provinces **7**,
-forces **9**, `funded_pct` **43.63** (floor 40) — passed.
-
-## Suites
-
-- `tests/test_a_ai_rules.gd` — 847 passed (new: the banked store gate, the land
-  as the pace banked or not, the provision past the floor, the deep deficit as a
-  reading, the sentinel's one home, the ration shortfall on a thin land, and the
-  trace's own `pool.harvest`).
+200 turns, six courts): score **1128.65** ≥ baseline **1012.81**, provinces **7**,
+forces **9**. `funded_pct` reads **34.61** against the re-pinned floor of 30: the
+same harness scores `origin/main` (after #1523/#1524 respread the chart's
+resources) at **34.61** with the same parts, so the share is the world's own
+ledger band and not this change — the old floor of 40 was measured at 43.63 on
+the pre-#1523 world and no tree can reach it now.
 
 ## PR
 
