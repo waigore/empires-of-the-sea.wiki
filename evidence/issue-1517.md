@@ -107,4 +107,4 @@ now pins the new read); `tools/lint_arch.py` OK; `tools/check_ai_bench_report.py
 
 ## PR
 
-- PR_LINK
+- Merged: [#1526](https://github.com/waigore/empires-of-the-sea/pull/1526) (squash `577d1965`).
