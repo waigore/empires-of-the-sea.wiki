@@ -4,6 +4,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 
 | Issue | Status | Page |
 |-------|--------|------|
+| #1520 | in progress — code PR pending; wiki DR-20261125-10 pushed | [evidence/issue-1520](evidence/issue-1520) |
 | #1484 | in progress — the valve's exit measured; PR pending | [evidence/issue-1484](evidence/issue-1484) |
 | #1432 | in progress — #1481 merged; muster-after-t4 waits on #1484's chest-fill exit | [evidence/issue-1432](evidence/issue-1432) |
 | #1429 | in progress — #1482 merged; port-and-cargo leg waits on #1484's chest-fill exit | [evidence/issue-1429](evidence/issue-1429) |
