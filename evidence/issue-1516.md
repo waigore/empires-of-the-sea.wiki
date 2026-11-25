@@ -96,4 +96,4 @@ the pre-#1523 world and no tree can reach it now.
 
 ## PR
 
-- PR_LINK
+- Merged: [#1525](https://github.com/waigore/empires-of-the-sea/pull/1525) (squash `a9f1ceab`).
