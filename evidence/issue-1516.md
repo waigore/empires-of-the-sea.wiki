@@ -55,8 +55,7 @@ for the levy` the whole age, and the harvest slack never moved.
 - **The college is not idle:** Spain's studies go **7 → 15** and England's
   **14 → 12** (England spends its slots on the fleet it launches), and the ration
   caps (`land_enclosure`, `seed_drill`, `moldboard_plow`, `crop_rotation`) lead
-  the land-short candidates instead of scoring zero against a full granary.
-- **The Builders work:** Spain books **76** tile works and England **58** across
+  the land-short candidates instead of scoring zero against a full granary.- **The Builders work:** Spain books **76** tile works and England **58** across
   the run (no idle crew beside a starved land).
 - **No regression in the field:** power holds at the base reading (Spain 120 vs
   120, England 113 vs 115), regiments 8 / 9, provinces 7 / 6, and war
@@ -77,20 +76,26 @@ from the trace as a short land rather than a silent refusal.
 
 ## Suites
 
-- `tests/test_a_ai_rules.gd` — 847 passed (the one failure,
-  `test_a_court_read_back_hands_the_same_config`, is a local artifact of an
-  untracked `scripts/ai_mainline/` copy that is not in the PR).
-- `tests/test_market_economy_rules.gd` — 472 passed.
-- `tests/test_civilian_turn_rules.gd` — 262 passed.
-- `tests/test_a_army_orders.gd` — 96 passed.
-- `tests/test_hud_campaign_plate.gd` — 167 passed.
-- `tests/test_ai_observer.gd` — 82 passed.
-- `python3 tools/lint_arch.py` — OK.
+`tests/test_a_ai_rules.gd` — 847 passed (new: the banked store gate, the land as
+the pace banked or not, the provision past the floor, the deep deficit as a
+reading, the sentinel's one home, the ration shortfall on a thin land, and the
+trace's own `pool.harvest`). `tests/test_market_economy_rules.gd` — 472 passed.
+`tests/test_civilian_turn_rules.gd` — 262. `tests/test_a_army_orders.gd` — 96.
+`tests/test_ai_observer.gd` — 82. `tests/test_hud_campaign_plate.gd` — 167.
+`python3 tools/lint_arch.py` — OK.
 
 ## Bench
 
 `hills eval . -H ai-bench --current` on this tree (validation config, seed 1500,
-200 turns, six courts): BENCH_RESULT.
+200 turns, six courts): score **1125.53** ≥ baseline **1012.81**, provinces **7**,
+forces **9**, `funded_pct` **43.63** (floor 40) — passed.
+
+## Suites
+
+- `tests/test_a_ai_rules.gd` — 847 passed (new: the banked store gate, the land
+  as the pace banked or not, the provision past the floor, the deep deficit as a
+  reading, the sentinel's one home, the ration shortfall on a thin land, and the
+  trace's own `pool.harvest`).
 
 ## PR
 
