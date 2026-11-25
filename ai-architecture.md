@@ -35,7 +35,15 @@ actually rises instead of being auctioned away the turn peace opens
 host under strength and a purse one line-cycle short of the chest banks at peace exactly
 as at war ([DR-20261119-04](dr-20261119-04))**: the conquest shortfall is the trigger,
 not the war — the buy-out keeps a court it cannot arm at peace, and a peace that never
-banks never arms. **The ladder rides the valve** ([DR-20261125-02](dr-20261125-02)):
+banks never arms. **The host leg reads the peace-time stand
+([DR-20261125-13](dr-20261125-13)):** `AiIncome.banking` compares the court's regiments
+with `desired_regiments(config, false)` — the guard plus the thinnest wall ahead — because
+`army.war_extra` is the increment the war itself pays for. A bank that read the war-time
+target waited for the war it was holding: the measured seed-1500 court sat at `8 of 9`
+from turn 5 to turn 200, refused every war, pact break and envoy rung on that line, and
+dropped its own ninth regiment as out of reach; the peace-time read opens four Great
+Power wars after turn 10 on the same seed. The purse leg (`bank_chest` plus the cheapest
+line's price) and the win-bar gap are unchanged. **The ladder rides the valve** ([DR-20261125-02](dr-20261125-02)):
 past the escalation bar the #603 re-route has answered and the fill the chest was
 waiting for stands still, so the college's ordinary ladder prices against the chest the
 bank holds until the fill recovers — the standing study keeps its Low pick the whole

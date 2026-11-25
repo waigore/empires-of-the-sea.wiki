@@ -5,6 +5,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | Issue | Status | Page |
 |-------|--------|------|
 | #1520 | in progress — code PR pending; wiki DR-20261125-10 pushed | [evidence/issue-1520](evidence/issue-1520) |
+| #1517 | in progress — PR #1526 armed; seed 1500 opens 5 GP wars, bench 1248.45 | [evidence/issue-1517](evidence/issue-1517) |
 | #1516 | ready for review — merged #1525; bench 1128.65 | [evidence/issue-1516](evidence/issue-1516) |
 | #1515 | ready for review — merged #1522; bench 1125.21 ≥ 1012.81 | [evidence/issue-1515](evidence/issue-1515) |
 | #1484 | in progress — the valve's exit measured; PR pending | [evidence/issue-1484](evidence/issue-1484) |
