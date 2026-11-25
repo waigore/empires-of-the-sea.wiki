@@ -97,6 +97,8 @@ Tech ids reference [tech-tree-labour-economy](tech-tree-labour-economy) and [tec
 
 Workers on food or luxury strike may still be **recruited** or **trained** if the cost row is met. **Rationale:** strike is a per-turn labour state (not a worker-state flag); recruit / train acts on **pool counts**, not on individual worker objects, so adding a strike gate would require new per-worker tracking and would surface no v1 gameplay benefit (matches Imperialism II behaviour).
 
+**The famine order ([DR-20261125-11](dr-20261125-11)).** A strike is per-turn, so a court that strikes should bend out of it. Two turns unfed is a famine, not a pantry, and an Auto court then sheds the mouths **nothing can pay for** — at most two a close (an empty hull through the breaker's yard first, then the thinnest colours through Dismiss). The order reads four numbers and prints them: the bill the close will eat, the harvest the court's own land lands, the store the granary holds and the purse. The granary covers the bill first, then the purse buys the rest at the market's cheapest food — the lock-recovery's own buy ([treasury-planner](treasury-planner) § Modes) — and only the gap left after both is shed. So a court with grain in store, or with ducats to buy it, keeps its army; a court that truly cannot pay loses a rank at a time and says `Larder: bill 8 · harvest 2 · store 0 · purse 0` before `Dismisses 2 regiments — 2 peasants return to the fields`. Each shed mouth returns one peasant to the pool ([military-armies](military-armies) § Dismissing regiments).
+
 ### Order rejection reasons (validation)
 
 `RecruitWorkerOrder` may be rejected with one of:
