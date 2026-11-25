@@ -5,6 +5,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | Issue | Status | Page |
 |-------|--------|------|
 | #1520 | in progress — code PR pending; wiki DR-20261125-10 pushed | [evidence/issue-1520](evidence/issue-1520) |
+| #1518 | ready for review — matrix run, wall home merged in #1527; `land.assault` seam measured | [evidence/issue-1518](evidence/issue-1518) |
 | #1517 | ready for review — merged #1526; seed 1500 opens 5 GP wars, bench 1248.45 | [evidence/issue-1517](evidence/issue-1517) |
 | #1516 | ready for review — merged #1525; bench 1128.65 | [evidence/issue-1516](evidence/issue-1516) |
 | #1515 | ready for review — merged #1522; bench 1125.21 ≥ 1012.81 | [evidence/issue-1515](evidence/issue-1515) |
