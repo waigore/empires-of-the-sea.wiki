@@ -35,24 +35,35 @@ Spawn weight = 1 / default market price (higher price = rarer).
 
 ## Placement rate
 
-A resource stands on **30% of a region's land tiles**
-([DR-20261115-16](dr-20261115-16)); the share is measured per region over land
-cells (ocean and coastal waters excluded) and rounds to the nearest tile.
+A resource stands on 30% of a region's **open** land tiles
+([DR-20261115-16](dr-20261115-16), [DR-20261125-10](dr-20261125-10)); the share
+is measured per region over land cells (ocean and coastal waters excluded) and
+rounds to the nearest tile.
 
-- **The forest guarantee comes first and is not charged to the share.** Every
-  hardwood and scrub cell always carries a resource (§ Forest terrain split);
-  what the forests leave of the 30% is then spread over the open ground.
-- **Each province takes a slice** of that remainder in proportion to the
-  resource-legal open tiles it holds (largest-remainder split, ties to the lower
-  province id), so a province of plains and hills carries several resource tiles
-  instead of a fixed one to three.
+- **The forest guarantee stands outside the share and the cap.** Every hardwood
+  and scrub cell always carries a resource (§ Forest terrain split). Those rows
+  are not charged to the 30% and are not counted in the multi-region cap, so a
+  forest seed can never starve the open ground.
+- **The open ground's rows are split by the ground that hosts them,** each
+  class taking its share of the region's slots over the tiles it holds
+  (largest-remainder split, ties to the lower province id).
+  - **New World:** **60%** of the open slots are region-exclusive
+    money-makers — cash crops on plains and riches on hills, peaks and desert —
+    and **40%** are the `both`-scope ores on the seams (the swamp's tin first,
+    then the shared hills and peaks). The rich ground is aimed at **≥ 100** rows
+    on a Standard chart, and **every province keeps ≥ 2 money-maker tiles** (the
+    seeder keeps 3, because the town pass clears the row on its own tile). A
+    province whose cover leaves no site for one has up to 3 of its swamp, scrub
+    or hardwood tiles levelled to plains — the same select-then-convert the
+    capital farms use.
+  - **Old World:** the slice is proportional to the province's resource-legal
+    open tiles, and the row is drawn by the published weight under the 30%
+    multi-region cap.
 - **The row is still the published weight:** a tile draws among the rows its
-  terrain and region allow with weight `1 / default market price`. Land no row
-  may stand on (an Old World desert, which has no Old World-only row) carries
-  nothing and does not count toward the share.
-- **The multi-region cap applies as the open ground is filled** (§ Multi-region
-  resource cap), so once `both`-scope rows hold their 30% a tile offering a
-  region-exclusive row takes it.
+  class, terrain and region allow with weight `1 / default market price`. Within
+  the crops, within the rich ground and within a peak's gold-vs-gems pool, the
+  dearer row lies rarer. Land no row may stand on (an Old World desert, which has
+  no Old-World-only row) carries nothing and does not count toward the share.
 
 **Prospect-required (per Imperialism II):** iron, copper, tin, coal, silver, gold, gems, diamonds. These minerals must be prospected by an Explorer before extraction. All others (grain, meat, wool, horses, timber, sugarCane, tobacco, cotton, furs, spices) are known from terrain when tile is revealed. See [fog-and-exploration](fog-and-exploration).
 
@@ -76,6 +87,13 @@ The generic `forest` terrain is split into two distinct terrain types
 forest weight is halved (legacy 3.0 → 1.5) at a 1:4 hardwood:scrub ratio
 (`hardwoodForest` 0.3, `scrubForest` 1.2); the freed 1.5 weight is added to
 `plains` (4.0 → 5.5).
+
+**Generated charts:** the New World painter targets **14% of land as forest** on
+every seed, at the same **1:4 hardwood:scrub** split: it reads the moisture line
+off that chart's own field, so no seed's noise can swamp the open ground
+([DR-20261125-10](dr-20261125-10)). Swamp holds a further 12% of the land; the
+rest is plains, hills, peaks and desert — the ground the crops and riches stand
+on. The Old World keeps its temperate paint.
 
 **Guaranteed forest resource spawn:** every forest cell (hardwood or scrub)
 always receives a resource (100%), overriding the global place probability.
@@ -146,6 +164,10 @@ the battle Combat would have resolved there.
 
 On each map (oldWorld and newWorld), at most 30% of placed resources may be multi-region ("both") resources. The rest are reserved for region-exclusive resources. When the cap is reached and a land cell could receive either a "both" or a region-only resource, only region-only resources are eligible. When a cell can only receive "both" resources (e.g. Old World forest, mountain, swamp have no OW-only alternatives), place "both" regardless; the cap is applied only when a choice exists.
 
+**Forest rows stand outside the cap:** the guaranteed hardwood and scrub placements are not multi-region rows for this count (they are the forest's own guarantee).
+
+**The New World's cap is the 60:40 split** (§ Placement rate): its open slots carry 60% region-exclusive money-makers and 40% `both`-scope ores, so 40% of the New World's open rows are multi-region. The 30% line above is the Old World's.
+
 ---
 
 ## Notes
@@ -176,11 +198,19 @@ On each map (oldWorld and newWorld), at most 30% of placed resources may be mult
 
 - Given a generated region on any seed
   When the System runs the resource placement pass
-  Then the plot carries a resource on 30% of that region's land tiles (within two
-  points either way), every hardwood and scrub cell carries a resource, no
-  resource stands on a terrain or region the table forbids, and once `both`-scope
-  rows hold 30% of the placed resources a tile that offers a region-exclusive row
-  receives that row.
+  Then the open ground carries a resource on 30% of that region's land tiles
+  (within two points either way), every hardwood and scrub cell carries a
+  resource on top of that share, no resource stands on a terrain or region the
+  table forbids, and once `both`-scope rows hold the region's published share
+  (30% Old World, 40% New World open rows) a tile that offers a region-exclusive
+  row receives that row.
+
+- Given a Standard New World chart generated on any seed
+  When the System runs the resource placement pass
+  Then the forest is at most 15% of the land at a 1:4 hardwood:scrub split, the
+  open ground carries 30% of the land in resources at a 60:40 exclusive:both
+  split, every province carries at least two money-maker tiles, and the chart
+  averages at least 120 cash-crop tiles and 100 rich tiles.
 
 - Given the loaded resource–terrain rules after the forest split  
   When the System evaluates allowed terrains for `timber` and `furs`  
