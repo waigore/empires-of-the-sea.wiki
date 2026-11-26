@@ -82,5 +82,49 @@ the funded share stays above the recorded floor 30.
 
 - Merged: [#1527](https://github.com/waigore/empires-of-the-sea/pull/1527) —
   `MapPlayStormWall` (the wall home) and the bank's host-leg release fix.
+- Open: the war read wired into the muster and the war-time ladder retuned
+  ([DR-20261126-01](dr-20261126-01)) — see *The residual, re-measured* below.
 - Evidence of the residual `land.assault` seam and the war-wall read is recorded
   on [DR-20261125-13](dr-20261125-13).
+
+## The residual, re-measured (DR-20261126-01)
+
+Two of the seam's halves landed; the third is measured and not a gate.
+
+1. **The war read leads the host.** `MapPlayStormWall.ahead` had no production
+   caller — the muster priced its host on a local map-wide duplicate while the
+   storm gate priced the enemy's actual wall. Wired: `storm_extra` and
+   `storm_chest` read `ahead(play, model, faction, techs, at_war)` — the
+   enemy's own wall at war, the map-wide thinnest wall at peace — and the
+   duplicate delegates to the wall home. Tests: the pass notes the war wall's
+   want, the chest prices the enemy's wall at war and the map-wide wall at
+   peace.
+2. **At war the ladder leaves the army's chest.** Measured on `main`: the six
+   courts spent **35,200–42,750** research ducats at **176–214 a turn** while
+   their treasuries declined **42–83 a turn**, and the `muster.line` rows
+   deferred on the 2,200 treasury claim for **195 turns** per court. The
+   #1384 invest split never presented a purse at war. The college's ladder
+   floor now reads the money goal's own reserve while the war is open (the
+   standing study keeps learning below it, the #490 gate); the peace-time
+   split and the #1488 valve stand untouched. Test: at war under its storm
+   target the book pays the standing study alone; at peace the bank's own
+   floor keeps the ladder leading.
+3. **The one-chest raise was measured and withdrawn.** The raise gate prices
+   the next man of the storm host on top of the line (a 2,000-ducats levy
+   costs 4,000 in the purse; the money goal banks 2,200). Lowering the raise
+   to the banked chest let the early-window courts raise one regiment past
+   what the land feeds: two of six courts tipped into permanent famine
+   (store 5 against a bill of 25, three strikers, zero income, 180 turns).
+   The published bar stands, pinned by test.
+
+**Re-run on the shipped tree** (seed 1500, 200 turns, full-AI): musters fund
+t2..t9 (20 events, 6/6 courts), zero strike turns on every court, treasuries
+~280–1,500 at t160 — no regression against `main`. `land.assault` still reads
+0: the storm host the acceptance asks for is ~19 levies — 38,000 ducats of
+raises and roughly twice the rations the measured land carries — and the
+courts hold 8–9 regiments at the food edge with no free surplus to bank. That
+is the food→army flywheel [#1381](https://github.com/waigore/empires-of-the-sea/issues/1381)
+("zero Old World province transfers in 200 turns") and
+[#1384](https://github.com/waigore/empires-of-the-sea/issues/1384) (the earn
+stand-down's income engines) are still building; the bar carries their
+surface, not a narrow gate.

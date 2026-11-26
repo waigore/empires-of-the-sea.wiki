@@ -116,7 +116,12 @@ cannot pay the cheapest preset, the first slot keeps a **standing study** at Low
 can pay it above half its own cash floor, so a court saving for a regiment still learns
 ([DR-20261113-24](dr-20261113-24)); the ledger prices that study on its own one-slot
 budget, never as a 0-gold `funded` row, and a study the purse cannot fund at all reads
-`blocked` with the bar it failed (issue #590). Defence is untouched
+`blocked` with the bar it failed (issue #590). **At war the army outranks the
+ladder** ([DR-20261126-01](dr-20261126-01), issue #1518): while the war is open the
+ladder prices against the money goal's own reserve — the storm host the enemy's wall
+prices — and only the standing study keeps learning below it, because the invest
+floor's split burned the chest the host was saving for (measured 176–214 ducats a
+turn at war with the purse pinned under a 2,200 chest for 195 turns). Defence is untouched
 (a hostile host on its own land keeps the
 Home Army home). At or above the reserve the court reads **spend** and plays as
 published. The goal is a priority, not a legality gate: every order still passes its own
@@ -271,7 +276,11 @@ does not own — priced with the **battery its holder mounts**
 `ArmyStorm` resolves a storm with, so a Minor Nation's Wood wall prices the Royal
 floor (51) and a crown's own emplaced line the top of the ladder (59) — raises the
 muster target at peace as at war (`AiArmyReinforceHost.target`: the guard, or the
-wall's host when it is larger). The host is sized and raised on the **cheapest
+wall's host when it is larger). **At war the wall the court fights leads the
+read** ([DR-20261126-01](dr-20261126-01), issue #1518): the host is sized on the
+thinnest wall among the provinces of the courts it is at war with
+(`MapPlayStormWall.ahead`), the same wall the storm gate prices the march with —
+a peaceful court keeps the map-wide read. The host is sized and raised on the **cheapest
 line** the court's techs open (`AiArmyReinforceLine.storm_line`): a levy's 3
 strength for 2,000 ducats is more strength per ducat than an arquebusier's 6 for
 5,000, and the wall counts strength. The purse keeps the **next man** of that
