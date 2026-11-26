@@ -82,7 +82,8 @@ the funded share stays above the recorded floor 30.
 
 - Merged: [#1527](https://github.com/waigore/empires-of-the-sea/pull/1527) —
   `MapPlayStormWall` (the wall home) and the bank's host-leg release fix.
-- Open: the war read wired into the muster and the war-time ladder retuned
+- Merged: [#1528](https://github.com/waigore/empires-of-the-sea/pull/1528) —
+  the war read wired into the muster and the war-time ladder retuned
   ([DR-20261126-01](dr-20261126-01)) — see *The residual, re-measured* below.
 - Evidence of the residual `land.assault` seam and the war-wall read is recorded
   on [DR-20261125-13](dr-20261125-13).

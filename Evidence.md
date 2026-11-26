@@ -5,7 +5,7 @@ Proof of issue resolution (screenshots, logs, measured runs). Each issue has a c
 | Issue | Status | Page |
 |-------|--------|------|
 | #1520 | in progress — code PR pending; wiki DR-20261125-10 pushed | [evidence/issue-1520](evidence/issue-1520) |
-| #1518 | in progress — the war read wired and the war-time ladder retuned (PR pending); `land.assault` measured on the food/purse floor (#1381/#1384's surface) | [evidence/issue-1518](evidence/issue-1518) |
+| #1518 | in progress — #1528 merged (the war read wired, the at-war ladder retuned, bench 1230.21); `land.assault` measured on the food/purse floor (#1381/#1384's surface) | [evidence/issue-1518](evidence/issue-1518) |
 | #1517 | ready for review — merged #1526; seed 1500 opens 5 GP wars, bench 1248.45 | [evidence/issue-1517](evidence/issue-1517) |
 | #1516 | ready for review — merged #1525; bench 1128.65 | [evidence/issue-1516](evidence/issue-1516) |
 | #1515 | ready for review — merged #1522; bench 1125.21 ≥ 1012.81 | [evidence/issue-1515](evidence/issue-1515) |
